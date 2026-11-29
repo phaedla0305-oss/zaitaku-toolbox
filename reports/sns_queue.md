@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-11-28）
+# SNS 投稿キュー（2026-11-29）
 
 手動投稿する場合はコピーして使ってください。
-
-## freelance-kotei-ip-hitsuyou-mail-template（案 v3）
-
-```
-【PR】自宅回線のIPは、ルーターの再起動などで変わることがあります。登録したIPで入れなくなる前に、取引先と決めておくことと連絡の文面をまとめました。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v3
-```
 
 ## kisei-telework-ip-seigen-checklist（案 v3）
 
