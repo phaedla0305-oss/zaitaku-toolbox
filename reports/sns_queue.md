@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-11-29）
+# SNS 投稿キュー（2026-11-30）
 
 手動投稿する場合はコピーして使ってください。
-
-## kisei-telework-ip-seigen-checklist（案 v3）
-
-```
-【PR】帰省先から社内ツールにつなぐ予定があるなら、出発前に。会社のルールを情シスに聞く→会社のVPNをテザリングで試す→当日の連絡先を控える、の順で備える記事です。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v3
-```
 
 ## sekai-vpn-myip-difference（案 v4）
 
