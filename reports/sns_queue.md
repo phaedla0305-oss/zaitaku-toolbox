@@ -30,6 +30,13 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/zaitaku-home-router-e
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】実家のWi-FiやテザリングでIPアドレスは変わる？社内ツールに入れるか、出発前に何を確かめるか。個人の固定IPは会社が認めた場合だけ検討、の順で整理。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
 ## cafe-free-wifi-safety-vpn（案 v5）
 
 ```
