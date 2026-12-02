@@ -3,6 +3,7 @@
 - pause_until より前：定時実行は止める（手動実行は動く）
 - accelerate_from より前：月曜のみ実行
 - accelerate_from 以降：月曜と木曜に実行。調査（Web検索）は月曜のみ
+- boost_from〜boost_until：boost_weekdays の曜日に実行（2026-12 の集中期間、運営者決定 2026-12-02）
 """
 from __future__ import annotations
 
@@ -22,6 +23,9 @@ def decide(event: str, now: dt.datetime | None = None) -> dict:
         return {"run": False, "research": False, "reason": f"{s['pause_until']} まで定時の自動企画は休止中（API費用を抑える期間）"}
     if today < s.get("accelerate_from", "9999"):
         return {"run": wd == 0, "research": wd == 0, "reason": "通常（月曜のみ）"}
+    if s.get("boost_from", "9999") <= today <= s.get("boost_until", "0000"):
+        days = s.get("boost_weekdays", [0, 1, 2, 3, 4])
+        return {"run": wd in days, "research": wd == 0, "reason": f"集中期間（{s['boost_until']} まで、平日）"}
     return {"run": wd in (0, 3), "research": wd == 0, "reason": "加速（月曜・木曜）"}
 
 
