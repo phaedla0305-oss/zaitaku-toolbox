@@ -1,10 +1,9 @@
-# ① 企画: 月曜・木曜 9:17 (JST) に ChatGPT→Claude で企画を作り Issue に起票
-#    実行するかは config.yaml の schedule で判定（11月は休止、12/1 から週2回）
+# ① 企画: 平日 9:17 (JST) に起動し、ChatGPT→Claude で企画を作り Issue に起票
+#    実行するかは config.yaml の schedule で判定（通常は月・木の週2回、2026-12-10〜12-25 の集中期間は月〜金）
 name: 1. 企画
 on:
   schedule:
-    - cron: "17 0 * * 1"   # 月曜 9:17 JST
-    - cron: "17 0 * * 4"   # 木曜 9:17 JST
+    - cron: "17 0 * * 1-5" # 月〜金 9:17 JST（実行するかは affteam/schedule.py が判定。集中期間外は月・木のみ）
   workflow_dispatch:
     inputs:
       auto_approve:
