@@ -16,6 +16,13 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/moving-fiber-waiting-
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
+## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
+
+```
+【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
+```
+
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
@@ -23,11 +30,11 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/zaitaku-home-router-e
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
-## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
+## sekai-vpn-myip-difference（案 v5）
 
 ```
-【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
+【PR】Before: 2サービスで混乱→After: 公式情報で『固定IPならマイIP／国選択ならセカイVPN』に整理。確認リストあり。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
 ```
 
 ## cafe-free-wifi-safety-vpn（案 v5）
