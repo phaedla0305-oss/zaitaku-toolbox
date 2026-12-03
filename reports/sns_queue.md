@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-02）
+# SNS 投稿キュー（2026-12-03）
 
 手動投稿する場合はコピーして使ってください。
-
-## moving-fiber-waiting-telework-internet（案 v4）
-
-```
-【PR】光回線の工事日まで何日？開通後も予備回線として使う？期間と使い道から、テザリング/ホームルーター/コワーキング/出社寄せの選び方を整理
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v4
-```
 
 ## zaitaku-home-router-erabikata（案 v4）
 
@@ -16,18 +9,18 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/moving-fiber-waiting-
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
-## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
-
-```
-【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
-```
-
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
 【PR】実家のWi-FiやテザリングでIPアドレスは変わる？社内ツールに入れるか、出発前に何を確かめるか。個人の固定IPは会社が認めた場合だけ検討、の順で整理。
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
+## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
+
+```
+【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
