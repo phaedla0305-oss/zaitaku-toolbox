@@ -30,6 +30,13 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hi
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
 ```
 
+## moving-fiber-waiting-telework-internet（案 v5）
+
+```
+【PR】引っ越し後、光回線の開通まで在宅勤務をどうするか。出社日を寄せる・テザリング・ホームルーター・コワーキングを、期間と開通後も使うかで選ぶ判断フロー付き。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
+```
+
 ## cafe-free-wifi-safety-vpn（案 v5）
 
 ```
