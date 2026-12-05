@@ -9,6 +9,13 @@
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v1
 ```
 
+## home-router-ip-restriction-access-denied（案 v2）
+
+```
+【PR】情シスに送る前のチェック: エラー画面/回線変更日と契約先/接続元IPと時刻/テザリングや会社のVPNの結果。記事に例文も。提携先案内あり。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v2
+```
+
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
