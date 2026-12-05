@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-04）
+# SNS 投稿キュー（2026-12-05）
 
 手動投稿する場合はコピーして使ってください。
-
-## home-router-ip-restriction-access-denied（案 v1）
-
-```
-【PR】ホームルーターに替えたら社内ツールに入れない…月末前に焦る場面で、まずIP制限かを確かめる3つの方法と情シスへの例文つき。許可が出た人向けに固定IP型VPNも紹介。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v1
-```
 
 ## home-router-company-vpn-troubleshooting（案 v1）
 
