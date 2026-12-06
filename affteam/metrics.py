@@ -53,13 +53,20 @@ def ga4(start: str, end: str) -> dict:
             return [([v.value for v in r.dimension_values], [float(v.value or 0) for v in r.metric_values])
                     for r in client.run_report(req).rows]
 
-        # 本番のホスト名（例：phaedla0305-oss.github.io）。ほかのホスト（手元の確認用サーバーなど）は記事の数に入れない
-        prod = urllib.parse.urlparse(load_config()["site"]["url"]).hostname or ""
+        # 本番のホスト名（例：zaitaku-toolbox.com）。ほかのホスト（手元の確認用サーバーなど）は記事の数に入れない
+        site = load_config()["site"]
+        prod = urllib.parse.urlparse(site["url"]).hostname or ""
+        # 記事として数える（ホスト, パスの先頭）。新URLに加えて、移行前の旧URL（site.legacy_urls）で見られた分も入れる
+        bases = [urllib.parse.urlparse(u) for u in [site["url"], *site.get("legacy_urls", [])]]
+        bases = [(b.hostname or "", b.path.rstrip("/") + "/") for b in bases]
+
+        def is_article(host: str, path: str) -> bool:
+            return any(host == h and path.startswith(pre) for h, pre in bases)
         pages, other_paths, hosts = {}, {}, {}
         for (host, path), (pv, users) in run(["hostName", "pagePath"], ["screenPageViews", "totalUsers"]):
             hosts[host] = hosts.get(host, 0) + int(pv)
             s = _slug(path)
-            if host == prod and s and "/zaitaku-toolbox/" in path:
+            if s and is_article(host, path):
                 p = pages.setdefault(s, {"pageviews": 0, "users": 0})
                 p["pageviews"] += int(pv)
                 p["users"] += int(users)  # パスごとの利用者数の合計（同じ人が複数パスにいると重複しうる）
@@ -69,14 +76,14 @@ def ga4(start: str, end: str) -> dict:
         # 流入元（GA4 の既定チャネル：Organic Search／Direct／Organic Social など）を記事ごとに
         for (host, path, ch), (pv,) in run(["hostName", "pagePath", "sessionDefaultChannelGroup"], ["screenPageViews"]):
             s = _slug(path)
-            if host == prod and s and "/zaitaku-toolbox/" in path and s in pages:
+            if s and is_article(host, path) and s in pages:
                 src = pages[s].setdefault("sources", {})
                 src[ch] = src.get(ch, 0) + int(pv)
         clicks, other_host_events = {}, {}
         for event in ("affiliate_click", "affiliate_redirect"):
             for (host, article, pid), (cnt, users) in run(["hostName", "customEvent:article", "customEvent:program_id"],
                                                           ["eventCount", "totalUsers"], event=event):
-                if host != prod:  # 本番以外のホストのイベントは別枠
+                if host not in {h for h, _ in bases}:  # 本番（新旧）以外のホストのイベントは別枠
                     k = f"{host}|{event}"
                     other_host_events[k] = other_host_events.get(k, 0) + int(cnt)
                     continue

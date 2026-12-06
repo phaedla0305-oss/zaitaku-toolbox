@@ -44,7 +44,7 @@ Siderの契約内容・残りのクレジットは未確認（運営者が確認
 いまの合意（12/16まで新施策なし）の範囲で使えるものだけ。どの作業も、結果を Claude Code に貼れば、直すか記録するかを Claude Code が決める。
 
 ### S1. 公開記事の読みやすさ点検（随時。1記事5分）
-1. Chromeでサイトの記事を開く（例：https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/cafe-free-wifi-safety-vpn.html）
+1. Chromeでサイトの記事を開く（例：https://zaitaku-toolbox.com/articles/cafe-free-wifi-safety-vpn.html）
 2. Siderのサイドバーを開き、下の文を貼って送る
 3. 答えをそのまま Claude Code に貼る
 
