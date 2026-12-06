@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-05）
+# SNS 投稿キュー（2026-12-06）
 
 手動投稿する場合はコピーして使ってください。
-
-## home-router-company-vpn-troubleshooting（案 v1）
-
-```
-【PR】在宅で会社のVPNだけ遅い・会議中に切れると不安。お金をかけない切り分けの順番と情シスに伝えるメモをまとめた記事。提携先の光回線情報あり。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v1
-```
 
 ## home-router-ip-restriction-access-denied（案 v2）
 
