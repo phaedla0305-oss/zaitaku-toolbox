@@ -27,6 +27,8 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
         text = p.get("text", "")
         if p.get("posted") or not text or "http" in text:
             continue
+        if p.get("expires") and today() >= p["expires"]:  # 時事の投稿は期限（YYYY-MM-DD）の日から使わない
+            continue
         if any(re.search(r["pattern"], text) for r in cfg["compliance"]["ng_patterns"]):
             print(f"[販売] 役立つ投稿 #{i + 1} は NG 表現を含むため使いません")
             continue
