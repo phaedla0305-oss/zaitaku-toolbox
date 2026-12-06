@@ -56,3 +56,5 @@
 - お名前.comから「ドメイン情報認証」のメールが届く。**2週間以内に認証**（運営者）
 - **順番の変更**：3（Pagesにカスタムドメインを登録）は、DNSが引けるようになってから行う。登録した時点で旧URLが新ドメインへ転送されるため、DNSより先だと新ドメインが引けない間サイトが見られなくなる。乗っ取りの対策は2（アカウントでのドメイン確認）で行う
 - コードの変更はPR（`feat/custom-domain`）で用意済み：`site.url` を新ドメインへ、robots.txt の生成、効果測定で旧URLの閲覧も記事の数に入れる（`site.legacy_urls`）、運用文書のURL。**HTTPSが有効になってからマージ**
+- **GitHubのドメイン確認（手順2）**：12/6、アカウントの Pages 設定に `zaitaku-toolbox.com` を追加済み。DNSに入れるTXT：ホスト `_github-pages-challenge-phaedla0305-oss`（.zaitaku-toolbox.com）、値 `77acdbd443636f5088a945079bec50`。DNSに入れたあと「Verify」を押す（Settings → Pages → Verified domains）。値は公開DNSに載るもので秘密情報ではない
+- お名前.comの登録は「保留にて受付」（12/6 22:01の受付通知メール）。処理結果は改めてメールで届く。自動更新とWhois情報公開代行は受付済み（同時刻の受付通知）
