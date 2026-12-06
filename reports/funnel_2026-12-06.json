@@ -1,0 +1,193 @@
+{
+  "period": {
+    "start": "2026-11-29",
+    "end": "2026-12-05",
+    "note": "両端を含む。GA4・Search Console・A8 で同じ期間"
+  },
+  "sources": {
+    "ga4": "取得",
+    "search_console": "取得",
+    "a8": "未取得（A8の成果CSVがない）"
+  },
+  "rows": [
+    {
+      "slug": "cafe-free-wifi-safety-vpn",
+      "title": "カフェのフリーWi-Fiは危険？在宅ワーカーの安全対策とVPNの選び方",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "URL is unknown to Google",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template",
+      "title": "フリーランスに固定IPは必要？不要な条件とIP登録依頼メール例文",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "URL is unknown to Google",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "home-router-company-vpn-troubleshooting",
+      "title": "ホームルーターで会社のVPNがつながらない・遅い時の切り分けチェックリスト",
+      "program_id": "gmo-hikari",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "URL is unknown to Google",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "home-router-ip-restriction-access-denied",
+      "title": "ホームルーターに替えたら社内システムに入れない？IP制限の確かめ方と固定IPの要否",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "URL is unknown to Google",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "kisei-telework-ip-seigen-checklist",
+      "title": "帰省先のテレワークで社内ツールに入れない？IP制限の確認と出発前の準備",
+      "program_id": "myip",
+      "impressions": 1,
+      "search_clicks": 0,
+      "search_ctr": 0.0,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 7
+        }
+      ],
+      "all_queries": [
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 7
+        }
+      ]
+    },
+    {
+      "slug": "moving-fiber-waiting-telework-internet",
+      "title": "引っ越しで光回線の開通待ち、テレワークは？つなぎ回線4択比較",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "sekai-vpn-myip-difference",
+      "title": "セカイVPNとマイIPの違い 用途別の選び方と不要な人",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 1,
+      "users": 1,
+      "sources": {
+        "Organic Search": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "zaitaku-home-router-erabikata",
+      "title": "在宅ワークにホームルーターは向いている？光回線・テザリングとの使い分け",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    }
+  ],
+  "revenue": null,
+  "conversions": null,
+  "pending_conversions": null,
+  "pending_revenue": null,
+  "other_pages": {},
+  "hosts": {
+    "phaedla0305-oss.github.io": 1
+  },
+  "prod_host": "phaedla0305-oss.github.io",
+  "other_host_events": {},
+  "candidates": []
+}
