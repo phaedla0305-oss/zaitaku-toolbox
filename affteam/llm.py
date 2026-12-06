@@ -14,7 +14,7 @@ import re
 from .config import is_dry_run
 
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-5")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6.2-sol")  # gpt-5 は 2026-12-11 にAPI提供終了（OpenAIの廃止予定表の推奨後継）
 
 # AI 同士のプロンプトは各 AI の判断で自由に送るが、次の情報が混ざっていたら送信前に止める
 SENSITIVE = {
