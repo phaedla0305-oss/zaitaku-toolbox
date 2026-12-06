@@ -18,6 +18,9 @@
 - 運営者に「ChatGPTに貼ってください」と頼む必要はない（運営者が自分でも相談したいときは従来どおり貼ってよい）
 - 回答のあと、Issue #39 に自動で @claude の照合依頼が付き、GitHub上の Claude Code（Maxの利用枠）が採用分のPRを作る。PRのマージは運営者。オフにするときはリポジトリ変数 AUTO_CLAUDE_REVIEW を false にする
 
+## 成果事例の定期調査（2026-12-06〜）
+- 隔週の月曜に、楽天・Amazon・X連携・note連携で成果を公開している事例を30〜50件集め、`docs/knowhow-cases.md` を更新する。ChatGPTが切り口出しと点検、Claude Codeが収集・出典確認・まとめ。詳細は `docs/policy-case-research_2026-12-06.md`
+
 ## 記事を直すときのルール
 - 広告リンクは `[[aff:案件ID|文言]]` 形式。生のURLを書かない
 - 効果の断定、根拠のない No.1・最安・100% は使わない（`config.yaml` の `compliance.ng_patterns`）
