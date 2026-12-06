@@ -9,6 +9,13 @@
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v2
 ```
 
+## home-router-company-vpn-troubleshooting（案 v2）
+
+```
+【PR】VPNオン/オフとテザリング比較→端末更新→5GHz・置き場所・有線→再起動/更新/MTU(情シス相談)→時間帯・通信量。順に確かめる記事。提携先情報あり。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
+```
+
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
