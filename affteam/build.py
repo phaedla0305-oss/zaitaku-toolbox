@@ -1,7 +1,7 @@
 """④ 実装: Markdown 記事から静的サイト（GitHub Pages 用）を生成する。
 
 - 全ページの冒頭に PR 表記を自動挿入（ステマ規制対応）
-- [[aff:案件ID|文言]] → /go/案件ID.html 経由のリンク（rel="sponsored"、クリック計測付き）
+- [[aff:案件ID|文言]] → /go/案件ID.html 経由のリンク（rel="sponsored"、別タブで開く、クリック計測付き）
 - SEO: canonical / OGP / 構造化データ（Article・Breadcrumb）/ 目次 / 関連記事 / sitemap.xml
 - テンプレートやデザインの改善は Copilot coding agent に Issue で任せる想定
 """
@@ -89,7 +89,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
 def _aff_links(body_md: str, slug: str) -> str:
     def repl(m: re.Match) -> str:
         pid, label = m.group(1), (m.group(2) or "公式サイトを見る")
-        return (f'<a class="cta" href="../go/{pid}.html?from={slug}" rel="sponsored noopener" '
+        return (f'<a class="cta" href="../go/{pid}.html?from={slug}" target="_blank" rel="sponsored noopener" '
                 f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',transport_type:'beacon'}})\">{html.escape(label)}</a>")
     return re.sub(r"\[\[aff:([a-zA-Z0-9_-]+)(?:\|([^\]]+))?\]\]", repl, body_md)
 
