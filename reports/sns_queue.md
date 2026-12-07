@@ -2,18 +2,18 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## softbank-hikari-price-up-telework-switch（案 v1）
-
-```
-【PR】会議が多いと、光回線を切り替える日も悩みますよね。ソフトバンク光の値上げを機に、今の契約を続ける選択肢と、乗り換える場合の切替日の決め方を記事で紹介。提携先の案内も掲載。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v1
-```
-
 ## year-end-overseas-remote-work-checklist（案 v1）
 
 ```
 【PR】年末年始、海外の家族宅から数日だけ勤務。社内システムに入れるか気になるなら、まず上長と情シスへ。会社への確認事項をまとめた記事です。提携サービスの案内も含みます。
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v1
+```
+
+## softbank-hikari-price-up-telework-switch（案 v1）
+
+```
+【PR】会議が多いと、光回線を切り替える日も悩みますよね。ソフトバンク光の値上げを機に、今の契約を続ける選択肢と、乗り換える場合の切替日の決め方を記事で紹介。提携先の案内も掲載。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v1
 ```
 
 ## home-router-ip-restriction-access-denied（案 v2）
@@ -37,18 +37,18 @@ https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/home-router-company-v
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
-## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
-
-```
-【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
-https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
-```
-
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
 【PR】実家のWi-FiやテザリングでIPアドレスは変わる？社内ツールに入れるか、出発前に何を確かめるか。個人の固定IPは会社が認めた場合だけ検討、の順で整理。
 https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
+## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
+
+```
+【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
