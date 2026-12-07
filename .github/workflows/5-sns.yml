@@ -1,4 +1,4 @@
-# ⑤ 販売（集客）: 公開が終わったら、毎日 1 件ずつ SNS で告知（既定は投稿キュー作成のみ）
+# ⑤ 販売（集客）: 毎日 2 件まで SNS で告知（config.yaml の sns.posts_per_day。1回の実行で1件、投稿の間は4時間以上あける）
 name: 5. SNS告知
 on:
   workflow_run:
@@ -6,7 +6,9 @@ on:
     types: [completed]
   schedule:
     - cron: "17 3 * * *"  # 毎日 12:17 JST（毎時0分は混雑して遅れやすいため）
-    - cron: "17 6 * * *"  # 予備 15:17 JST（定時実行が来なかった日のため。1日1件の上限で二重投稿はしない）
+    - cron: "17 6 * * *"  # 予備 15:17 JST（12:17 が来なかった日のため。4時間あける決まりで続けて投稿しない）
+    - cron: "17 11 * * *" # 2件目 20:17 JST（夜の閲覧が多い時間帯）
+    - cron: "17 13 * * *" # 予備 22:17 JST
   workflow_dispatch:
 permissions:
   contents: write
