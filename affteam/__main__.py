@@ -46,6 +46,7 @@ def main() -> int:
     sr.add_argument("--slug", action="append", default=[], help="告知文を作り直す記事（複数可）")
     sr.add_argument("--count", type=int, default=5, help="記事ごとの未投稿の案の数")
     sr.add_argument("--value", type=int, default=0, help="追加する役立つ投稿の数（0=追加しない）")
+    sr.add_argument("--ads", type=int, default=0, help="X広告で宣伝する投稿の案の数（reports/ads/ に出力。0=作らない）")
     sd = sub.add_parser("sns-draft", help="公開済み記事のSNS投稿案だけをChatGPTで作る")
     sd.add_argument("--slug", required=True)
     sub.add_parser("build")
@@ -104,6 +105,8 @@ def main() -> int:
                 rc = 1
         if args.value:
             sns_refill.value(args.value)
+        if args.ads:
+            sns_refill.ads(args.ads)
         return rc
     elif args.cmd == "sns-draft":
         produce.sns_draft(args.slug)

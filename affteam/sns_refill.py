@@ -118,3 +118,65 @@ def value(count: int = 10) -> int:
     write_json(VALUE, vdata)
     print(f"[補充] 役立つ投稿 {len(added)} 件を追加 → data/sns_value_posts.json")
     return len(added)
+
+
+def ads(count: int = 30) -> int:
+    """X広告で宣伝するリンクなし投稿の案を count 件作り、reports/ads/ に書く（投稿の在庫には入れない）。"""
+    from .config import REPORTS_DIR, write_text
+    cfg = load_config()
+    arts = []
+    for p in sorted(ARTICLES_DIR.glob("*.md")):
+        meta, body = parse_front_matter(p.read_text(encoding="utf-8"))
+        arts.append({"slug": p.stem, "title": meta.get("title", ""), "body": body[:8000]})
+    existing = [x.get("text", "") for x in json.loads(VALUE.read_text(encoding="utf-8")).get("posts", [])]
+    raw = claude(
+        render("system_claude"),
+        render("sns_ad", count=str(count + 9), articles=arts, existing=existing,
+               ng_rules=cfg["compliance"]["ng_patterns"]),
+        effort="medium",
+        stub=json.dumps({"posts": [{"type": "共感", "text": "（ドライラン）帰省先で仕事をする前に、会社のルールを確かめる。",
+                                    "slug": arts[0]["slug"], "expires": "", "why": "ドライラン"}]}, ensure_ascii=False),
+    )
+    slugs = {a["slug"]: a for a in arts}
+    good, dropped, seen = [], [], set(existing)
+    for item in extract_json(raw).get("posts", []):
+        t = (item.get("text") or "").strip()
+        s = item.get("slug", "")
+        why = (None if t else "空") or ("URL・タグあり" if ("http" in t or "#" in t) else None) \
+            or ("商品名あり" if BRANDS.search(t) else None) or ("長すぎる" if _xlen(t) > 240 else None) \
+            or ("手順の詰め込み" if t.count("→") >= 2 else None) \
+            or ("材料の記事が無い" if s not in slugs else None) or _ng(cfg, t) \
+            or (None if s in slugs and _count_ok(t, slugs[s]["title"] + "\n" + slugs[s]["body"]) else "記事に無い数") \
+            or ("重複" if t in seen else None)
+        if why:
+            dropped.append((why, t))
+            continue
+        seen.add(t)
+        exp = str(item.get("expires") or "")
+        good.append({"type": item.get("type", ""), "text": t, "slug": s, "why": item.get("why", ""),
+                     "expires": exp if re.fullmatch(r"\d{4}-\d{2}-\d{2}", exp) else ""})
+    good = good[:count]
+    if len(good) < min(5, count):
+        raise RuntimeError(f"広告文：条件を満たす案が {len(good)} 件しかありません（反映しない）")
+    d = today()
+    write_json(REPORTS_DIR / "ads" / f"x-ad-copy_{d}.json", {"created": d, "posts": good})
+    lines = [f"# X広告で宣伝する投稿の案（{d}、Claude API）", "",
+             "- リンク・ハッシュタグ・商品名なし。機械チェック（NG表現・言い回し・記事に無い数・商品名・長さ・詰め込み）を通った案のみ",
+             "- 使い方：運営者が選んだ案を通常の投稿として出し、反応を見てから宣伝する（記事への誘導は A8 の回答まで入れない）",
+             "- 事実は記事の本文どおりかを機械で照合したが、言い回しの最終確認は運営者", ""]
+    for typ in ("共感", "保存", "質問"):
+        rows = [g for g in good if g["type"] == typ]
+        if not rows:
+            continue
+        lines += [f"## {typ}（{len(rows)}案）", ""]
+        for i, g in enumerate(rows, 1):
+            exp = f"／期限 {g['expires']}" if g["expires"] else ""
+            lines += [f"### {typ}{i}（{_xlen(g['text'])}字相当、材料 {g['slug']}{exp}）", "", g["text"], "", f"- ねらい：{g['why']}", ""]
+    others = [g for g in good if g["type"] not in ("共感", "保存", "質問")]
+    for i, g in enumerate(others, 1):
+        lines += [f"### その他{i}（材料 {g['slug']}）", "", g["text"], ""]
+    if dropped:
+        lines += ["## 除外した案", ""] + [f"- {w}：{t[:50]}" for w, t in dropped]
+    write_text(REPORTS_DIR / "ads" / f"x-ad-copy_{d}.md", "\n".join(lines) + "\n")
+    print(f"[補充] X広告の案 {len(good)} 件 → reports/ads/x-ad-copy_{d}.md（除外 {len(dropped)} 件）")
+    return len(good)
