@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## year-end-overseas-remote-work-checklist（案 v1）
-
-```
-【PR】年末年始、海外の家族の家で会社PCを開いたら社内システムに入れない。そんな事態を避けるために、出発前に情シスへ確認することと接続テストの順番をまとめました。情シスへの問い合わせ例文もあります。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v1
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v1）
 
 ```
