@@ -26,4 +26,5 @@ jobs:
       - run: |
           git config user.name "affiliate-team-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/sns && git commit -m "SNS案: $SLUG" && { for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"
+          git checkout -- reports 2>/dev/null || true   # チェックが書き換えたレポートは入れない（pull --rebase が止まるため）
+          git add content/sns && git commit -m "SNS案: $SLUG" && { for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"
