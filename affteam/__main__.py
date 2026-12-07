@@ -3,6 +3,7 @@
   python -m affteam produce --issue 12      # ② 制作（Issue の企画データから記事とSNS案）
   python -m affteam produce --plan data/plans/xxx.json
   python -m affteam check [--slug s] [--no-ai]  # ③ 法令・規約チェック
+  python -m affteam rewrite --slug s [--note 方針]  # 公開済み記事の改稿（Claude API）
   python -m affteam build                   # ④ サイト生成（_site/）
   python -m affteam sns                     # ⑤ SNS告知
   python -m affteam measure                 # ⑥ 効果測定と改善タスク起票
@@ -37,6 +38,9 @@ def main() -> int:
     rv.add_argument("--slug", required=True)
     an = sub.add_parser("a8-notice", help="公開した記事のA8提出依頼Issueを作る")
     an.add_argument("--slug", required=True)
+    rw = sub.add_parser("rewrite", help="公開済み記事を Claude API で改稿し、改稿メモを reports/rewrite/ に残す")
+    rw.add_argument("--slug", required=True)
+    rw.add_argument("--note", default="", help="改稿方針（空なら既定の方針）")
     sd = sub.add_parser("sns-draft", help="公開済み記事のSNS投稿案だけをChatGPTで作る")
     sd.add_argument("--slug", required=True)
     sub.add_parser("build")
@@ -81,6 +85,9 @@ def main() -> int:
     elif args.cmd == "a8-notice":
         from . import gh
         gh.a8_submit_notice(args.slug)
+    elif args.cmd == "rewrite":
+        from . import rewrite
+        return 0 if rewrite.run(args.slug, args.note) else 1
     elif args.cmd == "sns-draft":
         produce.sns_draft(args.slug)
     elif args.cmd == "build":
