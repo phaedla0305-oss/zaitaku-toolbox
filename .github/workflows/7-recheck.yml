@@ -42,7 +42,9 @@ jobs:
         run: |
           BR=$(gh pr view "$PR" --json headRefName --jq .headRefName)
           git fetch origin "$BR" main && git checkout "$BR"
-          S="${SLUGS_IN:-${BR#content/}}"
+          # 記事PRは content/<slug>、改稿PRは rewrite/<slug>-<YYYYMMDD>
+          D="${BR#content/}"; D="${D#rewrite/}"; D="$(echo "$D" | sed -E 's/-[0-9]{8}$//')"
+          S="${SLUGS_IN:-$D}"
           echo "slugs=$S" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
