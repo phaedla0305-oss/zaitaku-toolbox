@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## softbank-hikari-price-up-telework-switch（案 v1）
+
+```
+【PR】会議が多いと、光回線を切り替える日も悩みますよね。ソフトバンク光の値上げを機に、今の契約を続ける選択肢と、乗り換える場合の切替日の決め方を記事で紹介。提携先の案内も掲載。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v1
+```
+
 ## year-end-overseas-remote-work-checklist（案 v1）
 
 ```
