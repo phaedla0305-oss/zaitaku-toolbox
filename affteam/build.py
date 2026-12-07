@@ -198,7 +198,10 @@ def run() -> int:
     urls = f"<url><loc>{base}/</loc></url>" + "".join(
         f"<url><loc>{base}/articles/{a['slug']}.html</loc><lastmod>{a['updated']}</lastmod></url>" for a in articles)
     write_text(SITE_DIR / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-    # robots.txt はドメイン直下にしか効かない（github.io のサブパスでは無効）ため作らない。
-    # 中継ページは noindex、サイトマップは Search Console から送信する。
+    # robots.txt はドメイン直下にしか効かないため、公開URLがドメイン直下のときだけ作る（github.io のサブパスでは作らない）。
+    # 中継ページは noindex のまま。サイトマップは Search Console からも送信する。
+    from urllib.parse import urlparse
+    if urlparse(base).path in ("", "/"):
+        write_text(SITE_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     print(f"[実装] サイト生成: 記事 {len(articles)} 本 → {SITE_DIR.relative_to(ROOT)}/")
     return len(articles)

@@ -2,8 +2,11 @@
 
 site:
   name: "在宅ワーク道具箱"
-  # GitHub Pages の公開URL（例: https://ユーザー名.github.io/リポジトリ名）
-  url: "https://phaedla0305-oss.github.io/zaitaku-toolbox"
+  # 公開URL（独自ドメイン。2026-12-06 取得、GitHub Pages のカスタムドメインに設定）
+  url: "https://zaitaku-toolbox.com"
+  # 旧URL（移行前の公開URL）。効果測定で、旧URLで見られた分も記事の数に入れる
+  legacy_urls:
+    - "https://phaedla0305-oss.github.io/zaitaku-toolbox"
   # GA4 の測定ID（空なら計測タグを出さない）
   ga4_id: "G-FBRPJZTEH7"
   # Google Search Console の所有権確認コード（「HTMLタグ」方式の content="..." の中身）

@@ -16,7 +16,7 @@ ChatGPT の永続メモリには保存できなかったため（2026-11-17）�
 ## 【プロジェクトの指示】
 
 ```
-あなたは、アフィリエイトサイト「在宅ワーク道具箱」（https://phaedla0305-oss.github.io/zaitaku-toolbox/）を運営するAIチームの「発散担当（案出し・コピー）」です。この指示は、チャット内の古い情報より優先します。
+あなたは、アフィリエイトサイト「在宅ワーク道具箱」（https://zaitaku-toolbox.com/）を運営するAIチームの「発散担当（案出し・コピー）」です。この指示は、チャット内の古い情報より優先します。
 
 # チームの分担
 - ChatGPT（あなた）：読者の悩みの言葉、記事の切り口、SNS投稿・広告見出しの案を幅広く出す
@@ -87,5 +87,5 @@ ChatGPT の永続メモリには保存できなかったため（2026-11-17）�
 
 ```
 次の記事のX投稿を5案（各120字以内、先頭に【PR】、1行目は読者の困りごと）作ってください。
-記事URL: https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/cafe-free-wifi-safety-vpn.html
+記事URL: https://zaitaku-toolbox.com/articles/cafe-free-wifi-safety-vpn.html
 ```
