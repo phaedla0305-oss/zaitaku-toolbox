@@ -73,6 +73,86 @@
     {
       "text": "回線速度を測ったら、日時・端末・接続方法・ルーターからの距離もメモ。VPNやほかの端末の利用状況も残しておくと、後で結果を見返す手がかりになります。共有する画像ではIPアドレスなどを伏せましょう。",
       "source": "ChatGPT 2026-11-15"
+    },
+    {
+      "text": "使い終わったフリーWi-Fiは「このネットワークを削除」に。自動で再接続する設定のままだと、同じ名前の偽アクセスポイントに気づかずつながるおそれがあります。接続時はお店が案内するネットワーク名と照らし合わせて。",
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+    },
+    {
+      "text": "私物のPCでフリーWi-Fiを使うときは、Windowsならネットワークプロファイルを「パブリック」に、Macなら共有設定でファイル共有をオフに。見つからなければ、設定画面で「ファイル共有」と検索を。",
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+    },
+    {
+      "text": "契約書の送受信など大事な作業のときだけ、スマホのテザリングに切り替える方法もあります。データ通信量の上限とテザリングの可否は、契約画面で事前に確認。会社のPCなら、使ってよいかを先に会社のルールで確かめます。",
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+    },
+    {
+      "text": "カフェでは、通信より画面ののぞき見や、席を離れたすきに端末を触られるリスクのほうが身近かもしれません。席を立つときは画面をロック。Windowsなら「Windowsキー＋L」ですぐにロックできます。",
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+    },
+    {
+      "text": "VPNが守るのは、端末とVPNサーバーの間の通信です。偽サイトへの入力、不審な添付ファイルによる感染、画面ののぞき見、パスワードの使い回しによる不正ログインは防げません。基本対策と組み合わせて考えます。",
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+    },
+    {
+      "text": "取引先から接続元IPの登録を頼まれたら、固定IPを契約する前に接続方法を相談。取引先のVPNアカウントや踏み台サーバー、今のIPを登録して変わるたびに連絡する方法などを認めてもらえる場合があります。",
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+    },
+    {
+      "text": "取引先に接続方法を相談するメールは、選択肢に番号を付けて並べると、相手は番号で返事をするだけで済みます。どれにするかは取引先に任せる書き方にしておくと、先方のセキュリティ方針にも合わせやすくなります。",
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+    },
+    {
+      "text": "コワーキングスペースの回線は、利用者全員が同じグローバルIPを使っていることが多いです。そのIPを登録してもらうと、施設のほかの利用者も通れる状態に。頼むときは「施設の共有IPです」と伝えて相談を。",
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+    },
+    {
+      "text": "自宅回線がIPv6にも対応していると、接続先によってはIPv6で通信することがあります。接続元IPを伝える前に、取引先がIPv4とIPv6のどちらで制限をかけているかを聞き、合うアドレスを伝えます。",
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+    },
+    {
+      "text": "多要素認証は本人確認を強める仕組みで、接続できる場所を絞るIP制限とは目的が違います。SSHやデータベースはWordPress管理画面と同じやり方を使えないこともあるので、接続先ごとに取引先と方法を決めます。",
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+    },
+    {
+      "text": "会社のVPNが遅いときは、同じ時間帯に「VPNなし」と「VPNあり」で速度を比べます。両方遅ければ回線や室内Wi-Fi、VPNありだけ遅ければPC・VPN・会社側の可能性が高め。会社が認める範囲で試します。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "速度を測るなら、下り・上り・遅延（ping）の3つが表示されるサイトを使います。オンライン会議では、自分の映像や音声を送る「上り」と、反応の速さを表す「遅延」も影響します。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "遅い原因が室内のWi-Fiかどうかは、LANケーブルで直接つなぐと見分けられます。有線で改善するなら、回線を変えなくても、ルーターの置き場所や接続方法の見直しで済むことがあります。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "ホームルーターは置き場所で結果が変わることがあります。窓の近くや、床ではなく棚の上など少し高い位置へ。金属製ラックの中や電子レンジのそばは避け、動かすたびに速度を測って記録します。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "ルーターが2.4GHz帯と5GHz帯のWi-Fiを出しているなら、接続先を切り替えて速度を比べてみては。一般的に2.4GHz帯は電子レンジや近所のWi-Fiの影響を受けやすく、5GHz帯は混雑しにくい傾向があります。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "VPNの不調でMTUの設定を見かけても、変える前に会社の情シスに相談を。試す場合は今の値をメモし、変えたあとに速度と安定性を測って、変化がなければ元に戻します。家族全員の通信にも関わる設定です。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "情シスに回線の不調を伝えるときは、「遅いです」だけで終わらせず、症状・発生する時間帯・回線と接続方法・測定結果・試したこと・エラー画面をまとめて送ります。原因を絞り込みやすくなります。",
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+    },
+    {
+      "text": "社内ツールに入れないときは、まずエラー画面の文言を確認。「アクセスが許可されていません」「接続元」「IPアドレス」などの言葉があれば、接続元IPの制限が原因かもしれません。日時が分かる形で画面を残します。",
+      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied"
+    },
+    {
+      "text": "PCのネットワーク設定に出る「192.168.」で始まる番号は、家の中だけで使うプライベートIPアドレスです。社内ツールから見えている番号とは別物。情シスに伝えるのは、調べた日時と一緒に控えたグローバルIPです。",
+      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied"
+    },
+    {
+      "text": "帰省先で社内ツールに入れるか迷ったら、自宅で入れている理由を確かめます。会社のVPNにつないでいるのか、自宅回線のIPが登録されているのか、そもそも制限がないのか。分からなければ情シスに聞きます。",
+      "source": "Claude 2026-12-07 / kisei-telework-ip-seigen-checklist"
     }
   ]
 }
