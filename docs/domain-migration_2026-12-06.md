@@ -69,3 +69,6 @@
 - 手順6・7：PR #59 を 12/7 14:58（日本時間）にマージ。canonical・sitemap・robots.txt が新ドメインになったことを確認
 - 手順8：**旧URLは同じパスの新URLへ301転送される**（トップ・記事10本・go/中継ページ）。案内ページは不要。go/ は転送の1段だけを確認し、広告リンク先へは進んでいない
 - 残り：手順9（Search Console）、10（GA4）、11（A8）、12（X・note のプロフィール）、13（比較）
+- 手順9（Search Console、12/7）：**ドメインプロパティ `zaitaku-toolbox.com` を追加し、DNSのTXT（`google-site-verification=…`、Cloudflare の @）で所有権を確認**。Cloudflare へのアクセスを Google に許可する自動の方法は使っていない。サイトマップ `https://zaitaku-toolbox.com/sitemap.xml` を送信済み。旧URLのプロパティは残す。TXTは消さない
+- 手順10（GA4、12/7）：ウェブストリーム「在宅ワーク道具箱」（測定ID は同じ）のURLを `https://zaitaku-toolbox.com` に変更。新ドメインのページにタグが入っていることを確認
+- 残り：手順11（A8 の登録サイトURL、運営者）、12（X・note のプロフィール、運営者）、13（新旧の比較）
