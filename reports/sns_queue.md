@@ -5,69 +5,78 @@
 ## year-end-overseas-remote-work-checklist（案 v1）
 
 ```
-【PR】年末年始、海外の家族宅から数日だけ勤務。社内システムに入れるか気になるなら、まず上長と情シスへ。会社への確認事項をまとめた記事です。提携サービスの案内も含みます。
+【PR】年末年始、海外の家族の家で会社PCを開いたら社内システムに入れない。そんな事態を避けるために、出発前に情シスへ確認することと接続テストの順番をまとめました。情シスへの問い合わせ例文もあります。
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v1
+```
+
+## nenmatsu-nenshi-telework-junbi-matome（案 v1）
+
+```
+【PR】帰省や引っ越しと在宅勤務が重なると、通信の準備は何から手をつけるか迷いがち。自分に当てはまる場面だけ読める確認リストを紹介します。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v1
 ```
 
 ## softbank-hikari-price-up-telework-switch（案 v2）
 
 ```
-【PR】値上げが自分の契約に関係するか分からないときは、□プラン名 □自動更新プランの契約満了月 □適用中の割引を確認。ソフトバンク光の料金見直しを解説する記事です。提携先の案内も掲載。
+【PR】12月の請求額が変わっていなくても、ソフトバンク光の値上げの対象から外れたとは限りません。自動更新なしプランは2027年1月の請求から、自動更新プランは満了月の翌月の利用分から上がります。プラン別の時期を記事で整理しました。
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v2
 ```
 
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
-【PR】情シスに送る前のチェック: エラー画面/回線変更日と契約先/接続元IPと時刻/テザリングや会社のVPNの結果。記事に例文も。提携先案内あり。
+【PR】回線をホームルーターに替えてから、ほかのサイトは見られるのに社内システムだけ入れない。
+そんなときは接続元IPの制限が原因かもしれません。エラー画面の文言から見当をつける方法をまとめました。
 https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v2
 ```
 
 ## home-router-company-vpn-troubleshooting（案 v2）
 
 ```
-【PR】ホームルーターで会社のVPNが不安定なとき、回線のせいと決める前に確かめる順番があります。VPNを切った状態やテザリングと比べるところから、順に整理しました。提携先の案内も掲載。
+【PR】Web会議の途中で会社のVPNが切れて、回線のせいか自分のパソコンのせいか分からない。そんな時のために、VPNありとなしで速度を比べる切り分け方をまとめました。提携先の光回線の紹介も含みます。
 https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
-【PR】Zoom公式の目安：1対1の720pは上り下り1.2Mbps、グループの1080pは上り3.8/下り3.0Mbps。契約前はエリア・速度制限・端末代・解約条件を確認。使い分け表つき。
+【PR】オンライン会議のためにルーターを買い替えるか迷っているなら、まず今の環境で上り（送信）の速度を測ってみませんか。Zoom公式の推奨帯域と比べる手順をまとめました。
 https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
 ## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
 
 ```
-【PR】固定IPを契約する前に、取引先VPNや多要素認証で十分か？自分に合う接続方法を見極めるチェックと比較を公開。
+【PR】コワーキングスペースからも取引先のサーバーで作業したい。
+ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
-【PR】実家のWi-FiやテザリングでIPアドレスは変わる？社内ツールに入れるか、出発前に何を確かめるか。個人の固定IPは会社が認めた場合だけ検討、の順で整理。
+【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
 
 ```
-【PR】Before: 2サービスで混乱→After: 公式情報で『固定IPならマイIP／国選択ならセカイVPN』に整理。確認リストあり。
+【PR】出張先や帰省先からも、いつもと同じIPで取引先の管理画面に入りたい。そんなときの候補はどちらか。取引先に登録してもらえるかを先に確かめる理由も、セカイVPNとの違いと合わせて整理しました
 https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
 ```
 
 ## moving-fiber-waiting-telework-internet（案 v5）
 
 ```
-【PR】引っ越し後、光回線の開通まで在宅勤務をどうするか。出社日を寄せる・テザリング・ホームルーター・コワーキングを、期間と開通後も使うかで選ぶ判断フロー付き。
+【PR】引っ越したのに、光回線の開通はまだ先。在宅の日の会議を、どの回線でつなぐか迷っていませんか。出社日を寄せる・テザリング・コワーキング・ホームルーターの4つを、待つ期間と開通後も使うかで選び分ける考え方をまとめました
 https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
 ```
 
 ## cafe-free-wifi-safety-vpn（案 v5）
 
 ```
-【PR】Before: なんとなく接続。After: HTTPS確認・自動接続オフ・必要ならVPN選定。作業スタイル別に判断できる内容。
+【PR】取引先の管理画面に接続元IPの制限があると、コワーキングからでは社内ツールに入れないことがあります。固定IP型VPNが候補になる条件と、契約前に取引先へ確かめたいことをまとめました。
 https://zaitaku-toolbox.com/articles/cafe-free-wifi-safety-vpn.html?utm_source=x&utm_medium=social&utm_campaign=cafe-free-wifi-safety-vpn&utm_content=v5
 ```
