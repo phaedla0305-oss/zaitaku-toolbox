@@ -65,10 +65,27 @@ def _jst_today() -> str:
     return (_d.datetime.now(_d.timezone.utc) + _d.timedelta(hours=9)).date().isoformat()
 
 
-def run(max_posts: int = 1) -> int:
-    """1日（日本時間）に最大 max_posts 件だけ投稿する。公開のたびに呼ばれても、その日に投稿済みなら投稿しない。
+def _hours_since(iso: str | None) -> float:
+    import datetime as _d
+    if not iso:
+        return 1e9
+    try:
+        return (_d.datetime.now(_d.timezone.utc) - _d.datetime.fromisoformat(iso)).total_seconds() / 3600
+    except ValueError:
+        return 1e9
+
+
+def run(max_posts: int | None = None) -> int:
+    """1日（日本時間）に最大 max_posts 件（既定は config の sns.posts_per_day）投稿する。
+    1回の実行で投稿するのは1件まで。前の投稿から sns.min_hours_between 時間たっていなければ投稿しない
+    （公開のたびに呼ばれても、続けて投稿しない）。
     投稿する記事は「投稿回数が少ない記事 → 新しい記事」の順に選び、同じ記事を続けて投稿しない。"""
+    import datetime as _d
+
     cfg = load_config()
+    if max_posts is None:
+        max_posts = int(cfg["sns"].get("posts_per_day", 1))
+    gap = float(cfg["sns"].get("min_hours_between", 0))
     live = (cfg["sns"].get("live") or os.getenv("SNS_LIVE") == "1") and not is_dry_run()
     keys = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
     if live and not all(os.getenv(k) for k in keys):
@@ -79,6 +96,9 @@ def run(max_posts: int = 1) -> int:
     day = _jst_today()
     if state.get("last_post_date") != day:
         state["posted_today"] = 0
+    since = _hours_since(state.get("last_post_at"))
+    # 投稿してよいか：その日の上限未満・1回の実行で1件まで・前の投稿から gap 時間以上
+    can_post = lambda: state["posted_today"] < max_posts and posted < 1 and since >= gap  # noqa: E731
     base = cfg["site"]["url"].rstrip("/")
 
     items = []
@@ -91,10 +111,11 @@ def run(max_posts: int = 1) -> int:
     items.sort(key=lambda x: x["created"], reverse=True)  # 新しい記事を先に
     items.sort(key=lambda x: x["n"])                      # 投稿回数が少ない記事を優先（安定ソート）
 
-    queue, posted = [], 0
+    posted = 0
+    queue = []
     # 3投稿に1回は、リンクなしの役立つ投稿にする（宣伝ばかりにならないように）
     total = sum(state["posts"].values()) + state.get("value_posted", 0)
-    vp = _value_post(cfg) if (live and state["posted_today"] < max_posts and total % VALUE_EVERY == VALUE_EVERY - 1) else None
+    vp = _value_post(cfg) if (live and can_post() and total % VALUE_EVERY == VALUE_EVERY - 1) else None
     if vp:
         i, text = vp
         pid = _post_x(text)
@@ -105,22 +126,27 @@ def run(max_posts: int = 1) -> int:
         state["value_posted"] = state.get("value_posted", 0) + 1
         state["posted_today"] += 1
         state["last_post_date"] = day
+        state["last_post_at"] = _d.datetime.now(_d.timezone.utc).isoformat(timespec="seconds")
         posted += 1
     for it in items:
         n, slug = it["n"], it["slug"]
         url = f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social&utm_campaign={slug}&utm_content=v{n + 1}"
         text = pr_first(it["posts"][n]) + "\n" + url
-        if live and state["posted_today"] < max_posts:
+        if live and can_post():
             pid = _post_x(text)
             print(f"[販売] X に投稿: {slug} v{n + 1} (id={pid})")
             state["posts"][slug] = n + 1
             state["posted_today"] += 1
             state["last_post_date"] = day
+            state["last_post_at"] = _d.datetime.now(_d.timezone.utc).isoformat(timespec="seconds")
             posted += 1
         else:
             queue.append(f"## {slug}（案 v{n + 1}）\n\n```\n{text}\n```\n")
-    if live and not posted and state["posted_today"] >= max_posts:
-        print(f"[販売] 本日（{day}）は投稿済みのため、追加の投稿はしません")
+    if live and not posted:
+        if state["posted_today"] >= max_posts:
+            print(f"[販売] 本日（{day}）は上限 {max_posts} 件まで投稿済みのため、追加の投稿はしません")
+        elif since < gap:
+            print(f"[販売] 前の投稿から {since:.1f} 時間（{gap:g} 時間あける）のため、今回は投稿しません")
 
     write_json(STATE, state)
     if queue:

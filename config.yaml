@@ -178,6 +178,9 @@ sns:
   platform: x
   # 投稿に使う X アカウント
   handle: "@zaitaku_toolbox"
+  # 1日（日本時間）の投稿数の上限と、投稿の間隔（時間）。2026-12-07 運営者決定で 1→2件（X API の残高を使う）
+  posts_per_day: 2
+  min_hours_between: 4
   # true なら実際に投稿する（X の API キーが未登録のときは投稿キュー作成に自動で切り替わる）
   live: true
 
