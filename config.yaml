@@ -84,6 +84,7 @@ programs:
     asp: "A8.net"
     url: "https://px.a8.net/svt/ejp?a8mat=4BGFJG+CJW0XE+7QW+2HB8GI"
     impression: "https://www18.a8.net/0.gif?a8mat=4BGFJG+CJW0XE+7QW+2HB8GI"  # A8の広告コードの1×1計測画像（表示回数の計測。2026-12-07 管理画面の通常広告用コードから）
+    link_text: "日本の固定IPでVPNできる【マイIP/マイIP ソフトイーサ版】"  # A8 素材の文言（改変禁止。2026-12-07 管理画面の通常広告用コードから）
     reward: "契約 1件 1,000円（マイIP / マイIPソフトイーサ版 / セカイVPN）"
     rules: >-
       日本の固定IPで自宅・出先・海外からVPN接続できる個人向けサービス。
@@ -117,6 +118,7 @@ programs:
     asp: "A8.net"
     url: "https://px.a8.net/svt/ejp?a8mat=4BGGBK+5LTYUQ+50+7LVLZM"
     impression: "https://www15.a8.net/0.gif?a8mat=4BGGBK+5LTYUQ+50+7LVLZM"  # 同上
+    link_text: "GMOとくとくBBから工事不要Wi-Fi新登場！【とくとくBBホームWi-Fi】"  # A8 素材の文言（改変禁止。2026-12-07 管理画面の通常広告用コードから）
     reward: "新規利用 1件 5,100円（A8.net 確定率 約86%）"
     rules: >-
       工事不要・コンセントに挿すだけのホームルーター（WiMAX回線）。在宅ワークの自宅回線の見直し、光回線が引けない・工事を待てない人向け。
@@ -145,6 +147,7 @@ programs:
     asp: "A8.net"
     url: "https://px.a8.net/svt/ejp?a8mat=4BGK7V+CI3Q42+50+6M5TEQ"
     impression: "https://www13.a8.net/0.gif?a8mat=4BGK7V+CI3Q42+50+6M5TEQ"  # 同上
+    link_text: "シンプルに安い速いGMOとくとくBB光！"  # A8 素材の文言（改変禁止。2026-12-07 管理画面の通常広告用コードから）
     reward: "新規開通・転用・事業者変更 各6,000円（A8.net 確定率 約73%、2026-11-13 提携）"
     rules: >-
       フレッツ光の回線を使う光回線（光コラボ）。光回線が引ける・工事を待てる在宅ワーカー向け。
