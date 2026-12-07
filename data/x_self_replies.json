@@ -7,6 +7,22 @@
       "views_at_reply": 10000,
       "slug": "kisei-telework-ip-seigen-checklist",
       "pr": true
+    },
+    {
+      "parent_id": "2126530968286622037",
+      "parent_posted": "2026-11-28",
+      "replied": "2026-12-07",
+      "views_at_reply": 5882,
+      "slug": "zaitaku-home-router-erabikata",
+      "pr": true
+    },
+    {
+      "parent_id": "2127634710499094704",
+      "parent_posted": "2026-12-01",
+      "replied": "2026-12-07",
+      "views_at_reply": 3189,
+      "slug": "sekai-vpn-myip-difference",
+      "pr": true
     }
   ]
 }
