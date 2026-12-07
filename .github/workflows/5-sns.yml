@@ -12,6 +12,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: sns-data   # 12. 投稿文の補充 と同時に data/sns_value_posts.json を書き換えない
+  cancel-in-progress: false
 jobs:
   sns:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'

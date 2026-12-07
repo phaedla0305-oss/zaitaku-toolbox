@@ -1,0 +1,46 @@
+# X 投稿文の在庫を Claude API で補充する（リーチ：リンクなしの役立つ投稿／クリック：記事の告知文）
+# 告知文は投稿済みを残して未投稿分を記事の今の本文に合わせて作り直す。機械チェックを通った案だけを使い、main に直接入れる
+name: 12. 投稿文の補充
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "告知文を作り直す記事のslug（スペース区切り。空なら告知文は作らない）"
+        default: ""
+      count:
+        description: "記事ごとの未投稿の案の数"
+        default: "5"
+      value:
+        description: "追加する役立つ投稿の数（0=追加しない）"
+        default: "10"
+permissions:
+  contents: write
+concurrency:
+  group: sns-data
+  cancel-in-progress: false
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AFF_MAX_API_CALLS: "20"
+      SLUGS: ${{ github.event.inputs.slugs }}
+      COUNT: ${{ github.event.inputs.count || '5' }}
+      VALUE: ${{ github.event.inputs.value || '10' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: 補充（Claude）
+        run: |
+          args=""; for s in $SLUGS; do args="$args --slug $s"; done
+          python -m affteam sns-refill $args --count "$COUNT" --value "$VALUE"
+      - name: 規約チェック（未投稿の文面と記事の照合、機械のみ）
+        run: for s in $SLUGS; do python -m affteam check --slug "$s" --no-ai || true; done
+      - name: main に反映
+        run: |
+          git config user.name "affiliate-team-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/sns data/sns_value_posts.json && git commit -m "投稿文の補充: ${SLUGS:-役立つ投稿のみ}" && { for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"
+          { echo "## 補充結果"; for s in $SLUGS; do echo "### $s"; python -c "import json,sys;d=json.load(open('content/sns/$s.json',encoding='utf-8'));[print('-',p) for p in d['x_posts']]"; done; } >> "$GITHUB_STEP_SUMMARY"
