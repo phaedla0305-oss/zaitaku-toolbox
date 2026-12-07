@@ -13,6 +13,9 @@ on:
       value:
         description: "追加する役立つ投稿の数（0=追加しない）"
         default: "10"
+      ads:
+        description: "X広告で宣伝する投稿の案の数（reports/ads/ に出力。0=作らない）"
+        default: "0"
 permissions:
   contents: write
 concurrency:
@@ -27,6 +30,7 @@ jobs:
       SLUGS: ${{ github.event.inputs.slugs }}
       COUNT: ${{ github.event.inputs.count || '5' }}
       VALUE: ${{ github.event.inputs.value || '10' }}
+      ADS: ${{ github.event.inputs.ads || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +39,7 @@ jobs:
       - name: 補充（Claude）
         run: |
           args=""; for s in $SLUGS; do args="$args --slug $s"; done
-          python -m affteam sns-refill $args --count "$COUNT" --value "$VALUE"
+          python -m affteam sns-refill $args --count "$COUNT" --value "$VALUE" --ads "$ADS"
       - name: 規約チェック（未投稿の文面と記事の照合、機械のみ）
         run: for s in $SLUGS; do python -m affteam check --slug "$s" --no-ai || true; done
       - name: main に反映
@@ -44,7 +48,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # 規約チェックが書き換えたレポートは入れない（残っていると pull --rebase が止まるため戻す）
           git checkout -- reports 2>/dev/null || true
-          git add content/sns data/sns_value_posts.json
+          git add content/sns data/sns_value_posts.json; [ -d reports/ads ] && git add reports/ads
           git commit -m "投稿文の補充: ${SLUGS:-役立つ投稿のみ}" || { echo "変更なし"; exit 0; }
           for i in 1 2 3; do git pull --rebase --autostash -q && git push && exit 0; sleep 5; done
           echo "::error::main への送信に失敗しました"; exit 1
