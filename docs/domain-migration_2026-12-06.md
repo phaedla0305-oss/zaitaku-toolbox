@@ -89,3 +89,4 @@
   - 運営者の了承のうえ、ドメインプロパティ `sc-domain:zaitaku-toolbox.com` に `ga4-reader@affiliate-team.iam.gserviceaccount.com` を **制限付き**（閲覧のみ。旧プロパティと同じ）で追加。初期値は「フル」だったので変更してから追加した
   - コード（PR `fix/gsc-domain-property`）：`config.yaml` の `site.gsc_property` で API のプロパティを指定。旧URLのプロパティ（`site.legacy_urls`）の検索の数も同じ記事に合算する（手順13の比較のため）。インデックス確認・サイトマップは新プロパティで見る
   - マージ後、「8. 計測データ取得」を手動で1回流し、`search_console.status` が「取得」になるかを確かめる
+  - **確認済み（12/7 16:16）**：PR #70 をマージし、「8. 計測データ取得」を手動実行（run 47770431808）。`search_console.status` は「取得」、プロパティは `sc-domain:zaitaku-toolbox.com`、旧プロパティも「取得（4行）」。期間 11/9〜12/6 の検索の数はまだ旧URLの分だけ（新ドメインは公開直後のため）。サイトマップは新URLで取得済み・エラー0。新URLのインデックス確認は「Discovered - currently not indexed」6本、「URL is unknown to Google」4本で、移行直後としては想定どおり。手順13の比較で推移を見る
