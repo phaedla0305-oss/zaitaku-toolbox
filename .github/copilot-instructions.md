@@ -7,7 +7,7 @@
 - `implement` ラベルの Issue。受け入れ条件を満たす最小の変更で PR を出す
 - PR レビューでは次を確認する
   - 全ページに PR 表記（`config.yaml` の `compliance.pr_label`）が出ること
-  - 広告リンクに `rel="sponsored"` が付き、`/go/` 中継ページ経由になっていること
+  - 広告リンクに `rel="nofollow sponsored"` が付き、リンクの文字が config.yaml の `link_text`（A8 素材の文言そのまま）になっていること。記事ごとの説明はリンクの外に置く
   - 記事本文に生の広告URLが無いこと（`[[aff:ID|文言]]` 形式）
   - スマホ幅（375px）で横スクロールが出ないこと
 
