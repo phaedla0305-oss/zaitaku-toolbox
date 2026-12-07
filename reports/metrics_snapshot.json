@@ -1,73 +1,132 @@
 {
   "period": {
-    "start": "2026-11-15",
-    "end": "2026-11-23",
+    "start": "2026-11-09",
+    "end": "2026-12-06",
     "note": "両端を含む。GA4・Search Console・A8 で同じ期間"
   },
   "ga4": {
     "status": "取得",
     "pages": {
+      "kisei-telework-ip-seigen-checklist": {
+        "pageviews": 12,
+        "users": 12,
+        "sources": {
+          "Direct": 7,
+          "Organic Search": 4,
+          "Organic Social": 1
+        }
+      },
       "moving-fiber-waiting-telework-internet": {
-        "pageviews": 0,
-        "users": 1
+        "pageviews": 12,
+        "users": 12,
+        "sources": {
+          "Direct": 6,
+          "Organic Search": 4,
+          "Organic Social": 2
+        }
+      },
+      "zaitaku-home-router-erabikata": {
+        "pageviews": 2,
+        "users": 2,
+        "sources": {
+          "Direct": 1,
+          "Organic Social": 1
+        }
+      },
+      "sekai-vpn-myip-difference": {
+        "pageviews": 1,
+        "users": 1,
+        "sources": {
+          "Organic Search": 1
+        }
       }
     },
     "other_paths": {
-      "localhost/": 3,
-      "/zaitaku-toolbox/": 1
+      "localhost/": 5,
+      "phaedla0305-oss.github.io/zaitaku-toolbox/": 4
     },
     "hosts": {
-      "localhost": 3,
-      "phaedla0305-oss.github.io": 1
+      "phaedla0305-oss.github.io": 31,
+      "localhost": 5
     },
-    "prod_host": "phaedla0305-oss.github.io",
+    "prod_host": "zaitaku-toolbox.com",
     "other_host_events": {},
     "ad_events": []
   },
   "search_console": {
     "status": "取得",
+    "property": "sc-domain:zaitaku-toolbox.com",
+    "legacy": {
+      "https://phaedla0305-oss.github.io/zaitaku-toolbox/": "取得（4行）"
+    },
     "pages": {
       "kisei-telework-ip-seigen-checklist": {
-        "impressions": 2,
+        "impressions": 13,
         "clicks": 0,
         "queries": [
           {
-            "query": "ﾘﾓｰﾄ帰省",
+            "query": "リモート帰省",
             "impressions": 2,
             "clicks": 0,
-            "position": 17
+            "position": 31.5,
+            "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+          },
+          {
+            "query": "ﾘﾓｰﾄ帰省",
+            "impressions": 11,
+            "clicks": 0,
+            "position": 13.9,
+            "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+          }
+        ]
+      },
+      "moving-fiber-waiting-telework-internet": {
+        "impressions": 1,
+        "clicks": 0,
+        "queries": [
+          {
+            "query": "開通",
+            "impressions": 1,
+            "clicks": 0,
+            "position": 152,
+            "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
           }
         ]
       },
       "zaitaku-home-router-erabikata": {
-        "impressions": 3,
+        "impressions": 5,
         "clicks": 0,
         "queries": [
           {
             "query": "ルーター オンライン会議",
-            "impressions": 3,
+            "impressions": 5,
             "clicks": 0,
-            "position": 34
+            "position": 39.6,
+            "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
           }
         ]
       }
     },
     "sitemaps": [
       {
-        "path": "https://phaedla0305-oss.github.io/zaitaku-toolbox/sitemap.xml",
-        "lastDownloaded": null,
+        "path": "https://zaitaku-toolbox.com/sitemap.xml",
+        "lastDownloaded": "2026-12-07T06:02:32.634Z",
         "errors": "0",
         "warnings": "0",
-        "isPending": true
+        "isPending": false
       }
     ],
     "index": {
-      "cafe-free-wifi-safety-vpn": "URL is unknown to Google",
+      "cafe-free-wifi-safety-vpn": "Discovered - currently not indexed",
       "freelance-kotei-ip-hitsuyou-mail-template": "URL is unknown to Google",
-      "kisei-telework-ip-seigen-checklist": "Submitted and indexed",
-      "moving-fiber-waiting-telework-internet": "Submitted and indexed",
-      "sekai-vpn-myip-difference": "Submitted and indexed",
-      "zaitaku-home-router-erabikata": "Submitted and indexed"
+      "home-router-company-vpn-troubleshooting": "Discovered - currently not indexed",
+      "home-router-ip-restriction-access-denied": "URL is unknown to Google",
+      "kisei-telework-ip-seigen-checklist": "Discovered - currently not indexed",
+      "moving-fiber-waiting-telework-internet": "Discovered - currently not indexed",
+      "sekai-vpn-myip-difference": "Discovered - currently not indexed",
+      "softbank-hikari-price-up-telework-switch": "URL is unknown to Google",
+      "year-end-overseas-remote-work-checklist": "Discovered - currently not indexed",
+      "zaitaku-home-router-erabikata": "URL is unknown to Google"
     }
   },
   "a8": {
