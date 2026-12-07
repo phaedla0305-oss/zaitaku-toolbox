@@ -1,6 +1,13 @@
-# SNS 投稿キュー（2026-12-06）
+# SNS 投稿キュー（2026-12-07）
 
 手動投稿する場合はコピーして使ってください。
+
+## year-end-overseas-remote-work-checklist（案 v1）
+
+```
+【PR】年末年始、海外の家族宅から数日だけ勤務。社内システムに入れるか気になるなら、まず上長と情シスへ。会社への確認事項をまとめた記事です。提携サービスの案内も含みます。
+https://phaedla0305-oss.github.io/zaitaku-toolbox/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v1
+```
 
 ## home-router-ip-restriction-access-denied（案 v2）
 
