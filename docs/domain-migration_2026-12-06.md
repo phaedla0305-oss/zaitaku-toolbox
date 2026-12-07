@@ -72,3 +72,5 @@
 - 手順9（Search Console、12/7）：**ドメインプロパティ `zaitaku-toolbox.com` を追加し、DNSのTXT（`google-site-verification=…`、Cloudflare の @）で所有権を確認**。Cloudflare へのアクセスを Google に許可する自動の方法は使っていない。サイトマップ `https://zaitaku-toolbox.com/sitemap.xml` を送信済み。旧URLのプロパティは残す。TXTは消さない
 - 手順10（GA4、12/7）：ウェブストリーム「在宅ワーク道具箱」（測定ID は同じ）のURLを `https://zaitaku-toolbox.com` に変更。新ドメインのページにタグが入っていることを確認
 - 残り：手順11（A8 の登録サイトURL、運営者）、12（X・note のプロフィール、運営者）、13（新旧の比較）
+- 手順11（A8、12/7）：主サイト（サイトID 001「在宅ワーク道具箱」）のサイトURLを `https://zaitaku-toolbox.com/` に修正し、完了画面を確認。変えたのはURLだけ。公式FAQ（support.a8.net/a8/as/faq/2005/08/post_24.html）は「登録サイト情報のURLを変更していただければ、手続きは完了」、広告素材の貼り直しは不要（同 2013/09/post_129.html）。修正画面に審査・提携についての表示はなかった。**提携中の広告主への影響は公式に記載なし**：提携の解除・否認の通知が来ないかを12/9の点検で確認する。副サイト 002（X）はそのまま
+- 残り：手順12（X・note のプロフィール、運営者）、13（新旧の比較）
