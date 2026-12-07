@@ -1,7 +1,7 @@
 """④ 実装: Markdown 記事から静的サイト（GitHub Pages 用）を生成する。
 
 - 全ページの冒頭に PR 表記を自動挿入（ステマ規制対応）
-- [[aff:案件ID|文言]] → /go/案件ID.html 経由のリンク（rel="sponsored"、別タブで開く、クリック計測付き）
+- [[aff:案件ID|文言]] → /go/案件ID.html 経由のリンク（rel="sponsored"、別タブで開く、クリック計測付き。A8 の表示回数計測画像を添える）
 - SEO: canonical / OGP / 構造化データ（Article・Breadcrumb）/ 目次 / 関連記事 / sitemap.xml
 - テンプレートやデザインの改善は Copilot coding agent に Issue で任せる想定
 """
@@ -27,7 +27,7 @@ a{color:var(--accent)}.cta{display:inline-block;background:#1F3A5F;color:#fff;pa
 .meta{color:var(--muted);font-size:14px}ul.list{padding:0;list-style:none}ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 .toc,.related{background:var(--box);border-radius:10px;padding:12px 18px;margin:24px 0}.toc ul{margin:0;padding-left:1.2em}.toc>p,.related>p{margin:0 0 4px;font-weight:700}
-pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
+pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}main p img.a8px{display:inline;width:1px;height:1px;margin:0;border:0;border-radius:0}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
 .hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
 .next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
 footer{color:var(--muted);font-size:13px;padding:40px 16px}
@@ -86,11 +86,13 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
 <footer>© {html.escape(s['name'])} ／ 当サイトはアフィリエイトプログラムに参加しています。 ／ <a href="{prefix}privacy.html">プライバシーポリシー</a></footer>{_MOTION_JS}</body></html>"""
 
 
-def _aff_links(body_md: str, slug: str) -> str:
+def _aff_links(body_md: str, slug: str, pixels: dict | None = None) -> str:
     def repl(m: re.Match) -> str:
         pid, label = m.group(1), (m.group(2) or "公式サイトを見る")
+        px = (pixels or {}).get(pid)  # A8 の広告コードに付く1×1の表示回数計測画像（外さないよう A8 が案内している）
+        img = f'<img class="a8px" border="0" width="1" height="1" src="{html.escape(px)}" alt="">' if px else ""
         return (f'<a class="cta" href="../go/{pid}.html?from={slug}" target="_blank" rel="sponsored noopener" '
-                f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',transport_type:'beacon'}})\">{html.escape(label)}</a>")
+                f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',transport_type:'beacon'}})\">{html.escape(label)}</a>{img}")
     return re.sub(r"\[\[aff:([a-zA-Z0-9_-]+)(?:\|([^\]]+))?\]\]", repl, body_md)
 
 
@@ -138,7 +140,7 @@ def run() -> int:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
-        body_html = md.convert(_aff_links(body, a["slug"]))
+        body_html = md.convert(_aff_links(body, a["slug"], {p["id"]: p["impression"] for p in cfg["programs"] if p.get("impression")}))
         toc = f'<nav class="toc"><p>目次</p>{md.toc}</nav>' if md.toc_tokens else ""
         url = f"{base}/articles/{a['slug']}.html"
         jsonld = [
@@ -175,7 +177,7 @@ def run() -> int:
 <p>{name}（以下「当サイト」）は、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスはデータの収集のためにCookieを使用します。このデータは匿名で収集されており、個人を特定するものではありません。</p>
 <p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。</p>
 <h2>広告について</h2>
-<p>当サイトは、A8.netなどのアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告リンクを経由した場合、ASP・広告主がCookie等を用いて成果を計測することがあります。</p>
+<p>当サイトは、A8.netなどのアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
 <p>掲載情報は記事公開時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>"""
