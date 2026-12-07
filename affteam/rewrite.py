@@ -76,7 +76,7 @@ def run(slug: str, note: str = "") -> bool:
                queries=_queries(slug), articles=_published(), experience_rule=experience_rule,
                ng_rules=cfg["compliance"]["ng_patterns"], date=today()),
         effort="high",
-        web_search=int(cfg.get("research", {}).get("article_searches", 6)),
+        web_search=int(cfg.get("research", {}).get("rewrite_searches", cfg.get("research", {}).get("article_searches", 6))),
         stub=md.rstrip() + f"\n{MEMO_MARK}\n- （ドライラン）変更なし\n",
     ).strip()
     if out.startswith("```"):
