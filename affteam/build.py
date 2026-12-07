@@ -136,7 +136,9 @@ def run() -> int:
 
     for a in articles:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
-        body_html = md.convert(_aff_links(a["body"], a["slug"]))
+        # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
+        body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
+        body_html = md.convert(_aff_links(body, a["slug"]))
         toc = f'<nav class="toc"><p>目次</p>{md.toc}</nav>' if md.toc_tokens else ""
         url = f"{base}/articles/{a['slug']}.html"
         jsonld = [
