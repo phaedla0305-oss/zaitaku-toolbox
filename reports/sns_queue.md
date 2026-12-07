@@ -9,6 +9,13 @@
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v1
 ```
 
+## softbank-hikari-price-up-telework-switch（案 v2）
+
+```
+【PR】値上げが自分の契約に関係するか分からないときは、□プラン名 □自動更新プランの契約満了月 □適用中の割引を確認。ソフトバンク光の料金見直しを解説する記事です。提携先の案内も掲載。
+https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v2
+```
+
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
@@ -19,7 +26,7 @@ https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.ht
 ## home-router-company-vpn-troubleshooting（案 v2）
 
 ```
-【PR】VPNオン/オフとテザリング比較→端末更新→5GHz・置き場所・有線→再起動/更新/MTU(情シス相談)→時間帯・通信量。順に確かめる記事。提携先情報あり。
+【PR】ホームルーターで会社のVPNが不安定なとき、回線のせいと決める前に確かめる順番があります。VPNを切った状態やテザリングと比べるところから、順に整理しました。提携先の案内も掲載。
 https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
