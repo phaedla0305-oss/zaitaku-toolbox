@@ -28,6 +28,13 @@
 - 修正後は `python -m affteam check --slug <slug>` を通す
 - 記事を直したら、チェック結果の「未投稿のX文面」（レポート末尾、PRでは Actions の Summary）を見て、項目数・仕様・用語が記事とずれていれば `content/sns/<slug>.json` の未投稿分も直す（`affteam/sns_sync.py` が数・体験風の言い回し・使わない用語を warn で出す）
 
+## 利用枠の節約（2026-12-07〜）
+参考：drona23/claude-token-efficient（MIT）、JuliusBrussee/caveman の SKILL.md（考え方のみ）。どちらもツール・フックは入れていない（`docs/decision-token-tools_2026-12-07.md`）
+- 対話・Issue/PRコメントの返答は結論から短く。前置き・お世辞・締めの決まり文句を書かない
+- 変更のないファイルは読み直さない。100KBを超えるファイルは必要な部分だけ読む
+- API・バージョン・フラグ・コミットSHA・パッケージ名は推測しない。コードか公式文書で確かめてから書く
+- **短くしない**：記事・SNS文面・企画書・法令/規約レビュー・効果分析・`docs/` と `reports/` の文書。根拠・出典・`要確認` は省かない。セキュリティの注意、取り消せない操作、運営者の判断が要る点も、短さより明確さを優先する
+
 ## 主なコマンド
 - `python -m affteam --dry-run all` … API を使わず全工程を通す
 - `python -m affteam produce --plan data/plans/<file>.json` … 記事を作る
