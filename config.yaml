@@ -106,6 +106,7 @@ programs:
         - "関連サービス: セカイVPN（日本・アメリカ・ドイツなど複数の国のIPを使える別サービス）"
         - "公式の比較ページ『VPNかんたん選択ガイド』（https://www.interlink.or.jp/service/vpn/、2026-11-09確認）: マイIP＝固定IP・スマホ利用可・WireGuardとルーティング機能・月額1,100円／マイIPソフトイーサ版＝固定IP・専用ソフトが必要・複数固定IP可・悪条件に強い・月額1,320円〜／セカイVPN＝各国の共用IP・月額1,100円。全サービス初期費用無料・最大2ヶ月の無料体験。日本の固定IPが必要な用途ではセカイVPNは対象外（×）"
         - "セカイVPN（https://www.interlink.or.jp/service/sekaivpn/、2026-11-09確認）: IP共有型（共有IPアドレス）。接続国は日本・アメリカ・ドイツ・台湾・韓国・フランス・イギリス・タイ・インドネシア・ベトナムの10か国。最大3セッション（1契約で3台まで同時接続可能）。同じルーター配下の複数端末ではOpenVPN推奨（PPTP/L2TPは同時利用できない場合あり）。初期費用無料・月額1,100円（税込）・支払いはクレジットカード／NTT支払い／口座振替"
+        - "2026-12-07 再確認（Claude Code がサイドブラウザで公式ページを閲覧）: 料金表（https://www.interlink.or.jp/service/myip/price.html）は初期費用無料・マイIP 月額1,100円（税込）・ソフトイーサ版 月額1,320円×固定IP数で変更なし。無料体験は「サービス開始日から翌月末日まで」「最大2ヶ月」（https://www.interlink.or.jp/taiken.md?view）。同時接続のFAQ（https://faq.interlink.or.jp/faq2/View/wcDisplayContent.aspx?id=1270）は「複数の端末で同時に接続することはできません。最初に接続した方が優先」で変更なし。記事ではこの3点に限り確認日を 2026-12-07 と書いてよい"
         - "マイIPソフトイーサ版（2026-11-09確認）: 固定IPは1〜128個、月額1,320円×固定IPの数。接続方式はPacketiX VPN（専用ソフト）／L2TP／SSTP／OpenVPN。対応OSはWindows・macOS・iOS・Linux（Android非対応。macOS・iOSは一部方式で有料アプリ購入が必要）"
 
   - id: gmo-homewifi
