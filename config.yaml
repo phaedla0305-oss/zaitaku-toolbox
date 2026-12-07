@@ -11,6 +11,9 @@ site:
   ga4_id: "G-FBRPJZTEH7"
   # Google Search Console の所有権確認コード（「HTMLタグ」方式の content="..." の中身）
   gsc_verification: ""
+  # Search Console API で指定するプロパティ。2026-12-07 にドメインプロパティを追加（DNSのTXTで確認）
+  # 計測用サービスアカウント ga4-reader に「制限付き」の閲覧権限あり。旧URLのプロパティ（legacy_urls）も合わせて読む
+  gsc_property: "sc-domain:zaitaku-toolbox.com"
   author: "編集部"
   # トップページの「目的から探す」（読者の目的ごとに入口を分ける。記事は slug で指定）
   entry_points:

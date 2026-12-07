@@ -104,26 +104,51 @@ def gsc(start: str, end: str) -> dict:
     path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
     if not path:
         return {"status": "未取得（認証情報が未設定）"}
-    site = load_config()["site"]["url"].rstrip("/") + "/"
+    cfg = load_config()["site"]
+    site = cfg["url"].rstrip("/") + "/"
+    # API で指定するプロパティ。ドメインプロパティは "sc-domain:ドメイン"。未設定なら URL プレフィックス（site.url）
+    prop = (cfg.get("gsc_property") or "").strip() or site
+    legacy = [u.rstrip("/") + "/" for u in cfg.get("legacy_urls") or []]
     try:
         from google.auth.transport.requests import AuthorizedSession
         from google.oauth2 import service_account
         sess = AuthorizedSession(service_account.Credentials.from_service_account_file(path, scopes=[GSC_SCOPE]))
-        enc = urllib.parse.quote(site, safe="")
-        base = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{enc}"
-        r = sess.post(f"{base}/searchAnalytics/query",
-                      json={"startDate": start, "endDate": end, "dimensions": ["page", "query"], "rowLimit": 1000})
+
+        def _base(p: str) -> str:
+            return f"https://searchconsole.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(p, safe='')}"
+
+        def _query(p: str):
+            return sess.post(f"{_base(p)}/searchAnalytics/query",
+                             json={"startDate": start, "endDate": end, "dimensions": ["page", "query"], "rowLimit": 1000})
+
+        base = _base(prop)
+        r = _query(prop)
         if r.status_code != 200:
-            return {"status": f"未取得（Search Console API {r.status_code}: {r.text[:200]}）"}
+            return {"status": f"未取得（Search Console API {r.status_code}: {r.text[:200]}）", "property": prop}
         pages: dict[str, dict] = {}
-        for row in r.json().get("rows", []):
-            page, query = row["keys"]
-            s = _slug(page) or page
-            p = pages.setdefault(s, {"impressions": 0, "clicks": 0, "queries": []})
-            p["impressions"] += int(row.get("impressions", 0))
-            p["clicks"] += int(row.get("clicks", 0))
-            p["queries"].append({"query": query, "impressions": int(row.get("impressions", 0)),
-                                 "clicks": int(row.get("clicks", 0)), "position": round(row.get("position", 0), 1)})
+
+        def _add(rows: list, origin: str) -> None:
+            for row in rows:
+                page, query = row["keys"]
+                s = _slug(page) or page
+                p = pages.setdefault(s, {"impressions": 0, "clicks": 0, "queries": []})
+                p["impressions"] += int(row.get("impressions", 0))
+                p["clicks"] += int(row.get("clicks", 0))
+                p["queries"].append({"query": query, "impressions": int(row.get("impressions", 0)),
+                                     "clicks": int(row.get("clicks", 0)), "position": round(row.get("position", 0), 1),
+                                     "property": origin})
+
+        _add(r.json().get("rows", []), prop)
+        # 旧URLのプロパティ（移行前の公開URL）。検索結果に旧URLが残っている間の分も記事の数に入れる
+        legacy_status = {}
+        for lp in legacy:
+            lr = _query(lp)
+            if lr.status_code == 200:
+                rows = lr.json().get("rows", [])
+                _add(rows, lp)
+                legacy_status[lp] = f"取得（{len(rows)}行）"
+            else:
+                legacy_status[lp] = f"未取得（{lr.status_code}）"
         sm = sess.get(f"{base}/sitemaps")
         sitemaps = [{"path": s.get("path"), "lastDownloaded": s.get("lastDownloaded"), "errors": s.get("errors"),
                      "warnings": s.get("warnings"), "isPending": s.get("isPending")}
@@ -131,10 +156,11 @@ def gsc(start: str, end: str) -> dict:
         index = {}
         for url in _article_urls(site):
             ir = sess.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
-                           json={"inspectionUrl": url, "siteUrl": site})
+                           json={"inspectionUrl": url, "siteUrl": prop})
             res = ir.json().get("inspectionResult", {}).get("indexStatusResult", {}) if ir.status_code == 200 else {}
             index[_slug(url) or url] = res.get("coverageState") or f"取得失敗 {ir.status_code}"
-        return {"status": "取得", "pages": pages, "sitemaps": sitemaps, "index": index}
+        return {"status": "取得", "property": prop, "legacy": legacy_status,
+                "pages": pages, "sitemaps": sitemaps, "index": index}
     except Exception as e:
         return {"status": f"未取得（{type(e).__name__}: {str(e)[:200]}）"}
 

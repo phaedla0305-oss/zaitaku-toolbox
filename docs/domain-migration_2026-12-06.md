@@ -85,3 +85,7 @@
   - `from:(notify.cloudflare.com) subject:(invoice OR receipt OR "Purchase confirmed" OR renewal)` → 「お金/領収書・請求」（請求・更新のメールは2つのラベルが付く）
   - 既存のメール（Cloudflare の登録・請求・購入確認、お名前.com の問い合わせ2件）には手動でラベルを付けた。お名前.com は既存のフィルタ（`onamae.com` → 道具箱/ドメイン）で足りるため追加していない
   - 更新の通知（期限 2027-12-07 の前）が来たら、2つのラベルが付くかを確かめる
+- **計測の Search Console を新プロパティへ（12/7）**：週次の計測（「8. 計測データ取得」）は `site.url` から URL プレフィックスのプロパティ `https://zaitaku-toolbox.com/` を読もうとしており、ドメイン移行後は取得できない状態だった（追加したのはドメインプロパティで、計測用サービスアカウントの権限も旧プロパティだけ）
+  - 運営者の了承のうえ、ドメインプロパティ `sc-domain:zaitaku-toolbox.com` に `ga4-reader@affiliate-team.iam.gserviceaccount.com` を **制限付き**（閲覧のみ。旧プロパティと同じ）で追加。初期値は「フル」だったので変更してから追加した
+  - コード（PR `fix/gsc-domain-property`）：`config.yaml` の `site.gsc_property` で API のプロパティを指定。旧URLのプロパティ（`site.legacy_urls`）の検索の数も同じ記事に合算する（手順13の比較のため）。インデックス確認・サイトマップは新プロパティで見る
+  - マージ後、「8. 計測データ取得」を手動で1回流し、`search_console.status` が「取得」になるかを確かめる
