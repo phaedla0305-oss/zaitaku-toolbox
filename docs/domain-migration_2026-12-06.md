@@ -58,3 +58,14 @@
 - コードの変更はPR（`feat/custom-domain`）で用意済み：`site.url` を新ドメインへ、robots.txt の生成、効果測定で旧URLの閲覧も記事の数に入れる（`site.legacy_urls`）、運用文書のURL。**HTTPSが有効になってからマージ**
 - **GitHubのドメイン確認（手順2）**：12/6、アカウントの Pages 設定に `zaitaku-toolbox.com` を追加済み。DNSに入れるTXT：ホスト `_github-pages-challenge-phaedla0305-oss`（.zaitaku-toolbox.com）、値 `77acdbd443636f5088a945079bec50`。DNSに入れたあと「Verify」を押す（Settings → Pages → Verified domains）。値は公開DNSに載るもので秘密情報ではない
 - お名前.comの登録は「保留にて受付」（12/6 22:01の受付通知メール）。処理結果は改めてメールで届く。自動更新とWhois情報公開代行は受付済み（同時刻の受付通知）
+
+## 進捗（2026-12-07 午後）：公開完了
+- **登録会社を Cloudflare に変更**（運営者判断）。お名前.com の注文は「課金待ち」のまま止まっていた。チャットボットが保守中で問い合わせられず、同社の情報流出の報道もあったため。お名前.com の注文は運営者がキャンセルする
+- Cloudflare Registrar で購入（運営者、12/7）：**$11.17/年**、自動更新オン、期限 2027-12-07。上記の「1円・1,408円/年」の記載はお名前.com のもので、現在は無効
+- DNS（Cloudflare、すべて **DNS only**＝プロキシなし。GitHub が証明書を発行するため）：A×4（185.199.108〜111.153）、AAAA×4（2606:50c0:8000〜8003::153）、CNAME `www` → `phaedla0305-oss.github.io`、TXT `_github-pages-challenge-phaedla0305-oss`。TXTは消さない
+- 手順2（アカウントのドメイン確認）：Verified
+- 手順3（リポジトリのカスタムドメイン登録）：`gh api` で登録。**直後に新ドメインが404**になり、旧URLもそこへ転送されたため数分見られなかった。「4. 公開」を手動で再実行して解消。次に同じ作業をするときは、登録の直後に公開ワークフローを流す
+- 手順5（Enforce HTTPS）：証明書発行（approved）後に有効化。http→https、www→ドメイン直下の転送を確認
+- 手順6・7：PR #59 を 12/7 14:58（日本時間）にマージ。canonical・sitemap・robots.txt が新ドメインになったことを確認
+- 手順8：**旧URLは同じパスの新URLへ301転送される**（トップ・記事10本・go/中継ページ）。案内ページは不要。go/ は転送の1段だけを確認し、広告リンク先へは進んでいない
+- 残り：手順9（Search Console）、10（GA4）、11（A8）、12（X・note のプロフィール）、13（比較）
