@@ -51,6 +51,8 @@ research:
   max_searches: 8
   # 記事執筆時に Claude が事実確認で使う Web 検索の上限回数
   article_searches: 6
+  # 改稿で Claude が事実の再確認に使う Web 検索の上限回数（12/7 の改稿で6回では足りず、一部を再確認できなかったため）
+  rewrite_searches: 15
 
 # 何のジャンルで、誰に向けて書くか（企画AIの前提になる）
 niche: "在宅ワーク・リモートワークを快適にするガジェットとWebサービス"
