@@ -188,6 +188,19 @@ def markdown(f: dict, cands: list[dict]) -> str:
                 clk = sum(q["clicks"] for q in hit) if sc_ok else None
                 pos = hit[0]["position"] if hit else "—"
                 lines.append(f"| {w['query']} | {w['article'][:20]} | {w['first_seen']} | {_fmt(imp)} | {_fmt(clk)} | {pos} |")
+    # 時事の記事（front matter の review_by）。見直し日が近い・過ぎた記事を毎週見えるようにする
+    import datetime as _dt
+    timely = []
+    for p in sorted(ARTICLES_DIR.glob("*.md")):
+        meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
+        if meta.get("review_by"):
+            timely.append((str(meta["review_by"]), meta.get("slug", p.stem), str(meta.get("title", ""))))
+    if timely:
+        today_s = _dt.date.today().isoformat()
+        lines += ["", "### 時事の記事の見直し日（review_by）", "", "| 見直し日 | 記事 | 状態 |", "|---|---|---|"]
+        for rb, slug, title in sorted(timely):
+            state = "**過ぎている：書き換えか削除**" if today_s >= rb else "期限前"
+            lines.append(f"| {rb} | {title[:24]}（{slug}） | {state} |")
     lines += ["", f"確定報酬（A8）：{_fmt(f['revenue'])}{'円' if f['revenue'] is not None else ''}（{_fmt(f['conversions'])}件）"
               f" ／ 承認待ち（発生）：{_fmt(f.get('pending_revenue'))}{'円' if f.get('pending_revenue') is not None else ''}"
               f"（{_fmt(f.get('pending_conversions'))}件） ※収益の評価は確定のみ。入金は別管理", "",

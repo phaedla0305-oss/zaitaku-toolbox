@@ -32,6 +32,11 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         issues.append({"severity": "warn", "quote": "", "reason": "広告リンクが1つもない", "where": "記事"})
     for m in re.finditer(r"<!--\s*要確認[:：]?(.*?)-->", body, re.S):
         issues.append({"severity": "warn", "quote": m.group(1).strip()[:40], "reason": "人による事実確認が必要", "where": "記事"})
+    # 時事の記事は front matter の review_by（YYYY-MM-DD）の日から、書き換え・削除を促す。warn のみで公開は止めない
+    if meta.get("review_by"):
+        import datetime as _dt
+        if _dt.date.today().isoformat() >= str(meta["review_by"]):
+            issues.append({"severity": "warn", "quote": str(meta["review_by"]), "reason": "時事の見直し日（review_by）を過ぎている。日付入りの節やタイトルを書き換えるか削除する", "where": "front matter"})
     if cfg.get("automation", {}).get("no_experience_claims"):
         # 体験談の言い回しだけを拾う（「実際に使うツール」のような普通の表現は対象外）
         for m in re.finditer(r"(使ってみ(た|まし)|使った感想|実際に使って(み|い)|個人の感想|愛用して)", body):
