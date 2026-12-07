@@ -4,6 +4,7 @@
   python -m affteam produce --plan data/plans/xxx.json
   python -m affteam check [--slug s] [--no-ai]  # ③ 法令・規約チェック
   python -m affteam rewrite --slug s [--note 方針]  # 公開済み記事の改稿（Claude API）
+  python -m affteam sns-refill --slug s [--value 10]  # X 投稿文の在庫を補充（Claude API）
   python -m affteam build                   # ④ サイト生成（_site/）
   python -m affteam sns                     # ⑤ SNS告知
   python -m affteam measure                 # ⑥ 効果測定と改善タスク起票
@@ -41,6 +42,10 @@ def main() -> int:
     rw = sub.add_parser("rewrite", help="公開済み記事を Claude API で改稿し、改稿メモを reports/rewrite/ に残す")
     rw.add_argument("--slug", required=True)
     rw.add_argument("--note", default="", help="改稿方針（空なら既定の方針）")
+    sr = sub.add_parser("sns-refill", help="X 投稿文の在庫を Claude API で補充（告知文は未投稿分を作り直し、役立つ投稿は追加）")
+    sr.add_argument("--slug", action="append", default=[], help="告知文を作り直す記事（複数可）")
+    sr.add_argument("--count", type=int, default=5, help="記事ごとの未投稿の案の数")
+    sr.add_argument("--value", type=int, default=0, help="追加する役立つ投稿の数（0=追加しない）")
     sd = sub.add_parser("sns-draft", help="公開済み記事のSNS投稿案だけをChatGPTで作る")
     sd.add_argument("--slug", required=True)
     sub.add_parser("build")
@@ -88,6 +93,18 @@ def main() -> int:
     elif args.cmd == "rewrite":
         from . import rewrite
         return 0 if rewrite.run(args.slug, args.note) else 1
+    elif args.cmd == "sns-refill":
+        from . import sns_refill
+        rc = 0
+        for s in args.slug:
+            try:
+                sns_refill.article(s, args.count)
+            except Exception as e:  # 1記事の失敗で全体を止めない
+                print(f"[補充] {s}: 失敗（{e}）")
+                rc = 1
+        if args.value:
+            sns_refill.value(args.value)
+        return rc
     elif args.cmd == "sns-draft":
         produce.sns_draft(args.slug)
     elif args.cmd == "build":
