@@ -12,6 +12,14 @@ from . import sns_sync
 from .config import ARTICLES_DIR, REPORTS_DIR, SNS_DIR, load_config, parse_front_matter, program_by_id, render, write_text
 from .llm import claude, extract_json
 
+
+def _programs(cfg: dict, meta: dict, md: str):
+    """記事が広告リンクを貼っている案件すべて（主な案件が先頭）。1つだけなら dict、複数なら list。"""
+    main = meta.get("program_id", "")
+    ids = [main] + [i for i in dict.fromkeys(re.findall(r"\[\[aff:([\w-]+)\|", md)) if i != main]
+    found = [p for i in ids if (p := program_by_id(cfg, i))]
+    return (found[0] if len(found) == 1 else found) if found else {}
+
 STUB_REVIEW = json.dumps({"verdict": "pass", "issues": []})
 
 
@@ -54,7 +62,7 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     if use_ai:
         review = extract_json(claude(
             render("system_claude"),
-            render("review", article=md, program=program_by_id(cfg, meta.get("program_id", "")) or {},
+            render("review", article=md, program=_programs(cfg, meta, md),
                    pr_label=cfg["compliance"]["pr_label"]),
             effort="high",
             stub=STUB_REVIEW,
@@ -120,7 +128,7 @@ def fix(slug: str) -> bool:
     meta, _ = parse_front_matter(md)
     fixed = claude(
         render("system_claude"),
-        render("fix", article=md, issues=issues, program=program_by_id(cfg, meta.get("program_id", "")) or {}),
+        render("fix", article=md, issues=issues, program=_programs(cfg, meta, md)),
         effort="medium",
         stub=md,
     ).strip()
