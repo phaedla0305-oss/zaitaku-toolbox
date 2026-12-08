@@ -178,14 +178,22 @@ def a8(start: str, end: str) -> dict:
     rows = [r for r in _read("asp") if start <= r.get("date", "") <= end]
     if not rows:
         return {"status": "未取得（A8の成果CSVがない）"}
-    by = {}
+    by, clicks = {}, {}
     for r in rows:
         st = (r.get("status") or "確定").strip()
+        if st == "クリック":  # A8の日別クリック（成果ではない）。GA4との照合用
+            pid = (r.get("program_id") or "").strip() or "（不明）"
+            clicks[pid] = clicks.get(pid, 0) + int(_num(r.get("clicks")))
+            continue
         b = by.setdefault(st, {"conversions": 0, "revenue": 0})
         b["conversions"] += int(_num(r.get("conversions")))
         b["revenue"] += int(_num(r.get("revenue")))
+    if not by:  # クリックの行だけ（成果の行がない）。成果は0ではなく未取得として扱う
+        return {"status": "取得", "by_status": {}, "clicks": clicks, "conversions": None, "revenue": None,
+                "pending_conversions": None, "pending_revenue": None}
     conf = by.get("確定", {"conversions": 0, "revenue": 0})
-    return {"status": "取得", "by_status": by,
+    return {"status": "取得", "by_status": by, "clicks": clicks if any(
+                (r.get("status") or "").strip() == "クリック" for r in rows) else None,
             "conversions": conf["conversions"], "revenue": conf["revenue"],  # 収益の評価は確定のみ
             "pending_conversions": by.get("発生", {}).get("conversions", 0),
             "pending_revenue": by.get("発生", {}).get("revenue", 0)}

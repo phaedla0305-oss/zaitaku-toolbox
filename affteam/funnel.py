@@ -67,7 +67,26 @@ def build(snap: dict) -> dict:
             # 記事以外のページの表示と、計測した場所（ホスト名）。計測の点検用（記事の評価には使わない）
             "other_pages": g.get("other_paths") if ga_ok else None,
             "hosts": g.get("hosts") if ga_ok else None, "prod_host": g.get("prod_host") if ga_ok else None,
-            "other_host_events": g.get("other_host_events") if ga_ok else None}
+            "other_host_events": g.get("other_host_events") if ga_ok else None,
+            "click_check": _click_check(g if ga_ok else None, a8.get("clicks") if ok else None)}
+
+
+def _click_check(g: dict | None, a8_clicks: dict | None) -> list[dict]:
+    """広告クリックの照合：A8が数えたクリックと、GA4の記事内ボタン・中継ページの回数を案件ごとに並べる。
+    A8はサイト外（過去のX投稿の旧リンク、巡回プログラムなど）のクリックも数え、GA4は広告ブロック等で欠けるため一致しない。差の推移を見る。"""
+    ga: dict[str, dict] = {}
+    for e in (g or {}).get("ad_events") or []:
+        d = ga.setdefault(e.get("program_id") or "（不明）", {"click": 0, "redirect": 0})
+        d["click"] += e["affiliate_click"]
+        d["redirect"] += e["affiliate_redirect"]
+    out = []
+    for pid in sorted(set(ga) | set(a8_clicks or {})):
+        gc = ga.get(pid, {}).get("click", 0) if g is not None else None
+        gr = ga.get(pid, {}).get("redirect", 0) if g is not None else None
+        a = (a8_clicks or {}).get(pid, 0) if a8_clicks is not None else None
+        out.append({"program_id": pid, "a8": a, "ga_click": gc, "ga_redirect": gr,
+                    "gap": a - gc - gr if None not in (a, gc, gr) else None})
+    return out
 
 
 def _title_ideas(slug: str) -> list[str]:
@@ -170,6 +189,18 @@ def markdown(f: dict, cands: list[dict]) -> str:
             lines.append("")
             lines.append("本番以外のホストの広告イベント（記事の数に入れない）：" +
                          "、".join(f"{k.replace('|', ' ')} {v}件" for k, v in ohe.items()))
+    # 広告クリックの照合（A8とGA4）。一致しないのが前提で、差の推移と、差が急に増えた週を見る
+    cc = f.get("click_check") or []
+    lines += ["", "### 広告クリックの照合（A8とGA4）", ""]
+    if not cc or all(c["a8"] is None for c in cc):
+        lines.append("A8の日別クリックが未取得（data/metrics/asp に status=クリック の行を入れると表示される）")
+    else:
+        lines += ["| 案件 | A8のクリック | GA4 記事内ボタン | GA4 中継ページ | 差（A8−GA4） |", "|---|---|---|---|---|"]
+        lines += [f"| {c['program_id']} | {_fmt(c['a8'])} | {_fmt(c['ga_click'])} | {_fmt(c['ga_redirect'])} | {_fmt(c['gap'])} |"
+                  for c in cc]
+        lines += ["", "- 差がプラス＝GA4で見えないクリック（広告ブロック、過去のX投稿などに残る旧中継リンク、巡回プログラム）。"
+                  "差がマイナス＝ボタンは押されたがA8に届いていない（離脱・計測遅れ）",
+                  "- 差が急に増えた週は、不正なクリックや巡回の疑いとしてA8のレポート（素材別・日別）を確かめる"]
     # 観測中の検索語（data/watch_queries.json）。少ないうちは記事を変えず、推移だけを見る
     import json as _json
     wpath = ARTICLES_DIR.parent.parent / "data" / "watch_queries.json"
