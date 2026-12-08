@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## nenmatsu-nenshi-telework-junbi-matome（案 v1）
-
-```
-【PR】帰省や引っ越しと在宅勤務が重なると、通信の準備は何から手をつけるか迷いがち。自分に当てはまる場面だけ読める確認リストを紹介します。固定IPが必要な方向けの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v1
-```
-
 ## softbank-hikari-price-up-telework-switch（案 v2）
 
 ```
