@@ -9,18 +9,18 @@
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v1
 ```
 
-## year-end-overseas-remote-work-checklist（案 v2）
-
-```
-【PR】海外で会社PCを使う予定があるなら、回線やツールを調べる前に、まず会社に「海外から仕事をしてよいか」「どの方法で接続するか」を確かめることが先です。確認の順番と問い合わせ例文を記事にしました。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v2
-```
-
 ## softbank-hikari-price-up-telework-switch（案 v2）
 
 ```
 【PR】12月の請求額が変わっていなくても、ソフトバンク光の値上げの対象から外れたとは限りません。自動更新なしプランは2027年1月の請求から、自動更新プランは満了月の翌月の利用分から上がります。プラン別の時期を記事で整理しました。
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v2
+```
+
+## year-end-overseas-remote-work-checklist（案 v2）
+
+```
+【PR】海外で会社PCを使う予定があるなら、回線やツールを調べる前に、まず会社に「海外から仕事をしてよいか」「どの方法で接続するか」を確かめることが先です。確認の順番と問い合わせ例文を記事にしました。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v2
 ```
 
 ## home-router-ip-restriction-access-denied（案 v2）
@@ -45,19 +45,19 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
-## kisei-telework-ip-seigen-checklist（案 v4）
-
-```
-【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
-```
-
 ## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
 
 ```
 【PR】コワーキングスペースからも取引先のサーバーで作業したい。
 ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
+```
+
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
