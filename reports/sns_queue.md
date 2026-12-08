@@ -16,6 +16,13 @@ https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.ht
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v2
 ```
 
+## nenmatsu-nenshi-telework-junbi-matome（案 v2）
+
+```
+【PR】年末年始に自宅以外で働く方へ。出発前・当日・休み明けのチェックリストを記事にまとめました。まずは会社のルールと情シスの対応日を確認。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
+```
+
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
