@@ -97,8 +97,14 @@ def run(max_posts: int | None = None) -> int:
     if state.get("last_post_date") != day:
         state["posted_today"] = 0
     since = _hours_since(state.get("last_post_at"))
-    # 投稿してよいか：その日の上限未満・1回の実行で1件まで・前の投稿から gap 時間以上
-    can_post = lambda: state["posted_today"] < max_posts and posted < 1 and since >= gap  # noqa: E731
+    # GitHub の定期実行は数時間遅れることがあり、深夜・早朝の投稿でその日の上限を使い切らないよう、投稿しない時間帯を設ける
+    q0, q1 = (int(x) for x in cfg["sns"].get("quiet_hours_jst", [0, 7]))
+    hour = (_d.datetime.now(_d.timezone.utc) + _d.timedelta(hours=9)).hour
+    quiet = q0 <= hour < q1
+    if quiet:
+        print(f"[販売] 日本時間 {hour} 時は投稿しない時間帯（{q0}〜{q1}時）のため、投稿しません")
+    # 投稿してよいか：投稿しない時間帯でない・その日の上限未満・1回の実行で1件まで・前の投稿から gap 時間以上
+    can_post = lambda: not quiet and state["posted_today"] < max_posts and posted < 1 and since >= gap  # noqa: E731
     base = cfg["site"]["url"].rstrip("/")
 
     items = []
