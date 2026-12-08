@@ -1,4 +1,4 @@
-# SNS 投稿キュー（2026-12-07）
+# SNS 投稿キュー（2026-12-08）
 
 手動投稿する場合はコピーして使ってください。
 
@@ -7,6 +7,13 @@
 ```
 【PR】帰省や引っ越しと在宅勤務が重なると、通信の準備は何から手をつけるか迷いがち。自分に当てはまる場面だけ読める確認リストを紹介します。固定IPが必要な方向けの提携先案内も掲載。
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v1
+```
+
+## year-end-overseas-remote-work-checklist（案 v2）
+
+```
+【PR】海外で会社PCを使う予定があるなら、回線やツールを調べる前に、まず会社に「海外から仕事をしてよいか」「どの方法で接続するか」を確かめることが先です。確認の順番と問い合わせ例文を記事にしました。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v2
 ```
 
 ## softbank-hikari-price-up-telework-switch（案 v2）
@@ -38,19 +45,19 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
 ## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
 
 ```
 【PR】コワーキングスペースからも取引先のサーバーで作業したい。
 ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
-```
-
-## kisei-telework-ip-seigen-checklist（案 v4）
-
-```
-【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
