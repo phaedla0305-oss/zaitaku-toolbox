@@ -14,6 +14,7 @@ import shutil
 
 import markdown
 
+from . import design
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, write_text
 
 CSS = """
@@ -21,7 +22,7 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#f2f2f7;--muted:#a1a6ad;--accent:#8fb3e0;--navy:#8fb3e0;--pr:#3a2a12;--line:#2c3038;--box:#1b1e23;--glass:rgba(18,20,23,.72);--dot1:rgba(143,179,224,.30);--dot2:rgba(242,140,40,.30)}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
 main,footer{max-width:760px;margin:0 auto;padding:0 16px}.site-header{position:sticky;top:0;z-index:10;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}.site-header>div{max-width:760px;margin:0 auto;padding:18px 16px;transition:padding .25s ease}.site-header a{color:var(--navy);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:.02em;transition:font-size .25s ease}.site-header a::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.45em;border-radius:2px;background:var(--orange);vertical-align:.08em}.site-header.is-small{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(31,58,95,.08)}.site-header.is-small>div{padding:8px 16px}.site-header.is-small a{font-size:1rem}
-.pr{background:var(--pr);border-radius:8px;padding:8px 12px;font-size:13px;margin:16px 0}
+.pr{background:var(--pr);border-radius:8px;padding:8px 12px;font-size:1rem;font-weight:700;margin:16px 0}
 h1{font-size:1.6rem;line-height:1.4;color:var(--navy)}h2{margin-top:2.2em;padding:.1em 0 .3em .6em;border-left:4px solid var(--orange);border-bottom:1px solid var(--line)}
 a{color:var(--accent)}.cta{display:inline-block;background:#1F3A5F;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px 0;box-shadow:0 2px 0 var(--orange);transition:transform .15s ease,box-shadow .15s ease}.cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--orange)}
 .meta{color:var(--muted);font-size:14px}ul.list{padding:0;list-style:none}ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -132,7 +133,7 @@ def run() -> int:
     base = s["url"].rstrip("/")
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", CSS)
+    write_text(SITE_DIR / "style.css", CSS + design.CSS)
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
@@ -148,14 +149,20 @@ def run() -> int:
         articles.append({"slug": str(meta.get("slug") or path.stem), "title": meta.get("title", path.stem),
                          "desc": meta.get("description", ""), "date": str(meta.get("date", "")),
                          "updated": str(meta.get("updated", meta.get("date", ""))),
-                         "program_id": meta.get("program_id", ""), "body": body})
+                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "body": body})
+    for a in articles:  # 記事ごとのイラストのアイキャッチ（自作SVG）
+        write_text(SITE_DIR / "images" / "eyecatch" / f"{a['slug']}.svg", design.eyecatch_svg(a, s["name"]))
+    write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", design.eyecatch_svg({"title": ""}, s["name"]))
 
     for a in articles:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
+        body = design.fix_lists(body)
         body_html = md.convert(_aff_links(body, a["slug"], {p["id"]: p for p in cfg["programs"]}))
-        toc = f'<nav class="toc"><p>目次</p>{md.toc}</nav>' if md.toc_tokens else ""
+        toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
+        body_html = design.decorate(body_html)
+        cat = design.category(a)
         url = f"{base}/articles/{a['slug']}.html"
         jsonld = [
             {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
@@ -167,9 +174,11 @@ def run() -> int:
                 {"@type": "ListItem", "position": 2, "name": a["title"], "item": url}]},
         ]
         updated = f" ／ 更新 {a['updated']}" if a["updated"] != a["date"] else ""
-        page = (f"<h1>{html.escape(a['title'])}</h1>"
+        page = (f"<p><span class=\"cat\" style=\"--chip-bg:{cat[3]};--chip-fg:{cat[4]}\">{html.escape(cat[1])}</span></p>"
+                f"<h1>{html.escape(a['title'])}</h1>"
                 f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
-                f"{toc}{body_html}{_related(a, articles, curated=s.get('related'))}")
+                f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
+                f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''))}{_related(a, articles, curated=s.get('related'))}")
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
                          path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld))
@@ -197,8 +206,13 @@ def run() -> int:
 <p>掲載情報は記事公開時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>"""
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
 
-    items = "".join(f'<li><a class="card" href="articles/{a["slug"]}.html"><strong>{html.escape(a["title"])}</strong><div class="meta">{a["date"]} {html.escape(a["desc"])}</div></a></li>'
-                    for a in sorted(articles, key=lambda a: a["date"], reverse=True))
+    def _card(a: dict) -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
+        c = design.category(a)
+        return (f'<li><a class="card post" href="articles/{a["slug"]}.html">'
+                f'<img src="images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
+                f'<div class="post-body"><span class="cat" style="--chip-bg:{c[3]};--chip-fg:{c[4]}">{html.escape(c[1])}</span>'
+                f'<strong>{html.escape(a["title"])}</strong><div class="meta">{a["updated"] or a["date"]} 更新</div></div></a></li>')
+    items = "".join(_card(a) for a in sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": s["name"], "url": f"{base}/", "inLanguage": "ja"}]
     intro = f"<p>{html.escape(cfg['niche'])}を、公式情報と仕様をもとに比較・解説します。</p>"
     by_slug = {a["slug"]: a for a in articles}
@@ -211,7 +225,7 @@ def run() -> int:
                         f'<div class="meta">{html.escape(ep.get("note", ""))}</div><ul>{links}</ul></div>')
     entry_html = f"<h2>目的から探す</h2>{entries}" if entries else ""
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
-                                              f"<div class=\"hero\"><h1>{name}</h1>{intro}</div>{entry_html}<h2>新着記事</h2><ul class=\"list cards\">{items}</ul>", "", jsonld=site_ld))
+                                              f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld))
 
     urls = f"<url><loc>{base}/</loc></url>" + "".join(
         f"<url><loc>{base}/articles/{a['slug']}.html</loc><lastmod>{a['updated']}</lastmod></url>" for a in articles)
