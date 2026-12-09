@@ -113,7 +113,7 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
 
 def _campaign_boxes(body_md: str, programs: dict, today: str) -> str:
     """案件の特典（config の programs[].campaign）を、その案件の最初の広告リンクの直前に枠で出す。
-    確認日と公式URLを添え、expires の日から自動で出さない（古い金額が残って有利誤認にならないように。2026-12-09 試行）。"""
+    確認日を添え（公式URLは config に記録。枠からは直接リンクしない＝A8を通らない申込みで成果が付かないのを防ぐ）、expires の日から自動で出さない（古い金額が残って有利誤認にならないように。2026-12-09 試行）。"""
     for pid, p in programs.items():
         c = p.get("campaign")
         if not c or today >= str(c.get("expires", "")):
@@ -123,7 +123,7 @@ def _campaign_boxes(body_md: str, programs: dict, today: str) -> str:
             continue
         y, mo, d = str(c["checked"]).split("-")
         box = (f'<div class="campaign"><p><strong>特典</strong>（{int(y)}年{int(mo)}月{int(d)}日時点、'
-               f'<a href="{html.escape(c["source"])}" rel="nofollow">公式サイト</a>より）：{html.escape(c["headline"])}</p>'
+               f'公式サイトより）：{html.escape(c["headline"])}</p>'
                f'<p class="small">条件：{html.escape(c["conditions"])}。特典は予告なく終了・変更されることがあります。</p></div>\n\n')
         body_md = body_md[:m.start()] + box + body_md[m.start():]
     return body_md
