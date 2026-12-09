@@ -25,6 +25,7 @@
 ## 毎日の調査と知見の蓄積（2026-12-09〜）
 - 作業を始めるときは `docs/knowhow-digest.md`（60行以内の要点）を読み、判断に使う
 - 毎朝、8分野（SEO・成功事例・UI・AIらしさを減らす書き方・トレンド・商品・新サイト・AIビジネス）を合計12件調べ、`reports/research/daily/` と `docs/knowhow-*.md`・digest を更新してPRを出す。曜日ごとの分担・決まりは `docs/policy-daily-research_2026-12-09.md`
+- 知見を記事・X投稿・企画・デザインに使ったら `data/research/applied.csv` に知見ID・測る数字・期日を記録し、結果を digest に戻す。ChatGPT も同じ8分野で知見を出し（`docs/chatgpt-project-prompt.md`）、Claude Code が出典で確かめてから蓄積する
 - 目標は、在宅ワーク道具箱に加えて複数サイトを運営し、A8・楽天・Amazonから収益を得ること（運営者方針）。参加・支出・新ドメインは運営者が決める
 
 ## 無料クレジット・キャンペーン（2026-12-07〜）
