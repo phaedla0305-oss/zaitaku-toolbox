@@ -37,6 +37,13 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
     return None
 
 
+def _x_len(text: str) -> int:
+    """X の文字数（日本語などは2、URL は23として数える。投稿できる上限は280）。"""
+    text = re.sub(r"https?://\S+", "x" * 23, text)
+    return sum(1 if ord(c) <= 0x10FF or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037
+               else 2 for c in text)
+
+
 def _post_x(text: str) -> str:
     import tweepy  # pip install tweepy（実投稿するときだけ必要）
 
@@ -124,14 +131,20 @@ def run(max_posts: int | None = None) -> int:
 
     posted = 0
     queue = []
-    # 3投稿に1回は、リンクなしの役立つ投稿にする（宣伝ばかりにならないように）
+    # value_every 投稿に1回は、案件名を出さない役立つ投稿にする（宣伝ばかりにならないように。リンクはサイトのトップだけ）
     every = max(1, int(cfg["sns"].get("value_every", VALUE_EVERY)))
     total = sum(state["posts"].values()) + state.get("value_posted", 0)
     vp = _value_post(cfg) if (live and can_post() and total % every == every - 1) else None
     if vp:
         i, text = vp
+        # 役立つ投稿にサイトのトップのURL（UTM付き）を添える（2026-12-10 運営者提案）。自サイトへの誘導も広告として
+        # 扱う（A8の案内）ため、【PR】を先頭に付ける。sns.value_link: false で元のリンクなしに戻せる
+        if cfg["sns"].get("value_link", True):
+            linked = pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}"
+            if _x_len(linked) <= 280:
+                text = linked
         pid = _post_x(text)
-        print(f"[販売] X に投稿（リンクなしの役立つ投稿 #{i + 1}）(id={pid})")
+        print(f"[販売] X に投稿（役立つ投稿 #{i + 1}{'・トップのURL付き' if 'utm_campaign=value' in text else ''}）(id={pid})")
         data = json.loads(VALUE.read_text(encoding="utf-8"))
         data["posts"][i]["posted"] = day
         write_json(VALUE, data)
