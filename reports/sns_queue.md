@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## softbank-hikari-price-up-telework-switch（案 v2）
-
-```
-【PR】12月の請求額が変わっていなくても、ソフトバンク光の値上げの対象から外れたとは限りません。自動更新なしプランは2027年1月の請求から、自動更新プランは満了月の翌月の利用分から上がります。プラン別の時期を記事で整理しました。
-https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v2
-```
-
 ## year-end-overseas-remote-work-checklist（案 v2）
 
 ```
