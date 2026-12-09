@@ -32,6 +32,14 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
 ```
 
+## year-end-overseas-remote-work-checklist（案 v3）
+
+```
+【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
+会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
+```
+
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
