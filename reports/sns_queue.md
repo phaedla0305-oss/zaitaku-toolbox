@@ -57,7 +57,7 @@ https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.h
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
-【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
+【PR】帰省先のWi-Fiにつないだら、社内ツールに入れない。原因は回線だけとは限りません。まず会社のVPNの接続状態と、社内ツールの利用条件を切り分けます。IT担当（情報システム部門）に聞くポイントも整理しました。
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
