@@ -27,7 +27,7 @@ h1{font-size:1.6rem;line-height:1.4;color:var(--navy)}h2{margin-top:2.2em;paddin
 a{color:var(--accent)}.cta{display:inline-block;background:#1F3A5F;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px 0;box-shadow:0 2px 0 var(--orange);transition:transform .15s ease,box-shadow .15s ease}.cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--orange)}
 .meta{color:var(--muted);font-size:14px}ul.list{padding:0;list-style:none}ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.toc,.related{background:var(--box);border-radius:10px;padding:12px 18px;margin:24px 0}.toc ul{margin:0;padding-left:1.2em}.toc>p,.related>p{margin:0 0 4px;font-weight:700}
+.quick-jump{background:var(--box);border-left:4px solid #F28C28;border-radius:6px;padding:8px 12px;font-size:.95em}.toc,.related{background:var(--box);border-radius:10px;padding:12px 18px;margin:24px 0}.toc ul{margin:0;padding-left:1.2em}.toc>p,.related>p{margin:0 0 4px;font-weight:700}
 pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}main p img.a8px{display:inline;width:1px;height:1px;margin:0;border:0;border-radius:0}.cta-lead{display:inline-block;font-size:14px;color:var(--muted);margin-top:8px}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
 .hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
 .next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
@@ -111,6 +111,26 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
     return re.sub(r"\[\[aff:([a-zA-Z0-9_-]+)(?:\|([^\]]+))?\]\]", repl, body_md)
 
 
+def _quick_jump(body_html: str, slug: str) -> str:
+    """冒頭の段落のあとに「急いでいる方へ」の移動リンクを置く（2026-12-09 運営者決定の試行）。
+    移動先は広告を紹介する章（「当サイトが提携している広告」の注記の直前の見出し）。広告リンクそのものではなく、
+    記事内の章へ移動するだけなので、確かめる手順（WRT-005）は本文に残る。広告の章であることはリンク文で示す。"""
+    i = body_html.find("当サイトが提携している広告")
+    if i < 0:
+        return body_html
+    heads = list(re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body_html[:i], flags=re.S))
+    if not heads:
+        return body_html
+    hid, htext = heads[-1].group(1), re.sub(r"<[^>]+>", "", heads[-1].group(2)).strip()
+    p_end = body_html.find("</p>")
+    if p_end < 0 or p_end > heads[-1].start():
+        return body_html
+    click = f"onclick=\"gtag('event','quick_jump',{{article:'{slug}'}})\""
+    box = (f'<p class="quick-jump">急いでいる方へ：<a href="#{hid}" {click}>「{html.escape(htext)}」へ移動</a>'
+           f'（当サイトが提携している広告の紹介です）</p>')
+    return body_html[:p_end + 4] + box + body_html[p_end + 4:]
+
+
 def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | None = None) -> str:
     by_slug = {a["slug"]: a for a in all_articles}
     chosen = [by_slug[s] for s in (curated or {}).get(me["slug"], []) if s in by_slug and s != me["slug"]]
@@ -162,6 +182,7 @@ def run() -> int:
         body_html = md.convert(_aff_links(body, a["slug"], {p["id"]: p for p in cfg["programs"]}))
         toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
         body_html = design.decorate(body_html)
+        body_html = _quick_jump(body_html, a["slug"])
         cat = design.category(a)
         url = f"{base}/articles/{a['slug']}.html"
         jsonld = [

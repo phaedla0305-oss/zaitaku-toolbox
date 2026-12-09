@@ -13,7 +13,7 @@ from .config import ROOT, REPORTS_DIR, SNS_DIR, is_dry_run, load_config, today, 
 
 STATE = ROOT / "data" / "sns_posted.json"
 VALUE = ROOT / "data" / "sns_value_posts.json"  # リンクなし・案件名なしの役立つ投稿（ChatGPT 作成 → 検証済み）
-VALUE_EVERY = 3  # 3投稿に1回の割合で使う
+VALUE_EVERY = 3  # 既定は3投稿に1回。config の sns.value_every で変えられる
 
 
 def _value_post(cfg: dict) -> tuple[int, str] | None:
@@ -120,8 +120,9 @@ def run(max_posts: int | None = None) -> int:
     posted = 0
     queue = []
     # 3投稿に1回は、リンクなしの役立つ投稿にする（宣伝ばかりにならないように）
+    every = max(1, int(cfg["sns"].get("value_every", VALUE_EVERY)))
     total = sum(state["posts"].values()) + state.get("value_posted", 0)
-    vp = _value_post(cfg) if (live and can_post() and total % VALUE_EVERY == VALUE_EVERY - 1) else None
+    vp = _value_post(cfg) if (live and can_post() and total % every == every - 1) else None
     if vp:
         i, text = vp
         pid = _post_x(text)
