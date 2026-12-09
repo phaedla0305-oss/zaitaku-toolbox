@@ -113,6 +113,20 @@ programs:
         - "2026-12-07 再確認（Claude Code がサイドブラウザで公式ページを閲覧）: 料金表（https://www.interlink.or.jp/service/myip/price.html）は初期費用無料・マイIP 月額1,100円（税込）・ソフトイーサ版 月額1,320円×固定IP数で変更なし。無料体験は「サービス開始日から翌月末日まで」「最大2ヶ月」（https://www.interlink.or.jp/taiken.md?view）。同時接続のFAQ（https://faq.interlink.or.jp/faq2/View/wcDisplayContent.aspx?id=1270）は「複数の端末で同時に接続することはできません。最初に接続した方が優先」で変更なし。さらに同日、申込みページ（https://www.interlink.or.jp/service/myip/join.html）で「特定のサイトやサービスにアクセスできない国からのご利用をサポートしておりません」「最大2ヶ月無料体験」「PPTP／L2TP／IKEv2接続に対応」「WireGuardに対応」、活用事例ページ（https://www.interlink.or.jp/service/myip/case.html）で「会社やクライアントのサーバーへ接続し（SSH・FTPなど）」「WordPressの管理画面に固定IPアドレスによるアクセス制限」「テレワーク」の記載を確認。同日、無料体験のFAQ（https://faq.interlink.or.jp/faq2/View/wcDisplayContent.aspx?id=542）で「サービス開始日からサービス開始翌月末日までの最大2ヶ月（約60日）」「無料体験期間中に退会（解約）ください。費用は一切発生しません」、無料体験ページ（https://www.interlink.or.jp/taiken.md?view）で「サービス開始日は、お申込サービス、お支払い方法により異なります」の記載を確認。記事ではこれらの点に限り確認日を 2026-12-07 と書いてよい。固定IPが利用者専用かどうかは、12/7時点でも公式サイトに記載なし"
         - "マイIPソフトイーサ版（2026-11-09確認）: 固定IPは1〜128個、月額1,320円×固定IPの数。接続方式はPacketiX VPN（専用ソフト）／L2TP／SSTP／OpenVPN。対応OSはWindows・macOS・iOS・Linux（Android非対応。macOS・iOSは一部方式で有料アプリ購入が必要）"
 
+  - id: rakuten-lan
+    name: "楽天市場（楽天アフィリエイト、A8.net経由）"
+    asp: "A8.net"
+    # A8の楽天ツール「任意ページへのリンク作成」で作成（2026-12-09）。リンク先＝楽天市場の「LANケーブル」検索結果ページ
+    url: "https://rpx.a8.net/svt/ejp?a8mat=4BGFJG+BAN2YA+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26110779577_4BGFJG_BAN2YA_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FLAN%2525E3%252582%2525B1%2525E3%252583%2525BC%2525E3%252583%252596%2525E3%252583%2525AB%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FLAN%2525E3%252582%2525B1%2525E3%252583%2525BC%2525E3%252583%252596%2525E3%252583%2525AB%252F"
+    impression: "https://www16.a8.net/0.gif?a8mat=4BGFJG+BAN2YA+2HOM+BW8O1"
+    link_text: "楽天市場でLANケーブルを探す"  # 楽天ツールで作った素材の表示テキスト（作成時に入力した文言。作成後は改変しない）
+    inline: true
+    reward: "楽天市場などでの購入額の料率（料率はA8の楽天アフィリエイトの成果報酬ページで確認。2026-12-09時点で未確認）"
+    rules: >-
+      記事の手順にもともと出てくる道具だけに使う（商品を差し込むために本文を変えない）。特定の商品・価格・ランキングは書かない。
+      自分のリンク経由で購入しない（A8の楽天規約 第2条(3)）。リンク作成用コンテンツの編集可能部分以外を改変しない（同(7)）。
+      リンク切れ・リンク先の誤りを定期的に確認する（同 第3条）
+
   - id: gmo-homewifi
     name: "とくとくBBホームWi-Fi（GMOインターネット株式会社）"
     asp: "A8.net"
