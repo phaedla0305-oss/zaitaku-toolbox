@@ -7,6 +7,7 @@ A/B テストのため、投稿ごとに案を順番に使い、UTM で案番号
 from __future__ import annotations
 
 import json
+import re
 import os
 
 from .config import ROOT, REPORTS_DIR, SNS_DIR, is_dry_run, load_config, today, write_json, write_text
@@ -139,6 +140,19 @@ def run(max_posts: int | None = None) -> int:
         state["last_post_date"] = day
         state["last_post_at"] = _d.datetime.now(_d.timezone.utc).isoformat(timespec="seconds")
         posted += 1
+    # 季節が過ぎた投稿文（「年末年始」など）は出さずに飛ばす。stale_after（日本時間）を過ぎたら、
+    # stale_words を含む投稿文を投稿済みと同じ扱いで先へ進め、飛ばした分は state["skipped"] に残す（2026-12-10）
+    stale_after = str(sb.get("stale_after", "")) if sb else ""
+    stale_re = re.compile("|".join(map(re.escape, sb.get("stale_words", [])))) if stale_after and sb.get("stale_words") else None
+    if stale_re and day > stale_after:
+        for it in items:
+            while it["n"] < len(it["posts"]) and stale_re.search(it["posts"][it["n"]]):
+                if live:
+                    state.setdefault("skipped", []).append([it["slug"], it["n"], day])
+                    state["posts"][it["slug"]] = it["n"] + 1
+                print(f"[販売] 季節が過ぎたため飛ばす: {it['slug']} v{it['n'] + 1}")
+                it["n"] += 1
+        items = [it for it in items if it["n"] < len(it["posts"])]
     for it in items:
         n, slug = it["n"], it["slug"]
         # サイトの記事はUTM付きのURL。note など外部の記事は JSON の "url" をそのまま使う（2026-12-10）
