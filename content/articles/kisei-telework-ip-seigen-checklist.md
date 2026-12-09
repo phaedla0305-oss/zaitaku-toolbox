@@ -204,7 +204,7 @@ IT担当から、個人で契約した固定IPなら登録してよいと回答�
 |---|---|
 | 運営会社 | 株式会社インターリンク（東京都豊島区東池袋3-1-1 サンシャイン60 45F） |
 | 料金 | 初期費用無料、月額1,100円（税込）。ソフトイーサ版は月額1,320円（税込）×固定IPの数（[料金ページ](https://www.interlink.or.jp/service/myip/price.html)、2026年12月7日確認） |
-| 無料体験 | 料金ページで「最大２ヶ月の無料体験あり」、無料体験ページで期間は「サービス開始日から翌月末日まで」と案内されています（[料金ページ](https://www.interlink.or.jp/service/myip/price.html)・[無料体験について](https://www.interlink.or.jp/taiken.html)、2026年12月7日確認）。サービス開始日は、申し込むサービスや支払い方法によって異なります。詳しい条件は公式サイトで確認してください |
+| 無料体験 | 最大2ヶ月の無料体験があり、期間は「サービス開始日から翌月末日まで」と案内されています（[無料体験について](https://www.interlink.or.jp/taiken.md?view)・[申込みページ](https://www.interlink.or.jp/service/myip/join.html)、2026年12月7日確認）。サービス開始日は、申し込むサービスや支払い方法によって異なります。詳しい条件は公式サイトで確認してください |
 | 固定IP | 日本の固定IPアドレス1個 |
 | 接続方式 | PPTP / L2TP / IKEv2 / WireGuard（[申込みページ](https://www.interlink.or.jp/service/myip/join.html)、2026年12月7日確認）。専用アプリ「マイIPアプリ」が対応しているのは PPTP / L2TP / IKEv2 のみ（[マイIP 公式サイト](https://www.interlink.or.jp/service/myip/)、2026年11月7日時点） |
 | 対応OS | Windows・macOS・iOS・Android・Linux・FreeBSD・Chrome OS（OSごとに使える方式が異なる。Android 12以降は L2TP 不可） |
