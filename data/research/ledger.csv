@@ -57,3 +57,18 @@ date,field,url,topic,knowledge_id,status
 2026-12-10,⑥商品,https://support.a8.net/as/rakuten/support.php,楽天（A8）のジャンル別料率,,振り返り資料6章・config に記録
 2026-12-10,⑥商品,https://affiliate.amazon.co.jp/help/node/topic/GRXPHT8U84RAYDXZ,Amazonアソシエイト紹介料率表,,振り返り資料6章に記録
 2026-12-10,⑥商品,https://netshop.impress.co.jp/n/2026/04/16/15928,Amazonアソシエイト規約改定（2026-04-20）,,振り返り資料6章に記録
+2026-12-10,①SEO,https://support.google.com/webmasters/answer/7440203?hl=ja,「検出 - インデックス未登録」の公式の意味,SEO-004,採用（知見）
+2026-12-10,①SEO,https://developers.google.com/search/docs/appearance/title-link?hl=ja,タイトルリンクの作られ方・長さの上限なし,SEO-005,採用（SEO-001を修正）
+2026-12-10,①SEO,https://developers.google.com/search/docs/appearance/snippet?hl=ja,スニペットの作られ方・meta descriptionの長さ,SEO-006,採用（SEO-001を修正）
+2026-12-10,①SEO,https://developers.google.com/search/blog/2022/10/performance-data-deep-dive,Search Consoleの匿名化クエリと行数の上限,SEO-007,採用（SEO-003を補強）
+2026-12-10,①SEO,https://support.google.com/trends/answer/4365533?hl=ja,Googleトレンドの0〜100と低ボリューム語の0,SEO-008,採用（知見）
+2026-12-10,⑤トレンド,https://forest.watch.impress.co.jp/docs/news/2120202.html,Windows 10 個人向けESUの1年延長,TRD-001,候補（公式で要確認）
+2026-12-10,⑤トレンド,https://ahamo.com/news/hggn900000002ndd.html,ahamoの年末年始の配送・受付,TRD-002,候補（expires 2027-01-06）
+2026-12-10,⑤トレンド,https://k-tai.watch.impress.co.jp/docs/news/2159630.html,ドコモ 2026-12-01 料金改定（ahamo 3段階制）,TRD-003,候補（review_by 2027-03-31）
+2026-12-10,⑥商品,https://www.sanwa.co.jp/seihin_joho/network_disconnection/index.html,USB-LAN・ドック切断時の省電力設定,PRD-001,採用（当サイト向け）
+2026-12-10,⑥商品,https://kb.plugable.com/ja_JP/docking-stations-and-video/when-i-put-my-mac-to-sleep-it-causes-my-entire-network-to-stop-functioning,Macのスリープ後に有線LANが止まる（RTL8153）,PRD-001,採用（当サイト向け・2021年の情報）
+2026-12-10,⑥商品,https://my-best.com/6954,別の部屋への有線LAN（PLC比較）の競合,PRD-002,競合度 高（比較記事は作らない）
+2026-12-10,⑥商品,https://gmobb.jp/service/docomo5g/,GMOとくとくBB home 5G（提携案件とは別商品と判明）,PRD-003,訂正（提携案件はWiMAXのホームWi-Fi）
+2026-12-10,⑦新サイト,https://www.esri.cao.go.jp/jp/esri/archive/new_wp/new_wp080/new_wp078.pdf,有業者の介護者365万人（就業構造基本調査2022）,NEW-001,更新（需要の根拠・原表で要確認）
+2026-12-10,①SEO,https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=ja,広告リンクのrel=sponsored（ChatGPT案の確認）,SEO-009,採用（build.pyで付与済み）
+2026-12-10,①SEO,https://support.google.com/webmasters/answer/7576553?hl=ja,検索パフォーマンスの正規URLへの集約（ChatGPT案の確認）,,未確認（該当の記載なし）
