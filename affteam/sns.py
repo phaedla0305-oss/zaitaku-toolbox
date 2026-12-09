@@ -140,8 +140,7 @@ def run(max_posts: int | None = None) -> int:
         # 役立つ投稿にサイトのトップのURL（UTM付き）を添える（2026-12-10 運営者提案）。自サイトへの誘導も広告として
         # 扱う（A8の案内）ため、【PR】を先頭に付ける。sns.value_link: false で元のリンクなしに戻せる
         if cfg["sns"].get("value_link", True):
-            linked = pr_first(text) + f"
-{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}"
+            linked = pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}"
             if _x_len(linked) <= 280:
                 text = linked
         pid = _post_x(text)
