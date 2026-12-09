@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## year-end-overseas-remote-work-checklist（案 v2）
-
-```
-【PR】海外で会社PCを使う予定があるなら、回線やツールを調べる前に、まず会社に「海外から仕事をしてよいか」「どの方法で接続するか」を確かめることが先です。確認の順番と問い合わせ例文を記事にしました。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v2
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
 
 ```
