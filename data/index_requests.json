@@ -44,6 +44,15 @@
       ],
       "by": "Claude Code（運営者の指示、ブラウザ）",
       "result": "新ドメインで初回。直前は2本とも「URL が Google に認識されていません」。「インデックス登録をリクエスト済み」と表示。繰り返さず、12/14・12/21の週次で状態を確認"
+    },
+    {
+      "date": "2026-12-10",
+      "slugs": [
+        "dock-yusen-lan-sleep-fukki-tsunagaranai",
+        "tanshin-funin-telework-kaisen-shinsei"
+      ],
+      "by": "Claude Code（Chrome）",
+      "result": "「インデックス登録をリクエスト済み」と表示。直前の状態は2本とも「URL が Google に登録されていません」（サイトマップ・参照元ページとも未検出）。同じURLへの再依頼はしない"
     }
   ]
 }
