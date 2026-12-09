@@ -78,6 +78,12 @@ budget:
   usd_per_plan_run: 5           # 11/9の実績4.94ドルに合わせる
 
 # ASP で提携済みの案件（url は ASP 管理画面で発行した広告リンクを貼る）
+# Amazonアソシエイト（2026-12-10 運営者が参加を決定。申込み・規約への同意は運営者）
+# tracking_id は申込み後に Amazon が発行する「xxxx-22」の形のID（公開リンクに入る値で、秘密情報ではない）。空なら Amazon のリンクと表示を出さない
+amazon:
+  tracking_id: ""
+  disclosure: "Amazonのアソシエイトとして、在宅ワーク道具箱は適格販売により収入を得ています。"
+
 programs:
   - id: myip
     name: "マイIP（株式会社インターリンク）"
@@ -126,6 +132,30 @@ programs:
       記事の手順にもともと出てくる道具だけに使う（商品を差し込むために本文を変えない）。特定の商品・価格・ランキングは書かない。
       自分のリンク経由で購入しない（A8の楽天規約 第2条(3)）。リンク作成用コンテンツの編集可能部分以外を改変しない（同(7)）。
       リンク切れ・リンク先の誤りを定期的に確認する（同 第3条）
+
+  - id: amazon-lan
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「LANケーブル」検索結果。トラッキングID（amazon.tracking_id）が空のあいだは記事に出さない
+    amazon_search: "LANケーブル"
+    link_text: "AmazonでLANケーブルを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）。クリックから24時間以内のカート投入・購入が対象（要確認：日本の規約原文で再確認）"
+    rules: >-
+      楽天の文中リンクと同じく、記事の手順にもともと出てくる道具だけに使う。自分・家族のリンク経由の購入、購入の依頼をしない。
+      X広告・ブースト投稿にAmazonへのリンクを載せない（2026-04-20改定で対象外）。価格・在庫を本文に書かない。
+      申込みから180日以内に適格販売3件で審査（docs/amazon-associates-plan.md）
+
+  - id: amazon-usb-lan
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「USB LANアダプター」検索結果。LAN端子のないPCで有線にする手順の場面だけに使う
+    amazon_search: "USB LANアダプター"
+    link_text: "AmazonでUSB接続のLANアダプターを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。会社のPCに挿してよいかを先に確かめる文の近くに置く（会社の決まりを優先する）
 
   - id: gmo-homewifi
     name: "とくとくBBホームWi-Fi（GMOインターネット株式会社）"
@@ -207,7 +237,7 @@ compliance:
   pr_notice: "※ここからはPRです。当サイトが提携しているサービスを紹介します。"
   # 提携先の公式サイトのドメイン。本文からの直リンクは A8 を通らない申込みになり成果が付かないため critical（2026-12-10）。
   # 表の行・「出典」の行のリンクは出典の表示なので、扱いが決まるまで warn
-  advertiser_domains: ["gmobb.jp", "interlink.or.jp"]
+  advertiser_domains: ["gmobb.jp", "interlink.or.jp", "amazon.co.jp"]
   # 本文（表・出典の行以外）の直リンクの重さ。2026-12-10 運営者決定で本文の直リンクは文字だけにした（38か所）ので、以後は critical で止める
   advertiser_link_level: critical
   ng_patterns:
