@@ -2,11 +2,18 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## tanshin-funin-telework-kaisen-shinsei（案 v1）
+## note-kisei-tsushin-keiyaku（案 v1）
 
 ```
-【PR】単身赴任の内示が出ると、着任までに回線が間に合うか気になりますね。会社や住まいに確かめることと、開通までのつなぎ方を日程順にまとめた記事です。提携先の回線案内も掲載しています。
-https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
+【PR】年末年始に実家で何日か働くとき、ポケットWi-Fiを借りる前に見ることをnoteにまとめました。会社に確かめる3つ、今の契約で足りるか、費用を誰が払うか、の順です。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n9d95f18380a8
+```
+
+## note-dock-lan-kounyu-mae（案 v1）
+
+```
+【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
 ## hotel-wifi-company-vpn-shucchou（案 v1）
@@ -16,6 +23,13 @@ https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?
 https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
+## mansion-free-wifi-company-vpn（案 v1）
+
+```
+【PR】無料Wi-Fi付きの賃貸で会社のVPNにつながらないと、誰に聞けばいいか迷いますね。管理会社と会社のIT担当に伝える内容を、文例付きの記事で紹介します。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
+```
+
 ## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
@@ -23,11 +37,11 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
-## mansion-free-wifi-company-vpn（案 v1）
+## tanshin-funin-telework-kaisen-shinsei（案 v1）
 
 ```
-【PR】無料Wi-Fi付きの賃貸で会社のVPNにつながらないと、誰に聞けばいいか迷いますね。管理会社と会社のIT担当に伝える内容を、文例付きの記事で紹介します。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
+【PR】単身赴任の内示が出ると、着任までに回線が間に合うか気になりますね。会社や住まいに確かめることと、開通までのつなぎ方を日程順にまとめた記事です。提携先の回線案内も掲載しています。
+https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
 ```
 
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
