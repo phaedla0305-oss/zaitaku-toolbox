@@ -23,12 +23,18 @@ site:
     - title: "ホームルーターにしたら会社につながらない"
       note: "VPNがつながらない・遅い、社内システムのIP制限で入れない"
       slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied"]
+    - title: "家の中で有線LANにしたい・有線が切れる"
+      note: "ドック経由の有線がスリープ後に切れる、別の部屋までLANケーブルを延ばしたい"
+      slugs: ["dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku"]
     - title: "会社のVPN・取引先のIP制限につながらない"
       note: "帰省先・海外からの接続・固定IPが必要かの判断"
       slugs: ["kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "sekai-vpn-myip-difference"]
     - title: "外で作業するときの通信が不安"
-      note: "カフェなどのフリーWi-Fi"
-      slugs: ["cafe-free-wifi-safety-vpn"]
+      note: "カフェ・ホテル・マンションの無料Wi-Fi"
+      slugs: ["cafe-free-wifi-safety-vpn", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn"]
+    - title: "引っ越し・単身赴任・年末年始の準備"
+      note: "住まいが変わる前、休みに入る前に確かめること"
+      slugs: ["nenmatsu-nenshi-telework-junbi-matome", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は同じ案件の新しい記事）
   related:
     cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist"]
@@ -41,6 +47,12 @@ site:
     home-router-ip-restriction-access-denied: ["home-router-company-vpn-troubleshooting", "freelance-kotei-ip-hitsuyou-mail-template"]
     softbank-hikari-price-up-telework-switch: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet"]
     year-end-overseas-remote-work-checklist: ["kisei-telework-ip-seigen-checklist", "sekai-vpn-myip-difference"]
+    dock-yusen-lan-sleep-fukki-tsunagaranai: ["betsushitsu-lan-cable-chintai-zaitaku", "home-router-company-vpn-troubleshooting"]
+    betsushitsu-lan-cable-chintai-zaitaku: ["dock-yusen-lan-sleep-fukki-tsunagaranai", "home-router-company-vpn-troubleshooting"]
+    hotel-wifi-company-vpn-shucchou: ["kisei-telework-ip-seigen-checklist", "cafe-free-wifi-safety-vpn"]
+    mansion-free-wifi-company-vpn: ["tanshin-funin-telework-kaisen-shinsei", "home-router-ip-restriction-access-denied"]
+    tanshin-funin-telework-kaisen-shinsei: ["mansion-free-wifi-company-vpn", "moving-fiber-waiting-telework-internet"]
+    nenmatsu-nenshi-telework-junbi-matome: ["kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist"]
 
 # 収益目標（週次レポートで達成に必要な数字を逆算する）
 goal:
