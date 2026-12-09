@@ -113,7 +113,7 @@ def run(max_posts: int | None = None) -> int:
         slug, posts = sns["slug"], sns.get("x_posts", [])
         n = state["posts"].get(slug, 0)
         if n < len(posts):
-            items.append({"n": n, "created": str(sns.get("created", "")), "slug": slug, "posts": posts})
+            items.append({"n": n, "created": str(sns.get("created", "")), "slug": slug, "posts": posts, "url": sns.get("url")})
     items.sort(key=lambda x: x["created"], reverse=True)  # 新しい記事を先に
     items.sort(key=lambda x: x["n"])                      # 投稿回数が少ない記事を優先（安定ソート）
     sb = cfg["sns"].get("season_boost") or {}
@@ -141,7 +141,8 @@ def run(max_posts: int | None = None) -> int:
         posted += 1
     for it in items:
         n, slug = it["n"], it["slug"]
-        url = f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social&utm_campaign={slug}&utm_content=v{n + 1}"
+        # サイトの記事はUTM付きのURL。note など外部の記事は JSON の "url" をそのまま使う（2026-12-10）
+        url = it.get("url") or f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social&utm_campaign={slug}&utm_content=v{n + 1}"
         text = pr_first(it["posts"][n]) + "\n" + url
         if live and can_post():
             pid = _post_x(text)
