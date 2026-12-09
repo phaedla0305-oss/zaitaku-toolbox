@@ -137,9 +137,9 @@ IP制限に使う予定がある人は、これらを契約前にインターリ
 | 対応OS | Windows・macOS・iOS・Android・Linux・FreeBSD・Chrome OS（OSごとに使える方式が異なる。Android 12以降はL2TPを使えない） | Windows・macOS・iOS・Linux（Androidは対象外。macOSとiOSでは、一部の方式で有料アプリの購入が必要） |
 | 公式ガイドでの説明 | 固定IPで接続。スマホでも使える。ルーティング機能があるWireGuardを使える | 固定IPで接続。専用ソフトが必要。複数の固定IPを使える。悪条件に強い |
 
-出典：[マイIP公式サイト](https://www.interlink.or.jp/service/myip/)と[VPNかんたん選択ガイド](https://www.interlink.or.jp/service/vpn/)（料金・固定IPの数・接続方式・対応OS・専用アプリ・ガイドでの説明は2026-11-07〜11-09確認、料金と接続方式は2026-12-07確認。Android 12以降のL2TPは2026-11-07確認。ソフトイーサ版の有料アプリは2026-11-09確認）、[料金](https://www.interlink.or.jp/service/myip/price.html)（2026-12-07確認）、[接続モード切り替え方法](https://support.interlink.or.jp/manual/myip/31.md?view=)<!-- 要確認: 運営者の確認記録にないページ。公開前後に原文を確認 -->
+出典：[マイIP公式サイト](https://www.interlink.or.jp/service/myip/)と[VPNかんたん選択ガイド](https://www.interlink.or.jp/service/vpn/)（料金・固定IPの数・接続方式・対応OS・専用アプリ・ガイドでの説明は2026-11-07〜11-09確認、料金と接続方式は2026-12-07確認。Android 12以降のL2TPは2026-11-07確認。ソフトイーサ版の有料アプリは2026-11-09確認）、[料金](https://www.interlink.or.jp/service/myip/price.html)（2026-12-07確認）、[接続モード切り替え方法](https://support.interlink.or.jp/manual/myip/31.md?view=)（2026-12-09確認）
 
-ソフトイーサ版はAndroidに対応していません。スマホでも使う予定がある人には、通常のマイIPのほうが合いやすいでしょう。なお、マイIPの接続方法をWireGuardに切り替えると、専用アプリは使えなくなると公式マニュアルで案内されています。<!-- 要確認: 運営者の確認記録にない記載。原文を確認 -->
+ソフトイーサ版はAndroidに対応していません。スマホでも使う予定がある人には、通常のマイIPのほうが合いやすいでしょう。なお、マイIPの接続方法をWireGuardに切り替えると、専用アプリは使えなくなると公式マニュアルで案内されています（2026-12-09確認）。
 
 ## 申込み前チェックリスト
 
