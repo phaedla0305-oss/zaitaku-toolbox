@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## hotel-wifi-company-vpn-shucchou（案 v1）
+
+```
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
+```
+
 ## mansion-free-wifi-company-vpn（案 v1）
 
 ```
