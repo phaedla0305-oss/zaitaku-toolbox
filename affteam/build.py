@@ -61,7 +61,8 @@ _MOTION_JS = ("<script>(function(){var h=document.querySelector('.site-header');
 
 
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
-          og_type: str = "website", jsonld: list | None = None, noindex: bool = False) -> str:
+          og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
+          og_image: str = "") -> str:
     s = cfg["site"]
     base = s["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -72,7 +73,10 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         f'<meta property="og:title" content="{html.escape(title)}">', f'<meta property="og:description" content="{html.escape(desc)}">',
         f'<meta property="og:type" content="{og_type}">', f'<meta property="og:url" content="{url}">',
         f'<meta property="og:site_name" content="{html.escape(s["name"])}">', '<meta property="og:locale" content="ja_JP">',
-        '<meta name="twitter:card" content="summary">',
+        # 共有画像があれば大きなカード（X・LINE・noteなどで記事URLを貼ったとき。2026-12-10）
+        *([f'<meta property="og:image" content="{og_image}">', '<meta property="og:image:width" content="1200">',
+           '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
+          if og_image else ['<meta name="twitter:card" content="summary">']),
         f'<link rel="stylesheet" href="{prefix}style.css">',
     ]
     if noindex:
@@ -262,8 +266,11 @@ def run() -> int:
         body_html = _quick_jump(body_html, a["slug"])
         cat = design.category(a)
         url = f"{base}/articles/{a['slug']}.html"
+        # 共有画像（scripts/make_og_images.py でローカル生成して content/images/og/ にコミット。なければ従来の小さいカード）
+        og = f"{base}/images/og/{a['slug']}.png" if (ARTICLES_DIR.parent / "images" / "og" / f"{a['slug']}.png").exists() else ""
         jsonld = [
             {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
+             **({"image": [og]} if og else {}),
              "datePublished": a["date"], "dateModified": a["updated"], "mainEntityOfPage": url, "inLanguage": "ja",
              "author": {"@type": "Organization", "name": f"{s['name']} {s.get('author', '')}".strip()},
              "publisher": {"@type": "Organization", "name": s["name"]}},
@@ -279,7 +286,7 @@ def run() -> int:
                 f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''))}{_related(a, articles, curated=s.get('related'))}")
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
-                         path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld))
+                         path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld, og_image=og))
 
     # 広告リンクの中継ページ（クリック計測 → 広告URLへ移動）。検索結果には出さない
     for p in _resolve_programs(cfg).values():
