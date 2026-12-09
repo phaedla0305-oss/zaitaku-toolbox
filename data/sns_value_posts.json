@@ -1,171 +1,209 @@
 {
-  "note": "リンクなし・案件名なしの役立つ投稿（広告ではないため #PR なし）。sns.py が3投稿に1回の割合で使う",
+  "note": "リンクなし・案件名なしの役立つ投稿（広告ではないため #PR なし）。sns.py が3投稿に1回の割合で使う ／ slug：伸びたときに自動リプライで案内する記事（2026-12-09 割り当て、affteam/sns_reply.py）",
   "posts": [
     {
       "text": "オンライン会議が途切れたら、①ほかの端末でも起きるか②同じ時間帯に繰り返すか③大容量の同期が動いていないかを確認。発生時刻と状況をメモすると、原因を切り分ける手がかりになります。",
       "source": "ChatGPT 2026-11-08",
-      "posted": "2026-11-10"
+      "posted": "2026-11-10",
+      "slug": "home-router-company-vpn-troubleshooting"
     },
     {
       "text": "ネット回線の費用は月額だけでなく、使う予定の期間で比較。初期費用・端末代・オプション料・解約時の費用を並べ、割引の終了時期も確認しておくと選びやすくなります。",
       "source": "ChatGPT 2026-11-08",
-      "posted": "2026-11-13"
+      "posted": "2026-11-13",
+      "slug": "softbank-hikari-price-up-telework-switch"
     },
     {
       "text": "引っ越し前のネット準備は、①新居で使える回線②工事の許可③開通予定日④開通までの接続手段を確認。在宅勤務の予定も合わせて整理しておくと、手配の優先順位を決めやすくなります。",
       "source": "ChatGPT 2026-11-08",
-      "posted": "2026-11-16"
+      "posted": "2026-11-16",
+      "slug": "moving-fiber-waiting-telework-internet"
     },
     {
       "text": "オンライン会議の前に、カメラ・マイク・スピーカーを一度テストし、使う資料も開いておくと慌てずに済みます。会社の端末で設定を変えたいときは、先にIT担当に聞きます。",
       "source": "ChatGPT 2026-11-09（2026-11-19 言い回しを修正）",
-      "posted": "2026-11-19"
+      "posted": "2026-11-19",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "会議中に通信が重くなったら、クラウド同期や大きなファイルの送信が動いていないか確認。同期を一時停止する場合は、作業後の再開と保存状況の確認も忘れずに。",
       "source": "ChatGPT 2026-11-09",
-      "posted": "2026-11-22"
+      "posted": "2026-11-22",
+      "slug": "home-router-company-vpn-troubleshooting"
     },
     {
       "text": "ネットにつながらないときのために、社内の連絡先と障害情報の確認先を手元に。スマホから連絡できるかも確かめておくと、慌てず状況を伝えやすくなります。",
       "source": "ChatGPT 2026-11-09",
-      "posted": "2026-11-25"
+      "posted": "2026-11-25",
+      "slug": "nenmatsu-nenshi-telework-junbi-matome"
     },
     {
       "text": "回線を見直す前に、困る場面をメモ。会議中だけか、家族の利用中か、特定の部屋だけか。状況を分けると、室内の接続設定を調べるべきか、回線を検討するべきか整理しやすくなります。",
       "source": "ChatGPT 2026-11-10",
-      "posted": "2026-11-28"
+      "posted": "2026-11-28",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "VPN選びは、何をしたいかの整理から。会社への接続、固定IPの利用、外出先での通信など、目的によって選ぶ条件が変わります。会社の端末で使うなら、入れる前にIT担当に聞きます。",
       "source": "ChatGPT 2026-11-10（2026-11-19 言い回しを修正）",
-      "posted": "2026-12-01"
+      "posted": "2026-12-01",
+      "slug": "sekai-vpn-myip-difference"
     },
     {
       "text": "帰省先で仕事をするなら、接続方法だけでなく作業場所も確認。家族が使う時間帯や会話の聞こえ方、画面の見え方も含めて、落ち着いて働ける場所を相談しておきましょう。",
       "source": "ChatGPT 2026-11-11",
-      "posted": "2026-12-04"
+      "posted": "2026-12-04",
+      "slug": "kisei-telework-ip-seigen-checklist"
     },
     {
       "text": "年末年始に帰省先で働く予定があるなら、会社の最終営業日から逆算を。IT担当への確認は1〜2週間前、会社のVPNを自宅以外の回線で試すのは休みに入る前の平日に。つながらないとき、休み中は相談できないことがあります。",
       "source": "Claude 2026-12-06（時事：年末年始。2027-01-04以降は使わない）",
       "posted": "2026-12-07",
-      "expires": "2027-01-04"
+      "expires": "2027-01-04",
+      "slug": "nenmatsu-nenshi-telework-junbi-matome"
     },
     {
       "text": "引っ越しのネット準備は、「申込みが済んだ」と「使い始められる」を分けて考えます。工事日、機器の受け取り、接続設定のうち、自分の契約で何が残っているかを書き出しておくと慌てません。",
       "source": "ChatGPT 2026-11-11（2026-11-19 言い回しを修正）",
-      "posted": "2026-12-08"
+      "posted": "2026-12-08",
+      "slug": "moving-fiber-waiting-telework-internet"
     },
     {
       "text": "帰省先で働く前に、IT担当に聞くこと\n①使う社内ツールに接続元の制限があるか\n②会社のVPNなら帰省先の回線でも入れるか\n③休み中にトラブルが起きたときの連絡先\n在宅ワークの通信の悩みを1つずつ書いています。",
       "source": "X広告用の投稿案 保存3（reports/ads/x-ad-copy_2026-12-07、運営者承認 2026-12-08）",
-      "expires": "2027-01-04"
+      "expires": "2027-01-04",
+      "slug": "kisei-telework-ip-seigen-checklist"
     },
     {
       "text": "オンライン会議で映像が止まる日がある。回線を契約し直す前に、会議をする部屋で、仕事の時間帯に、上り（送信）の速度も測ってみませんか。会議では自分の映像や音声を送るので、上りも大事です。",
-      "source": "X広告用の投稿案 共感8（reports/ads/x-ad-copy_2026-12-07、運営者承認 2026-12-08）"
+      "source": "X広告用の投稿案 共感8（reports/ads/x-ad-copy_2026-12-07、運営者承認 2026-12-08）",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "外で作業するパソコンは、私物ですか？会社のものですか？\n会社のパソコンなら、個人でVPNを入れる前にIT担当へ確認を。会社のVPNやルールに合わせるのが先になります。",
-      "source": "X広告用の投稿案 質問11（reports/ads/x-ad-copy_2026-12-07、運営者承認 2026-12-08）"
+      "source": "X広告用の投稿案 質問11（reports/ads/x-ad-copy_2026-12-07、運営者承認 2026-12-08）",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "つなぎの回線を使い終える前に、返却が必要な機器や付属品を契約書面で確認。手持ちの機器と区別して保管し、返却方法と発送期限も控えておきましょう。",
       "source": "ChatGPT 2026-11-11",
-      "posted": null
+      "posted": null,
+      "slug": "moving-fiber-waiting-telework-internet"
     },
     {
       "text": "光回線かホームルーターか迷ったら、まず住まいで工事ができるかを確認。利用開始までの予定、仕事で使う通信、引っ越しの見込みを整理すると、自分に必要な条件を比べやすくなります。",
-      "source": "ChatGPT 2026-11-13"
+      "source": "ChatGPT 2026-11-13",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "在宅勤務の回線を選ぶ前に、会議・ファイル送信・家族との同時利用など、ふだんの使い方を書き出してみませんか。必要な条件が見えてから、提供エリアと契約内容を比べると迷いにくくなります。",
-      "source": "ChatGPT 2026-11-13（2026-11-19 言い回しを修正）"
+      "source": "ChatGPT 2026-11-13（2026-11-19 言い回しを修正）",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "回線速度を測ったら、日時・端末・接続方法・ルーターからの距離もメモ。VPNやほかの端末の利用状況も残しておくと、後で結果を見返す手がかりになります。共有する画像ではIPアドレスなどを伏せましょう。",
-      "source": "ChatGPT 2026-11-15"
+      "source": "ChatGPT 2026-11-15",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "使い終わったフリーWi-Fiは「このネットワークを削除」に。自動で再接続する設定のままだと、同じ名前の偽アクセスポイントに気づかずつながるおそれがあります。接続時はお店が案内するネットワーク名と照らし合わせて。",
-      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "私物のPCでフリーWi-Fiを使うときは、Windowsならネットワークプロファイルを「パブリック」に、Macなら共有設定でファイル共有をオフに。見つからなければ、設定画面で「ファイル共有」と検索を。",
-      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "契約書の送受信など大事な作業のときだけ、スマホのテザリングに切り替える方法もあります。データ通信量の上限とテザリングの可否は、契約画面で事前に確認。会社のPCなら、使ってよいかを先に会社のルールで確かめます。",
-      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "カフェでは、通信より画面ののぞき見や、席を離れたすきに端末を触られるリスクのほうが身近かもしれません。席を立つときは画面をロック。Windowsなら「Windowsキー＋L」ですぐにロックできます。",
-      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "VPNが守るのは、端末とVPNサーバーの間の通信です。偽サイトへの入力、不審な添付ファイルによる感染、画面ののぞき見、パスワードの使い回しによる不正ログインは防げません。基本対策と組み合わせて考えます。",
-      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn"
+      "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
+      "slug": "cafe-free-wifi-safety-vpn"
     },
     {
       "text": "取引先から接続元IPの登録を頼まれたら、固定IPを契約する前に接続方法を相談。取引先のVPNアカウントや踏み台サーバー、今のIPを登録して変わるたびに連絡する方法などを認めてもらえる場合があります。",
-      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
     },
     {
       "text": "取引先に接続方法を相談するメールは、選択肢に番号を付けて並べると、相手は番号で返事をするだけで済みます。どれにするかは取引先に任せる書き方にしておくと、先方のセキュリティ方針にも合わせやすくなります。",
-      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
     },
     {
       "text": "コワーキングスペースの回線は、利用者全員が同じグローバルIPを使っていることが多いです。そのIPを登録してもらうと、施設のほかの利用者も通れる状態に。頼むときは「施設の共有IPです」と伝えて相談を。",
-      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
     },
     {
       "text": "自宅回線がIPv6にも対応していると、接続先によってはIPv6で通信することがあります。接続元IPを伝える前に、取引先がIPv4とIPv6のどちらで制限をかけているかを聞き、合うアドレスを伝えます。",
-      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
     },
     {
       "text": "多要素認証は本人確認を強める仕組みで、接続できる場所を絞るIP制限とは目的が違います。SSHやデータベースはWordPress管理画面と同じやり方を使えないこともあるので、接続先ごとに取引先と方法を決めます。",
-      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template"
+      "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
     },
     {
       "text": "会社のVPNが遅いときは、同じ時間帯に「VPNなし」と「VPNあり」で速度を比べます。両方遅ければ回線や室内Wi-Fi、VPNありだけ遅ければPC・VPN・会社側の可能性が高め。会社が認める範囲で試します。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "home-router-company-vpn-troubleshooting"
     },
     {
       "text": "速度を測るなら、下り・上り・遅延（ping）の3つが表示されるサイトを使います。オンライン会議では、自分の映像や音声を送る「上り」と、反応の速さを表す「遅延」も影響します。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "遅い原因が室内のWi-Fiかどうかは、LANケーブルで直接つなぐと見分けられます。有線で改善するなら、回線を変えなくても、ルーターの置き場所や接続方法の見直しで済むことがあります。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "ホームルーターは置き場所で結果が変わることがあります。窓の近くや、床ではなく棚の上など少し高い位置へ。金属製ラックの中や電子レンジのそばは避け、動かすたびに速度を測って記録します。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "ルーターが2.4GHz帯と5GHz帯のWi-Fiを出しているなら、接続先を切り替えて速度を比べてみては。一般的に2.4GHz帯は電子レンジや近所のWi-Fiの影響を受けやすく、5GHz帯は混雑しにくい傾向があります。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "zaitaku-home-router-erabikata"
     },
     {
       "text": "VPNの不調でMTUの設定を見かけても、変える前に会社のIT担当に相談を。試す場合は今の値をメモし、変えたあとに速度と安定性を測って、変化がなければ元に戻します。家族全員の通信にも関わる設定です。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "home-router-company-vpn-troubleshooting"
     },
     {
       "text": "IT担当に回線の不調を伝えるときは、「遅いです」だけで終わらせず、症状・発生する時間帯・回線と接続方法・測定結果・試したこと・エラー画面をまとめて送ります。原因を絞り込みやすくなります。",
-      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting"
+      "source": "Claude 2026-12-07 / home-router-company-vpn-troubleshooting",
+      "slug": "home-router-company-vpn-troubleshooting"
     },
     {
       "text": "社内ツールに入れないときは、まずエラー画面の文言を確認。「アクセスが許可されていません」「接続元」「IPアドレス」などの言葉があれば、接続元IPの制限が原因かもしれません。日時が分かる形で画面を残します。",
-      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied"
+      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied",
+      "slug": "home-router-ip-restriction-access-denied"
     },
     {
       "text": "PCのネットワーク設定に出る「192.168.」で始まる番号は、家の中だけで使うプライベートIPアドレスです。社内ツールから見えている番号とは別物。IT担当に伝えるのは、調べた日時と一緒に控えたグローバルIPです。",
-      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied"
+      "source": "Claude 2026-12-07 / home-router-ip-restriction-access-denied",
+      "slug": "home-router-ip-restriction-access-denied"
     },
     {
       "text": "帰省先で社内ツールに入れるか迷ったら、自宅で入れている理由を確かめます。会社のVPNにつないでいるのか、自宅回線のIPが登録されているのか、そもそも制限がないのか。分からなければIT担当に聞きます。",
-      "source": "Claude 2026-12-07 / kisei-telework-ip-seigen-checklist"
+      "source": "Claude 2026-12-07 / kisei-telework-ip-seigen-checklist",
+      "slug": "kisei-telework-ip-seigen-checklist"
     }
   ]
 }
