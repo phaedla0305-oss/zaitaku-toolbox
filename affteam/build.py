@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from urllib.parse import quote
 import shutil
 
 import markdown
@@ -84,7 +85,29 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix}index.html">{html.escape(s['name'])}</a></div></header>
 <main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
-<footer>© {html.escape(s['name'])} ／ 当サイトはアフィリエイトプログラムに参加しています。 ／ <a href="{prefix}privacy.html">プライバシーポリシー</a></footer>{_MOTION_JS}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ 当サイトはアフィリエイトプログラムに参加しています。{_amazon_disclosure(cfg)} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a></footer>{_MOTION_JS}</body></html>"""
+
+
+def _amazon_disclosure(cfg: dict) -> str:
+    """Amazonアソシエイトの参加者表示（運営規約5条）。トラッキングIDが入っているときだけ全ページのフッターに出す。"""
+    a = cfg.get("amazon") or {}
+    return f" ／ {html.escape(a['disclosure'])}" if a.get("tracking_id") and a.get("disclosure") else ""
+
+
+def _resolve_programs(cfg: dict) -> dict:
+    """config の programs を id→設定 にする。amazon_search を持つ案件は、AmazonのトラッキングIDがあれば
+    検索結果ページへのリンクを組み立て、なければ disabled にする（参加前は記事に何も出さない）。"""
+    tid = str((cfg.get("amazon") or {}).get("tracking_id") or "").strip()
+    progs = {}
+    for p in cfg["programs"]:
+        p = dict(p)
+        if p.get("amazon_search"):
+            if tid:
+                p["url"] = f"https://www.amazon.co.jp/s?k={quote(p['amazon_search'])}&tag={quote(tid)}"
+            else:
+                p["disabled"] = True
+        progs[p["id"]] = p
+    return progs
 
 
 def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
@@ -95,6 +118,9 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
     link_text が無い案件だけ、従来どおり /go/ 中継ページ経由で説明をリンクにする。
     """
     programs = programs or {}
+    for pid, p in programs.items():  # 使えない案件（Amazonの参加前など）は、前の区切り「／」ごと消す
+        if p.get("disabled"):
+            body_md = re.sub(r"\s*／?\s*\[\[aff:" + re.escape(pid) + r"(?:\|[^\]]+)?\]\]", "", body_md)
 
     def repl(m: re.Match) -> str:
         pid, label = m.group(1), m.group(2)
@@ -203,7 +229,7 @@ def run() -> int:
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
         body = design.fix_lists(body)
-        progs = {p["id"]: p for p in cfg["programs"]}
+        progs = _resolve_programs(cfg)
         body = _campaign_boxes(body, progs, today())
         body_html = md.convert(_aff_links(body, a["slug"], progs))
         toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
@@ -231,7 +257,9 @@ def run() -> int:
                          path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld))
 
     # 広告リンクの中継ページ（クリック計測 → 広告URLへ移動）。検索結果には出さない
-    for p in cfg["programs"]:
+    for p in _resolve_programs(cfg).values():
+        if p.get("disabled") or p.get("amazon_search"):  # Amazon は記事から直接リンクする（中継ページを作らない）
+            continue
         url = json.dumps(p["url"])
         body = (f"<p>{html.escape(p['name'])} の公式サイトへ移動します…</p>"
                 f"<p><a href=\"{html.escape(p['url'])}\" rel=\"sponsored noopener\">移動しない場合はこちら</a></p>"
@@ -279,7 +307,7 @@ def run() -> int:
     write_text(SITE_DIR / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     # robots.txt はドメイン直下にしか効かないため、公開URLがドメイン直下のときだけ作る（github.io のサブパスでは作らない）。
     # 中継ページは noindex のまま。サイトマップは Search Console からも送信する。
-    from urllib.parse import urlparse
+    from urllib.parse import urlparse, quote
     if urlparse(base).path in ("", "/"):
         write_text(SITE_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     print(f"[実装] サイト生成: 記事 {len(articles)} 本 → {SITE_DIR.relative_to(ROOT)}/")
