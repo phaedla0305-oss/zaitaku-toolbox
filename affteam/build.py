@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import re
@@ -328,7 +329,11 @@ def run() -> int:
     intro = f"<p>{html.escape(cfg['niche'])}を、公式情報と仕様をもとに比較・解説します。</p>"
     by_slug = {a["slug"]: a for a in articles}
     entries = ""
-    for ep in s.get("entry_points", []):  # 目的から探す（読者が自分に合う記事を選べるように）
+    # 季節の入口は pin_until（YYYY-MM-DD、日本時間）までは先頭に出す。過ぎたら config の順に戻る（2026-12-10）
+    today_jst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
+    eps = s.get("entry_points", [])
+    eps = [e for e in eps if str(e.get("pin_until", "")) >= today_jst] + [e for e in eps if not str(e.get("pin_until", "")) >= today_jst]
+    for ep in eps:  # 目的から探す（読者が自分に合う記事を選べるように）
         links = "".join(f'<li><a href="articles/{sl}.html">{html.escape(by_slug[sl]["title"])}</a></li>'
                         for sl in ep.get("slugs", []) if sl in by_slug)
         if links:

@@ -34,6 +34,7 @@ site:
       slugs: ["cafe-free-wifi-safety-vpn", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn"]
     - title: "引っ越し・単身赴任・年末年始の準備"
       note: "住まいが変わる前、休みに入る前に確かめること"
+      pin_until: "2027-01-04"  # 年末年始の準備が検索される時期だけトップの先頭に出す。過ぎると上の順（6番目）に戻る
       slugs: ["nenmatsu-nenshi-telework-junbi-matome", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は同じ案件の新しい記事）
   related:
