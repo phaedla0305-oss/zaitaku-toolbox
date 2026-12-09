@@ -78,6 +78,8 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
            '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
           if og_image else ['<meta name="twitter:card" content="summary">']),
         f'<link rel="stylesheet" href="{prefix}style.css">',
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{prefix}images/icon-32.png">',
+        f'<link rel="apple-touch-icon" href="{prefix}images/icon-180.png">',
     ]
     if noindex:
         head.append('<meta name="robots" content="noindex">')
@@ -333,6 +335,17 @@ def run() -> int:
     entry_html = f"<h2>目的から探す</h2>{entries}" if entries else ""
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
                                               f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld))
+
+    # 404ページ（GitHub Pages はルートの 404.html を使う。どの階層のURLでも崩れないよう絶対パスで組む。noindex）
+    popular = [by_slug[sl] for ep in s.get("entry_points", []) for sl in ep.get("slugs", []) if sl in by_slug]
+    seen, picks = set(), []
+    for a in popular + sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True):
+        if a["slug"] not in seen:
+            seen.add(a["slug"]); picks.append(a)
+    links404 = "".join(f'<li><a href="/articles/{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in picks[:6])
+    body404 = (f"<h1>ページが見つかりませんでした</h1><p>URLが変わったか、削除された可能性があります。"
+               f"<a href=\"/index.html\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>")
+    write_text(SITE_DIR / "404.html", _page(cfg, f"ページが見つかりません｜{s['name']}", "", body404, "/", path="404.html", noindex=True))
 
     urls = f"<url><loc>{base}/</loc></url>" + "".join(
         f"<url><loc>{base}/articles/{a['slug']}.html</loc><lastmod>{a['updated']}</lastmod></url>" for a in articles)
