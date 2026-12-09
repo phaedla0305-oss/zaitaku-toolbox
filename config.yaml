@@ -157,6 +157,28 @@ programs:
     rules: >-
       amazon-lan と同じ。会社のPCに挿してよいかを先に確かめる文の近くに置く（会社の決まりを優先する）
 
+  - id: amazon-privacy-filter
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「のぞき見防止フィルター」検索結果。外出先で画面をのぞかれる対策の手順の場面だけに使う（2026-12-10）
+    amazon_search: "のぞき見防止フィルター"
+    link_text: "Amazonでのぞき見防止フィルターを探す"
+    inline: true
+    reward: "要確認：カテゴリ（パソコン・周辺機器なら2.0%）を紹介料率表で確かめる"
+    rules: >-
+      amazon-lan と同じ。画面サイズを先に確かめる文の近くに置く。「のぞき見を防げる」と効果を断定しない
+
+  - id: amazon-travel-plug
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「海外 変換プラグ」検索結果。海外へ持っていく荷物のチェックの場面だけに使う（2026-12-10）
+    amazon_search: "海外 変換プラグ"
+    link_text: "Amazonで海外用の変換プラグを探す"
+    inline: true
+    reward: "要確認：カテゴリ（家電・カメラなど）を紹介料率表で確かめる"
+    rules: >-
+      amazon-lan と同じ。渡航先のプラグの形を先に確かめる文の近くに置く。電圧の変換（変圧器）とは別物であることを書き添える
+
   - id: gmo-homewifi
     name: "とくとくBBホームWi-Fi（GMOインターネット株式会社）"
     asp: "A8.net"
