@@ -16,6 +16,13 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
 ```
 
+## tanshin-funin-telework-kaisen-shinsei（案 v1）
+
+```
+【PR】単身赴任の内示が出ると、着任までに回線が間に合うか気になりますね。会社や住まいに確かめることと、開通までのつなぎ方を日程順にまとめた記事です。提携先の回線案内も掲載しています。
+https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
+```
+
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
 
 ```
