@@ -302,7 +302,10 @@ sns:
   season_boost:
     from: "2026-12-12"
     to: "2026-12-30"
-    slugs: [kisei-telework-ip-seigen-checklist, nenmatsu-nenshi-telework-junbi-matome, year-end-overseas-remote-work-checklist]
+    slugs: [kisei-telework-ip-seigen-checklist, nenmatsu-nenshi-telework-junbi-matome, year-end-overseas-remote-work-checklist, note-kisei-tsushin-keiyaku]
+    # この日（日本時間）を過ぎたら、次の言葉を含む投稿文は出さずに飛ばす（1月に「年末年始の準備」を流さない。2026-12-10）
+    stale_after: "2027-01-03"
+    stale_words: ["年末", "年始", "正月", "年越し", "冬休み"]
   # 投稿しない時間帯（日本時間、開始〜終了の時。終了は含まない）。定期実行が遅れて深夜・早朝に投稿し、昼・夜の枠を使い切るのを防ぐ（2026-12-08）
   quiet_hours_jst: [0, 7]
   # true なら実際に投稿する（X の API キーが未登録のときは投稿キュー作成に自動で切り替わる）
