@@ -14,6 +14,7 @@ from urllib.parse import quote
 import shutil
 
 import markdown
+from markdown.extensions.toc import slugify_unicode  # 日本語の見出しをそのままIDにする
 
 from . import design
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
@@ -257,7 +258,7 @@ def run() -> int:
     write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", design.eyecatch_svg({"title": ""}, s["name"]))
 
     for a in articles:
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
         body = design.fix_lists(body)
