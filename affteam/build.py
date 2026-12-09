@@ -160,7 +160,8 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
         px = p.get("impression")  # A8 の広告コードに付く1×1の表示回数計測画像（外さないよう A8 が案内している）
         img = f'<img class="a8px" border="0" width="1" height="1" src="{html.escape(px)}" alt="">' if px else ""
         if p.get("inline"):  # 本文の手順に出てくる小物（楽天の検索ページなど）は、ボタンにせず文中の小さなリンクにする
-            lead = f'{html.escape(label)} ' if label else ""
+            # 説明がリンクの文言と同じ（または文言に含まれる）なら出さない（同じ文が2回並ぶのを防ぐ。2026-12-10）
+            lead = f'{html.escape(label)} ' if label and label.strip() not in p.get("link_text", "") else ""
             return (f'{lead}<span class="pr-tag">PR</span> <a class="aff-inline" href="{html.escape(p["url"])}" target="_blank" '
                     f'rel="nofollow sponsored noopener" {click}>{html.escape(p["link_text"])}</a>{img}')
         if p.get("link_text"):
