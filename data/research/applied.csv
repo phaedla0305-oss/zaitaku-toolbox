@@ -11,3 +11,5 @@ date,knowledge_id,target,change,metric,due,status,result
 2026-12-09,（試行）楽天の文中リンク,会社VPNが切れる記事・ホームルーター選び記事の「有線でつなぐ」手順（config programs[].inline・build.py）,記事の手順にもともと出てくるLANケーブルだけ、楽天市場の検索ページへの小さな文中リンク（PR付き）を置く。商品・価格は書かない,affiliate_click（program_id=rakuten-lan、12/10〜12/16）とA8の楽天の発生件数,2026-12-16,試行中,
 2026-12-09,（試行）帰省シーズンの先出し,X投稿の順番（config sns.season_boost、12/12〜12/30）と帰省記事の持ち物チェックリスト,帰省・年末年始・海外の3記事の未投稿分を期間中は先に出す。帰省記事の持ち物の「LANケーブル」に楽天市場の文中リンク（PR付き）,3記事のX経由の表示（utm_campaign）とaffiliate_click（rakuten-lan・myip）、12/12〜12/30と12/1〜12/11,2027-01-05,試行中,
 2026-12-10,（試行）Amazonアソシエイトの文中リンク,LANケーブル4記事・USB LANアダプター2記事（config amazon.tracking_id・programs amazon-lan／amazon-usb-lan）,楽天の文中リンクと並べ、手順に出る道具だけに置く。180日で適格販売3件が目標（docs/amazon-associates-plan.md）,記事表示・Amazonへのクリック（GA4 affiliate_click program_id=amazon-*）・審査に数える販売,2027-03-10（90日の中間判定）・2027-06-08（期限の目安）,試行中
+2026-12-10,SEO-003,note：帰省中だけ働くとき、通信の契約を増やす前に見ること,冒頭に「リモート帰省」を追加,noteのビュー・スキ（ダッシュボード）,2026-12-24,測定待ち,
+2026-12-10,WRT-005,note：帰省中だけ働くとき、通信の契約を増やす前に見ること,サービス紹介より先に会社・今の契約の確認を置く構成,noteのビュー・スキ,2026-12-24,測定待ち,
