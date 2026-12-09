@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## note-chintai-haisen-mae（案 v1）
+
+```
+【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n4ea2ddddaec5
+```
+
 ## note-kisei-tsushin-keiyaku（案 v1）
 
 ```
@@ -14,6 +21,13 @@ https://note.com/ripe_serval3577/n/n9d95f18380a8
 ```
 【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
 https://note.com/ripe_serval3577/n/n590740e465f4
+```
+
+## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
+
+```
+【PR】在宅勤務で、Wi-Fiだと会議が途切れる部屋がある。LANケーブルを延ばす前に、ルーターの近くで有線にして会議を試すと、有線で直るのかが分かります。賃貸で確かめる順を記事にしました。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
 ## hotel-wifi-company-vpn-shucchou（案 v1）
