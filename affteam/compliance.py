@@ -36,6 +36,24 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         issues.append({"severity": "critical", "quote": str(meta.get("program_id")), "reason": "config.yaml に無い案件ID", "where": "front matter"})
     if re.search(r"https?://\S*(a8\.net|moshimo|valuecommerce|afb|accesstrade)", body):
         issues.append({"severity": "critical", "quote": "生の広告URL", "reason": "広告リンクは [[aff:案件ID|文言]] 形式で書く（計測と rel=sponsored のため）", "where": "記事"})
+    # 提携先の公式サイトへの直リンク（A8を通らない申込みになる。2026-12-10 追加）
+    doms = cfg["compliance"].get("advertiser_domains", [])
+    if doms:
+        pat = re.compile(r"\]\((https?://(?:[\w-]+\.)*(?:" + "|".join(re.escape(d) for d in doms) + r")[^)\s]*)\)")
+        for line in body.splitlines():
+            for m in pat.finditer(line):
+                is_source = line.lstrip().startswith("|") or "出典" in line
+                issues.append({"severity": "warn" if is_source else cfg["compliance"].get("advertiser_link_level", "critical"), "quote": m.group(1)[:60],
+                               "reason": ("出典としての提携先サイトへの直リンク（A8を通らない申込みになりうる。扱いは運営者が決める）" if is_source
+                                          else "本文から提携先の公式サイトへの直リンク。A8を通らない申込みになり成果が付かない。文字だけにするか [[aff:案件ID|文言]] にする"),
+                               "where": "記事"})
+    # 広告の章の注記（inline の案件＝文中にPRラベルが付くものだけの記事は不要）
+    notice = cfg["compliance"].get("pr_notice")
+    inline_ids = {p["id"] for p in cfg.get("programs", []) if p.get("inline")}
+    ad_lines = [ln for ln in body.splitlines() if any(i not in inline_ids for i in re.findall(r"\[\[aff:([\w-]+)", ln))]
+    labeled = all(re.search(r"（(広告|PR)）", ln) for ln in ad_lines)  # リンクごとに（広告）を付ける書き方も可（セカイVPN記事）
+    if notice and ad_lines and notice not in body and not labeled:
+        issues.append({"severity": "critical", "quote": notice[:20], "reason": "広告の章の冒頭の注記がない、または古い文言（config の compliance.pr_notice と同じ文にする）", "where": "記事"})
     if "[[aff:" not in body:
         issues.append({"severity": "warn", "quote": "", "reason": "広告リンクが1つもない", "where": "記事"})
     for m in re.finditer(r"<!--\s*要確認[:：]?(.*?)-->", body, re.S):
