@@ -97,3 +97,8 @@
 2. Actions「10」が ChatGPT（API）に送り、回答が `reports/chatgpt/` に残る
 3. Claude Code が回答を読み、採用する知見・問いを同じ日の調査PRに入れる（採らなかったものは理由を記録に書く）
 - ChatGPT（API）の利用料は既存の OpenAI API の枠から出る。1日1回の送信にとどめる
+
+### 8-3. 知見を運営に使った記録（2026-12-09、ChatGPT第2報の指摘を採用）
+- 知見を記事・X投稿・企画・デザインに使ったら、`data/research/applied.csv`（date, knowledge_id, target, change, metric, due, status, result）に1行足す
+- 期日が来たら週次レポートの数字で result を書き、効いたものは digest の「いま効いている前提」に上げ、効かなかったものは理由を付けて外す
+- 毎日の調査と運営の作業（改稿・デザイン・企画）の両方で、この記録を更新する
