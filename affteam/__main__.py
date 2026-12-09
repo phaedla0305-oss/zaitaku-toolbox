@@ -51,6 +51,7 @@ def main() -> int:
     sd.add_argument("--slug", required=True)
     sub.add_parser("build")
     sub.add_parser("sns")
+    sub.add_parser("sns-reply", help="伸びた役立つ投稿に記事リンク付きのリプライを付ける（1日1回・1件まで）")
     sub.add_parser("measure")
     mt = sub.add_parser("metrics", help="GA4・Search Console・A8の数字を取得（Claude APIは使わない）")
     mt.add_argument("--days", type=int, default=28)
@@ -114,6 +115,9 @@ def main() -> int:
         build.run()
     elif args.cmd == "sns":
         sns.run()
+    elif args.cmd == "sns-reply":
+        from . import sns_reply
+        sns_reply.run()
     elif args.cmd == "measure":
         measure.run()
     elif args.cmd == "metrics":
