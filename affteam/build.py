@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{bo
 pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}main p img.a8px{display:inline;width:1px;height:1px;margin:0;border:0;border-radius:0}.cta-lead{display:inline-block;font-size:14px;color:var(--muted);margin-top:8px}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
 .hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
 .next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
-footer{color:var(--muted);font-size:13px;padding:40px 16px}
+footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-size:11px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
 """
 
 
@@ -85,13 +85,22 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix}index.html">{html.escape(s['name'])}</a></div></header>
 <main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
-<footer>© {html.escape(s['name'])} ／ 当サイトはアフィリエイトプログラムに参加しています。{_amazon_disclosure(cfg)} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a></footer>{_MOTION_JS}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}</body></html>"""
 
 
-def _amazon_disclosure(cfg: dict) -> str:
-    """Amazonアソシエイトの参加者表示（運営規約5条）。トラッキングIDが入っているときだけ全ページのフッターに出す。"""
+def _footer_disclosure(cfg: dict) -> str:
+    """フッター最下部の参加表示（運営者方針 2026-12-10：文字は最小限、目立ちにくい色・位置。ただし規約・法令に反しない範囲）。
+    ・全ページの最下部に、11px・本文と同じ控えめな文字色（背景とのコントラスト比 4.5:1 以上を保ち、読めなくはしない）
+    ・Amazonは運営規約5条の文言を省略せずに書く（トラッキングIDが入っているときだけ）。楽天（A8経由）も同じ扱いで併記
+    ・広告そのものの「PR」表記（リンク直前・広告の章の注記）は景表法ステマ告示の対象なので、この方針の対象外（目立たなくしない）"""
+    asps = ["A8.net", "楽天アフィリエイト"]
     a = cfg.get("amazon") or {}
-    return f" ／ {html.escape(a['disclosure'])}" if a.get("tracking_id") and a.get("disclosure") else ""
+    if a.get("tracking_id"):
+        asps.append("Amazonアソシエイト")
+    text = f"当サイトはアフィリエイトプログラム（{'・'.join(asps)}）に参加しています。"
+    if a.get("tracking_id") and a.get("disclosure"):
+        text += a["disclosure"]
+    return html.escape(text)
 
 
 def _resolve_programs(cfg: dict) -> dict:
