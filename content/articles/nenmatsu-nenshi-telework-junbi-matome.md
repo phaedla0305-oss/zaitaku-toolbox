@@ -24,6 +24,8 @@ keyword: "年末年始 テレワーク 準備 ネット"
 | 引っ越し直後 | 光回線の開通日と、それまでのつなぎ回線 | [光回線の開通まで、テレワークの回線は？](moving-fiber-waiting-telework-internet.html) |
 | ホームルーター | 会社のVPN・社内ツールにつながらない原因の切り分け | [ホームルーターで会社のVPNがつながらない](home-router-company-vpn-troubleshooting.html) |
 | 回線の値上げ | 切り替えを休み中に入れない | [ソフトバンク光の値上げ、自分は対象？](softbank-hikari-price-up-telework-switch.html) |
+| 出張先のホテルで働く | 部屋の有線LAN端子と、会社のPCにLANアダプターを挿してよいか | [ホテルのWi-Fiで会社のVPNがつながらない](hotel-wifi-company-vpn-shucchou.html) |
+| 年明けから単身赴任 | 社宅で回線を引いてよいかと、会社の回線の決まり | [単身赴任先のテレワーク回線](tanshin-funin-telework-kaisen-shinsei.html) |
 | 固定IPが必要と言われた | 会社の許可と、管理者側でIPを登録してもらえるか | [フリーランスに固定IPは必要？](freelance-kotei-ip-hitsuyou-mail-template.html) |
 
 **休み前の締め切りの目安**
