@@ -203,6 +203,14 @@ programs:
 compliance:
   pr_label: "本ページはプロモーション（アフィリエイト広告）を含みます。"
   sns_tags: ["#PR", "#広告"]
+  # 広告の章の冒頭に置く注記（2026-12-09 運営者決定の文言）。広告リンク（inline の案件を除く）がある記事は、この文がないと critical
+  pr_notice: "※ここからはPRです。当サイトが提携しているサービスを紹介します。"
+  # 提携先の公式サイトのドメイン。本文からの直リンクは A8 を通らない申込みになり成果が付かないため critical（2026-12-10）。
+  # 表の行・「出典」の行のリンクは出典の表示なので、扱いが決まるまで warn
+  advertiser_domains: ["gmobb.jp", "interlink.or.jp"]
+  # 本文（表・出典の行以外）の直リンクの重さ。既存13本に計38か所あり、出典として文中に置いたものも多いため、
+  # 運営者が扱い（文字だけにする／残す）を決めるまで warn。決まったら critical にする（2026-12-10）
+  advertiser_link_level: warn
   ng_patterns:
     - { pattern: "絶対(に)?(痩せ|治|稼げ|儲か|効)", level: critical, reason: "効果の断定（景表法・薬機法）" }
     - { pattern: "必ず(痩せ|治|稼げ|儲か|効)", level: critical, reason: "効果の断定（景表法・薬機法）" }
