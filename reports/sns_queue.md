@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## mansion-free-wifi-company-vpn（案 v1）
+
+```
+【PR】無料Wi-Fi付きの賃貸で会社のVPNにつながらないと、誰に聞けばいいか迷いますね。管理会社と会社のIT担当に伝える内容を、文例付きの記事で紹介します。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
+```
+
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
 
 ```
@@ -24,20 +31,20 @@ https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.ht
 https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
-## softbank-hikari-price-up-telework-switch（案 v3）
-
-```
-【PR】PayPayカード払いに切り替えれば、すぐ月330円引かれる？
-値上げ前の料金のあいだは割引されません。自動更新プランの人がいつまでに切り替えればよいかを記事で説明しています。
-https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
-```
-
 ## year-end-overseas-remote-work-checklist（案 v3）
 
 ```
 【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
 会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
+```
+
+## softbank-hikari-price-up-telework-switch（案 v3）
+
+```
+【PR】PayPayカード払いに切り替えれば、すぐ月330円引かれる？
+値上げ前の料金のあいだは割引されません。自動更新プランの人がいつまでに切り替えればよいかを記事で説明しています。
+https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
 ```
 
 ## zaitaku-home-router-erabikata（案 v4）
@@ -47,19 +54,19 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
 ## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
 
 ```
 【PR】コワーキングスペースからも取引先のサーバーで作業したい。
 ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
-```
-
-## kisei-telework-ip-seigen-checklist（案 v4）
-
-```
-【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
