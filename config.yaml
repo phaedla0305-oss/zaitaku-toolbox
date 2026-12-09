@@ -81,7 +81,7 @@ budget:
 # Amazonアソシエイト（2026-12-10 運営者が参加を決定。申込み・規約への同意は運営者）
 # tracking_id は申込み後に Amazon が発行する「xxxx-22」の形のID（公開リンクに入る値で、秘密情報ではない）。空なら Amazon のリンクと表示を出さない
 amazon:
-  tracking_id: ""
+  tracking_id: "zaitakutoolbo-22"
   disclosure: "Amazonのアソシエイトとして、在宅ワーク道具箱は適格販売により収入を得ています。"
 
 programs:
