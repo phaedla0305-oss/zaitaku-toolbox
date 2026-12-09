@@ -56,7 +56,7 @@
 
 会社が認めている場合は、次の検索結果から候補を探せます。
 
-→ [AmazonでUSB接続のLANアダプターを探す（広告）](https://www.amazon.co.jp/s?k=USB%20LAN%E3%82%A2%E3%83%80%E3%83%97%E3%82%BF%E3%83%BC&tag=zaitakutoolbo-22)
+→ [AmazonでUSB接続のLANアダプターを探す（広告）](https://www.amazon.co.jp/s?k=USB%20LAN%E3%82%A2%E3%83%80%E3%83%97%E3%82%BF%E3%83%BC&tag=zaitakunote01-22)
 
 ただし、アダプターに替えれば直るとは限りません。サンワサプライの案内では、USB-LANアダプターも、接続が切れることがある製品に含まれています。ドックを通さずにつないでも同じように切れるなら、原因はドック以外にあるかもしれません。
 

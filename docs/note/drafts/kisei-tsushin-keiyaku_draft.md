@@ -48,7 +48,7 @@
 
 ルーターの空いているLANポートと、部屋までの長さを見てから選びます。
 
-→ [AmazonでLANケーブルを探す（広告）](https://www.amazon.co.jp/s?k=LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB&tag=zaitakutoolbo-22)
+→ [AmazonでLANケーブルを探す（広告）](https://www.amazon.co.jp/s?k=LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB&tag=zaitakunote01-22)
 
 ## 3. 費用を誰が払うかを決めておく
 
