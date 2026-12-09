@@ -225,6 +225,12 @@ sns:
   reply_min_impressions: 1000
   reply_within_days: 3
   min_hours_between: 4
+  # 季節の記事を先に投稿する期間（2026-12-09 運営者決定の試行）。期間中は slugs の未投稿分を、投稿回数の少ない記事より先に出す。
+  # 帰省・年末年始の検索が増える前から出し始め、年明けで自動で終わる
+  season_boost:
+    from: "2026-12-12"
+    to: "2026-12-30"
+    slugs: [kisei-telework-ip-seigen-checklist, nenmatsu-nenshi-telework-junbi-matome, year-end-overseas-remote-work-checklist]
   # 投稿しない時間帯（日本時間、開始〜終了の時。終了は含まない）。定期実行が遅れて深夜・早朝に投稿し、昼・夜の枠を使い切るのを防ぐ（2026-12-08）
   quiet_hours_jst: [0, 7]
   # true なら実際に投稿する（X の API キーが未登録のときは投稿キュー作成に自動で切り替わる）

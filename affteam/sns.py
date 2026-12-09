@@ -116,6 +116,10 @@ def run(max_posts: int | None = None) -> int:
             items.append({"n": n, "created": str(sns.get("created", "")), "slug": slug, "posts": posts})
     items.sort(key=lambda x: x["created"], reverse=True)  # 新しい記事を先に
     items.sort(key=lambda x: x["n"])                      # 投稿回数が少ない記事を優先（安定ソート）
+    sb = cfg["sns"].get("season_boost") or {}
+    if sb and str(sb.get("from", "")) <= day <= str(sb.get("to", "")):  # 季節の記事を期間中だけ先に出す（2026-12-09 試行）
+        boost = set(sb.get("slugs", []))
+        items.sort(key=lambda x: x["slug"] not in boost)
 
     posted = 0
     queue = []
