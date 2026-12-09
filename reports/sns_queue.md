@@ -31,6 +31,14 @@ https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.ht
 https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
+## softbank-hikari-price-up-telework-switch（案 v3）
+
+```
+【PR】PayPayカード払いに切り替えれば、すぐ月330円引かれる？
+値上げ前の料金のあいだは割引されません。自動更新プランの人がいつまでに切り替えればよいかを記事で説明しています。
+https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
+```
+
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
