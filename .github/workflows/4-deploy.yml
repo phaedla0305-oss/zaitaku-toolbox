@@ -21,6 +21,12 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - run: python -m affteam check --no-ai
+      # 共有画像（og:image）がまだない記事だけ作る。手元で作ってコミットした画像はそのまま使う（2026-12-10）
+      - name: 共有画像の不足分を作る
+        run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install -q pillow
+          python scripts/make_og_images.py
       - run: python -m affteam build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -1,6 +1,6 @@
 """記事ごとの共有画像（og:image、1200x630 PNG）を作る。X・note・LINEなどで記事URLを共有したときの大きなカードに使う。
 ブランドの型（クリーム背景・左上に小さなマーク・紺の游ゴシックBold・オレンジの短い下線）。文字は描画で入れる。
-GitHub Actions には日本語フォントがないため、ローカルで作って content/images/og/<slug>.png としてコミットする（ビルドはあれば使う）。
+ローカル（Windows）では游ゴシックで作ってコミットする。画像のない記事は、公開（Actions「4. 公開」）のときに Noto Sans CJK で自動で作る（2026-12-10）。
 使い方：python scripts/make_og_images.py [slug ...]（省略時は画像がない記事だけ作る。--all で全部作り直す）
 """
 import re
@@ -9,14 +9,25 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_brand_headers import mark, NAVY, ORANGE, CREAM, FB  # noqa: E402
+from make_brand_headers import mark, NAVY, ORANGE, CREAM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "content/articles"
 OUT = ROOT / "content/images/og"
 W, H, K = 1200, 630, 2
 GRAY = "#5B6573"
-FR = "C:/Windows/Fonts/YuGothM.ttc"
+
+
+def _font(*paths):
+    for p in paths:
+        if Path(p).exists():
+            return p
+    raise SystemExit(f"日本語フォントが見つかりません: {paths}")
+
+
+# 游ゴシック（Windows）→ Noto Sans CJK（Actions の ubuntu に fonts-noto-cjk を入れたとき）の順に探す
+FB = _font("C:/Windows/Fonts/YuGothB.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
+FR = _font("C:/Windows/Fonts/YuGothM.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
 
 
 AFTER = set("をにでのがはとへもや、。・）」』】？！")
