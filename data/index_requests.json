@@ -53,6 +53,14 @@
       ],
       "by": "Claude Code（Chrome）",
       "result": "「インデックス登録をリクエスト済み」と表示。直前の状態は2本とも「URL が Google に登録されていません」（サイトマップ・参照元ページとも未検出）。同じURLへの再依頼はしない"
+    },
+    {
+      "date": "2026-12-10",
+      "slugs": [
+        "betsushitsu-lan-cable-chintai-zaitaku"
+      ],
+      "by": "Claude Code（Chrome、運営者の指示）",
+      "result": "「インデックス登録をリクエスト済み」と表示。直前の状態は「URL が Google に登録されていません」（サイトマップ・参照元ページとも未検出）。同じURLへの再依頼はしない"
     }
   ]
 }
