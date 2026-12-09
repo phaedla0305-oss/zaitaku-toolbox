@@ -88,15 +88,31 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
 <footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}</body></html>"""
 
 
+def _asp_names(cfg: dict) -> list[str]:
+    """参加しているASPの名前（フッター・プライバシーポリシー共通）。AmazonはトラッキングIDがあるときだけ。"""
+    names = ["A8.net", "楽天アフィリエイト"]
+    if (cfg.get("amazon") or {}).get("tracking_id"):
+        names.append("Amazonアソシエイト")
+    return names
+
+
+def _amazon_privacy(cfg: dict) -> str:
+    """プライバシーポリシーの Amazon の段落（運営規約5条の表示とCookieの説明。トラッキングIDがあるときだけ）。"""
+    a = cfg.get("amazon") or {}
+    if not a.get("tracking_id"):
+        return ""
+    disc = html.escape(a.get("disclosure") or "")
+    return ("<p>Amazonのリンクから商品を購入すると、Amazonがその購入を当サイトからの紹介として記録するために、"
+            "Cookie等を使用することがあります。" + disc + "</p>")
+
+
 def _footer_disclosure(cfg: dict) -> str:
     """フッター最下部の参加表示（運営者方針 2026-12-10：文字は最小限、目立ちにくい色・位置。ただし規約・法令に反しない範囲）。
     ・全ページの最下部に、11px・本文と同じ控えめな文字色（背景とのコントラスト比 4.5:1 以上を保ち、読めなくはしない）
     ・Amazonは運営規約5条の文言を省略せずに書く（トラッキングIDが入っているときだけ）。楽天（A8経由）も同じ扱いで併記
     ・広告そのものの「PR」表記（リンク直前・広告の章の注記）は景表法ステマ告示の対象なので、この方針の対象外（目立たなくしない）"""
-    asps = ["A8.net", "楽天アフィリエイト"]
+    asps = _asp_names(cfg)
     a = cfg.get("amazon") or {}
-    if a.get("tracking_id"):
-        asps.append("Amazonアソシエイト")
     text = f"当サイトはアフィリエイトプログラム（{'・'.join(asps)}）に参加しています。"
     if a.get("tracking_id") and a.get("disclosure"):
         text += a["disclosure"]
@@ -284,7 +300,7 @@ def run() -> int:
 <p>{name}（以下「当サイト」）は、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスはデータの収集のためにCookieを使用します。このデータは匿名で収集されており、個人を特定するものではありません。</p>
 <p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。</p>
 <h2>広告について</h2>
-<p>当サイトは、A8.netなどのアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>
+<p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>{_amazon_privacy(cfg)}
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
 <p>掲載情報は記事公開時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>"""
