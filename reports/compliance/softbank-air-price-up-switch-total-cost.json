@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warn",
+    "quote": "https://gmobb.jp/gmohomewifi/",
+    "reason": "出典としての提携先サイトへの直リンク（A8を通らない申込みになりうる。扱いは運営者が決める）",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "https://gmobb.jp/gmohomewifi/price/",
+    "reason": "出典としての提携先サイトへの直リンク（A8を通らない申込みになりうる。扱いは運営者が決める）",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "L14の端末代・割引・申込み条件（gmobb.jp公式。2026-12-11はペ",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
