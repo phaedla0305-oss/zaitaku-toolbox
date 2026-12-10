@@ -169,10 +169,16 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
         if p.get("disabled"):
             body_md = re.sub(r"\s*／?\s*\[\[aff:" + re.escape(pid) + r"(?:\|[^\]]+)?\]\]", "", body_md)
 
+    total = max(len(body_md), 1)
+
     def repl(m: re.Match) -> str:
         pid, label = m.group(1), m.group(2)
         p = programs.get(pid, {})
-        click = f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',transport_type:'beacon'}})\""
+        # 配置位置（本文の前1/4＝top、後ろ1/4＝end、間＝middle）。位置ごとのクリック率を比べる（knowhow-design 4章の候補1、2026-12-10）
+        r = m.start() / total
+        pos = "top" if r < 0.25 else ("end" if r > 0.75 else "middle")
+        click = (f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',"
+                 f"cta_position:'{pos}',transport_type:'beacon'}})\"")
         px = p.get("impression")  # A8 の広告コードに付く1×1の表示回数計測画像（外さないよう A8 が案内している）
         img = f'<img class="a8px" border="0" width="1" height="1" src="{html.escape(px)}" alt="">' if px else ""
         if p.get("inline"):  # 本文の手順に出てくる小物（楽天の検索ページなど）は、ボタンにせず文中の小さなリンクにする
