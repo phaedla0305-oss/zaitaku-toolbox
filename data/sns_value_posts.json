@@ -307,6 +307,42 @@
       "source": "Claude 2026-12-10 / year-end-overseas-remote-work-checklist",
       "slug": "year-end-overseas-remote-work-checklist",
       "expires": "2027-01-31"
+    },
+    {
+      "text": "開通待ちのつなぎ回線を考えるときは、まず日数を数えます。引っ越し日から開通日までのうち、実際に在宅勤務する日だけ。たとえば在宅が週3日で開通待ちが3週間なら9日分です。日数が分かると、選び方を絞れます。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "テザリングで会議を乗り切れるか見積もるなら、会議アプリの推奨帯域（上り＋下り）から計算を。帯域（Mbps）×3,600秒÷8で、1時間あたりのMBの目安が出ます。実際は人数やカメラのオン・オフで変わります。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "その日の通信量は、仕事を始める前と終えた後にスマホのデータ使用量を見比べると分かります。1日分が分かれば、残りの在宅日をテザリングでしのげるか判断しやすくなります。Androidなら設定の検索欄で「データ使用量」と探せます。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "テザリングで長く会議をするとき、スマホは負荷が大きくなります。充電しながら使うなら直射日光を避け、熱がこもらない場所へ。熱くなってきたら、会議の合間に充電を外して休ませます。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "スマホのテザリングで会議に出るときは、着信にも注意を。会議中に電話がかかってくると、通信に影響が出ることがあります。大事な会議の前は、通知をオフにするか「おやすみモード」にしておきます。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "開通待ちの間だけ出社を増やしたいなら、「○日に開通するまで、在宅日を出社に振り替えたい」と期間を区切って相談してみませんか。会議の多い曜日を出社日にすると、在宅日の通信量も減らせます。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "コワーキングで働く前に、会社の規程で確かめること\n①自宅以外の場所で業務をしてよいか\n②オープンスペースでWeb会議をしてよいか\n③共用Wi-Fiに業務用PCをつないでよいか、VPNが必須か",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "開通までの短い間だけホームルーターを使うなら、月額より解約時に目を向けてみませんか。違約金の有無や、端末代の残りの扱い。申し込む前にサポート窓口で解約時の総費用を聞いておくと、ほかの方法と比べやすくなります。",
+      "source": "Claude 2026-12-10 / moving-fiber-waiting-telework-internet"
+    },
+    {
+      "text": "VPNサービスを選ぶときは、使う端末のOSでその接続方式が使えるかも確認を。たとえばAndroid 12以降はL2TPを使えません。スマホでも使う予定なら、方式とOSの組み合わせを先に見ておくと迷いにくくなります。",
+      "source": "Claude 2026-12-10 / sekai-vpn-myip-difference"
     }
   ]
 }
