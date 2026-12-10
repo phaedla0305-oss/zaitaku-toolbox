@@ -312,12 +312,13 @@ def run() -> int:
     privacy = f"""<h1>プライバシーポリシー</h1>
 <h2>アクセス解析ツールについて</h2>
 <p>{name}（以下「当サイト」）は、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスはデータの収集のためにCookieを使用します。このデータは匿名で収集されており、個人を特定するものではありません。</p>
-<p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。</p>
+<p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。Googleアナリティクスによる計測を止めたい場合は、Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>も使えます。</p>
 <h2>広告について</h2>
 <p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>{_amazon_privacy(cfg)}
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
-<p>掲載情報は記事公開時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>"""
+<p>掲載情報は、各記事に記載した確認日時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>
+<p class="meta">制定：2026年11月7日／最終改定：2026年12月10日</p>"""  # 本文を変えたら最終改定日も直す
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
 
     def _card(a: dict) -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
