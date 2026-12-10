@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## jikka-no-internet-telework-tethering（案 v1）
+
+```
+【PR】ネットがない実家で、Web会議の途中にギガが足りなくならないか気になりますね。まず会社のルールを確認。テザリングが認められていれば、会議やファイル同期に必要な通信量を記事で見積もれます。提携サービスの案内も掲載。
+https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v1
+```
+
 ## note-chintai-haisen-mae（案 v1）
 
 ```
