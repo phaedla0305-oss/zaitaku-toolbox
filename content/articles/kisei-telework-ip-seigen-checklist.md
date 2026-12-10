@@ -166,7 +166,7 @@ VPNにつながっていても、使えないツールがあることもあり�
 2. 認められていても、会社の指示どおりVPNにつないでから業務をする
 3. 接続先のネットワーク名（SSID）が、施設の案内と一致しているか確かめる
 
-<p class="next">公衆Wi-Fiでの安全対策は「<a href="cafe-free-wifi-safety-vpn.html">帰省先・カフェのフリーWi-Fiで仕事して大丈夫？年末年始の対策とVPNが要る人</a>」で詳しく解説しています。</p>
+<p class="next">公衆Wi-Fiでの安全対策は「<a href="cafe-free-wifi-safety-vpn.html">帰省先・カフェのフリーWi-Fiで仕事して大丈夫？年末年始の対策とVPNが要る人</a>」で詳しく解説しています。ホテルのWi-Fiで会社のVPNにつながらないときの切り分け（同意画面・有線LAN・テザリングの試し方）は「<a href="hotel-wifi-company-vpn-shucchou.html">ホテルWi-Fiで会社のVPNにつながらない｜出張先の確かめ方と連絡例</a>」にまとめています。</p>
 
 ## チェック④：固定IPサービスが必要か判断する
 
