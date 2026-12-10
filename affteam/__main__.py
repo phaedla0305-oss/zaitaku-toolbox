@@ -5,6 +5,7 @@
   python -m affteam check [--slug s] [--no-ai]  # ③ 法令・規約チェック
   python -m affteam rewrite --slug s [--note 方針]  # 公開済み記事の改稿（Claude API）
   python -m affteam sns-refill --slug s [--value 10]  # X 投稿文の在庫を補充（Claude API）
+  python -m affteam media --kind image|video|text --name n --prompt "..."  # Vertex AI で画像・動画・文章
   python -m affteam build                   # ④ サイト生成（_site/）
   python -m affteam sns                     # ⑤ SNS告知
   python -m affteam measure                 # ⑥ 効果測定と改善タスク起票
@@ -49,6 +50,13 @@ def main() -> int:
     sr.add_argument("--ads", type=int, default=0, help="X広告で宣伝する投稿の案の数（reports/ads/ に出力。0=作らない）")
     sd = sub.add_parser("sns-draft", help="公開済み記事のSNS投稿案だけをChatGPTで作る")
     sd.add_argument("--slug", required=True)
+    md = sub.add_parser("media", help="Vertex AI（Googleのクレジット）で画像・動画・文章を作る。出力は output/media/")
+    md.add_argument("--kind", choices=["image", "video", "text"], required=True)
+    md.add_argument("--name", default="media")
+    md.add_argument("--prompt", required=True)
+    md.add_argument("--aspect", default="")
+    md.add_argument("--n", type=int, default=1, help="画像の枚数")
+    md.add_argument("--seconds", type=int, default=8)
     sub.add_parser("build")
     sub.add_parser("sns")
     sub.add_parser("sns-reply", help="伸びた役立つ投稿に記事リンク付きのリプライを付ける（1日1回・1件まで）")
@@ -95,6 +103,14 @@ def main() -> int:
     elif args.cmd == "rewrite":
         from . import rewrite
         return 0 if rewrite.run(args.slug, args.note) else 1
+    elif args.cmd == "media":
+        from . import media
+        if args.kind == "image":
+            print(media.image(args.prompt, args.name, aspect=args.aspect or "16:9", n=args.n))
+        elif args.kind == "video":
+            print(media.video(args.prompt, args.name, seconds=args.seconds, aspect=args.aspect or "9:16"))
+        else:
+            print(media.text("日本語で、事実に基づき簡潔に答える。", args.prompt))
     elif args.cmd == "sns-refill":
         from . import sns_refill
         rc = 0
