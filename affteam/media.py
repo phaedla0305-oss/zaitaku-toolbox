@@ -37,9 +37,15 @@ PRICE = {
 RULES = "No text, letters, logos or brand names. No real people or celebrities. Do not depict results, testimonials or before/after claims."
 
 
+_CLIENTS: dict = {}
+
+
 def _client(location: str):
-    from google import genai
-    return genai.Client(vertexai=True, project=PROJECT, location=location)
+    # 使い捨てにすると直後に接続が閉じられるため、場所ごとに1つを使い回す
+    if location not in _CLIENTS:
+        from google import genai
+        _CLIENTS[location] = genai.Client(vertexai=True, project=PROJECT, location=location)
+    return _CLIENTS[location]
 
 
 def _log(kind: str, model: str, usd: float, out: str, note: str) -> None:
