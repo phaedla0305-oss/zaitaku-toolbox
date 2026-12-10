@@ -26,9 +26,7 @@ on:
 permissions:
   contents: write
   id-token: write
-concurrency:
-  group: media
-  cancel-in-progress: false
+# 同じグループで待たせると、待ちの古い実行が新しい実行に置き換えられて取り消される（2026-12-10 に1本消えた）。並べて動かす
 jobs:
   media:
     runs-on: ubuntu-latest
