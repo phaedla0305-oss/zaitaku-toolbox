@@ -78,11 +78,14 @@ def article(slug: str, count: int = 5) -> int:
     return len(good)
 
 
-def value(count: int = 10) -> int:
-    """リンクなしの役立つ投稿を count 件まで足す。足した数を返す。"""
+def value(count: int = 10, only: list[str] | None = None) -> int:
+    """リンクなしの役立つ投稿を count 件まで足す。足した数を返す。
+    only を渡すと、その記事（slug）だけを材料にする（在庫の少ない記事を狙って補充する。2026-12-10）。"""
     cfg = load_config()
     arts = []
     for p in sorted(ARTICLES_DIR.glob("*.md")):
+        if only and p.stem not in only:
+            continue
         meta, body = parse_front_matter(p.read_text(encoding="utf-8"))
         arts.append({"slug": p.stem, "title": meta.get("title", ""), "body": body[:8000]})
     vdata = json.loads(VALUE.read_text(encoding="utf-8"))
