@@ -5,7 +5,8 @@
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
 
 ```
-【PR】在宅勤務で、Wi-Fiだと会議が途切れる部屋がある。LANケーブルを延ばす前に、ルーターの近くで有線にして会議を試すと、有線で直るのかが分かります。賃貸で確かめる順を記事にしました。提携先の案内を含みます。
+【PR】ルーターのない部屋で在宅勤務をしていて、Wi-Fiだと会議が途切れることはありませんか。
+別の部屋までLANケーブルを延ばす前に、ルーターの近くで有線にして試す方法をまとめました。
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
@@ -40,7 +41,7 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 ## tanshin-funin-telework-kaisen-shinsei（案 v1）
 
 ```
-【PR】単身赴任の内示が出ると、着任までに回線が間に合うか気になりますね。会社や住まいに確かめることと、開通までのつなぎ方を日程順にまとめた記事です。提携先の回線案内も掲載しています。
+【PR】4月から単身赴任で、赴任先でも在宅勤務をする予定の方へ。回線を申し込む前に、在宅勤務の場所・使ってよい回線・IP登録の3つを会社に確かめておくと、着任後に慌てずに済みます。IT担当への問い合わせ例文も載せました。
 https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
 ```
 
@@ -49,6 +50,13 @@ https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?
 ```
 【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
 https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+```
+
+## note-kisei-tsushin-keiyaku（案 v2）
+
+```
+【PR】帰省先のネット、契約を足す前に。①帰省先で働いてよいか ②使ってよい回線 ③通信費の扱い を会社に聞いておくと、払わなくてよい費用を減らせることがあります。noteに順番をまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n9d95f18380a8
 ```
 
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
@@ -61,8 +69,7 @@ https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
-【PR】回線をホームルーターに替えてから、ほかのサイトは見られるのに社内システムだけ入れない。
-そんなときは接続元IPの制限が原因かもしれません。エラー画面の文言から見当をつける方法をまとめました。
+【PR】在宅で経費精算を開いたら「アクセスが許可されていません」。ほかのサイトは見られるのに、という場合は接続元IPの制限かもしれません。エラー画面の見方と、IT担当への問い合わせ例文をまとめました。
 https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v2
 ```
 
@@ -76,8 +83,7 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 ## softbank-hikari-price-up-telework-switch（案 v3）
 
 ```
-【PR】PayPayカード払いに切り替えれば、すぐ月330円引かれる？
-値上げ前の料金のあいだは割引されません。自動更新プランの人がいつまでに切り替えればよいかを記事で説明しています。
+【PR】月額だけ比べて乗り換えを決めると、解約時の費用を見落とすことがあります。ソフトバンク光の値上げ後、据え置きと乗り換えを36か月の総額で比べる計算式と、マンション・戸建ての計算例を記事に載せました。
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
 ```
 
@@ -114,7 +120,7 @@ https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm
 ## moving-fiber-waiting-telework-internet（案 v5）
 
 ```
-【PR】引っ越したのに、光回線の開通はまだ先。在宅の日の会議を、どの回線でつなぐか迷っていませんか。出社日を寄せる・テザリング・コワーキング・ホームルーターの4つを、待つ期間と開通後も使うかで選び分ける考え方をまとめました
+【PR】新居にマンションの無料Wi-Fiが付いているなら、つなぎ回線を契約する前に、会社のVPNが使えるか試してみませんか。開通待ちの在宅勤務をどうしのぐか、4つの方法の選び方をまとめました
 https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
 ```
 
