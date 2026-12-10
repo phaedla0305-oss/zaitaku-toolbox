@@ -1,5 +1,5 @@
 {
-  "note": "リンクなし・案件名なしの役立つ投稿（広告ではないため #PR なし）。sns.py が3投稿に1回の割合で使う ／ slug：伸びたときに自動リプライで案内する記事（2026-12-09 割り当て、affteam/sns_reply.py）",
+  "note": "案件名を出さない役立つ投稿。sns.py が sns.value_every 投稿に1回使う。2026-12-10 から先頭に【PR】、末尾にサイトのトップのURL（UTM）を付けて投稿（config の sns.value_link） ／ slug：伸びたときに自動リプライで案内する記事（affteam/sns_reply.py）",
   "posts": [
     {
       "text": "オンライン会議が途切れたら、①ほかの端末でも起きるか②同じ時間帯に繰り返すか③大容量の同期が動いていないかを確認。発生時刻と状況をメモすると、原因を切り分ける手がかりになります。",
@@ -205,6 +205,77 @@
       "text": "帰省先で社内ツールに入れるか迷ったら、自宅で入れている理由を確かめます。会社のVPNにつないでいるのか、自宅回線のIPが登録されているのか、そもそも制限がないのか。分からなければIT担当に聞きます。",
       "source": "Claude 2026-12-07 / kisei-telework-ip-seigen-checklist",
       "slug": "kisei-telework-ip-seigen-checklist"
+    },
+    {
+      "text": "会議の直前、ドック経由の有線LANがスリープ明けに切れたら、再起動より先に試すことがあります。ファイルを保存してからPCとドックのUSB-Cケーブルを抜き差しし、ドックに電源があれば入れ直します。戻らなければWi-Fiで先に会議へ。",
+      "source": "Claude 2026-12-10 / dock-yusen-lan-sleep-fukki-tsunagaranai",
+      "slug": "dock-yusen-lan-sleep-fukki-tsunagaranai"
+    },
+    {
+      "text": "会議の直前の再起動は避けたいところです。更新のインストールが始まって、しばらく使えなくなることがあります。有線が戻らないときはWi-Fiにつないで会社のVPNに入り直し、再起動は会議のあとにします。",
+      "source": "Claude 2026-12-10 / dock-yusen-lan-sleep-fukki-tsunagaranai",
+      "slug": "dock-yusen-lan-sleep-fukki-tsunagaranai"
+    },
+    {
+      "text": "ドックの有線LANがスリープ後だけ切れる原因は、省電力の設定やドックのLANドライバーなど一つではありません。会社のPCなら、設定を変える前にIT担当へ。起きた日時と、抜き差しで直ったかをメモして伝えます。",
+      "source": "Claude 2026-12-10 / dock-yusen-lan-sleep-fukki-tsunagaranai",
+      "slug": "dock-yusen-lan-sleep-fukki-tsunagaranai"
+    },
+    {
+      "text": "ホテルのWi-Fiで会社のVPNにつながらないときは、いったんVPNを切ってブラウザを開きます。部屋番号などを入れる同意画面が出たら通し、一般のサイトが開けるのを確かめてから、VPNを起動します。",
+      "source": "Claude 2026-12-10 / hotel-wifi-company-vpn-shucchou",
+      "slug": "hotel-wifi-company-vpn-shucchou"
+    },
+    {
+      "text": "出張先でVPNにつながらず夜にIT担当へ連絡するなら、日時、ホテル名と回線（Wi-Fi／有線）、エラーの文言と画面の写真、試したことと結果、困っている会議の時刻、連絡のつく時間帯をまとめて送ります。",
+      "source": "Claude 2026-12-10 / hotel-wifi-company-vpn-shucchou",
+      "slug": "hotel-wifi-company-vpn-shucchou"
+    },
+    {
+      "text": "ホテルの部屋に有線LAN端子があれば、Wi-Fiの代わりに有線で試せます。Wi-Fiの混雑が原因なら、それで改善することがあります。薄型のノートPCはLAN端子がない機種が多いので、出張前に確かめておきます。",
+      "source": "Claude 2026-12-10 / hotel-wifi-company-vpn-shucchou",
+      "slug": "hotel-wifi-company-vpn-shucchou"
+    },
+    {
+      "text": "インターネット無料の賃貸で会社のVPNに入れないときは、会社のルールの範囲で、スマホのテザリングなど別の回線で試します。別の回線なら入れるなら、原因は部屋や建物の回線側にありそうだと分かります。",
+      "source": "Claude 2026-12-10 / mansion-free-wifi-company-vpn",
+      "slug": "mansion-free-wifi-company-vpn"
+    },
+    {
+      "text": "ネット無料の物件で管理会社に聞きたいのは、回線の方式（光配線・VDSL・LAN配線）、建物全体で回線を分け合っているか、備え付けの機器でVPNを使えるか、自分で光回線を契約してよいか、です。",
+      "source": "Claude 2026-12-10 / mansion-free-wifi-company-vpn",
+      "slug": "mansion-free-wifi-company-vpn"
+    },
+    {
+      "text": "次も「インターネット無料」の物件を考えているなら、内見のときに部屋のLAN端子の有無と、作業机を置く場所からの距離を見ておきます。入居後に有線でつなげるかを判断しやすくなります。",
+      "source": "Claude 2026-12-10 / mansion-free-wifi-company-vpn",
+      "slug": "mansion-free-wifi-company-vpn"
+    },
+    {
+      "text": "単身赴任の内示が出たら、回線を契約する前に会社へ確かめます。赴任先の住所を在宅勤務の場所として届け出る必要があるか、使ってよい回線に決まりがあるか、IP制限の登録申請と反映までの日数。",
+      "source": "Claude 2026-12-10 / tanshin-funin-telework-kaisen-shinsei",
+      "slug": "tanshin-funin-telework-kaisen-shinsei"
+    },
+    {
+      "text": "赴任先の回線が着任日までに開通しないときのつなぎは、会社が認めていればスマホのテザリング、制度があれば会社が貸し出すモバイルルーター、または開通までは出社の日を増やすよう上司と相談、が候補です。",
+      "source": "Claude 2026-12-10 / tanshin-funin-telework-kaisen-shinsei",
+      "slug": "tanshin-funin-telework-kaisen-shinsei"
+    },
+    {
+      "text": "LANケーブルの長さは、ルーターから机までの最短距離ではなく、ドアや部屋の隅を回る実際の道のりで測ります。ドアの下を通すなら、すき間に入る形のケーブルかも確かめます。",
+      "source": "Claude 2026-12-10 / betsushitsu-lan-cable-chintai-zaitaku",
+      "slug": "betsushitsu-lan-cable-chintai-zaitaku"
+    },
+    {
+      "text": "賃貸でケーブルを固定するとき、国交省のガイドラインでは、画鋲・ピンの穴は通常の損耗、下地のボードの張り替えが要るくぎ穴・ネジ穴は借りた人の負担になることがある、とされています。契約書の特約も確かめます。",
+      "source": "Claude 2026-12-10 / betsushitsu-lan-cable-chintai-zaitaku",
+      "slug": "betsushitsu-lan-cable-chintai-zaitaku"
+    },
+    {
+      "text": "ソフトバンク光の月330円の値上げは、1ギガのプランが対象で、10ギガは対象外です。いつから上がるかは契約プランで違い、2年・5年の自動更新プランは契約満了月の翌月の利用分からです。まず自分のプランを確かめます。",
+      "source": "Claude 2026-12-10 / softbank-hikari-price-up-telework-switch",
+      "slug": "softbank-hikari-price-up-telework-switch",
+      "expires": "2027-04-01"
     }
   ]
 }
