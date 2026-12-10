@@ -277,6 +277,36 @@
       "source": "Claude 2026-12-10 / softbank-hikari-price-up-telework-switch",
       "slug": "softbank-hikari-price-up-telework-switch",
       "expires": "2027-04-01"
+    },
+    {
+      "text": "休み明けの朝に社内ツールへ入れないときは、①スマホなど別の端末で会社以外のサイトが見られるか②会社のVPNにつながるか③特定のツールだけ入れないのか、の順に見ます。どこで止まったかが分かると、IT担当にも伝えやすくなります。",
+      "source": "Claude 2026-12-10 / nenmatsu-nenshi-telework-junbi-matome",
+      "slug": "nenmatsu-nenshi-telework-junbi-matome",
+      "expires": "2027-01-16"
+    },
+    {
+      "text": "長い休みのあとは、OS・VPNソフト・会議アプリの更新が溜まっていて、電源を入れた直後に再起動が始まることがあります。再起動が要る更新は、最初のWeb会議より前に終わるよう始業前に。会社の指示があればそれに従います。",
+      "source": "Claude 2026-12-10 / nenmatsu-nenshi-telework-junbi-matome",
+      "slug": "nenmatsu-nenshi-telework-junbi-matome",
+      "expires": "2027-01-16"
+    },
+    {
+      "text": "帰省先から自宅に戻っても、元どおりつながるとは限りません。休み中にパスワードの期限が切れていることも。仕事始めの前日までに、会社のVPNにつないで社内ツールに1つずつログインできるかを試しておくと、考える時間ができます。",
+      "source": "Claude 2026-12-10 / kisei-telework-ip-seigen-checklist",
+      "slug": "kisei-telework-ip-seigen-checklist",
+      "expires": "2027-01-16"
+    },
+    {
+      "text": "休み明けにログインできないとき、古いパスワードを何度も入れると、アカウントがロックされることがあります。入らないときは何度も試さず、会社の手順で期限を確かめ、エラー画面を控えてIT担当に相談します。",
+      "source": "Claude 2026-12-10 / kisei-telework-ip-seigen-checklist",
+      "slug": "kisei-telework-ip-seigen-checklist",
+      "expires": "2027-01-31"
+    },
+    {
+      "text": "認証アプリのコードは端末の時刻をもとに作られるため、時刻がずれていると通らないことがあります。海外で時刻を手動で現地に合わせていたら、帰国後は自動設定に戻し、仕事始めの前に一度ログインを試します。",
+      "source": "Claude 2026-12-10 / year-end-overseas-remote-work-checklist",
+      "slug": "year-end-overseas-remote-work-checklist",
+      "expires": "2027-01-31"
     }
   ]
 }
