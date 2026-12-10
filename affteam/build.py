@@ -11,7 +11,7 @@ import datetime
 import html
 import json
 import re
-from urllib.parse import quote
+from urllib.parse import urlparse, quote
 import shutil
 
 import markdown
@@ -49,6 +49,18 @@ def _ga(ga4_id: str) -> str:
             f"if(!window.ztNoTrack){{var s=document.createElement('script');s.async=1;"
             f"s.src='https://www.googletagmanager.com/gtag/js?id={ga4_id}';document.head.appendChild(s);"
             f"gtag('js',new Date());gtag('config','{ga4_id}')}}</script>")
+
+
+def _cf_beacon(token: str, site_url: str) -> str:
+    """Cloudflare Web Analytics（Cookieを使わない計測。GA4との突き合わせ用）。
+    公開ドメインで開いたときだけ読み込む（プレビュー・旧URL・?notrack=1 の端末は数えない）"""
+    if not token:
+        return ""
+    host = urlparse(site_url).hostname or ""
+    beacon = json.dumps({"token": token})
+    return ("<script>if(location.hostname==='" + host + "'&&!window.ztNoTrack){var c=document.createElement('script');"
+            "c.defer=1;c.src='https://static.cloudflareinsights.com/beacon.min.js';"
+            "c.setAttribute('data-cf-beacon'," + json.dumps(beacon) + ");document.head.appendChild(c)}</script>")
 
 
 # サイトの演出（縮むヘッダー、ホログラムカード）。動きを減らす設定やタッチ端末では傾きを付けない
@@ -91,6 +103,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     for ld in jsonld or []:
         head.append(f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     head.append(_ga(s.get("ga4_id", "")))
+    head.append(_cf_beacon(s.get("cf_beacon_token", ""), s.get("url", "")))
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix}index.html">{html.escape(s['name'])}</a></div></header>
 <main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
@@ -314,6 +327,7 @@ def run() -> int:
 <h2>アクセス解析ツールについて</h2>
 <p>{name}（以下「当サイト」）は、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスはデータの収集のためにCookieを使用します。このデータは匿名で収集されており、個人を特定するものではありません。</p>
 <p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。Googleアナリティクスによる計測を止めたい場合は、Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>も使えます。</p>
+<p>また、Cloudflare社のアクセス解析「Cloudflare Web Analytics」で、ページの表示回数と表示速度を計測しています。この計測はCookieを使わず、閲覧者個人を追跡しません。詳しくは<a href="https://www.cloudflare.com/ja-jp/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>および<a href="https://www.cloudflare.com/ja-jp/privacypolicy/" rel="noopener">Cloudflareのプライバシーポリシー</a>をご覧ください。</p>
 <h2>広告について</h2>
 <p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>{_amazon_privacy(cfg)}
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>

@@ -9,6 +9,8 @@ site:
     - "https://phaedla0305-oss.github.io/zaitaku-toolbox"
   # GA4 の測定ID（空なら計測タグを出さない）
   ga4_id: "G-FBRPJZTEH7"
+  # Cloudflare Web Analytics のトークン（2026-12-10 運営者が登録。空なら出さない）。公開ページに載る値で秘密ではない
+  cf_beacon_token: "e9de243a2faf44c2952eba4ac2e33f69"
   # Google Search Console の所有権確認コード（「HTMLタグ」方式の content="..." の中身）
   gsc_verification: ""
   # Search Console API で指定するプロパティ。2026-12-07 にドメインプロパティを追加（DNSのTXTで確認）
