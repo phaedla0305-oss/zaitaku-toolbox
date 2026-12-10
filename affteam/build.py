@@ -277,8 +277,10 @@ def run() -> int:
             {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
              **({"image": [og]} if og else {}),
              "datePublished": a["date"], "dateModified": a["updated"], "mainEntityOfPage": url, "inLanguage": "ja",
-             "author": {"@type": "Organization", "name": f"{s['name']} {s.get('author', '')}".strip()},
-             "publisher": {"@type": "Organization", "name": s["name"]}},
+             "author": {"@type": "Organization", "name": f"{s['name']} {s.get('author', '')}".strip(), "url": f"{base}/"},
+             # 運営者にサイトのURLとロゴ（サイトのアイコン 180x180）を添える（2026-12-10）
+             "publisher": {"@type": "Organization", "name": s["name"], "url": f"{base}/",
+                           "logo": {"@type": "ImageObject", "url": f"{base}/images/icon-180.png", "width": 180, "height": 180}}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": s["name"], "item": f"{base}/"},
                 {"@type": "ListItem", "position": 2, "name": a["title"], "item": url}]},
