@@ -2,11 +2,11 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## note-dock-lan-kounyu-mae（案 v1）
+## note-chintai-haisen-mae（案 v1）
 
 ```
-【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n590740e465f4
+【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n4ea2ddddaec5
 ```
 
 ## note-kisei-tsushin-keiyaku（案 v1）
@@ -16,11 +16,11 @@ https://note.com/ripe_serval3577/n/n590740e465f4
 https://note.com/ripe_serval3577/n/n9d95f18380a8
 ```
 
-## note-chintai-haisen-mae（案 v1）
+## note-dock-lan-kounyu-mae（案 v1）
 
 ```
-【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n4ea2ddddaec5
+【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
@@ -30,11 +30,11 @@ https://note.com/ripe_serval3577/n/n4ea2ddddaec5
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
-## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
+## hotel-wifi-company-vpn-shucchou（案 v1）
 
 ```
-【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
-https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
 ## mansion-free-wifi-company-vpn（案 v1）
@@ -44,11 +44,11 @@ https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.htm
 https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
 ```
 
-## hotel-wifi-company-vpn-shucchou（案 v1）
+## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
-【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
+【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
 ## tanshin-funin-telework-kaisen-shinsei（案 v1）
@@ -80,20 +80,20 @@ https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.ht
 https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
-## year-end-overseas-remote-work-checklist（案 v3）
-
-```
-【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
-会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
-```
-
 ## softbank-hikari-price-up-telework-switch（案 v3）
 
 ```
 【PR】PayPayカード払いに切り替えれば、すぐ月330円引かれる？
 値上げ前の料金のあいだは割引されません。自動更新プランの人がいつまでに切り替えればよいかを記事で説明しています。
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
+```
+
+## year-end-overseas-remote-work-checklist（案 v3）
+
+```
+【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
+会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
 ```
 
 ## zaitaku-home-router-erabikata（案 v4）
@@ -103,19 +103,19 @@ https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.ht
 https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_source=x&utm_medium=social&utm_campaign=zaitaku-home-router-erabikata&utm_content=v4
 ```
 
-## kisei-telework-ip-seigen-checklist（案 v4）
-
-```
-【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
-```
-
 ## freelance-kotei-ip-hitsuyou-mail-template（案 v4）
 
 ```
 【PR】コワーキングスペースからも取引先のサーバーで作業したい。
 ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
+```
+
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
