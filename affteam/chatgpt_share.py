@@ -51,7 +51,11 @@ def _issue_number() -> str:
 
 def run(file: str) -> int:
     path = (ROOT / file) if not Path(file).is_absolute() else Path(file)
-    prompt = _first_block(path.read_text(encoding="utf-8"))
+    try:
+        prompt = _first_block(path.read_text(encoding="utf-8"))
+    except ValueError:  # コード枠のない資料（ブラウザで協議済みの記録など）は送らずに飛ばす。Actions を失敗させない（2026-12-10）
+        print(f"::warning::{file} にコード枠（```）がないため、ChatGPTには送りませんでした（送るなら共有プロンプトをコード枠で囲む）")
+        return 0
     system = _project_instructions()
     answer = chatgpt(system, prompt, stub=STUB)
     try:
