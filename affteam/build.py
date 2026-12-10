@@ -92,7 +92,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         head.append(f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     head.append(_ga(s.get("ga4_id", "")))
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
-<header class="site-header"><div><a href="{prefix}index.html">{html.escape(s['name'])}</a></div></header>
+<header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
 <main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
 <footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}</body></html>"""
 
@@ -355,7 +355,7 @@ def run() -> int:
             seen.add(a["slug"]); picks.append(a)
     links404 = "".join(f'<li><a href="/articles/{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in picks[:6])
     body404 = (f"<h1>ページが見つかりませんでした</h1><p>URLが変わったか、削除された可能性があります。"
-               f"<a href=\"/index.html\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>")
+               f"<a href=\"/\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>")
     write_text(SITE_DIR / "404.html", _page(cfg, f"ページが見つかりません｜{s['name']}", "", body404, "/", path="404.html", noindex=True))
 
     # トップの更新日＝いちばん新しい記事の更新日（トップの新着一覧はその日に変わるため。2026-12-10）
