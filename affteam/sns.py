@@ -26,7 +26,14 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
     if not VALUE.exists():
         return None
     data = json.loads(VALUE.read_text(encoding="utf-8"))
-    for i, p in enumerate(data.get("posts", [])):
+    posts = list(enumerate(data.get("posts", [])))
+    # 季節の先出しの期間中は、season_boost.slugs の記事の役立つ投稿を先に使う（広告投稿と同じ扱い。2026-12-10）
+    sb = cfg["sns"].get("season_boost") or {}
+    day = _jst_today()
+    if sb and str(sb.get("from", "")) <= day <= str(sb.get("to", "")):
+        boost = set(sb.get("slugs", []))
+        posts.sort(key=lambda x: x[1].get("slug") not in boost)  # 安定ソート：それ以外の順番は変えない
+    for i, p in posts:
         text = p.get("text", "")
         if p.get("posted") or not text or "http" in text:
             continue
