@@ -354,7 +354,9 @@ def run() -> int:
                f"<a href=\"/index.html\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>")
     write_text(SITE_DIR / "404.html", _page(cfg, f"ページが見つかりません｜{s['name']}", "", body404, "/", path="404.html", noindex=True))
 
-    urls = f"<url><loc>{base}/</loc></url>" + "".join(
+    # トップの更新日＝いちばん新しい記事の更新日（トップの新着一覧はその日に変わるため。2026-12-10）
+    top_mod = max((a["updated"] or a["date"] for a in articles), default="")
+    urls = f"<url><loc>{base}/</loc>{f'<lastmod>{top_mod}</lastmod>' if top_mod else ''}</url>" + "".join(
         f"<url><loc>{base}/articles/{a['slug']}.html</loc><lastmod>{a['updated']}</lastmod></url>" for a in articles)
     write_text(SITE_DIR / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     # robots.txt はドメイン直下にしか効かないため、公開URLがドメイン直下のときだけ作る（github.io のサブパスでは作らない）。
