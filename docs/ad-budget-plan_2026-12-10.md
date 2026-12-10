@@ -88,6 +88,12 @@
 - **Google Cloud**：運営者が無料トライアルを有効化（ウェルカムクレジット ¥47,762、2027-03-11 まで。アップグレードしない限り請求なし）。方針：**期限内に使い切る前提で運用する**（運営者）。Analytics Admin API を有効化
 - **Cloudflare Web Analytics**：運営者がサイトを登録し、JSスニペットを取得 → サイトへの組み込みは PR #195
 
+## 6.7 GA 公式 MCP の導入（2026-12-10 完了）
+- gcloud 標準のログインは `analytics.readonly` がブロックされたため、**既存の読み取り用サービスアカウント ga4-reader のなりすまし**に切り替えた。運営者の承認（「権限を付けてよい」）で、運営者のアカウントに ga4-reader の「サービス アカウント トークン作成者」を付与。ログインは Cloud の権限だけ（`gcloud auth application-default login --impersonate-service-account=ga4-reader@…`）
+- 取り消し方：IAM と管理 → サービス アカウント → ga4-reader → アクセス権を持つプリンシパルでロールを削除。手元の認証は `gcloud auth application-default revoke`
+- Claude Code のユーザー設定に `analytics-mcp` を登録（pipx の Python から起動。exe の直接起動は Windows で拒否されたため）。次のセッションから使える
+- 照合（12/3〜12/9）：記事の表示 39・広告クリック 5（`reports/metrics_snapshot.json` は 36・3）。差は 12/9 分のデータが取得時点で未確定だったため（12/9 だけで +3・+2）。A8 の6クリックとの差は1まで縮まる
+
 ## 7. 運営者に決めてもらうこと
 1. **今の X 広告を止める**（3案共通。X広告マネージャーでキャンペーン「価値投稿_エンゲージメント_2026-12」をオフ）
 2. **予算は低・中・高のどれか**（推奨：中）
