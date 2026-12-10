@@ -1,0 +1,59 @@
+# Google Cloud の無料クレジット（2027-03-11 まで）で画像・動画・文章を作る（Vertex AI）
+# 認証は Workload Identity（鍵ファイルなし）。このリポジトリからだけ affteam-media サービスアカウントを使える
+# 出力は Actions の成果物（Artifacts）。人が確認してから note・X・記事に使う。main には費用の記録だけ入れる
+name: 13. 画像・動画の生成
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "image / video / text"
+        default: "image"
+      name:
+        description: "出力ファイル名（英数字とハイフン）"
+        default: "media"
+      prompt:
+        description: "作りたいものの説明（英語推奨。文字・実在の人物・ロゴは自動で禁止）"
+        required: true
+      aspect:
+        description: "縦横比（画像 16:9・1:1 など／動画 9:16 か 16:9。空なら画像16:9・動画9:16）"
+        default: ""
+      n:
+        description: "画像の枚数"
+        default: "2"
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: media
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    env:
+      AFF_MAX_API_CALLS: "8"
+      KIND: ${{ github.event.inputs.kind }}
+      NAME: ${{ github.event.inputs.name }}
+      PROMPT: ${{ github.event.inputs.prompt }}
+      ASPECT: ${{ github.event.inputs.aspect }}
+      N: ${{ github.event.inputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/990647507198/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: affteam-media@affiliate-team.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: 生成
+        run: python -m affteam media --kind "$KIND" --name "$NAME" --prompt "$PROMPT" --aspect "$ASPECT" --n "$N"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "media-${{ github.run_id }}", path: output/media/, if-no-files-found: ignore, retention-days: 30 }
+      - name: 費用の記録を main に入れる
+        run: |
+          git config user.name "affiliate-team-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/media/log.csv 2>/dev/null || exit 0
+          git commit -m "画像・動画の生成記録: $NAME" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && exit 0; sleep 5; done
