@@ -82,6 +82,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         f'<link rel="stylesheet" href="{prefix}style.css">',
         f'<link rel="icon" type="image/png" sizes="32x32" href="{prefix}images/icon-32.png">',
         f'<link rel="apple-touch-icon" href="{prefix}images/icon-180.png">',
+        f'<link rel="alternate" type="application/atom+xml" title="{html.escape(s["name"])}" href="{base}/feed.xml">',
     ]
     if noindex:
         head.append('<meta name="robots" content="noindex">')
@@ -361,6 +362,21 @@ def run() -> int:
     top_mod = max((a["updated"] or a["date"] for a in articles), default="")
     urls = f"<url><loc>{base}/</loc>{f'<lastmod>{top_mod}</lastmod>' if top_mod else ''}</url>" + "".join(
         f"<url><loc>{base}/articles/{a['slug']}.html</loc><lastmod>{a['updated']}</lastmod></url>" for a in articles)
+    # 更新の配信（Atom）。新しい順に20件。フィードリーダーや検索エンジンが新しい記事・更新を見つけやすくする（2026-12-10）
+    def _x(v: str) -> str:
+        return html.escape(str(v), quote=True)
+    recent = sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True)[:20]
+    entries = "".join(
+        f'<entry><title>{_x(a["title"])}</title><link href="{base}/articles/{a["slug"]}.html"/>'
+        f'<id>{base}/articles/{a["slug"]}.html</id><published>{a["date"]}T00:00:00+09:00</published>'
+        f'<updated>{a["updated"] or a["date"]}T00:00:00+09:00</updated><summary>{_x(a["desc"])}</summary></entry>'
+        for a in recent)
+    feed_upd = (recent[0]["updated"] or recent[0]["date"]) if recent else today()
+    write_text(SITE_DIR / "feed.xml",
+               f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">'
+               f'<title>{_x(s["name"])}</title><subtitle>{_x(cfg["niche"])}</subtitle>'
+               f'<link href="{base}/"/><link rel="self" href="{base}/feed.xml"/><id>{base}/</id>'
+               f'<updated>{feed_upd}T00:00:00+09:00</updated><author><name>{_x(s["name"])}</name></author>{entries}</feed>')
     write_text(SITE_DIR / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     # robots.txt はドメイン直下にしか効かないため、公開URLがドメイン直下のときだけ作る（github.io のサブパスでは作らない）。
     # 中継ページは noindex のまま。サイトマップは Search Console からも送信する。
