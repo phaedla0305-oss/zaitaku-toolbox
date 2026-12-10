@@ -3,3 +3,4 @@ date,kind,model,usd_estimate,output,note
 2026-12-10,image,gemini-nano-banana-2.1,0.0336,output/media/test-image.png,導入時の試作（手元・机まわりのイラスト）
 2026-12-10,video,veo-3.1-fast-generate-001,0.8000,output/media/test-video.mp4,導入時の試作（手元・8秒縦型720p音声あり）
 2026-12-10,video,veo-3.1-fast-generate-001,0.4000,output/media/router-shelf.mp4,Static shot of a white Wi-Fi router plac
+2026-12-10,video,veo-3.1-fast-generate-001,0.8000,output/media/router-high-place.mp4,Slow push-in toward a white Wi-Fi router
