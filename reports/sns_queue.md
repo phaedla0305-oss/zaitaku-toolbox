@@ -2,25 +2,11 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## note-chintai-haisen-mae（案 v1）
-
-```
-【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n4ea2ddddaec5
-```
-
 ## note-kisei-tsushin-keiyaku（案 v1）
 
 ```
 【PR】年末年始に実家で何日か働くとき、ポケットWi-Fiを借りる前に見ることをnoteにまとめました。会社に確かめる3つ、今の契約で足りるか、費用を誰が払うか、の順です。Amazonのリンク（広告）を含みます。
 https://note.com/ripe_serval3577/n/n9d95f18380a8
-```
-
-## note-dock-lan-kounyu-mae（案 v1）
-
-```
-【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
@@ -30,11 +16,18 @@ https://note.com/ripe_serval3577/n/n590740e465f4
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
-## hotel-wifi-company-vpn-shucchou（案 v1）
+## note-chintai-haisen-mae（案 v1）
 
 ```
-【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
+【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n4ea2ddddaec5
+```
+
+## note-dock-lan-kounyu-mae（案 v1）
+
+```
+【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
 ## mansion-free-wifi-company-vpn（案 v1）
@@ -44,11 +37,11 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
 ```
 
-## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
+## hotel-wifi-company-vpn-shucchou（案 v1）
 
 ```
-【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
-https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
 ## tanshin-funin-telework-kaisen-shinsei（案 v1）
@@ -56,6 +49,13 @@ https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.htm
 ```
 【PR】単身赴任の内示が出ると、着任までに回線が間に合うか気になりますね。会社や住まいに確かめることと、開通までのつなぎ方を日程順にまとめた記事です。提携先の回線案内も掲載しています。
 https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
+```
+
+## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
+
+```
+【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
@@ -118,18 +118,18 @@ https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.h
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
-## sekai-vpn-myip-difference（案 v5）
-
-```
-【PR】出張先や帰省先からも、いつもと同じIPで取引先の管理画面に入りたい。そんなときの候補はどちらか。取引先に登録してもらえるかを先に確かめる理由も、セカイVPNとの違いと合わせて整理しました
-https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
-```
-
 ## moving-fiber-waiting-telework-internet（案 v5）
 
 ```
 【PR】引っ越したのに、光回線の開通はまだ先。在宅の日の会議を、どの回線でつなぐか迷っていませんか。出社日を寄せる・テザリング・コワーキング・ホームルーターの4つを、待つ期間と開通後も使うかで選び分ける考え方をまとめました
 https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
+```
+
+## sekai-vpn-myip-difference（案 v5）
+
+```
+【PR】出張先や帰省先からも、いつもと同じIPで取引先の管理画面に入りたい。そんなときの候補はどちらか。取引先に登録してもらえるかを先に確かめる理由も、セカイVPNとの違いと合わせて整理しました
+https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
 ```
 
 ## cafe-free-wifi-safety-vpn（案 v5）
