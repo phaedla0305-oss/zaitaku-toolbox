@@ -72,3 +72,15 @@ date,field,url,topic,knowledge_id,status
 2026-12-10,⑦新サイト,https://www.esri.cao.go.jp/jp/esri/archive/new_wp/new_wp080/new_wp078.pdf,有業者の介護者365万人（就業構造基本調査2022）,NEW-001,更新（需要の根拠・原表で要確認）
 2026-12-10,①SEO,https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=ja,広告リンクのrel=sponsored（ChatGPT案の確認）,SEO-009,採用（build.pyで付与済み）
 2026-12-10,①SEO,https://support.google.com/webmasters/answer/7576553?hl=ja,検索パフォーマンスの正規URLへの集約（ChatGPT案の確認）,,未確認（該当の記載なし）
+2026-12-11,④AIらしさ,https://home.hiroshima-u.ac.jp/jshira/papers/AI生成文からみた「自然な日本語」についての研究（大西夢）.pdf,読者がAIらしいと感じる理由（具体性がない）,WRT-006,新規（小規模・査読なし）
+2026-12-11,④AIらしさ,https://fyve.co.jp/ai-advisor/articles/ai-text-detection-myths-japan,AIらしさの語リストの裏付けの乏しさ（要約に誤り）,WRT-006,補強（数字は引用しない）
+2026-12-11,④AIらしさ,https://www.digital.go.jp/resources/user-centered-approach-guidebook/case-study/digital-agency-website,デジタル庁の原稿点検項目（1文の長さ・見出しと本文の対応）,WRT-007,新規
+2026-12-11,④AIらしさ,https://www.pangram.com/ja/signs-of-ai-writing,英語コーパスのAI文の9つの兆候,,不採用（日本語の検証なし・検出目的）
+2026-12-11,④AIらしさ,https://success.trendmicro.com/ja-JP/solution/KA-0003643,サポートへの問い合わせに添える項目,WRT-008,新規（抜粋で確認）
+2026-12-11,⑦新サイト,https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/law-amendment,育介法の介護関係の改正（2025-04、テレワーク努力義務）,NEW-004,新規
+2026-12-11,⑦新サイト,https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/,介護休業・介護休暇の範囲と対象家族,NEW-004,新規（同居要件の明記は要確認）
+2026-12-11,⑦新サイト,https://www.stat.go.jp/data/shugyou/2022/pdf/kall.pdf,就業構造基本調査2022 介護をしている有業者365万人（原典）,NEW-001,更新（原典で確認・別居は識別不可）
+2026-12-11,⑦新サイト,https://business.ntt-east.co.jp/column/telework_start/nursing.html,遠距離介護×テレワークの競合度の確かめ直し,NEW-001,更新（最終確認日のみ）
+2026-12-11,⑤トレンド,https://www.microsoft.com/ja-jp/windows/extended-security-updates,Windows 10 個人向けESU（公式、対象外の端末）,TRD-001,更新（報道→公式）
+2026-12-11,⑤トレンド,https://rc.persol-group.co.jp/news/release-20260827-1000-1/,テレワーク実施率2026（21.4％・原則出社24.6％）,TRD-004,新規
+2026-12-11,⑤トレンド,https://gmobb.jp/support/news/20251211.html,GMOとくとくBBの年末年始休業（前年分）,,未確認（今年の案内なし・件数外）
