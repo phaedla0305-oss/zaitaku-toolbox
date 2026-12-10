@@ -108,7 +108,9 @@ def main() -> int:
         if args.kind == "image":
             print(media.image(args.prompt, args.name, aspect=args.aspect or "16:9", n=args.n))
         elif args.kind == "video":
-            print(media.video(args.prompt, args.name, seconds=args.seconds, aspect=args.aspect or "9:16"))
+            v = media.video(args.prompt, args.name, seconds=args.seconds, aspect=args.aspect or "9:16")
+            if v:
+                media.frames(v, tuple(x for x in (1.0, args.seconds / 2, args.seconds - 1.0)))
         else:
             print(media.text("日本語で、事実に基づき簡潔に答える。", args.prompt))
     elif args.cmd == "sns-refill":

@@ -8,6 +8,9 @@
 認証は ADC（Actions では Workload Identity で affteam-media サービスアカウント。鍵ファイルは使わない）。
 決まり：体験談・効果の捏造、実在の人物・商品ロゴの再現、画像内の文字は入れない（文字は投稿文側で書く）。
 生成物は output/media/（Git 管理外）に置き、人の確認を通してから使う。費用の目安は data/media/log.csv に残す。
+
+2026-12-10 時点：無料トライアルでは Gemini の文章・画像モデルが 403（"Access requires an eligible paid billing account"）で使えない。
+Veo は使える。画像は Veo の動画からコマを切り出して作る（frames）。アップグレードするかは運営者の判断
 """
 from __future__ import annotations
 
@@ -123,3 +126,17 @@ def video(prompt: str, name: str, *, seconds: int = 8, aspect: str = "9:16", res
     path.write_bytes(v.video_bytes)
     _log("video", VIDEO_MODEL, PRICE["video_per_sec"].get((resolution, audio), 0.12) * seconds, str(path), prompt[:40])
     return path
+
+
+def frames(video_path: Path, at: tuple[float, ...] = (1.0, 4.0, 7.0)) -> list[Path]:
+    """動画から静止画を切り出す（無料トライアルで画像モデルが使えない間の画像の作り方）。費用はかからない。"""
+    import subprocess
+    import imageio_ffmpeg
+    exe = imageio_ffmpeg.get_ffmpeg_exe()
+    out = []
+    for sec in at:
+        p = video_path.with_name(f"{video_path.stem}-{sec:g}s.png")
+        subprocess.run([exe, "-loglevel", "error", "-y", "-ss", str(sec), "-i", str(video_path), "-frames:v", "1", str(p)], check=True)
+        out.append(p)
+    print(f"[Vertex] 静止画 {len(out)} 枚: {', '.join(x.name for x in out)}")
+    return out
