@@ -999,3 +999,10 @@
 - 決まりと矛盾して不採用にした項目はない
 - 未取得（推測しない）：Microsoft の個人向け・組織向けESUの原文、厚労省の介護休業・対象家族の原文、WCAG・Search Console の原文、WRT-006 の卒論の原文（「9文」「40文」の意味）
 - 章番号が32なのは、31章までを取り込んだ main の続きとして付けたため
+
+### 32章の取り込み（12/11 追記）
+- 32章は、GitHub 上の Claude Code が Issue #39 で書いたものの、PRが作られないままブランチ `claude/issue-39-20261210-2123` に残っていた。12/11 の自走運営で、本文を変えずにここへ入れた
+- 1章のTRD-001（個人向けESUの期限）は、12/11 に Microsoft の個人向けの公式ページを開いて確かめた。原文は「You can enroll in ESU any time until the programme ends on 12 October, 2027.」「Both enrollment options provide extended security updates through 12 October, 2027.」（https://www.microsoft.com/en-gb/windows/extended-security-updates 、12/11 閲覧）
+  - **ChatGPTの訂正案（個人向けは2026年10月13日まで）は不採用。** 個人向けは 2027年10月12日まで。knowhow・digest の現在の記述（2027年10月12日）は公式と一致する。2026年10月13日は、延長前の古い案内の日付とみられる <!-- 要確認: 延長の発表日と、組織向けFAQの2年目の期限（今回は開いていない） -->
+  - 出典を二次（窓の杜）から公式に差し替えるのと、digest の「公式で要確認」を外すのは、次の毎日の調査PRで行う（この PR では knowhow・digest を変えない）
+  - 会社PCは情報システム部門に確認する、という案内は引き続き期限と切り離して使う
