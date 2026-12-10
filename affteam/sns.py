@@ -7,6 +7,7 @@ A/B テストのため、投稿ごとに案を順番に使い、UTM で案番号
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import os
 
@@ -14,6 +15,7 @@ from .config import ROOT, REPORTS_DIR, SNS_DIR, is_dry_run, load_config, today, 
 
 STATE = ROOT / "data" / "sns_posted.json"
 VALUE = ROOT / "data" / "sns_value_posts.json"  # リンクなし・案件名なしの役立つ投稿（ChatGPT 作成 → 検証済み）
+VIDEO = ROOT / "data" / "sns_video_posts.json"  # 動画付きの告知（Veo で作成、運営者確認済み。date の日から1件ずつ。2026-12-10）
 VALUE_EVERY = 3  # 既定は3投稿に1回。config の sns.value_every で変えられる
 
 
@@ -44,14 +46,59 @@ def _x_len(text: str) -> int:
                else 2 for c in text)
 
 
-def _post_x(text: str) -> str:
+def _upload_video(path: Path) -> str:
+    """X API v2 の分割アップロード（initialize → append → finalize → 処理待ち）。媒体IDを返す。
+    手順は docs.x.com「Chunked media upload」（2026-12-10 確認）。認証は投稿と同じ OAuth 1.0a のユーザー鍵。"""
+    import time
+    from requests_oauthlib import OAuth1Session
+
+    s = OAuth1Session(os.environ["X_API_KEY"], os.environ["X_API_SECRET"],
+                      os.environ["X_ACCESS_TOKEN"], os.environ["X_ACCESS_SECRET"])
+    base = "https://api.x.com/2/media/upload"
+    data = path.read_bytes()
+    r = s.post(f"{base}/initialize", json={"media_type": "video/mp4", "total_bytes": len(data), "media_category": "tweet_video"})
+    r.raise_for_status()
+    mid = r.json()["data"]["id"]
+    step = 4 * 1024 * 1024
+    for i in range(0, len(data), step):
+        s.post(f"{base}/{mid}/append", data={"segment_index": str(i // step)},
+               files={"media": data[i:i + step]}).raise_for_status()
+    r = s.post(f"{base}/{mid}/finalize")
+    r.raise_for_status()
+    info = r.json().get("data", {}).get("processing_info")
+    for _ in range(60):
+        if not info or info.get("state") == "succeeded":
+            return mid
+        if info.get("state") == "failed":
+            raise RuntimeError(f"X の動画処理に失敗しました: {info}")
+        time.sleep(int(info.get("check_after_secs", 5)))
+        r = s.get(base, params={"command": "STATUS", "media_id": mid})
+        r.raise_for_status()
+        info = r.json().get("data", {}).get("processing_info")
+    raise RuntimeError("X の動画処理が終わりませんでした")
+
+
+def _post_x(text: str, video: Path | None = None) -> str:
     import tweepy  # pip install tweepy（実投稿するときだけ必要）
 
     client = tweepy.Client(
         consumer_key=os.environ["X_API_KEY"], consumer_secret=os.environ["X_API_SECRET"],
         access_token=os.environ["X_ACCESS_TOKEN"], access_token_secret=os.environ["X_ACCESS_SECRET"],
     )
+    if video:
+        return str(client.create_tweet(text=text, media_ids=[_upload_video(video)]).data["id"])
     return str(client.create_tweet(text=text).data["id"])
+
+
+def _video_post() -> tuple[int, dict] | None:
+    """date（日本時間）を過ぎた未投稿の動画付き告知を1件返す。"""
+    if not VIDEO.exists():
+        return None
+    day = _jst_today()
+    for i, p in enumerate(json.loads(VIDEO.read_text(encoding="utf-8")).get("posts", [])):
+        if not p.get("posted") and str(p.get("date", "")) <= day and (ROOT / p["media"]).exists():
+            return i, p
+    return None
 
 
 def pr_first(text: str, tags=("#PR", "#広告")) -> str:
@@ -114,6 +161,7 @@ def run(max_posts: int | None = None) -> int:
     # 投稿してよいか：投稿しない時間帯でない・その日の上限未満・1回の実行で1件まで・前の投稿から gap 時間以上
     can_post = lambda: not quiet and state["posted_today"] < max_posts and posted < 1 and since >= gap  # noqa: E731
     base = cfg["site"]["url"].rstrip("/")
+    posted = 0
 
     items = []
     for f in SNS_DIR.glob("*.json"):
@@ -129,11 +177,29 @@ def run(max_posts: int | None = None) -> int:
         boost = set(sb.get("slugs", []))
         items.sort(key=lambda x: x["slug"] not in boost)
 
-    posted = 0
     queue = []
     # value_every 投稿に1回は、案件名を出さない役立つ投稿にする（宣伝ばかりにならないように。リンクはサイトのトップだけ）
     every = max(1, int(cfg["sns"].get("value_every", VALUE_EVERY)))
     total = sum(state["posts"].values()) + state.get("value_posted", 0)
+    # 予定日の来た動画付きの告知を、他の投稿より先に1件出す（失敗したら文字だけの投稿に戻る。2026-12-10）
+    if live and can_post():
+        nv = _video_post()
+        if nv:
+            i, p = nv
+            text = pr_first(p["text"]) + "\n" + (f"{base}/articles/{p['slug']}.html?utm_source=x&utm_medium=social"
+                                                 f"&utm_campaign={p['slug']}&utm_content=video{i + 1}")
+            try:
+                pid = _post_x(text, ROOT / p["media"])
+                print(f"[販売] X に動画付きで投稿: {p['slug']} video{i + 1} (id={pid})")
+                data = json.loads(VIDEO.read_text(encoding="utf-8"))
+                data["posts"][i]["posted"] = day
+                write_json(VIDEO, data)
+                state["posted_today"] += 1
+                state["last_post_date"] = day
+                state["last_post_at"] = _d.datetime.now(_d.timezone.utc).isoformat(timespec="seconds")
+                posted += 1
+            except Exception as e:  # 動画で失敗しても、ふだんの投稿は止めない
+                print(f"::warning::動画付きの投稿に失敗しました（{p['slug']} video{i + 1}）: {e}")
     vp = _value_post(cfg) if (live and can_post() and total % every == every - 1) else None
     if vp:
         i, text = vp
