@@ -38,13 +38,16 @@ footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-siz
 """
 
 
-def _ga(ga4_id: str) -> str:
+def _ga(ga4_id: str, site_url: str = "") -> str:
     if not ga4_id:
         return "<script>window.gtag=function(){};</script>"
+    # 本番のホスト以外（localhost のプレビュー、旧 github.io など）では計測しない（2026-12-10 点検で localhost の計測が混入していた）
+    host = urlparse(site_url).hostname or ""
+    guard = f"||location.hostname!=='{host}'" if host else ""
     # ?notrack=1 で開いた端末は以後計測しない（運営者・動作確認のアクセスを除外。?notrack=0 で解除）
     return ("<script>(function(){var q=new URLSearchParams(location.search).get('notrack');"
             "try{if(q==='1')localStorage.setItem('zt_notrack','1');if(q==='0')localStorage.removeItem('zt_notrack');"
-            "window.ztNoTrack=localStorage.getItem('zt_notrack')==='1'}catch(e){window.ztNoTrack=false}})();"
+            "window.ztNoTrack=localStorage.getItem('zt_notrack')==='1'"+guard+"}catch(e){window.ztNoTrack=false"+guard+"}})();"
             "window.dataLayer=window.dataLayer||[];window.gtag=function(){if(!window.ztNoTrack)dataLayer.push(arguments)};"
             f"if(!window.ztNoTrack){{var s=document.createElement('script');s.async=1;"
             f"s.src='https://www.googletagmanager.com/gtag/js?id={ga4_id}';document.head.appendChild(s);"
@@ -102,7 +105,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         head.append(f'<meta name="google-site-verification" content="{html.escape(s["gsc_verification"])}">')
     for ld in jsonld or []:
         head.append(f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
-    head.append(_ga(s.get("ga4_id", "")))
+    head.append(_ga(s.get("ga4_id", ""), s.get("url", "")))
     head.append(_cf_beacon(s.get("cf_beacon_token", ""), s.get("url", "")))
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
