@@ -118,20 +118,22 @@ footer{font-size:.75rem;color:var(--muted)}
     <div class="stat"><span>最後の実際の出来事</span><b id="s-last">―</b></div>
     <div class="stat"><span>次の定時の作業</span><b id="s-next">―</b></div>
     <div class="stat"><span>実行中</span><b id="s-run">―</b></div>
-    <div class="stat"><span>確認待ちのPR（道具箱）</span><b id="s-pr">―</b></div>
+    <div class="stat"><span>確認待ちのPR</span><b id="s-pr">―</b></div>
     <div class="stat"><span>今日のX投稿</span><b id="s-sns">―</b></div>
     <div class="stat"><span>直近24時間の失敗</span><b id="s-ng">―</b></div>
+    <div class="stat"><span>今月の売上</span><b id="s-yen">―</b></div>
   </section>
 
   <section class="panel" aria-label="作業場">
-    <h2>作業場 <em>調査 → 企画 → 執筆 → レビュー → 確認 → 承認 → 公開 → 告知</em></h2>
-    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 470" role="img" aria-label="調査から告知までの8つの作業台を、記事のカードがベルトで流れていく作業場の絵"></svg></div>
+    <h2>作業場 <em>調査 → 企画 → 執筆 → レビュー → 確認 → 承認 → 公開 → 告知 → 成果・売上</em></h2>
+    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="調査から告知までの8つの作業台を記事のカードがベルトで流れ、その先に読まれた回数・広告のクリック・成果・売上が並ぶ作業場の絵"></svg></div>
     <p class="scene-hint">← 絵は横にスクロールできます →</p>
     <div class="legend">
       <span><i style="background:#fff;border-color:#d9cdb6"></i>白：道具箱の流れのイメージ（ずっと動く）</span>
       <span><i style="background:#F3EEFF;border-color:#cfc2f7"></i>薄紫：別の案の流れのイメージ</span>
       <span><i style="background:var(--yellow);border-color:#e0a800"></i>金色：実際の出来事（GitHub から読み込み）</span>
       <span><i style="background:#ffd6d6;border-color:var(--ng)"></i>赤：失敗した出来事</span>
+      <span>成果・売上の数字は計測データ（イメージではありません）</span>
     </div>
   </section>
 
@@ -150,7 +152,7 @@ footer{font-size:.75rem;color:var(--muted)}
     <h2>工程ごとの回数 <em>直近24時間・道具箱の GitHub</em></h2>
     <div class="lane" id="lane"></div>
   </section>
-  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに読み込んでいます。別の案は非公開のため、定時の予定だけを載せています。料金・残高・アクセス数は載せていません（日報で確認）。このページは検索に出ず、サイトからもリンクしていません。</footer>
+  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
 </div>
 <script>
 (function(){
@@ -161,8 +163,9 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=(n,a,parent)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e};
 
 /* ---------- 作業場の絵 ---------- */
-// ベルト：上の段は左→右、右端で折り返して下の段は右→左
-const BELT="M70,170 H860 Q905,170 905,215 V265 Q905,310 860,310 H70";
+// ベルト：上の段は左→右、右端で折り返して下の段は右→左。左端で下へ曲がり、成果・売上のボードにつながる
+const MAIN="M70,170 H860 Q905,170 905,215 V265 Q905,310 860,310 H70";
+const BELT=MAIN+" Q30,310 30,350 V430 Q30,476 76,476 H250";
 const STATIONS=[
   {k:"調査",who:"Claude",col:"var(--orange)",pos:0.055},
   {k:"企画",who:"ChatGPT",col:"#10a37f",pos:0.165},
@@ -174,8 +177,8 @@ const STATIONS=[
   {k:"告知",who:"X",col:"var(--ink)",pos:0.93},
 ];
 // 床と壁
-mk("rect",{x:0,y:0,width:960,height:470,fill:"var(--wall)"},svg);
-mk("rect",{x:0,y:360,width:960,height:110,fill:"var(--floor)"},svg);
+mk("rect",{x:0,y:0,width:960,height:660,fill:"var(--wall)"},svg);
+mk("rect",{x:0,y:360,width:960,height:300,fill:"var(--floor)"},svg);
 for(let i=0;i<12;i++)mk("rect",{x:i*84+10,y:395,width:60,height:6,rx:3,fill:"var(--line)",opacity:.7},svg);
 // 窓と時計（壁の飾り）
 // ベルトの内側：窓と大きな時計
@@ -187,12 +190,14 @@ const tally=mk("text",{x:780,y:246,"text-anchor":"middle",class:"st-label","font
 // ベルト
 const beltPath=mk("path",{d:BELT,class:"belt"},svg);mk("path",{d:BELT,class:"belt-dash"},svg);
 const L=beltPath.getTotalLength();
+const LM=mk("path",{d:MAIN}).getTotalLength();   // 作業台の位置は、ボードまでの延長を除いた長さで決める
+const SD=STATIONS.map(s=>s.pos*LM);
 const layer=mk("g",{},svg);            // カード
 const deskLayer=mk("g",{},svg);        // 作業台（カードより手前）
 const bubbleLayer=mk("g",{},svg);      // 吹き出し
 const stEls=[];
 STATIONS.forEach((s,i)=>{
-  const p=beltPath.getPointAtLength(s.pos*L), top=p.y<240;
+  const p=beltPath.getPointAtLength(SD[i]), top=p.y<240;
   const g=mk("g",{class:"bot idle"},deskLayer), dy=top?-1:1;
   // 作業台と人（上の段はベルトの上、下の段はベルトの下）
   const by=top?p.y-74:p.y+30;
@@ -211,6 +216,28 @@ STATIONS.forEach((s,i)=>{
   let cnt=null;if(s.wait){cnt=mk("text",{x:p.x+50,y:ly+14,class:"stack-count"},g)}
   stEls.push({g,p,top,by,cnt,busyUntil:0});
 });
+// ---------- ベルトの先：成果・売上のボード ----------
+// 数字は、チームのリポジトリの計測データ（毎週月曜の週次・A8の成果CSV）から読む
+const BOARD={x:256,y:436,w:684,h:208};
+mk("rect",{x:BOARD.x,y:BOARD.y,width:BOARD.w,height:BOARD.h,rx:20,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},svg);
+mk("text",{x:BOARD.x+18,y:BOARD.y+28,class:"st-label","font-size":"16"},svg).textContent="成果・売上";
+const boardNote=mk("text",{x:BOARD.x+BOARD.w-16,y:BOARD.y+27,"text-anchor":"end",class:"st-name"},svg);boardNote.textContent="計測データを読み込み中…";
+const TILES=[{k:"pv",t:"読まれた回数",c:"var(--sky)"},{k:"imp",t:"検索での表示",c:"var(--mint)"},{k:"click",t:"広告のクリック",c:"var(--orange)"},{k:"cv",t:"成果（今月）",c:"var(--pink)"},{k:"yen",t:"売上（今月・確定）",c:"var(--purple)"}];
+const tileEls={};
+TILES.forEach((t,i)=>{
+  const tw=120,gap=12,x=BOARD.x+18+i*(tw+gap),y=BOARD.y+42;
+  mk("rect",{x,y,width:tw,height:86,rx:14,fill:"var(--paper)",stroke:t.c,"stroke-width":3},svg);
+  mk("text",{x:x+tw/2,y:y+20,"text-anchor":"middle",class:"st-name","font-size":"12"},svg).textContent=t.t;
+  const big=mk("text",{x:x+tw/2,y:y+52,"text-anchor":"middle",class:"st-label","font-size":t.k==="yen"?"20":"24","font-family":"var(--mono)"},svg);big.textContent="―";
+  const sub=mk("text",{x:x+tw/2,y:y+72,"text-anchor":"middle",class:"st-name","font-size":"10.5"},svg);sub.textContent="";
+  if(i<TILES.length-1)mk("path",{d:`M${x+tw+1},${y+43} l8,0 m-4,-4 l4,4 l-4,4`,fill:"none",stroke:"var(--muted)","stroke-width":2.5,"stroke-linecap":"round"},svg);
+  tileEls[t.k]={big,sub,x:x+tw/2,y:y+46};
+});
+// 目標までのバー（ClaudeCode の目標：アフィリエイト収入で月20万円）
+const GOAL=200000,barX=BOARD.x+18,barY=BOARD.y+152,barW=BOARD.w-36;
+mk("rect",{x:barX,y:barY,width:barW,height:16,rx:8,fill:"var(--paper)",stroke:"var(--line)","stroke-width":2},svg);
+const barFill=mk("rect",{x:barX,y:barY,width:0,height:16,rx:8,fill:"var(--yellow)"},svg);
+const barLabel=mk("text",{x:barX,y:barY+36,class:"st-name","font-size":"12"},svg);barLabel.textContent="今月の売上と目標（月20万円）";
 // 折り返しの矢印
 mk("path",{d:"M915,205 l10,10 l-10,10",fill:"none",stroke:"var(--muted)","stroke-width":3,"stroke-linecap":"round"},svg);
 
@@ -220,7 +247,8 @@ function addCard(opt){
   const g=mk("g",{class:"cardx "+(opt.real?"real":"idea")+(opt.ng?" ng":"")+(opt.alt?" alt":"")},layer);
   mk("rect",{x:-13,y:-16,width:26,height:32,rx:4},g);
   for(let j=0;j<3;j++)mk("line",{x1:-7,y1:-8+j*7,x2:7-(j===2?5:0),y2:-8+j*7},g);
-  const c={g,d:(opt.from||0)*L,next:opt.from?STATIONS.findIndex(s=>s.pos>=opt.from):0,wait:0,real:!!opt.real,speed:opt.real?150:62,ttl:opt.ttl||Infinity};
+  const d0=opt.fromD||0;
+  const c={g,d:d0,next:d0?SD.findIndex(x=>x>=d0):0,wait:0,real:!!opt.real,speed:opt.real?150:62,ttl:opt.ttl||Infinity};
   if(c.next<0)c.next=STATIONS.length;
   cards.push(c);return c;
 }
@@ -247,17 +275,17 @@ function frame(now){
     if(c.wait>0){c.wait-=dt;if(c.wait<=0){c.next++;}}
     else{
       c.d+=c.speed*dt;
-      const target=c.next<STATIONS.length?STATIONS[c.next].pos*L:L+40;
+      const target=c.next<STATIONS.length?SD[c.next]:L+40;
       if(c.d>=target&&c.next<STATIONS.length){c.d=target;const s=STATIONS[c.next];c.wait=c.real?1.2:(s.wait?3.2+Math.random()*2:1+Math.random()*.8);stEls[c.next].busyUntil=now+c.wait*1000}
     }
-    if(c.d>L+30){c.g.remove();cards.splice(i,1);done++;tally.textContent=done+"枚";continue}
+    if(c.d>L+6){c.g.remove();cards.splice(i,1);done++;tally.textContent=done+"枚";continue}
     const pt=beltPath.getPointAtLength(Math.min(c.d,L));
     c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`);
   }
   requestAnimationFrame(frame);
 }
-if(!reduce){for(let k=0;k<6;k++){const c=addCard({alt:k%2===1});c.d=k*0.15*L;c.next=STATIONS.findIndex(s=>s.pos*L>c.d);if(c.next<0)c.next=STATIONS.length}requestAnimationFrame(frame)}
-else{STATIONS.forEach((s,i)=>{const c=addCard({alt:i%2===1});const pt=beltPath.getPointAtLength(s.pos*L);c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`)})}
+if(!reduce){for(let k=0;k<6;k++){const c=addCard({alt:k%2===1});c.d=k*0.15*LM;c.next=SD.findIndex(x=>x>c.d);if(c.next<0)c.next=STATIONS.length}requestAnimationFrame(frame)}
+else{STATIONS.forEach((s,i)=>{const c=addCard({alt:i%2===1});const pt=beltPath.getPointAtLength(SD[i]);c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`)})}
 
 /* ---------- 時計と、窓の空（時刻で色を変える） ---------- */
 const JST=()=>new Date(Date.now()+9*3600e3); // 日本時間（UTC+9、夏時間なし）を UTC の欄で扱う
@@ -327,7 +355,7 @@ const feed=document.getElementById("feed");
 function log(e,tags,text){const li=document.createElement("li"),time=document.createElement("time"),div=document.createElement("div");
   time.textContent=fmt(e.t);for(const [c,l] of tags){const s=document.createElement("span");s.className="tag "+c;s.textContent=l;div.appendChild(s)}
   div.append(document.createTextNode(text));li.append(time,div);feed.prepend(li);while(feed.children.length>60)feed.lastChild.remove()}
-function show(stage,text,ng){const i=STAGES.indexOf(stage);if(i<0)return;spark(i);bubble(i,text,ng);if(!reduce){const c=addCard({real:true,ng,from:Math.max(0,STATIONS[i].pos-0.02)});c.next=i}}
+function show(stage,text,ng){const i=STAGES.indexOf(stage);if(i<0)return;spark(i);bubble(i,text,ng);if(!reduce){const c=addCard({real:true,ng,fromD:Math.max(1,SD[i]-14)});c.next=i}}
 function animate(e){
   if(e.k==="run"){
     if(e.concl==="skipped"||e.concl==="cancelled")return;
@@ -363,7 +391,7 @@ async function poll(){const liveEl=document.getElementById("live"),lt=document.g
     const snsRuns=runs.workflow_runs.filter(r=>/^5\./.test(r.name)&&jd(r.created_at)===today&&r.conclusion==="success");
     document.getElementById("s-sns").textContent=posted?"投稿済み":(snsRuns.length?"確認済み・未投稿":"まだ");
     const rev=open.filter(p=>(p.labels||[]).some(l=>l.name==="needs-review")).length;
-    document.getElementById("s-pr").textContent=`${open.length}件（要確認${rev}件）`;
+    document.getElementById("s-pr").textContent=`${open.length}件・要確認${rev}`;
     const running=runs.workflow_runs.filter(r=>r.status!=="completed");
     document.getElementById("s-run").textContent=running.length?running.map(r=>stageOf(r.name)||r.name).join("・"):"なし";
     const ng=runs.workflow_runs.filter(r=>now-new Date(r.created_at)<864e5&&r.conclusion==="failure").length;document.getElementById("s-ng").textContent=ng+"件";
@@ -375,6 +403,45 @@ async function poll(){const liveEl=document.getElementById("live"),lt=document.g
   }catch(err){liveEl.classList.add("err");lt.textContent="読み込みに失敗（"+err.message+"）。数分後に再試行";}
 }
 poll();setInterval(poll,POLL_MS);
+
+/* ---------- 成果・売上（チームのリポジトリの計測データ。30分おき） ----------
+   週の数字：reports/metrics_snapshot.json（毎週月曜の週次で更新。GA4・Search Console・A8 のクリック）
+   今月の成果と売上：data/metrics/asp/*.csv（A8 の管理画面から追記。確定・発生＝承認待ち。否認は数えない） */
+const RAW="https://raw.githubusercontent.com/"+REPO+"/main/";
+const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const md=x=>x?String(x).slice(5).replace("-","/"):"";
+function setTile(k,big,sub){tileEls[k].big.textContent=big;tileEls[k].sub.textContent=sub}
+function csvRows(t){return t.replace(/^﻿/,"").split(/\r?\n/).filter(Boolean).map(l=>l.split(","))}
+async function metrics(){
+  try{
+    const r=await fetch(RAW+"reports/metrics_snapshot.json",{cache:"no-store"});if(!r.ok)throw new Error("週次の計測 "+r.status);
+    const snap=await r.json(),per=snap.period||{};
+    const pv=Object.values((snap.ga4||{}).pages||{}).reduce((a,v)=>a+(Number(v.pageviews)||0),0);
+    const sc=Object.values((snap.search_console||{}).pages||{});
+    const imp=sc.reduce((a,v)=>a+(Number(v.impressions)||0),0),sclk=sc.reduce((a,v)=>a+(Number(v.clicks)||0),0);
+    const adc=Object.values((snap.a8||{}).clicks||{}).reduce((a,v)=>a+(Number(v)||0),0);
+    setTile("pv",pv+"回",`週 ${md(per.start)}〜${md(per.end)}`);
+    setTile("imp",imp+"回",`検索からのクリック ${sclk}`);
+    setTile("click",adc+"回","A8・同じ週");
+    const j=new Date(Date.now()+9*3600e3),ym=`${j.getUTCFullYear()}-${p2(j.getUTCMonth()+1)}`;
+    let fixedN=0,fixedY=0,pendN=0,pendY=0;
+    const list=await get("/contents/data/metrics/asp");
+    for(const f of (Array.isArray(list)?list:[]).filter(f=>/\.csv$/i.test(f.name))){
+      const t=await (await fetch(f.download_url,{cache:"no-store"})).text();const rows=csvRows(t),h=rows.shift()||[];
+      const ix=n=>h.indexOf(n),iD=ix("date"),iS=ix("status"),iC=ix("conversions"),iR=ix("revenue");
+      for(const x of rows){if(!String(x[iD]).startsWith(ym))continue;const n=Number(x[iC])||0,y=Number(x[iR])||0;
+        if(x[iS]==="確定"){fixedN+=n;fixedY+=y}else if(x[iS]==="発生"){pendN+=n;pendY+=y}}
+    }
+    const total=fixedY+pendY,ratio=Math.min(1,total/GOAL);
+    setTile("cv",(fixedN+pendN)+"件",`確定${fixedN}・承認待ち${pendN}`);
+    setTile("yen",yen(fixedY),`承認待ち ${yen(pendY)}`);
+    barFill.setAttribute("width",Math.max(total>0?16:0,ratio*barW));
+    barLabel.textContent=`今月 ${yen(total)} ／ 目標 月¥200,000（${(ratio*100).toFixed(ratio<.1?1:0)}%）  確定 ${yen(fixedY)}・承認待ち ${yen(pendY)}`;
+    document.getElementById("s-yen").textContent=yen(total);
+    boardNote.textContent=`計測：毎週月曜に更新（${md(per.end)}まで）・今月の成果はA8の記録から`;
+  }catch(err){boardNote.textContent="計測データを読めませんでした（"+err.message+"）。30分後に再試行"}
+}
+metrics();setInterval(metrics,30*60*1000);
 })();
 </script>
 </body>
