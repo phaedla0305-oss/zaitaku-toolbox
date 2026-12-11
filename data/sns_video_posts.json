@@ -17,6 +17,20 @@
       "source": "Claude 2026-12-10 / Veo（veo-3.1-fast-generate-001）"
     },
     {
+      "date": "2026-12-16",
+      "slug": "jikka-no-internet-telework-tethering",
+      "media": "data/media/x/jikka-tethering.mp4",
+      "text": "実家にネットがない帰省テレワーク。数日ならテザリングで足りることが多く、何も買わずに済むかは「残りデータ容量÷1日の通信量」で計算できます。先に会社のルールも確かめて",
+      "source": "Claude 2026-12-11 / Veo（veo-3.1-fast-generate-001）"
+    },
+    {
+      "date": "2026-12-18",
+      "slug": "softbank-air-price-up-switch-total-cost",
+      "media": "data/media/x/air-switch-desk.mp4",
+      "text": "SoftBank Airの値上げで乗り換えるか迷ったら、月額だけで決めずに、端末の残り代金・解約費用・乗り換え先の初期費用を足した総額で比べます。続ける・今替える・払い終えてから替えるの3択で",
+      "source": "Claude 2026-12-11 / Veo（veo-3.1-fast-generate-001）"
+    },
+    {
       "date": "2027-01-04",
       "slug": "nenmatsu-nenshi-telework-junbi-matome",
       "media": "data/media/x/newyear-desk.mp4",
