@@ -344,6 +344,43 @@
     {
       "text": "VPNサービスを選ぶときは、使う端末のOSでその接続方式が使えるかも確認を。たとえばAndroid 12以降はL2TPを使えません。スマホでも使う予定なら、方式とOSの組み合わせを先に見ておくと迷いにくくなります。",
       "source": "Claude 2026-12-10 / sekai-vpn-myip-difference"
+    },
+    {
+      "text": "回線のない実家でテザリングが何日もつかは「（今月の残りデータ容量－スマホ自体で使う予備）÷1日の通信量」で出せます。1日の通信量は、出発前の在宅勤務日にテザリングで働き、始業前と終業後の使用量の差で測れます。会社が認めている場合の話です。",
+      "source": "Claude 2026-12-11 / jikka-no-internet-telework-tethering",
+      "slug": "jikka-no-internet-telework-tethering"
+    },
+    {
+      "text": "Web会議の通信量は、公式の推奨帯域から概算できます。1時間あたりのGB＝上り＋下りの合計Mbps×0.45。Zoomのグループ通話・高画質ビデオ（上り1.0／下り0.6Mbps）なら約0.72GB。帯域を使い切った場合の、多めの見積もりです。",
+      "source": "Claude 2026-12-11 / jikka-no-internet-telework-tethering",
+      "slug": "jikka-no-internet-telework-tethering"
+    },
+    {
+      "text": "帰省先でテザリングを使うなら、申込みが要るかを出発前に確認を。各社の公式ページでは、auとソフトバンクはテザリングオプションの申込みが必要、ドコモは追加の申込みなしで使えると案内しています（2026-12-10確認）。",
+      "source": "Claude 2026-12-11 / jikka-no-internet-telework-tethering",
+      "slug": "jikka-no-internet-telework-tethering",
+      "expires": "2027-03-01"
+    },
+    {
+      "text": "ホームルーターを値上げで乗り換えるか迷ったら、月額の差だけで決めずに総額で。端末の残り代金・解約月の料金・乗り換え先の事務手数料と端末代を、同じ月数（たとえば24か月）にそろえて足すと比べやすくなります。",
+      "source": "Claude 2026-12-11 / softbank-air-price-up-switch-total-cost",
+      "slug": "softbank-air-price-up-switch-total-cost"
+    },
+    {
+      "text": "SoftBank Airを解約する前に、My SoftBankの請求内訳で端末代の行と残り回数を確かめます。公式の案内では、割賦で買った端末の残り代金は解約の翌月に一括で請求されます。月月割は解約すると受けられなくなります。",
+      "source": "Claude 2026-12-11 / softbank-air-price-up-switch-total-cost",
+      "slug": "softbank-air-price-up-switch-total-cost",
+      "expires": "2027-06-01"
+    },
+    {
+      "text": "オンライン会議の回線は、最大速度より「会議をする部屋で、仕事の時間帯に上りの速度が出るか」で見ます。Zoomの推奨はグループの720p HDで上り2.6Mbps／下り1.8Mbps。夕方や夜にも測ると時間帯の差が分かります。",
+      "source": "Claude 2026-12-11 / zaitaku-home-router-erabikata",
+      "slug": "zaitaku-home-router-erabikata"
+    },
+    {
+      "text": "会議の映像が止まるとき、回線を契約し直す前に試せることがあります。PCとルーターをLANケーブルでつなぐ、ルーターを会議の部屋に近づける、会議中に大きな同期やOSの更新を重ねない。会社PCは会社のルールに従ってください。",
+      "source": "Claude 2026-12-11 / zaitaku-home-router-erabikata",
+      "slug": "zaitaku-home-router-erabikata"
     }
   ]
 }
