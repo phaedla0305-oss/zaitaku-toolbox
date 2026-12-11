@@ -6,101 +6,88 @@
 <meta name="robots" content="noindex,nofollow">
 <title>アフィリエイトワークショップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
-/* アフィリエイトの作業場（ライブ版、2026-12-12〜。旧「道具箱チームの稼働室」）
+/* アフィリエイトの作業場（ライブ版、2026-12-12〜。旧「道具箱チームの稼働室」）16ビット風のドット絵
    ・ベルトの白いカードは、作業の流れのイメージ（ページを開いている間、ずっと動く）
    ・金色のカードと吹き出しは、GitHub の公開情報から読んだ実際の出来事
-   ・検索除外・サイトからはリンクしない・アクセス解析なし。料金・残高・アクセス数・非公開の情報は載せない */
-:root{--paper:#FFF7EA;--card:#fff;--ink:#22252e;--muted:#6b6f7c;--line:#efe2cb;--navy:#1F3A5F;
-  --orange:#FF8A3D;--yellow:#FFC93C;--mint:#2EC4A0;--sky:#4FA9F5;--pink:#FF6FA3;--purple:#8C6CF2;--ng:#E5484D;
-  --floor:#FFE9C7;--wall:#FFF3DD;--belt:#3A3F4E;--belt2:#565C6E;
-  --display:"Zen Maru Gothic","Yu Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--paper:#14161d;--card:#1d2029;--ink:#eef0f5;--muted:#a3a8b6;--line:#2d3140;--navy:#a9c4ee;
-  --floor:#232735;--wall:#1b1e28;--belt:#0e1016;--belt2:#2a2f3d;color-scheme:dark}}
+   ・成果・売上は、公開のリポジトリの計測データ。ロボットはこのサイトのオリジナル
+   ・検索除外・サイトからはリンクしない・アクセス解析なし。案件ごとの報酬単価・非公開の情報は載せない */
+:root{--bg:#10133a;--win1:#2c48b8;--win2:#17206b;--edge:#f4f4ff;--shade:#0b0e2a;--ink:#f4f4ff;--muted:#aab6ff;
+  --yellow:#ffd84a;--orange:#ff8a3d;--mint:#3ee0a8;--sky:#5cc8ff;--pink:#ff6fae;--purple:#a77bff;--ng:#ff5a5a;--gpt:#3ee0a8;
+  --px:"DotGothic16","MS Gothic","Osaka-Mono",monospace;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);line-height:1.6}
-.wrap{max-width:1180px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--px);line-height:1.6;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:8px 8px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+/* RPGのウィンドウ */
+.win{background:linear-gradient(180deg,var(--win1),var(--win2));border:4px solid var(--edge);outline:4px solid var(--shade);box-shadow:8px 8px 0 4px rgba(0,0,0,.35);padding:12px 14px;min-width:0}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:46px;height:46px;flex:none;border-radius:14px;background:conic-gradient(from 210deg,var(--orange),var(--yellow),var(--mint),var(--sky),var(--purple),var(--pink),var(--orange));display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.logo span{width:30px;height:30px;border-radius:9px;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:1rem;color:var(--ink)}
-h1{margin:0;font-size:clamp(1.1rem,5.2vw,2.1rem);font-weight:900;letter-spacing:.02em;line-height:1.2}
-h1 small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700}
-.live i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{width:44px;height:44px;flex:none;background:var(--yellow);border:4px solid var(--edge);outline:4px solid var(--shade);display:grid;place-items:center;color:var(--shade);font-size:1.3rem}
+h1{margin:0;font-size:clamp(1.15rem,5vw,2rem);font-weight:400;line-height:1.25;color:var(--yellow);text-shadow:3px 3px 0 var(--shade)}
+h1 small{display:block;font-size:.78rem;color:var(--muted);text-shadow:2px 2px 0 var(--shade)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.85rem}
+.live i{width:10px;height:10px;background:var(--mint);animation:blink 1s steps(2) infinite}
 .live.err i{background:var(--ng);animation:none}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(46,196,160,.6)}80%{box-shadow:0 0 0 10px rgba(46,196,160,0)}}
-.clock{font-family:var(--mono);font-weight:600;color:var(--ink)}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
-.stat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat span{font-size:.75rem;color:var(--muted);font-weight:700}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;min-width:0}
-.panel h2{margin:0 0 10px;font-size:.9rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.panel h2 em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted)}
-.scene{border-radius:16px;overflow:hidden;background:var(--wall)}
-@media (max-width:700px){.scene{overflow-x:auto;-webkit-overflow-scrolling:touch}.scene svg{min-width:700px}.scene-hint{display:block!important}}
-.scene-hint{display:none;font-size:.72rem;color:var(--muted);margin:6px 0 0;font-weight:700}
+@keyframes blink{50%{opacity:.15}}
+.clock{color:var(--yellow)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stat span{font-size:.74rem;color:var(--muted);display:block}
+.stat b{display:block;font-weight:400;font-size:1.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.money b{color:var(--yellow)}
+.win h2{margin:0 0 10px;font-size:1rem;font-weight:400;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.win h2::before{content:"▶";color:var(--yellow);animation:blink 1s steps(2) infinite}
+.win h2 em{font-style:normal;font-size:.74rem;color:var(--muted)}
+.scene{background:var(--shade);border:4px solid var(--shade)}
 svg{width:100%;height:auto;display:block}
-.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+#room{shape-rendering:crispEdges;image-rendering:pixelated}
+#room text{font-family:var(--px);shape-rendering:auto}
+@media (max-width:700px){.scene{overflow-x:auto;-webkit-overflow-scrolling:touch}.scene svg{min-width:700px}.scene-hint{display:block!important}}
+.scene-hint{display:none;font-size:.74rem;color:var(--muted);margin:8px 0 0}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
 @media (max-width:860px){.main{grid-template-columns:1fr}}
 /* 作業場の絵 */
-.st-label{font-family:var(--display);font-weight:900;font-size:15px;fill:var(--ink)}
-.st-name{font-family:var(--display);font-weight:700;font-size:11px;fill:var(--muted)}
-.desk{fill:var(--card);stroke:var(--line);stroke-width:2}
-.bot .body{transition:transform .2s}
-.bot.busy .head{animation:bob .45s ease-in-out infinite alternate}
-.bot.busy .screen{animation:glow .5s steps(2) infinite}
-.bot .head,.bot .screen{transform-box:fill-box;transform-origin:center bottom}
-@keyframes bob{to{transform:translateY(-3px) rotate(-3deg)}}
-@keyframes glow{50%{opacity:.35}}
-.bot.idle .head{animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:translateY(-1.5px)}}
-.belt{fill:none;stroke:var(--belt);stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
-.belt-dash{fill:none;stroke:var(--belt2);stroke-width:30;stroke-dasharray:4 18;stroke-linecap:butt;animation:roll 1.2s linear infinite}
-@keyframes roll{to{stroke-dashoffset:-22}}
-.cardx rect{stroke-width:2}
-.cardx.idea rect{fill:#fff;stroke:#d9cdb6}
-.cardx.idea.alt rect{fill:#F3EEFF;stroke:#cfc2f7}
-.cardx.real rect{fill:var(--yellow);stroke:#e0a800}
-.cardx.real.ng rect{fill:#ffd6d6;stroke:var(--ng)}
-.cardx line{stroke:#c9bda6;stroke-width:2;stroke-linecap:round}
-.cardx.real line{stroke:#9a7400}
-.bubble rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.bubble text{font-family:var(--display);font-size:12px;font-weight:700;fill:var(--ink)}
-.bubble{animation:pop .3s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-.bubble{transform-box:fill-box;transform-origin:center bottom}
-.spark{fill:var(--yellow);animation:spark .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
-@keyframes spark{to{transform:scale(2.6);opacity:0}}
-.stack-count{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.76rem;color:var(--muted);margin-top:10px;font-weight:700}
-.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
-/* 予定表 */
-ol.sched{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-ol.sched li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--paper)}
-ol.sched .when{font-family:var(--mono);font-size:.78rem;font-weight:600;white-space:nowrap}
-ol.sched .what{min-width:0;font-size:.84rem;font-weight:700;overflow-wrap:anywhere}
-ol.sched .what small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
-ol.sched .left{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.lbl{font-size:16px;fill:var(--ink);paint-order:stroke;stroke:var(--shade);stroke-width:4px;stroke-linejoin:round}
+.nm{font-size:12px;fill:var(--muted);paint-order:stroke;stroke:var(--shade);stroke-width:3px}
+.bot .head{animation:none}
+.bot.busy .head{animation:hop .36s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.bot.busy .scr{animation:blink .3s steps(2) infinite}
+.bot.idle .head{animation:idle 2.4s steps(2) infinite}
+@keyframes idle{50%{transform:translateY(-2px)}}
+.rollers{animation:roll .6s steps(4) infinite}
+@keyframes roll{to{stroke-dashoffset:-16}}
+.bubble{animation:pop .2s steps(2) both}
+@keyframes pop{from{opacity:0}}
+.bubble text{font-size:13px;fill:var(--ink)}
+.spark{animation:spark .6s steps(3) forwards;transform-box:fill-box;transform-origin:center}
+@keyframes spark{to{transform:scale(3);opacity:0}}
+.twinkle{animation:blink 1.6s steps(2) infinite}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.76rem;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:2px solid var(--shade)}
+/* 予定と出来事 */
+ol.sched,ol.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.sched li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.12)}
+ol.sched .when{font-size:.8rem;white-space:nowrap;color:var(--yellow)}
+ol.sched .what{min-width:0;font-size:.86rem;overflow-wrap:anywhere}
+ol.sched .what small{display:block;color:var(--muted);font-size:.72rem}
+ol.sched .left{font-size:.78rem;color:var(--muted);white-space:nowrap}
 ol.sched li.soon .left{color:var(--orange)}
-ol.sched li.now{outline:2px dashed var(--purple)}ol.sched li.now .left{color:var(--purple)}
-.pj{display:inline-block;font-size:.66rem;font-weight:900;padding:0 7px;border-radius:999px;margin-right:6px;color:#fff;vertical-align:1px}
+ol.sched li.now{border-color:var(--yellow)}ol.sched li.now .when::before{content:"▶";animation:blink 1s steps(2) infinite;margin-right:4px}
+.pj{display:inline-block;font-size:.68rem;padding:0 6px;margin-right:6px;color:var(--shade);vertical-align:1px}
 .pj.team{background:var(--orange)}.pj.engine{background:var(--purple)}.pj.all{background:var(--sky)}
-/* 出来事 */
-ol.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
-ol.feed li{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:7px 9px;border-radius:12px;background:var(--paper);font-size:.82rem;animation:in .35s ease}
-ol.feed time{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+ol.feed{max-height:420px;overflow:auto}
+ol.feed li{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:7px 9px;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.12);font-size:.82rem}
+ol.feed time{font-size:.74rem;color:var(--muted);white-space:nowrap}
 ol.feed div{min-width:0;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:.68rem;font-weight:900;padding:0 7px;border-radius:999px;margin-right:4px;border:2px solid currentColor}
-.tag.claude{color:var(--orange)}.tag.gh{color:var(--navy)}.tag.ng{color:var(--ng)}.tag.ok{color:var(--mint)}.tag.run{color:var(--purple)}.tag.gpt{color:#10a37f}.tag.op{color:var(--pink)}
-@keyframes in{from{transform:translateY(-4px);opacity:.4}to{transform:none;opacity:1}}
-.lane{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tag{display:inline-block;font-size:.68rem;padding:0 6px;margin-right:4px;color:var(--shade)}
+.tag.claude{background:var(--orange)}.tag.gh{background:var(--edge)}.tag.ng{background:var(--ng)}.tag.ok{background:var(--mint)}.tag.run{background:var(--purple)}.tag.gpt{background:var(--gpt)}.tag.op{background:var(--pink)}
+.lane{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 @media (max-width:700px){.lane{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stage{border:2px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:.76rem;font-weight:700;background:var(--paper)}
-.stage b{display:block;font-family:var(--mono);font-size:1.1rem}
-footer{font-size:.75rem;color:var(--muted)}
+.stage{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.12);padding:8px 4px;text-align:center;font-size:.78rem}
+.stage b{display:block;font-weight:400;font-size:1.2rem;color:var(--yellow)}
+footer{font-size:.74rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,51 +95,51 @@ footer{font-size:.75rem;color:var(--muted)}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><span>A</span></div>
+      <div class="logo" aria-hidden="true">Ａ</div>
       <h1><small>在宅ワーク道具箱チーム ＋ 別の案 ／ 24時間の作業場</small>アフィリエイトワークショップ</h1>
     </div>
-    <span class="live" id="live"><i></i><span id="livetext">読み込み中…</span><span class="clock" id="clock"></span></span>
+    <span class="live win" id="live"><i></i><span id="livetext">読み込み中…</span><span class="clock" id="clock"></span></span>
   </header>
 
   <section class="strip" aria-label="いまの状況">
-    <div class="stat"><span>最後の実際の出来事</span><b id="s-last">―</b></div>
-    <div class="stat"><span>次の定時の作業</span><b id="s-next">―</b></div>
-    <div class="stat"><span>実行中</span><b id="s-run">―</b></div>
-    <div class="stat"><span>確認待ちのPR</span><b id="s-pr">―</b></div>
-    <div class="stat"><span>今日のX投稿</span><b id="s-sns">―</b></div>
-    <div class="stat"><span>直近24時間の失敗</span><b id="s-ng">―</b></div>
-    <div class="stat"><span>今月の売上</span><b id="s-yen">―</b></div>
+    <div class="stat win"><span>最後の実際の出来事</span><b id="s-last">―</b></div>
+    <div class="stat win"><span>次の定時の作業</span><b id="s-next">―</b></div>
+    <div class="stat win"><span>実行中</span><b id="s-run">―</b></div>
+    <div class="stat win"><span>確認待ちのPR</span><b id="s-pr">―</b></div>
+    <div class="stat win"><span>今日のX投稿</span><b id="s-sns">―</b></div>
+    <div class="stat win"><span>直近24時間の失敗</span><b id="s-ng">―</b></div>
+    <div class="stat win money"><span>今月の売上</span><b id="s-yen">―</b></div>
   </section>
 
-  <section class="panel" aria-label="作業場">
+  <section class="win" aria-label="作業場">
     <h2>作業場 <em>調査 → 企画 → 執筆 → レビュー → 確認 → 承認 → 公開 → 告知 → 成果・売上</em></h2>
-    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="調査から告知までの8つの作業台を記事のカードがベルトで流れ、その先に読まれた回数・広告のクリック・成果・売上が並ぶ作業場の絵"></svg></div>
+    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="ドット絵の作業場。調査から告知までの8つの作業台で小さなロボットが働き、記事のカードがベルトで流れ、その先に読まれた回数・広告のクリック・成果・売上が並ぶ"></svg></div>
     <p class="scene-hint">← 絵は横にスクロールできます →</p>
     <div class="legend">
-      <span><i style="background:#fff;border-color:#d9cdb6"></i>白：道具箱の流れのイメージ（ずっと動く）</span>
-      <span><i style="background:#F3EEFF;border-color:#cfc2f7"></i>薄紫：別の案の流れのイメージ</span>
-      <span><i style="background:var(--yellow);border-color:#e0a800"></i>金色：実際の出来事（GitHub から読み込み）</span>
-      <span><i style="background:#ffd6d6;border-color:var(--ng)"></i>赤：失敗した出来事</span>
+      <span><i style="background:#f4f4ff"></i>白：道具箱の流れのイメージ（ずっと動く）</span>
+      <span><i style="background:#cdb8ff"></i>薄紫：別の案の流れのイメージ</span>
+      <span><i style="background:var(--yellow)"></i>金色：実際の出来事（GitHub から読み込み）</span>
+      <span><i style="background:var(--ng)"></i>赤：失敗した出来事</span>
       <span>成果・売上の数字は計測データ（イメージではありません）</span>
     </div>
   </section>
 
   <div class="main">
-    <section class="panel" aria-label="定時の作業">
+    <section class="win" aria-label="定時の作業">
       <h2>定時の作業 <em>日本時間。毎日・毎週の自動の作業</em></h2>
       <ol class="sched" id="sched"></ol>
     </section>
-    <section class="panel" aria-label="出来事の記録">
+    <section class="win" aria-label="出来事の記録">
       <h2>実際の出来事 <em>新しい順</em></h2>
       <ol class="feed" id="feed"></ol>
     </section>
   </div>
 
-  <section class="panel" aria-label="工程">
+  <section class="win" aria-label="工程">
     <h2>工程ごとの回数 <em>直近24時間・道具箱の GitHub</em></h2>
     <div class="lane" id="lane"></div>
   </section>
-  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
+  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。ロボットはこのサイトのオリジナルです。このページは検索に出ず、サイトからもリンクしていません。</footer>
 </div>
 <script>
 (function(){
@@ -161,114 +148,150 @@ const REPO="phaedla0305-oss/zaitaku-toolbox", API="https://api.github.com/repos/
 const NS="http://www.w3.org/2000/svg", svg=document.getElementById("room");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=(n,a,parent)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e};
+const C={shade:"#0b0e2a",edge:"#f4f4ff",yellow:"#ffd84a",muted:"#aab6ff",ng:"#ff5a5a"};
 
-/* ---------- 作業場の絵 ---------- */
-// ベルト：上の段は左→右、右端で折り返して下の段は右→左。左端で下へ曲がり、成果・売上のボードにつながる
-const MAIN="M70,170 H860 Q905,170 905,215 V265 Q905,310 860,310 H70";
-const BELT=MAIN+" Q30,310 30,350 V430 Q30,476 76,476 H250";
+/* ---------- ドット絵の部品 ---------- */
+// 文字の地図を、1マス s ピクセルの四角で描く（"." は透明）
+function sprite(map,pal,x,y,s,parent){
+  const g=mk("g",{},parent);
+  map.forEach((row,r)=>{let c=0;while(c<row.length){const ch=row[c];if(ch==="."){c++;continue}
+    let w=1;while(c+w<row.length&&row[c+w]===ch)w++;
+    mk("rect",{x:x+c*s,y:y+r*s,width:w*s,height:s,fill:pal[ch]},g);c+=w}});
+  return g;
+}
+// 作業員のロボット（このサイトのオリジナル。12×14マス）
+const BOT_HEAD=[".....GG.....",".....KK.....","..KKKKKKKK..","..KWWWWWWK..","..KWEWWEWK..","..KWEWWEWK..","..KWWWWWWK..","..KWWAAWWK..","..KKKKKKKK.."];
+const BOT_BODY=[".KCCCCCCCCK.","KCCCCLLCCCCK","KCCCCLLCCCCK",".KCCCCCCCCK.","..KK....KK.."];
+// 記事のカード（7×9マス）
+const CARD=["KKKKK..","KPPPKK.","KPPPPPK","KPLLLPK","KPPPPPK","KPLLLPK","KPPPPPK","KPLLPPK","KKKKKKK"];
+const CARD_PAL={idea:"#f4f4ff",alt:"#cdb8ff",real:"#ffd84a",ng:"#ff8a8a"};
+
+/* ---------- 作業場 ---------- */
+// ベルト：上の段は左→右、右端で下りて下の段は右→左。左端で下へ曲がり、成果・売上のボードにつながる
+const TOPY=170,BOTY=310,XL=70,XR=880;
+const MAIN=`M${XL},${TOPY} H${XR} V${BOTY} H${XL}`;
+const BELT=MAIN+" V500 H250";
 const STATIONS=[
-  {k:"調査",who:"Claude",col:"var(--orange)",pos:0.055},
-  {k:"企画",who:"ChatGPT",col:"#10a37f",pos:0.165},
-  {k:"執筆",who:"Claude",col:"var(--orange)",pos:0.275},
-  {k:"レビュー",who:"ChatGPT・Copilot",col:"#10a37f",pos:0.385},
-  {k:"確認",who:"GitHub",col:"var(--navy)",pos:0.60},
-  {k:"承認",who:"あなた",col:"var(--pink)",pos:0.71,wait:true},
-  {k:"公開",who:"サイト",col:"var(--sky)",pos:0.82},
-  {k:"告知",who:"X",col:"var(--ink)",pos:0.93},
+  {k:"調査",who:"Claude",col:"#ff8a3d",x:180,row:0},
+  {k:"企画",who:"ChatGPT",col:"#3ee0a8",x:390,row:0},
+  {k:"執筆",who:"Claude",col:"#ff8a3d",x:600,row:0},
+  {k:"レビュー",who:"ChatGPT・Copilot",col:"#3ee0a8",x:810,row:0},
+  {k:"確認",who:"GitHub",col:"#9aa8c8",x:810,row:1},
+  {k:"承認",who:"あなた",col:"#ff6fae",x:600,row:1,wait:true},
+  {k:"公開",who:"サイト",col:"#5cc8ff",x:390,row:1},
+  {k:"告知",who:"X",col:"#d8dce8",x:180,row:1},
 ];
-// 床と壁
-mk("rect",{x:0,y:0,width:960,height:660,fill:"var(--wall)"},svg);
-mk("rect",{x:0,y:360,width:960,height:300,fill:"var(--floor)"},svg);
-for(let i=0;i<12;i++)mk("rect",{x:i*84+10,y:395,width:60,height:6,rx:3,fill:"var(--line)",opacity:.7},svg);
-// 窓と時計（壁の飾り）
-// ベルトの内側：窓と大きな時計
-const win=mk("g",{},svg);mk("rect",{x:150,y:202,width:120,height:66,rx:12,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},win);
-const sky=mk("rect",{x:158,y:210,width:104,height:50,rx:8,fill:"#BFE3FF"},win);const sun=mk("circle",{cx:190,cy:235,r:12,fill:"var(--yellow)"},win);
-mk("text",{x:520,y:246,"text-anchor":"middle",class:"st-label",id:"wallclock","font-family":"var(--mono)","font-size":"34"},svg);
-mk("text",{x:520,y:272,"text-anchor":"middle",class:"st-name",id:"wallnote","font-size":"13"},svg).textContent="24時間 稼働中";
-const tally=mk("text",{x:780,y:246,"text-anchor":"middle",class:"st-label","font-size":"22"},svg);const tallyNote=mk("text",{x:780,y:272,"text-anchor":"middle",class:"st-name","font-size":"13"},svg);tallyNote.textContent="ページを開いてから流れたカード";tally.textContent="0枚";
-// ベルト
-const beltPath=mk("path",{d:BELT,class:"belt"},svg);mk("path",{d:BELT,class:"belt-dash"},svg);
+const SD=STATIONS.map(s=>s.row===0?s.x-XL:(XR-XL)+(BOTY-TOPY)+(XR-s.x));
+// 壁（レンガ）と床（市松）
+const defs=mk("defs",{},svg);
+const brick=mk("pattern",{id:"brick",width:32,height:16,patternUnits:"userSpaceOnUse"},defs);
+mk("rect",{width:32,height:16,fill:"#2a2f78"},brick);mk("rect",{y:7,width:32,height:2,fill:"#22266a"},brick);
+mk("rect",{x:15,width:2,height:7,fill:"#22266a"},brick);mk("rect",{x:31,y:9,width:2,height:7,fill:"#22266a"},brick);
+const tile=mk("pattern",{id:"tile",width:32,height:32,patternUnits:"userSpaceOnUse"},defs);
+mk("rect",{width:32,height:32,fill:"#3a3f8f"},tile);mk("rect",{width:16,height:16,fill:"#343883"},tile);mk("rect",{x:16,y:16,width:16,height:16,fill:"#343883"},tile);
+mk("rect",{x:0,y:0,width:960,height:360,fill:"url(#brick)"},svg);
+mk("rect",{x:0,y:360,width:960,height:300,fill:"url(#tile)"},svg);
+mk("rect",{x:0,y:356,width:960,height:4,fill:C.shade},svg);
+// ベルトの内側：窓（空は日本時間で変わる）と大きな時計
+const win=mk("g",{},svg);
+mk("rect",{x:116,y:200,width:132,height:80,fill:C.shade},win);mk("rect",{x:120,y:204,width:124,height:72,fill:C.edge},win);
+const sky=mk("rect",{x:126,y:210,width:112,height:60,fill:"#5cc8ff"},win);
+const sun=mk("rect",{x:150,y:226,width:16,height:16,fill:C.yellow},win);
+const stars=mk("g",{class:"twinkle"},win);[[200,218],[222,236],[176,250],[140,216]].forEach(([x,y])=>mk("rect",{x,y,width:4,height:4,fill:C.edge},stars));
+mk("rect",{x:180,y:210,width:4,height:60,fill:C.edge},win);
+mk("text",{x:520,y:248,"text-anchor":"middle",class:"lbl",id:"wallclock","font-size":"36",fill:C.yellow,style:"fill:#ffd84a"},svg);
+mk("text",{x:520,y:274,"text-anchor":"middle",class:"nm",id:"wallnote","font-size":"13"},svg).textContent="24時間 稼働中";
+const tally=mk("text",{x:760,y:248,"text-anchor":"middle",class:"lbl","font-size":"24"},svg);tally.textContent="0枚";
+mk("text",{x:760,y:274,"text-anchor":"middle",class:"nm","font-size":"13"},svg).textContent="ページを開いてから流れたカード";
+// ベルト（縁取り → 本体 → 動くローラー）
+const beltPath=mk("path",{d:BELT,fill:"none",stroke:C.shade,"stroke-width":36,"stroke-linejoin":"miter","stroke-linecap":"butt"},svg);
+mk("path",{d:BELT,fill:"none",stroke:"#3b3f58","stroke-width":28,"stroke-linejoin":"miter"},svg);
+mk("path",{d:BELT,fill:"none",stroke:"#5a6080","stroke-width":28,"stroke-dasharray":"4 12",class:"rollers"},svg);
 const L=beltPath.getTotalLength();
-const LM=mk("path",{d:MAIN}).getTotalLength();   // 作業台の位置は、ボードまでの延長を除いた長さで決める
-const SD=STATIONS.map(s=>s.pos*LM);
 const layer=mk("g",{},svg);            // カード
-const deskLayer=mk("g",{},svg);        // 作業台（カードより手前）
+const deskLayer=mk("g",{},svg);        // 作業台
+const fxLayer=mk("g",{},svg);          // 光
 const bubbleLayer=mk("g",{},svg);      // 吹き出し
 const stEls=[];
 STATIONS.forEach((s,i)=>{
-  const p=beltPath.getPointAtLength(SD[i]), top=p.y<240;
-  const g=mk("g",{class:"bot idle"},deskLayer), dy=top?-1:1;
-  // 作業台と人（上の段はベルトの上、下の段はベルトの下）
-  const by=top?p.y-74:p.y+30;
-  mk("rect",{x:p.x-44,y:by+34,width:88,height:16,rx:6,class:"desk"},g);
-  const body=mk("g",{class:"body"},g);
-  mk("rect",{x:p.x-17,y:by+12,width:34,height:26,rx:10,fill:s.col},body);
-  const head=mk("g",{class:"head"},body);
-  mk("rect",{x:p.x-15,y:by-14,width:30,height:26,rx:10,fill:"var(--card)",stroke:s.col,"stroke-width":3},head);
-  mk("circle",{cx:p.x-6,cy:by-1,r:2.6,fill:"var(--ink)"},head);mk("circle",{cx:p.x+6,cy:by-1,r:2.6,fill:"var(--ink)"},head);
-  mk("line",{x1:p.x,y1:by-14,x2:p.x,y2:by-22,stroke:s.col,"stroke-width":3,"stroke-linecap":"round"},head);
-  mk("circle",{cx:p.x,cy:by-24,r:3.5,fill:s.col},head);
-  const scr=mk("rect",{x:p.x+18,y:by+16,width:20,height:16,rx:3,fill:s.col,opacity:.85,class:"screen"},g);
-  const ly=top?by-50:by+70;
-  const lab=mk("text",{x:p.x,y:ly,"text-anchor":"middle",class:"st-label"},g);lab.textContent=s.k;
-  const nm=mk("text",{x:p.x,y:ly+14,"text-anchor":"middle",class:"st-name"},g);nm.textContent=s.who;
-  let cnt=null;if(s.wait){cnt=mk("text",{x:p.x+50,y:ly+14,class:"stack-count"},g)}
-  stEls.push({g,p,top,by,cnt,busyUntil:0});
+  const top=s.row===0,p={x:s.x,y:top?TOPY:BOTY},S=4;
+  const g=mk("g",{class:"bot idle"},deskLayer);
+  const pal={G:s.col,K:C.shade,W:"#e8ecff",E:C.shade,A:s.col,C:s.col,L:C.yellow};
+  // 上の段：ロボットは机の向こう（ベルトの上）。下の段：ロボットはベルトの下で、机が手前
+  const by=top?p.y-100:p.y+24;            // ロボットの上端
+  const head=sprite(BOT_HEAD,pal,p.x-24,by,S,g);head.setAttribute("class","head");
+  sprite(BOT_BODY,pal,p.x-24,by+9*S,S,g);
+  const dy=top?by+52:by+54;
+  mk("rect",{x:p.x-48,y:dy,width:96,height:16,fill:C.shade},g);mk("rect",{x:p.x-46,y:dy+2,width:92,height:8,fill:"#b0743a"},g);mk("rect",{x:p.x-46,y:dy+10,width:92,height:4,fill:"#7a4a22"},g);
+  // 机の上のモニター
+  mk("rect",{x:p.x+26,y:dy-22,width:24,height:20,fill:C.shade},g);const scr=mk("rect",{x:p.x+28,y:dy-20,width:20,height:14,fill:s.col,class:"scr"},g);
+  const ly=top?by-30:dy+34;
+  mk("text",{x:p.x,y:ly,"text-anchor":"middle",class:"lbl"},g).textContent=s.k;
+  mk("text",{x:p.x,y:ly+16,"text-anchor":"middle",class:"nm"},g).textContent=s.who;
+  let cnt=null;if(s.wait){cnt=mk("text",{x:p.x+54,y:ly,class:"lbl","font-size":"14",style:"fill:#ffd84a"},g)}
+  stEls.push({g,p,top,by,dy,cnt,busyUntil:0});
 });
-// ---------- ベルトの先：成果・売上のボード ----------
+// 下りの矢印
+sprite(["K...K","KK.KK",".KKK.","..K.."],{K:C.edge},XR+24,234,4,svg);
+
+// ---------- ベルトの先：成果・売上のボード（RPGのステータス画面ふう） ----------
 // 数字は、チームのリポジトリの計測データ（毎週月曜の週次・A8の成果CSV）から読む
-const BOARD={x:256,y:436,w:684,h:208};
-mk("rect",{x:BOARD.x,y:BOARD.y,width:BOARD.w,height:BOARD.h,rx:20,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},svg);
-mk("text",{x:BOARD.x+18,y:BOARD.y+28,class:"st-label","font-size":"16"},svg).textContent="成果・売上";
-const boardNote=mk("text",{x:BOARD.x+BOARD.w-16,y:BOARD.y+27,"text-anchor":"end",class:"st-name"},svg);boardNote.textContent="計測データを読み込み中…";
-const TILES=[{k:"pv",t:"読まれた回数",c:"var(--sky)"},{k:"imp",t:"検索での表示",c:"var(--mint)"},{k:"click",t:"広告のクリック",c:"var(--orange)"},{k:"cv",t:"成果（今月）",c:"var(--pink)"},{k:"yen",t:"売上（今月・確定）",c:"var(--purple)"}];
+const BOARD={x:250,y:462,w:690,h:190};
+mk("rect",{x:BOARD.x-4,y:BOARD.y-4,width:BOARD.w+8,height:BOARD.h+8,fill:C.shade},svg);
+mk("rect",{x:BOARD.x,y:BOARD.y,width:BOARD.w,height:BOARD.h,fill:C.edge},svg);
+const grad=mk("linearGradient",{id:"winGrad",x1:0,y1:0,x2:0,y2:1},defs);mk("stop",{offset:0,"stop-color":"#2c48b8"},grad);mk("stop",{offset:1,"stop-color":"#17206b"},grad);
+mk("rect",{x:BOARD.x+4,y:BOARD.y+4,width:BOARD.w-8,height:BOARD.h-8,fill:"url(#winGrad)"},svg);
+mk("text",{x:BOARD.x+18,y:BOARD.y+30,class:"lbl","font-size":"18",style:"fill:#ffd84a"},svg).textContent="▶ 成果・売上";
+const boardNote=mk("text",{x:BOARD.x+BOARD.w-16,y:BOARD.y+28,"text-anchor":"end",class:"nm"},svg);boardNote.textContent="計測データを読み込み中…";
+const TILES=[{k:"pv",t:"読まれた回数",c:"#5cc8ff"},{k:"imp",t:"検索での表示",c:"#3ee0a8"},{k:"click",t:"広告のクリック",c:"#ff8a3d"},{k:"cv",t:"成果（今月）",c:"#ff6fae"},{k:"yen",t:"売上（今月・確定）",c:"#ffd84a"}];
 const tileEls={};
 TILES.forEach((t,i)=>{
-  const tw=120,gap=12,x=BOARD.x+18+i*(tw+gap),y=BOARD.y+42;
-  mk("rect",{x,y,width:tw,height:86,rx:14,fill:"var(--paper)",stroke:t.c,"stroke-width":3},svg);
-  mk("text",{x:x+tw/2,y:y+20,"text-anchor":"middle",class:"st-name","font-size":"12"},svg).textContent=t.t;
-  const big=mk("text",{x:x+tw/2,y:y+52,"text-anchor":"middle",class:"st-label","font-size":t.k==="yen"?"20":"24","font-family":"var(--mono)"},svg);big.textContent="―";
-  const sub=mk("text",{x:x+tw/2,y:y+72,"text-anchor":"middle",class:"st-name","font-size":"10.5"},svg);sub.textContent="";
-  if(i<TILES.length-1)mk("path",{d:`M${x+tw+1},${y+43} l8,0 m-4,-4 l4,4 l-4,4`,fill:"none",stroke:"var(--muted)","stroke-width":2.5,"stroke-linecap":"round"},svg);
-  tileEls[t.k]={big,sub,x:x+tw/2,y:y+46};
+  const tw=124,gap=8,x=BOARD.x+18+i*(tw+gap),y=BOARD.y+42;
+  mk("rect",{x,y,width:tw,height:86,fill:C.shade},svg);mk("rect",{x:x+3,y:y+3,width:tw-6,height:80,fill:"#141a55"},svg);
+  mk("rect",{x:x+3,y:y+3,width:tw-6,height:6,fill:t.c},svg);
+  mk("text",{x:x+tw/2,y:y+26,"text-anchor":"middle",class:"nm","font-size":"12"},svg).textContent=t.t;
+  const big=mk("text",{x:x+tw/2,y:y+56,"text-anchor":"middle",class:"lbl","font-size":t.k==="yen"?"20":"24",style:t.k==="yen"?"fill:#ffd84a":""},svg);big.textContent="―";
+  const sub=mk("text",{x:x+tw/2,y:y+76,"text-anchor":"middle",class:"nm","font-size":"11"},svg);sub.textContent="";
+  tileEls[t.k]={big,sub};
 });
-// 目標までのバー（ClaudeCode の目標：アフィリエイト収入で月20万円）
-const GOAL=200000,barX=BOARD.x+18,barY=BOARD.y+152,barW=BOARD.w-36;
-mk("rect",{x:barX,y:barY,width:barW,height:16,rx:8,fill:"var(--paper)",stroke:"var(--line)","stroke-width":2},svg);
-const barFill=mk("rect",{x:barX,y:barY,width:0,height:16,rx:8,fill:"var(--yellow)"},svg);
-const barLabel=mk("text",{x:barX,y:barY+36,class:"st-name","font-size":"12"},svg);barLabel.textContent="今月の売上と目標（月20万円）";
-// 折り返しの矢印
-mk("path",{d:"M915,205 l10,10 l-10,10",fill:"none",stroke:"var(--muted)","stroke-width":3,"stroke-linecap":"round"},svg);
+// 目標までのゲージ（ClaudeCode の目標：アフィリエイト収入で月20万円）。HPゲージのように区切る
+const GOAL=200000,barX=BOARD.x+18,barY=BOARD.y+148,barW=BOARD.w-36;
+mk("rect",{x:barX-3,y:barY-3,width:barW+6,height:22,fill:C.shade},svg);mk("rect",{x:barX,y:barY,width:barW,height:16,fill:"#141a55"},svg);
+const barFill=mk("rect",{x:barX,y:barY,width:0,height:16,fill:C.yellow},svg);
+for(let k=1;k<25;k++)mk("rect",{x:barX+k*barW/25-1,y:barY,width:2,height:16,fill:C.shade,opacity:.7},svg);
+const barLabel=mk("text",{x:barX,y:barY+34,class:"nm","font-size":"12",style:"fill:#f4f4ff"},svg);barLabel.textContent="今月の売上と目標（月20万円）";
 
 /* カードの流れ：作業台ごとに少し止まって先へ進む。承認の台では、運営者の確認を待つイメージで長めに止まる */
 const cards=[];let lastSpawn=0,alt=false,done=0;
 function addCard(opt){
-  const g=mk("g",{class:"cardx "+(opt.real?"real":"idea")+(opt.ng?" ng":"")+(opt.alt?" alt":"")},layer);
-  mk("rect",{x:-13,y:-16,width:26,height:32,rx:4},g);
-  for(let j=0;j<3;j++)mk("line",{x1:-7,y1:-8+j*7,x2:7-(j===2?5:0),y2:-8+j*7},g);
+  const kind=opt.real?(opt.ng?"ng":"real"):(opt.alt?"alt":"idea");
+  const g=mk("g",{},layer);sprite(CARD,{K:C.shade,P:CARD_PAL[kind],L:"#7a80a8"},-14,-18,4,g);
+  if(opt.real&&!opt.ng)mk("rect",{x:10,y:-22,width:6,height:6,fill:C.edge,class:"twinkle"},g);
   const d0=opt.fromD||0;
-  const c={g,d:d0,next:d0?SD.findIndex(x=>x>=d0):0,wait:0,real:!!opt.real,speed:opt.real?150:62,ttl:opt.ttl||Infinity};
+  const c={g,d:d0,next:d0?SD.findIndex(x=>x>=d0):0,wait:0,real:!!opt.real,speed:opt.real?150:62};
   if(c.next<0)c.next=STATIONS.length;
   cards.push(c);return c;
 }
+// 吹き出し（RPGのメッセージ窓）。下の段は、ベルトの内側に出す
 function bubble(stIdx,text,ng){
   const st=stEls[stIdx];if(!st)return;
-  const t=text.length>22?text.slice(0,21)+"…":text;
-  const w=Math.max(70,t.length*12.5+20),x=Math.min(940-w,Math.max(20,st.p.x-w/2)),y=st.top?Math.max(4,st.by-90):st.by+86;
+  const t=text.length>20?text.slice(0,19)+"…":text;
+  const w=Math.max(80,t.length*14+24),x=Math.min(944-w,Math.max(16,st.p.x-w/2)),y=st.top?6:BOTY-52;
   const g=mk("g",{class:"bubble"},bubbleLayer);
-  mk("rect",{x,y,width:w,height:28,rx:14,style:ng?"fill:#ffe2e2;stroke:var(--ng)":""},g);
+  mk("rect",{x:x-3,y:y-3,width:w+6,height:34,fill:C.shade},g);
+  mk("rect",{x,y,width:w,height:28,fill:ng?"#5a1630":"#141a55",stroke:ng?C.ng:C.edge,"stroke-width":3},g);
   mk("text",{x:x+w/2,y:y+19,"text-anchor":"middle"},g).textContent=t;
   setTimeout(()=>g.remove(),reduce?6000:5200);
   while(bubbleLayer.children.length>4)bubbleLayer.firstChild.remove();
 }
-function spark(stIdx){if(reduce)return;const st=stEls[stIdx];const s=mk("circle",{cx:st.p.x,cy:st.p.y,r:9,class:"spark"},svg);setTimeout(()=>s.remove(),950)}
+function spark(stIdx){if(reduce)return;const st=stEls[stIdx];const g=mk("g",{class:"spark"},fxLayer);
+  [[0,-14],[0,14],[-14,0],[14,0]].forEach(([dx,dy])=>mk("rect",{x:st.p.x+dx-3,y:st.p.y+dy-3,width:6,height:6,fill:C.yellow},g));setTimeout(()=>g.remove(),650)}
 let prev=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-prev)/1000);prev=now;
   if(now-lastSpawn>2600&&cards.filter(c=>!c.real).length<9){alt=!alt;addCard({alt});lastSpawn=now}
   const waiting=cards.filter(c=>c.next===5&&c.wait>0).length;
-  stEls.forEach((st,i)=>{st.g.classList.toggle("busy",now<st.busyUntil);st.g.classList.toggle("idle",now>=st.busyUntil)});
+  stEls.forEach(st=>{st.g.classList.toggle("busy",now<st.busyUntil);st.g.classList.toggle("idle",now>=st.busyUntil)});
   if(stEls[5].cnt)stEls[5].cnt.textContent=waiting>1?"×"+waiting:"";
   for(let i=cards.length-1;i>=0;i--){
     const c=cards[i];
@@ -280,22 +303,24 @@ function frame(now){
     }
     if(c.d>L+6){c.g.remove();cards.splice(i,1);done++;tally.textContent=done+"枚";continue}
     const pt=beltPath.getPointAtLength(Math.min(c.d,L));
-    c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`);
+    c.g.setAttribute("transform",`translate(${Math.round(pt.x/2)*2},${Math.round((pt.y-6)/2)*2})`);
   }
   requestAnimationFrame(frame);
 }
-if(!reduce){for(let k=0;k<6;k++){const c=addCard({alt:k%2===1});c.d=k*0.15*LM;c.next=SD.findIndex(x=>x>c.d);if(c.next<0)c.next=STATIONS.length}requestAnimationFrame(frame)}
-else{STATIONS.forEach((s,i)=>{const c=addCard({alt:i%2===1});const pt=beltPath.getPointAtLength(SD[i]);c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`)})}
+if(!reduce){for(let k=0;k<6;k++){const c=addCard({alt:k%2===1});c.d=k*0.15*SD[7];c.next=SD.findIndex(x=>x>c.d);if(c.next<0)c.next=STATIONS.length}requestAnimationFrame(frame)}
+else{STATIONS.forEach((s,i)=>{const c=addCard({alt:i%2===1});const pt=beltPath.getPointAtLength(SD[i]);c.g.setAttribute("transform",`translate(${pt.x},${pt.y-6})`)})}
 
-/* ---------- 時計と、窓の空（時刻で色を変える） ---------- */
+/* ---------- 時計と、窓の空（日本時間で変わる） ---------- */
 const JST=()=>new Date(Date.now()+9*3600e3); // 日本時間（UTC+9、夏時間なし）を UTC の欄で扱う
 const p2=n=>String(n).padStart(2,"0");
 function tickClock(){
   const j=JST(),h=j.getUTCHours();
   document.getElementById("clock").textContent=`${p2(h)}:${p2(j.getUTCMinutes())}`;
   document.getElementById("wallclock").textContent=`${p2(h)}:${p2(j.getUTCMinutes())}:${p2(j.getUTCSeconds())}`;
-  const night=h<5||h>=19;sky.setAttribute("fill",night?"#2b3a67":(h<8||h>=17?"#FFC7A1":"#BFE3FF"));
-  sun.setAttribute("fill",night?"#F4F1C9":"var(--yellow)");sun.setAttribute("r",night?9:12);
+  const night=h<5||h>=19,dusk=h<8||h>=17;
+  sky.setAttribute("fill",night?"#1a1f5c":(dusk?"#ff9a6a":"#5cc8ff"));
+  sun.setAttribute("fill",night?"#f4f1c9":C.yellow);
+  stars.setAttribute("display",night?"inline":"none");
   document.getElementById("wallnote").textContent=night?"夜も稼働中":"24時間 稼働中";
 }
 tickClock();setInterval(tickClock,1000);
