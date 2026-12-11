@@ -16,6 +16,13 @@ https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?u
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
 ```
 
+## note-kisei-tsushin-keiyaku（案 v3）
+
+```
+【PR】借りる・足すなら、月額だけでなく「使う期間」「返却や解約の手間」「届くまでの日数」も比べます。帰省中だけ働く人向けの確認メモをnoteに書きました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n9d95f18380a8
+```
+
 ## year-end-overseas-remote-work-checklist（案 v3）
 
 ```
@@ -31,25 +38,18 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
-## note-dock-lan-kounyu-mae（案 v1）
-
-```
-【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n590740e465f4
-```
-
-## softbank-air-price-up-switch-total-cost（案 v1）
-
-```
-【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
-https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
-```
-
 ## note-chintai-haisen-mae（案 v1）
 
 ```
 【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
 https://note.com/ripe_serval3577/n/n4ea2ddddaec5
+```
+
+## note-dock-lan-kounyu-mae（案 v1）
+
+```
+【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
@@ -60,11 +60,18 @@ https://note.com/ripe_serval3577/n/n4ea2ddddaec5
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
-## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
+## softbank-air-price-up-switch-total-cost（案 v1）
 
 ```
-【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
-https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
+https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
+```
+
+## hotel-wifi-company-vpn-shucchou（案 v1）
+
+```
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
 ## mansion-free-wifi-company-vpn（案 v1）
@@ -74,11 +81,11 @@ https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.htm
 https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
 ```
 
-## hotel-wifi-company-vpn-shucchou（案 v1）
+## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
-【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
+【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
 ## tanshin-funin-telework-kaisen-shinsei（案 v1）
