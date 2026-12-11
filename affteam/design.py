@@ -14,10 +14,10 @@ import re
 # 分類：（キー, 表示名, 判定語, 背景色, 濃い色）。上から順に判定する
 CATEGORIES = [
     ("overseas", "海外から接続", ("海外",), "#E3F0FB", "#2B6CB0"),
-    ("kisei", "帰省・年末年始", ("帰省", "年末年始"), "#FDEBD6", "#C25E00"),
-    ("cafe", "フリーWi-Fi", ("カフェ", "フリーWi-Fi", "Wi-Fi", "WiFi"), "#E6F4EA", "#2F7D4A"),
+    ("kisei", "帰省・年末年始", ("帰省", "年末年始"), "#FDEBD6", "#A34E00"),
+    ("cafe", "フリーWi-Fi", ("カフェ", "フリーWi-Fi", "Wi-Fi", "WiFi"), "#E6F4EA", "#276B3F"),
     ("router", "ホームルーター", ("ホームルーター",), "#EDE7F6", "#5B3FA0"),
-    ("fiber", "光回線", ("光回線", "光", "開通", "値上げ"), "#FFF4D6", "#9A6B00"),
+    ("fiber", "光回線", ("光回線", "光", "開通", "値上げ"), "#FFF4D6", "#7F5800"),
     ("ip", "IP制限・固定IP", ("固定IP", "IP"), "#E0F2F1", "#1F6F6A"),
     ("vpn", "VPN", ("VPN",), "#E3F0FB", "#1F3A5F"),
     ("desk", "在宅ワークの道具", ("チェア", "椅子", "デスク"), "#F3EFE6", "#6B5532"),
@@ -190,7 +190,7 @@ def decorate(body: str) -> str:
 def author_card(site_name: str, author: str) -> str:
     who = html.escape(f"{site_name} {author}".strip())
     return ('<aside class="author"><div class="author-icon" aria-hidden="true">'
-            '<svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="30" rx="5" fill="#fff" stroke="currentColor" stroke-width="4"/>'
+            '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="14" width="44" height="30" rx="5" fill="#fff" stroke="currentColor" stroke-width="4"/>'
             '<path d="M4 48 H60 L56 54 H8 Z" fill="currentColor"/></svg></div>'
             f'<div><p class="author-name">この記事を書いた人：{who}</p>'
             '<p class="meta">在宅ワークの通信の困りごとを、公式情報と仕様をもとに確かめて整理しています。'
