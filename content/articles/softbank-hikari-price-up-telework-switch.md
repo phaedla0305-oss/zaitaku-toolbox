@@ -18,6 +18,8 @@ keyword: "ソフトバンク光 値上げ 乗り換え 在宅ワーク"
 
 ソフトバンクは、2026年11月以前に契約した人も含めて、「SoftBank 光」と「SoftBank Air」の対象プランの月額基本料金を一律330円（税込）上げると告知しています。値上げは2026年12月以降、順次始まります。サービス名も2026年12月から「SoftBank 光＋」に変わりました（[ソフトバンク公式：一部月額基本料金改定および「SoftBank 光」名称変更のお知らせ](https://www.softbank.jp/internet/special/information2026/)、2026年12月7日確認）。公式FAQでは、NTTの回線を使う従来のサービスが「SoftBank 光＋（N）」と書かれています（[公式FAQ](https://www.softbank.jp/support/faq/view/60958)、2026年12月7日確認）。
 
+SoftBank Air を使っている人は、端末の残り代金を含めた比べ方を「[SoftBank Air値上げで乗り換える？端末残債込みの総額で比べる](softbank-air-price-up-switch-total-cost.html)」にまとめています。
+
 いつから上がるかは、契約しているプランで違います（[ソフトバンク公式FAQ：料金改定について](https://www.softbank.jp/support/faq/view/197384)、2026年12月7日確認）。
 
 | 契約プラン | 値上げが始まる時期 | 上がる額 |
