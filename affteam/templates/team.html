@@ -126,14 +126,14 @@ footer{font-size:.75rem;color:var(--muted)}
 
   <section class="panel" aria-label="作業場">
     <h2>作業場 <em>調査 → 企画 → 執筆 → レビュー → 確認 → 承認 → 公開 → 告知 → 成果・売上</em></h2>
-    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="調査から告知までの8つの作業台を記事のカードがベルトで流れ、最後に成果の箱へ入り、読まれた回数・広告のクリック・成果・売上が並ぶ作業場の絵"></svg></div>
+    <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="調査から告知までの8つの作業台を記事のカードがベルトで流れ、その先に読まれた回数・広告のクリック・成果・売上が並ぶ作業場の絵"></svg></div>
     <p class="scene-hint">← 絵は横にスクロールできます →</p>
     <div class="legend">
       <span><i style="background:#fff;border-color:#d9cdb6"></i>白：道具箱の流れのイメージ（ずっと動く）</span>
       <span><i style="background:#F3EEFF;border-color:#cfc2f7"></i>薄紫：別の案の流れのイメージ</span>
       <span><i style="background:var(--yellow);border-color:#e0a800"></i>金色：実際の出来事（GitHub から読み込み）</span>
       <span><i style="background:#ffd6d6;border-color:var(--ng)"></i>赤：失敗した出来事</span>
-      <span><i style="background:#FFE7A3;border-color:#e0a800;border-radius:50%"></i>¥：カードが成果の箱に届いたイメージ（成果・売上の数字は計測データ）</span>
+      <span>成果・売上の数字は計測データ（イメージではありません）</span>
     </div>
   </section>
 
@@ -163,9 +163,9 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk=(n,a,parent)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e};
 
 /* ---------- 作業場の絵 ---------- */
-// ベルト：上の段は左→右、右端で折り返して下の段は右→左。左端で下へ曲がり、成果の箱に入る
+// ベルト：上の段は左→右、右端で折り返して下の段は右→左。左端で下へ曲がり、成果・売上のボードにつながる
 const MAIN="M70,170 H860 Q905,170 905,215 V265 Q905,310 860,310 H70";
-const BELT=MAIN+" Q30,310 30,350 V430 Q30,476 76,476 H132";
+const BELT=MAIN+" Q30,310 30,350 V430 Q30,476 76,476 H250";
 const STATIONS=[
   {k:"調査",who:"Claude",col:"var(--orange)",pos:0.055},
   {k:"企画",who:"ChatGPT",col:"#10a37f",pos:0.165},
@@ -190,7 +190,7 @@ const tally=mk("text",{x:780,y:246,"text-anchor":"middle",class:"st-label","font
 // ベルト
 const beltPath=mk("path",{d:BELT,class:"belt"},svg);mk("path",{d:BELT,class:"belt-dash"},svg);
 const L=beltPath.getTotalLength();
-const LM=mk("path",{d:MAIN}).getTotalLength();   // 作業台の位置は、成果の箱までの延長を除いた長さで決める
+const LM=mk("path",{d:MAIN}).getTotalLength();   // 作業台の位置は、ボードまでの延長を除いた長さで決める
 const SD=STATIONS.map(s=>s.pos*LM);
 const layer=mk("g",{},svg);            // カード
 const deskLayer=mk("g",{},svg);        // 作業台（カードより手前）
@@ -216,13 +216,8 @@ STATIONS.forEach((s,i)=>{
   let cnt=null;if(s.wait){cnt=mk("text",{x:p.x+50,y:ly+14,class:"stack-count"},g)}
   stEls.push({g,p,top,by,cnt,busyUntil:0});
 });
-// ---------- ベルトの先：成果の箱と、成果・売上のボード ----------
-// 数字は、チームのリポジトリの計測データ（毎週月曜の週次・A8の成果CSV）から読む。¥が飛ぶのは、カードが届いたときのイメージ
-const box=mk("g",{},svg);
-mk("rect",{x:132,y:432,width:104,height:120,rx:16,fill:"var(--card)",stroke:"var(--yellow)","stroke-width":4},box);
-mk("rect",{x:126,y:462,width:16,height:30,rx:4,fill:"var(--belt)"},box);
-const boxFace=mk("text",{x:184,y:500,"text-anchor":"middle","font-size":"30"},box);boxFace.textContent="📦";
-mk("text",{x:184,y:530,"text-anchor":"middle",class:"st-label","font-size":"13"},box).textContent="成果の箱";
+// ---------- ベルトの先：成果・売上のボード ----------
+// 数字は、チームのリポジトリの計測データ（毎週月曜の週次・A8の成果CSV）から読む
 const BOARD={x:256,y:436,w:684,h:208};
 mk("rect",{x:BOARD.x,y:BOARD.y,width:BOARD.w,height:BOARD.h,rx:20,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},svg);
 mk("text",{x:BOARD.x+18,y:BOARD.y+28,class:"st-label","font-size":"16"},svg).textContent="成果・売上";
@@ -243,16 +238,6 @@ const GOAL=200000,barX=BOARD.x+18,barY=BOARD.y+152,barW=BOARD.w-36;
 mk("rect",{x:barX,y:barY,width:barW,height:16,rx:8,fill:"var(--paper)",stroke:"var(--line)","stroke-width":2},svg);
 const barFill=mk("rect",{x:barX,y:barY,width:0,height:16,rx:8,fill:"var(--yellow)"},svg);
 const barLabel=mk("text",{x:barX,y:barY+36,class:"st-name","font-size":"12"},svg);barLabel.textContent="今月の売上と目標（月20万円）";
-const coinLayer=mk("g",{},svg);
-function intoBox(real){
-  if(reduce)return;
-  box.animate([{transform:"translateY(0)"},{transform:"translateY(-6px)"},{transform:"translateY(0)"}],{duration:380,easing:"ease-out"});
-  const to=tileEls.yen,c=mk("g",{},coinLayer);
-  mk("circle",{r:11,fill:real?"var(--yellow)":"#FFE7A3",stroke:"#e0a800","stroke-width":2},c);
-  mk("text",{y:4,"text-anchor":"middle","font-size":"12","font-weight":"900",fill:"#7a5a00"},c).textContent="¥";
-  const a=c.animate([{transform:"translate(184px,440px) scale(.6)",opacity:1},{transform:`translate(${(184+to.x)/2}px,380px) scale(1)`,opacity:1,offset:.5},{transform:`translate(${to.x}px,${to.y}px) scale(.7)`,opacity:0}],{duration:1300,easing:"ease-in-out"});
-  a.onfinish=()=>c.remove();
-}
 // 折り返しの矢印
 mk("path",{d:"M915,205 l10,10 l-10,10",fill:"none",stroke:"var(--muted)","stroke-width":3,"stroke-linecap":"round"},svg);
 
@@ -293,7 +278,7 @@ function frame(now){
       const target=c.next<STATIONS.length?SD[c.next]:L+40;
       if(c.d>=target&&c.next<STATIONS.length){c.d=target;const s=STATIONS[c.next];c.wait=c.real?1.2:(s.wait?3.2+Math.random()*2:1+Math.random()*.8);stEls[c.next].busyUntil=now+c.wait*1000}
     }
-    if(c.d>L+6){c.g.remove();cards.splice(i,1);done++;tally.textContent=done+"枚";intoBox(c.real);continue}
+    if(c.d>L+6){c.g.remove();cards.splice(i,1);done++;tally.textContent=done+"枚";continue}
     const pt=beltPath.getPointAtLength(Math.min(c.d,L));
     c.g.setAttribute("transform",`translate(${pt.x},${pt.y-4})`);
   }
