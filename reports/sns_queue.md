@@ -2,6 +2,42 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## jikka-no-internet-telework-tethering（案 v2）
+
+```
+【PR】帰省先で仕事をする予定なら、出発前に「会社への確認・通信量の見積もり・接続テスト・予備の連絡手段」をチェックしてみませんか。記事では各項目の確認方法と提携サービスを紹介しています。
+https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v2
+```
+
+## note-kisei-tsushin-keiyaku（案 v2）
+
+```
+【PR】帰省先のネット、契約を足す前に。①帰省先で働いてよいか ②使ってよい回線 ③通信費の扱い を会社に聞いておくと、払わなくてよい費用を減らせることがあります。noteに順番をまとめました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n9d95f18380a8
+```
+
+## nenmatsu-nenshi-telework-junbi-matome（案 v2）
+
+```
+【PR】年末年始に自宅以外で働く方へ。出発前・当日・休み明けのチェックリストを記事にまとめました。まずは会社のルールとIT担当の対応日を確認。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
+```
+
+## year-end-overseas-remote-work-checklist（案 v3）
+
+```
+【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
+会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
+```
+
+## kisei-telework-ip-seigen-checklist（案 v4）
+
+```
+【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
 ## note-chintai-haisen-mae（案 v1）
 
 ```
@@ -59,27 +95,6 @@ https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.htm
 https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
 ```
 
-## jikka-no-internet-telework-tethering（案 v2）
-
-```
-【PR】帰省先で仕事をする予定なら、出発前に「会社への確認・通信量の見積もり・接続テスト・予備の連絡手段」をチェックしてみませんか。記事では各項目の確認方法と提携サービスを紹介しています。
-https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v2
-```
-
-## note-kisei-tsushin-keiyaku（案 v2）
-
-```
-【PR】帰省先のネット、契約を足す前に。①帰省先で働いてよいか ②使ってよい回線 ③通信費の扱い を会社に聞いておくと、払わなくてよい費用を減らせることがあります。noteに順番をまとめました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n9d95f18380a8
-```
-
-## nenmatsu-nenshi-telework-junbi-matome（案 v2）
-
-```
-【PR】年末年始に自宅以外で働く方へ。出発前・当日・休み明けのチェックリストを記事にまとめました。まずは会社のルールとIT担当の対応日を確認。固定IPが必要な方向けの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
-```
-
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
@@ -101,14 +116,6 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 https://zaitaku-toolbox.com/articles/softbank-hikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=softbank-hikari-price-up-telework-switch&utm_content=v3
 ```
 
-## year-end-overseas-remote-work-checklist（案 v3）
-
-```
-【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
-会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
-```
-
 ## zaitaku-home-router-erabikata（案 v4）
 
 ```
@@ -122,13 +129,6 @@ https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_sour
 【PR】コワーキングスペースからも取引先のサーバーで作業したい。
 ただ、施設の回線は利用者みんなで同じIPを使っていることが多いです。登録を頼むときに伝えることと、作業場所が変わる人の固定IPの用意の仕方をまとめました。
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
-```
-
-## kisei-telework-ip-seigen-checklist（案 v4）
-
-```
-【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
 ## sekai-vpn-myip-difference（案 v5）
