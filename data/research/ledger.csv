@@ -84,3 +84,16 @@ date,field,url,topic,knowledge_id,status
 2026-12-11,⑤トレンド,https://www.microsoft.com/ja-jp/windows/extended-security-updates,Windows 10 個人向けESU（公式、対象外の端末）,TRD-001,更新（報道→公式）
 2026-12-11,⑤トレンド,https://rc.persol-group.co.jp/news/release-20260827-1000-1/,テレワーク実施率2026（21.4％・原則出社24.6％）,TRD-004,新規
 2026-12-11,⑤トレンド,https://gmobb.jp/support/news/20251211.html,GMOとくとくBBの年末年始休業（前年分）,,未確認（今年の案内なし・件数外）
+2026-12-12,⑧AIビジネス,https://platform.claude.com/docs/en/build-with-claude/citations,Claude API Citations（cited_textと位置を返す）,AIB-001,新規
+2026-12-12,⑧AIビジネス,https://developers.openai.com/api/docs/guides/tools-web-search,OpenAI web search の url_citation（URL・回答側の位置のみ）,AIB-002,新規
+2026-12-12,⑧AIビジネス,https://developers.google.com/search/docs/fundamentals/using-gen-ai-content,Google 生成AIコンテンツの案内（人の事実確認・メタデータ・作り方の開示）,AIB-003,新規
+2026-12-12,⑧AIビジネス,https://developers.google.com/search/docs/essentials/spam-policies,大量生成コンテンツの不正使用（規模を隠す複数サイトを含む）,AIB-004,新規
+2026-12-12,⑧AIビジネス,https://ahrefs.com/blog/marketers-ai-content-creation,マーケターのAI利用調査2026（301人・自己申告）,AIB-005,新規（成果比較なし）
+2026-12-12,⑧AIビジネス,https://ai.google.dev/gemini-api/docs/generate-content/google-search,Gemini 検索グラウンディングの引用,,未確認（公式ページを開けず・件数外）
+2026-12-12,③UI,https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context,WCAG 2.4.4 リンクの目的（ChatGPT案の確認）,UI-001,新規
+2026-12-12,③UI,https://www.nngroup.com/articles/comparison-tables/,NN/g 比較表の指針（数字なし）,UI-002,新規
+2026-12-12,③UI,content/articles（通信トラブル3記事）,広告の前にIT相談・条件が見えるか（自サイト点検）,UI-003,新規
+2026-12-12,⑦新サイト,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/otoiawase_jigyousya.html,介護休業の対象家族は同居の有無を問わない,NEW-004,更新（要確認を解消）
+2026-12-12,⑦新サイト,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html,介護休業給付Q&A（対象家族・同居の記載なし）,NEW-004,補強
+2026-12-12,⑤トレンド,https://www.au.com/information/notice_internet/service/20261016-01/,auひかり 2027-01-01 から月330円値上げ・解除料なしの申出期限,TRD-005,新規
+2026-12-12,⑤トレンド,https://www.softbank.jp/internet/special/information2026/,SoftBank 光・Air 改定の公式お知らせ（適用時期・10ギガ対象外）,TRD-006,新規
