@@ -182,11 +182,11 @@ mk("rect",{x:0,y:360,width:960,height:300,fill:"var(--floor)"},svg);
 for(let i=0;i<12;i++)mk("rect",{x:i*84+10,y:395,width:60,height:6,rx:3,fill:"var(--line)",opacity:.7},svg);
 // 窓と時計（壁の飾り）
 // ベルトの内側：窓と大きな時計
-const win=mk("g",{},svg);mk("rect",{x:150,y:202,width:120,height:66,rx:12,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},win);
-const sky=mk("rect",{x:158,y:210,width:104,height:50,rx:8,fill:"#BFE3FF"},win);const sun=mk("circle",{cx:190,cy:235,r:12,fill:"var(--yellow)"},win);
-mk("text",{x:520,y:246,"text-anchor":"middle",class:"st-label",id:"wallclock","font-family":"var(--mono)","font-size":"34"},svg);
-mk("text",{x:520,y:272,"text-anchor":"middle",class:"st-name",id:"wallnote","font-size":"13"},svg).textContent="24時間 稼働中";
-const tally=mk("text",{x:780,y:246,"text-anchor":"middle",class:"st-label","font-size":"22"},svg);const tallyNote=mk("text",{x:780,y:272,"text-anchor":"middle",class:"st-name","font-size":"13"},svg);tallyNote.textContent="ページを開いてから流れたカード";tally.textContent="0枚";
+const win=mk("g",{},svg);mk("rect",{x:150,y:192,width:120,height:58,rx:12,fill:"var(--card)",stroke:"var(--line)","stroke-width":3},win);
+const sky=mk("rect",{x:158,y:199,width:104,height:44,rx:8,fill:"#BFE3FF"},win);const sun=mk("circle",{cx:190,cy:221,r:11,fill:"var(--yellow)"},win);
+mk("text",{x:520,y:230,"text-anchor":"middle",class:"st-label",id:"wallclock","font-family":"var(--mono)","font-size":"34"},svg);
+mk("text",{x:520,y:250,"text-anchor":"middle",class:"st-name",id:"wallnote","font-size":"13"},svg).textContent="24時間 稼働中";
+const tally=mk("text",{x:780,y:230,"text-anchor":"middle",class:"st-label","font-size":"22"},svg);const tallyNote=mk("text",{x:780,y:250,"text-anchor":"middle",class:"st-name","font-size":"13"},svg);tallyNote.textContent="ページを開いてから流れたカード";tally.textContent="0枚";
 // ベルト
 const beltPath=mk("path",{d:BELT,class:"belt"},svg);mk("path",{d:BELT,class:"belt-dash"},svg);
 const L=beltPath.getTotalLength();
@@ -238,6 +238,7 @@ const GOAL=200000,barX=BOARD.x+18,barY=BOARD.y+152,barW=BOARD.w-36;
 mk("rect",{x:barX,y:barY,width:barW,height:16,rx:8,fill:"var(--paper)",stroke:"var(--line)","stroke-width":2},svg);
 const barFill=mk("rect",{x:barX,y:barY,width:0,height:16,rx:8,fill:"var(--yellow)"},svg);
 const barLabel=mk("text",{x:barX,y:barY+36,class:"st-name","font-size":"12"},svg);barLabel.textContent="今月の売上と目標（月20万円）";
+svg.appendChild(bubbleLayer);   // 吹き出しを、成果・売上のボードより手前にする
 // 折り返しの矢印
 mk("path",{d:"M915,205 l10,10 l-10,10",fill:"none",stroke:"var(--muted)","stroke-width":3,"stroke-linecap":"round"},svg);
 
@@ -255,7 +256,7 @@ function addCard(opt){
 function bubble(stIdx,text,ng){
   const st=stEls[stIdx];if(!st)return;
   const t=text.length>22?text.slice(0,21)+"…":text;
-  const w=Math.max(70,t.length*12.5+20),x=Math.min(940-w,Math.max(20,st.p.x-w/2)),y=st.top?Math.max(4,st.by-90):st.by+86;
+  const w=Math.max(70,t.length*12.5+20),x=Math.min(940-w,Math.max(20,st.p.x-w/2)),y=st.top?Math.max(4,st.by-90):st.p.y-52;   // 下の段は、ベルトの内側（ロボットの真上）に出す。下に出すと成果・売上のボードに隠れる
   const g=mk("g",{class:"bubble"},bubbleLayer);
   mk("rect",{x,y,width:w,height:28,rx:14,style:ng?"fill:#ffe2e2;stroke:var(--ng)":""},g);
   mk("text",{x:x+w/2,y:y+19,"text-anchor":"middle"},g).textContent=t;
@@ -295,7 +296,7 @@ function tickClock(){
   document.getElementById("clock").textContent=`${p2(h)}:${p2(j.getUTCMinutes())}`;
   document.getElementById("wallclock").textContent=`${p2(h)}:${p2(j.getUTCMinutes())}:${p2(j.getUTCSeconds())}`;
   const night=h<5||h>=19;sky.setAttribute("fill",night?"#2b3a67":(h<8||h>=17?"#FFC7A1":"#BFE3FF"));
-  sun.setAttribute("fill",night?"#F4F1C9":"var(--yellow)");sun.setAttribute("r",night?9:12);
+  sun.setAttribute("fill",night?"#F4F1C9":"var(--yellow)");sun.setAttribute("r",night?8:11);
   document.getElementById("wallnote").textContent=night?"夜も稼働中":"24時間 稼働中";
 }
 tickClock();setInterval(tickClock,1000);
