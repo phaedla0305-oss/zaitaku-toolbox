@@ -82,6 +82,20 @@ OneDriveなどのファイル同期とWindows Updateの通信量は、扱うフ�
 
 予備は、地図・連絡・家族との通話など、スマホ自体で使う分です。たとえば残りが20GB、予備を3GB、会議分が1日約2.2GB（Zoom高画質で3本）、自宅で測った同期などが仮に1日1GBだとすると、17GB ÷ 3.2GB で約5日です。在宅勤務が4日なら計算上は収まりますが、余裕は大きくありません。
 
+自分の数字を入れると、同じ式で計算できます（入力した数字はどこにも送られません）。
+
+<form class="calc" data-calc="tether" onsubmit="return false" style="background:var(--box);border-radius:10px;padding:12px 16px;margin:16px 0">
+<p style="margin:0 0 6px;font-weight:700">テザリングで何日もつかの計算</p>
+<label style="display:block;margin:6px 0">今月の残りデータ容量（GB）<input name="remain" type="number" min="0" step="0.5" value="20" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
+<label style="display:block;margin:6px 0">予備に残す分（GB）<input name="reserve" type="number" min="0" step="0.5" value="3" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
+<label style="display:block;margin:6px 0">1日のWeb会議の時間（時間）<input name="hours" type="number" min="0" step="0.5" value="3" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
+<label style="display:block;margin:6px 0">会議の種類<select name="rate" style="margin-left:6px"><option value="0.72">Zoom グループ・高画質（1時間 約0.72GB）</option><option value="1.98">Zoom グループ・720p HD（1時間 約1.98GB）</option><option value="2.9">Teams 会議ビデオ・推奨値（1時間 約2.9GB）</option></select></label>
+<label style="display:block;margin:6px 0">会議以外の通信（同期など、1日のGB）<input name="other" type="number" min="0" step="0.5" value="1" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
+<label style="display:block;margin:6px 0">帰省先で在宅勤務する日数<input name="days" type="number" min="0" step="1" value="4" inputmode="numeric" style="width:5.5em;margin-left:6px"></label>
+<p data-out aria-live="polite" style="margin:8px 0 0">数字を変えると、ここに結果が出ます。</p>
+<p style="margin:6px 0 0;font-size:.88em;color:var(--muted)">公式の推奨帯域を使い切った場合の目安です。電波の状況、通信速度の制限、会社のテザリング利用の決まりは別に確かめてください。</p>
+</form>
+
 月の途中で帰省する場合、その月のふだんの使用分がすでに引かれています。年末に帰省して年明けにまたがる場合は、データ容量がリセットされる日（多くは月初）をまたぐかも見ておくと計算が正確になります。
 
 ### テザリングの条件はキャリアごとに違う

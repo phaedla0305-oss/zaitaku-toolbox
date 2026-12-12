@@ -238,6 +238,19 @@ def _quick_jump(body_html: str, slug: str) -> str:
     return body_html[:p_end + 4] + box + body_html[p_end + 4:]
 
 
+# 帰省テレワークの「テザリングで何日もつか」計算機（2026-12-12、ChatGPT（GPT-6.3 Astra）の提案③）。
+# 係数は記事本文の表と同じ（公式の帯域 × 0.45 で出した1時間あたりGB）。入力は送信せず、ブラウザの中だけで計算する
+_TETHER_CALC_JS = ("<script>(function(){document.querySelectorAll('[data-calc=\"tether\"]').forEach(function(f){"
+                   "var out=f.querySelector('[data-out]'),sent=false;function v(n){var x=parseFloat(f.querySelector('[name='+n+']').value);return isNaN(x)||x<0?0:x}"
+                   "function run(e){var day=v('hours')*v('rate')+v('other'),left=v('remain')-v('reserve'),days=v('days');"
+                   "if(day<=0||left<=0){out.textContent='残りデータ容量が予備より多くなるように入れてください。';return}"
+                   "var can=Math.floor(left/day*10)/10,ok=can>=days;"
+                   "out.innerHTML='1日の通信量：約<strong>'+day.toFixed(1)+'GB</strong>／もつ日数：約<strong>'+can.toFixed(1)+'日</strong><br>'+"
+                   "(ok?'在宅勤務'+days+'日なら、計算上はテザリングで収まります（余裕 約'+(can-days).toFixed(1)+'日分）。出発前に接続テストを。'"
+                   ":'在宅勤務'+days+'日には足りない計算です。会議の画質を下げる、追加データ、ホームルーターなどをこの後の章で比べます。');"
+                   "if(e&&!sent){sent=true;gtag('event','calc_use',{article:'jikka-no-internet-telework-tethering'})}}"
+                   "f.addEventListener('input',run);f.addEventListener('change',run);run()})})();</script>")
+
 def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | None = None) -> str:
     by_slug = {a["slug"]: a for a in all_articles}
     chosen = [by_slug[s] for s in (curated or {}).get(me["slug"], []) if s in by_slug and s != me["slug"]]
@@ -292,6 +305,8 @@ def run() -> int:
         toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
         body_html = design.decorate(body_html)
         body_html = _quick_jump(body_html, a["slug"])
+        if 'data-calc="tether"' in body_html:  # テザリングの通信量計算機（記事に置いた枠だけを動かす）
+            body_html += _TETHER_CALC_JS
         cat = design.category(a)
         url = f"{base}/articles/{a['slug']}.html"
         # 共有画像（scripts/make_og_images.py でローカル生成して content/images/og/ にコミット。なければ従来の小さいカード）
