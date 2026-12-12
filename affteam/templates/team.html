@@ -36,6 +36,18 @@ h1 small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);lette
 .stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
 .stat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat span{font-size:.75rem;color:var(--muted);font-weight:700}
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.site{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;background:var(--paper)}
+.site h3{margin:0 0 2px;font-size:.92rem}
+.site a{color:inherit}
+.site .dom{font-family:var(--mono);font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .badge{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:6px 4px 4px 0;border:2px solid var(--line)}
+.site .badge.on{background:#E6F4EA;color:#276B3F;border-color:#b9dfc4}
+.site .badge.prep{background:#FFF4D6;color:#7F5800;border-color:#f0d58a}
+.site dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:4px 0 0;font-size:.78rem}
+.site dt{color:var(--muted);font-weight:700}
+.site dd{margin:0;font-variant-numeric:tabular-nums}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;min-width:0}
 .panel h2{margin:0 0 10px;font-size:.9rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .panel h2 em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted)}
@@ -109,7 +121,7 @@ footer{font-size:.75rem;color:var(--muted)}
   <header class="top">
     <div class="brand">
       <div class="logo" aria-hidden="true"><span>A</span></div>
-      <h1><small>在宅ワーク道具箱チーム ＋ 別の案 ／ 24時間の作業場</small>アフィリエイトワークショップ</h1>
+      <h1><small>4サイト運営チーム ＋ 別の案 ／ 24時間の作業場</small>アフィリエイトワークショップ</h1>
     </div>
     <span class="live" id="live"><i></i><span id="livetext">読み込み中…</span><span class="clock" id="clock"></span></span>
   </header>
@@ -122,6 +134,10 @@ footer{font-size:.75rem;color:var(--muted)}
     <div class="stat"><span>今日のX投稿</span><b id="s-sns">―</b></div>
     <div class="stat"><span>直近24時間の失敗</span><b id="s-ng">―</b></div>
     <div class="stat"><span>今月の売上</span><b id="s-yen">―</b></div>
+  </section>
+  <section class="panel" aria-label="4サイトの状況">
+    <h2>4サイトの状況 <em>公開のたびに更新。記事数・最終更新・広告の提携</em></h2>
+    <div class="sites" id="sites"></div>
   </section>
 
   <section class="panel" aria-label="作業場">
@@ -149,13 +165,21 @@ footer{font-size:.75rem;color:var(--muted)}
   </div>
 
   <section class="panel" aria-label="工程">
-    <h2>工程ごとの回数 <em>直近24時間・道具箱の GitHub</em></h2>
+    <h2>工程ごとの回数 <em>直近24時間・4サイト共通の GitHub</em></h2>
     <div class="lane" id="lane"></div>
   </section>
-  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
+  <footer>実際の出来事は、4サイト共通の GitHub（在宅ワーク道具箱のリポジトリ）の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
 </div>
 <script>
 (function(){
+/* ---------- 4サイトの状況（公開時に build.py が埋め込む） ---------- */
+const SITES=/*SITES*/[];
+(function(){const box=document.getElementById("sites");if(!box)return;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+box.innerHTML=SITES.map(x=>`<div class="site"><h3>${x.published?`<a href="${esc(x.url)}" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</h3>`+
+`<div class="dom">${esc(x.url.replace(/^https?:\/\//,""))}</div>`+
+`<span class="badge ${x.published?"on":"prep"}">${x.published?"公開中":"公開準備中"}</span><span class="badge">${x.programs>0?"提携 "+x.programs+"件":"広告の提携前"}</span>`+
+`<dl><dt>記事</dt><dd>${x.articles}本</dd><dt>最終更新</dt><dd>${esc(x.updated||"―")}</dd><dt>目標</dt><dd>${x.goal?"月"+Number(x.goal).toLocaleString("ja-JP")+"円":"―"}</dd></dl></div>`).join("")||"<p>サイトの情報がありません</p>";})();
 "use strict";
 const REPO="phaedla0305-oss/zaitaku-toolbox", API="https://api.github.com/repos/"+REPO, POLL_MS=6*60*1000;
 const NS="http://www.w3.org/2000/svg", svg=document.getElementById("room");
