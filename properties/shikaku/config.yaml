@@ -1,14 +1,14 @@
 # 働きながら取る資格と給付金（https://hataraki-shikaku.com）の設定。2026-12-13 作成（運営者決定の4サイト運営、NEW-007）
 # 使い方：AFF_SITE=shikaku python -m affteam build（出力は properties/shikaku/_site/）
-# 未設定：GA4・Cloudflare Web Analytics・Search Console・Amazon のトラッキングID・X アカウント・A8 の提携（programs）。決まったら運営者の判断で足す
+# 設定済み：GA4・Search Console（2026-12-13）。未設定：Cloudflare Web Analytics・Amazon のトラッキングID・X アカウント・A8 の提携（programs）。決まったら運営者の判断で足す
 # 定時の自動企画は止めている（schedule.pause_until）。自動公開もしない（automation.auto_merge: false）
 site:
   name: 働きながら取る資格と給付金
   url: https://hataraki-shikaku.com
-  ga4_id: ''
+  ga4_id: 'G-53YGG2WZ3W'   # 2026-12-13 作成（アカウント415337525内の新プロパティ）
   cf_beacon_token: ''
   gsc_verification: ''
-  gsc_property: ''
+  gsc_property: 'sc-domain:hataraki-shikaku.com'   # 2026-12-13 ドメインプロパティ（DNSのTXTで確認）
   author: 編集部
   asps:
   - A8.net
