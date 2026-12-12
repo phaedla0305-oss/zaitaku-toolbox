@@ -77,6 +77,16 @@ _MOTION_JS = ("<script>(function(){var h=document.querySelector('.site-header');
               "c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})})();</script>")
 
 
+# 例文・メモの枠（コードブロック）にコピーボタンを付ける（2026-12-12、ChatGPT（GPT-6.3 Astra）の提案⑧）。
+# クリップボードが使えない環境では何もしない。コピーの回数は GA4 の template_copy で数える
+_COPY_JS = ("<script>(function(){if(!navigator.clipboard)return;document.querySelectorAll('main pre>code').forEach(function(c){"
+            "var p=c.parentNode,b=document.createElement('button');b.type='button';b.textContent='例文をコピー';"
+            "b.style.cssText='display:block;margin:12px 0 -4px auto;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--fg);cursor:pointer';"
+            "b.addEventListener('click',function(){navigator.clipboard.writeText(c.innerText).then(function(){b.textContent='コピーしました';"
+            "setTimeout(function(){b.textContent='例文をコピー'},2000)});"
+            "gtag('event','template_copy',{article:location.pathname.split('/').pop().replace('.html','')})});"
+            "p.parentNode.insertBefore(b,p)})})();</script>")
+
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
           og_image: str = "") -> str:
@@ -110,7 +120,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
 <main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
-<footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}</body></html>"""
 
 
 def _asp_names(cfg: dict) -> list[str]:
