@@ -23,6 +23,13 @@ site:
     - 小さな会社の
     - ITを手順で
     author_note: 小さな会社のIT（メール・アカウント・回線・サーバー）の手順を、各サービスの公式マニュアルと仕様をもとに確かめて整理しています。
+    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
+      style: soumu
+      motif: console
+      accent: '#0E9F6E'
+      pattern: grid
+      vars: {bg: '#F6F7F9', fg: '#1F2328', muted: '#59636E', accent: '#0A5BC4', navy: '#0A5BC4', orange: '#0E9F6E', pr: '#EEF2F7', line: '#D8DEE4', box: '#FFFFFF', glass: 'rgba(255,255,255,.85)', grid: 'rgba(10,91,196,.07)', dot1: 'rgba(10,91,196,.2)', dot2: 'rgba(14,159,110,.2)', fill-orange: '#0A5BC4', fill-orange-dark: '#073F8A', stripe: '#F6F8FA', cta-bg: '#F1F6FD'}
+      dark: {bg: '#0F1217', fg: '#E6EDF3', muted: '#9AA4AF', accent: '#6CB0FF', navy: '#6CB0FF', orange: '#3FB68B', pr: '#1c2533', line: '#2A313A', box: '#161B22', glass: 'rgba(15,18,23,.85)', grid: 'rgba(108,176,255,.08)', fill-orange: '#6CB0FF', stripe: '#161B22', cta-bg: '#132033'}
     categories:
     - key: mail
       label: メール・ドメイン
@@ -30,8 +37,9 @@ site:
       - メール
       - ドメイン
       - DNS
-      bg: '#E3F0FB'
-      ink: '#1F3A5F'
+      bg: '#E6F0FC'
+      ink: '#0A4FA8'
+      icon: mail
     - key: account
       label: アカウント管理
       words:
@@ -39,8 +47,9 @@ site:
       - 退職
       - 入社
       - パスワード
-      bg: '#E6F4EA'
-      ink: '#276B3F'
+      bg: '#E5F4EE'
+      ink: '#1D6B4F'
+      icon: user
     - key: net
       label: 回線・Wi-Fi
       words:
@@ -48,20 +57,23 @@ site:
       - 光
       - Wi-Fi
       - ルーター
-      bg: '#FFF4D6'
-      ink: '#7F5800'
+      bg: '#EEF0F3'
+      ink: '#3D4652'
+      icon: wifi
     - key: server
       label: サーバー
       words:
       - サーバー
       - バックアップ
-      bg: '#EDE7F6'
-      ink: '#5B3FA0'
+      bg: '#ECE9F7'
+      ink: '#4B3B8F'
+      icon: server
     default:
       key: it
       label: 小さな会社のIT
-      bg: '#F3EFE6'
-      ink: '#6B5532'
+      bg: '#EEF1F5'
+      ink: '#2F3A47'
+      icon: key
 goal:
   monthly_revenue: 50000
 research:

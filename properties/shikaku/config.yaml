@@ -23,6 +23,14 @@ site:
     - 働きながら取る
     - 資格と給付金
     author_note: 教育訓練給付金と資格の手続きを、厚生労働省・試験の実施団体などの公式情報をもとに確かめて整理しています。
+    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
+      style: shikaku
+      motif: book
+      accent: '#E0A400'
+      pattern: stripes
+      default_icon: cert
+      vars: {bg: '#F4F8F7', fg: '#1C2421', muted: '#5B6763', accent: '#0B6E5F', navy: '#0B6E5F', orange: '#E0A400', h2-bg: '#E3F2EE', pr: '#FFF3CC', line: '#D8E5E1', box: '#FFFFFF', glass: 'rgba(244,248,247,.82)', dot1: 'rgba(11,110,95,.12)', dot2: 'rgba(224,164,0,.2)', fill-orange: '#8A5A00', fill-orange-dark: '#5C3C00', stripe: '#F4F8F7', cta-bg: '#FFFAEB'}
+      dark: {bg: '#111816', fg: '#EAF2EF', muted: '#9DB0AA', accent: '#6FD1BD', navy: '#6FD1BD', orange: '#F2C14E', h2-bg: '#17302A', pr: '#3a3014', line: '#23332E', box: '#17201D', glass: 'rgba(17,24,22,.82)', dot1: 'rgba(111,209,189,.14)', fill-orange: '#F2C14E', stripe: '#141C19', cta-bg: '#242010'}
     categories:
     - key: kyufu
       label: 教育訓練給付金
@@ -30,29 +38,33 @@ site:
       - 給付金
       - ハローワーク
       - キャリアコンサルティング
-      bg: '#E3F0FB'
-      ink: '#1F3A5F'
+      bg: '#E1F3EF'
+      ink: '#0B6E5F'
+      icon: yen
     - key: shiken
       label: 試験・受験資格
       words:
       - 試験
       - 受験
       - 合格
-      bg: '#FFF4D6'
-      ink: '#7F5800'
+      bg: '#FFF2C7'
+      ink: '#7A5300'
+      icon: calendar
     - key: koza
       label: 講座の選び方
       words:
       - 講座
       - スクール
       - 通信
-      bg: '#E6F4EA'
-      ink: '#276B3F'
+      bg: '#E6EEFA'
+      ink: '#2B4C8C'
+      icon: book
     default:
       key: shikaku
       label: 資格と給付金
-      bg: '#EDE7F6'
-      ink: '#5B3FA0'
+      bg: '#E8F2EF'
+      ink: '#1F5B50'
+      icon: cert
 goal:
   monthly_revenue: 50000
 research:

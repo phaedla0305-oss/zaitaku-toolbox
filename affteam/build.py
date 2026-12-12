@@ -316,7 +316,7 @@ def run() -> int:
     design.configure(s)
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", CSS + design.CSS)
+    write_text(SITE_DIR / "style.css", CSS + design.CSS + design.theme_css())
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
