@@ -15,6 +15,7 @@ site:
   established: 2026年12月
   privacy_revised: 2026年12月
   team_page: false
+  pretty_urls: true   # 拡張子なしのURL（Cloudflare のリダイレクト先に合わせる、2026-12-13）
   published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
   entry_points: []
   related: {}
