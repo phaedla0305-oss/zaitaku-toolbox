@@ -86,6 +86,7 @@ amazon:
   disclosure: ''
 programs: []
 compliance:
+  allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
   sns_tags:
   - '#PR'
