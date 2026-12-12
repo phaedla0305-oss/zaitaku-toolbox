@@ -190,6 +190,17 @@ def _badge(kind: str, ink: str, acc: str) -> str:
     return f'<g transform="translate(1060,140)"><circle r="70" fill="#fff" opacity=".9"/>{g}</g>'
 
 
+def topic_icon(key: str, ink: str) -> str:
+    """トップの「作業から探す」カード用の小さな絵（分類の札をそのまま使う。インラインSVG）。"""
+    kind = ICONS.get(key, THEME.get("default_icon", ""))
+    g = _badge(kind, ink, THEME.get("accent", "#F28C28")).replace('transform="translate(1060,140)"', "", 1)
+    return f'<svg class="topic-ic" viewBox="-75 -75 150 150" width="44" height="44" aria-hidden="true">{g}</svg>' if g else ""
+
+
+def categories() -> list:
+    return list(CATEGORIES)
+
+
 def eyecatch_svg(a: dict, site_name: str) -> str:
     key, label, _, bg, ink = category(a)
     acc = THEME.get("accent", "#F28C28")
@@ -279,6 +290,8 @@ def decorate(body: str) -> str:
 
     # 表は横スクロールの枠に入れる
     body = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap"><table>\1</table></div>', body, flags=re.S)
+    # 比較表：見出しの1列目が「比べること」の表は、選択肢ごとに列の色を分ける（司法書士サイトの「相続する／放棄」の型、2026-12-13）
+    body = re.sub(r'<div class="table-wrap"><table>(\s*<thead>\s*<tr>\s*<th[^>]*>比べること)', r'<div class="table-wrap compare"><table>\1', body)
     # 番号つきリストはステップ表示
     body = body.replace("<ol>", '<ol class="steps">')
 
@@ -432,3 +445,38 @@ def theme_css() -> str:
     if THEME.get("dark"):
         out += f"@media (prefers-color-scheme:dark){{:root{{{_vars(THEME['dark'])}}}}}\n"
     return out + STYLE_CSS.get(THEME.get("style", ""), "")
+
+# トップの「作業から探す」（site.design.topics、2026-12-13。Microsoft Learn・マナビDXの作業別・目的別の入口の型）
+CSS += """
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;list-style:none;padding:0;margin:12px 0 8px}
+.topics li{margin:0}
+.topics a,.topics .soon{display:flex;gap:10px;align-items:center;height:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--box);color:var(--fg);text-decoration:none}
+.topics a:hover{border-color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.topics .topic-ic{flex:0 0 44px;border-radius:50%;background:var(--chip-bg)}
+.topics b{display:block;font-size:15px;line-height:1.4;color:var(--chip-fg)}
+.topics small{display:block;font-size:12px;color:var(--muted)}
+.topics .soon{opacity:.7}
+@media (prefers-color-scheme:dark){.topics b{color:var(--navy)}}
+"""
+# 記事の札（給付金の種類など）
+CSS += """
+.bdgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px;font-size:13px}
+.bdg{display:inline-block;padding:1px 9px;border-radius:6px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;font-size:12px;line-height:1.6;background:var(--box)}
+.bdg-label{font-weight:700;color:var(--muted);font-size:12px}
+.bdg-note{flex-basis:100%;font-size:12px;color:var(--muted);line-height:1.6}
+.bdg-note a{margin-left:4px}
+a.card.post .bdgs{margin:2px 0 4px}
+"""
+# 比較表（1列目が「比べること」の表）
+CSS += """
+.compare table{min-width:560px}
+.compare th:first-child,.compare td:first-child{width:7.5em;background:var(--stripe);color:var(--fg);font-weight:700}
+.compare thead th:first-child{background:var(--stripe);color:var(--muted);font-size:13px}
+.compare thead th:nth-child(2){background:var(--navy);color:#fff}
+.compare thead th:nth-child(3){background:var(--fill-orange);color:#fff}
+.compare td:nth-child(2){border-left:3px solid var(--navy)}
+.compare td:nth-child(3){border-left:3px solid var(--fill-orange)}
+.compare tr:nth-child(even) td{background:transparent}
+.compare tr:nth-child(even) td:first-child{background:var(--stripe)}
+@media (prefers-color-scheme:dark){.compare thead th:nth-child(2),.compare thead th:nth-child(3){color:#121417}}
+"""
