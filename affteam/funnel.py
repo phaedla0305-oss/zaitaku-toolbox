@@ -11,7 +11,7 @@
 """
 from __future__ import annotations
 
-from .config import ARTICLES_DIR, load_config, parse_front_matter
+from .config import ARTICLES_DIR, DATA_DIR, load_config, parse_front_matter
 
 # 判断に必要な最低サンプル（これ未満は結論を保留）
 MIN_IMPRESSIONS = 100
@@ -93,7 +93,7 @@ def _title_ideas(slug: str) -> list[str]:
     """ChatGPT から受け取ったタイトル案（data/seeds/*.json の title_ideas）。"""
     import json
     ideas = []
-    for f in sorted((ARTICLES_DIR.parent.parent / "data" / "seeds").glob("*.json")):
+    for f in sorted((DATA_DIR / "seeds").glob("*.json")):
         ideas += json.loads(f.read_text(encoding="utf-8")).get("title_ideas", {}).get(slug, [])
     return ideas
 
@@ -203,7 +203,7 @@ def markdown(f: dict, cands: list[dict]) -> str:
                   "- 差が急に増えた週は、不正なクリックや巡回の疑いとしてA8のレポート（素材別・日別）を確かめる"]
     # 観測中の検索語（data/watch_queries.json）。少ないうちは記事を変えず、推移だけを見る
     import json as _json
-    wpath = ARTICLES_DIR.parent.parent / "data" / "watch_queries.json"
+    wpath = DATA_DIR / "watch_queries.json"
     if wpath.exists():
         watch = _json.loads(wpath.read_text(encoding="utf-8")).get("queries", [])
         if watch:

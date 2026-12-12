@@ -125,7 +125,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
 
 def _asp_names(cfg: dict) -> list[str]:
     """参加しているASPの名前（フッター・プライバシーポリシー共通）。AmazonはトラッキングIDがあるときだけ。"""
-    names = ["A8.net", "楽天アフィリエイト"]
+    names = list((cfg.get("site") or {}).get("asps") or ["A8.net", "楽天アフィリエイト"])  # サイトごとに site.asps で変えられる
     if (cfg.get("amazon") or {}).get("tracking_id"):
         names.append("Amazonアソシエイト")
     return names
@@ -281,13 +281,14 @@ def run() -> int:
     cfg = load_config()
     s = cfg["site"]
     base = s["url"].rstrip("/")
+    design.configure(s)
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
     write_text(SITE_DIR / "style.css", CSS + design.CSS)
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
-    if team_tpl.exists():
+    if team_tpl.exists() and s.get("team_page", True):
         write_text(SITE_DIR / "team" / "index.html", team_tpl.read_text(encoding="utf-8"))
     img_src = ARTICLES_DIR.parent / "images"  # 記事で使う画像（content/images/ → _site/images/）
     if img_src.exists():
@@ -367,7 +368,7 @@ def run() -> int:
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
 <p>掲載情報は、各記事に記載した確認日時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>
-<p class="meta">制定：2026年11月7日／最終改定：2026年12月10日</p>"""  # 本文を変えたら最終改定日も直す
+<p class="meta">制定：{s.get("established", "2026年11月7日")}／最終改定：{s.get("privacy_revised", "2026年12月10日")}</p>"""  # 本文を変えたら最終改定日も直す
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
 
     def _card(a: dict) -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
