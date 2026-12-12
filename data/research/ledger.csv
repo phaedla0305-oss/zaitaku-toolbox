@@ -103,3 +103,16 @@ date,field,url,topic,knowledge_id,status
 2026-12-13,②成功事例,https://www.japan-affiliate.org/news/survey2023/,JAO市場調査2023 収入別の運営サイト数,CAS-001,記録済み
 2026-12-13,②成功事例,https://www.japan-affiliate.org/news/survey2025/,JAO市場調査2025 収入別の運営サイト数,CAS-001,記録済み
 2026-12-13,②成功事例,https://affiliate-marketing.jp/,AMA意識調査2024・2025（release の PDF） 月収分布（サイト数の設問なし）,CAS-001,記録済み
+2026-12-13,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,Googleランキング更新の記録（11月コア完了・12月スパム完了・12月コア予告）,TRD-007,新規
+2026-12-13,⑤トレンド,https://www.moj.go.jp/MINJI/minji05_00565.html,相続登記の期限2027-03-31・過料・相続人申告登記（403で抜粋確認）,TRD-008,新規（抜粋）
+2026-12-13,⑤トレンド,https://www.jil.go.jp/kokunai/mm/hourei/kokuji/20260930d.html,専門実践教育訓練の指定基準改正（2027-04-01適用）,TRD-009,新規
+2026-12-13,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html,教育訓練給付の給付率と上限,TRD-009,新規
+2026-12-13,⑥商品,https://knowledge.workspace.google.com/admin/getting-started/options-to-preserve-former-employee-data?hl=ja,Google Workspace 退職者データの保持の選択肢・20日,PRD-004,新規（新サイト向け）
+2026-12-13,⑥商品,https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja,アーカイブ ユーザー ライセンスの対応エディション,PRD-004,新規（新サイト向け）
+2026-12-13,⑥商品,https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic,Microsoft 365 Business Basic の価格（抜粋）,PRD-006,新規（新サイト向け）
+2026-12-13,⑥商品,https://reolink.com/jp/product/reolink-go/,SIM対応の4G見守り・防犯カメラ（空き家）,PRD-005,新規（新サイト向け・競合度 中〜高）
+2026-12-13,②成功事例,https://www.productiveblogging.com/how-long-does-it-take-to-make-money-blogging/,ブロガー調査 初収益まで平均21か月（自己申告）,CAS-002,新規
+2026-12-13,②成功事例,https://alejandrorioja.com/ja/how-to-run-an-internal-linking-audit-with-claude/,内部リンク見直しの手順（前後の結果なし）,CAS-003,新規
+2026-12-13,②成功事例,https://alejandrorioja.com/ja/search-console-impressions-spike-ctr-drop/,表示急増とCTR低下の単一サイト例,CAS-004,新規
+2026-12-13,⑦新サイト,https://www.bengo4.com/c_4/c_1498/m_1074758/,相続登記の期限の検索の競合度（確かめ直し）,NEW-006,更新（最終確認日のみ）
+2026-12-13,⑦新サイト,https://aurant-technologies.com/blog/gmail-14670/,退職者のメールの検索の競合度（確かめ直し）,NEW-008,更新（最終確認日のみ）
