@@ -3,7 +3,7 @@ title: "ソフトバンク光の値上げ、自分は対象？据え置きと乗
 description: "ソフトバンク光（SoftBank 光＋）の月330円の値上げが、自分の契約にいつから関係するかを整理。PayPayカード払いで差額を埋められるか、乗り換えとの36か月総額の比べ方、切替日の決め方もまとめました。"
 slug: softbank-hikari-price-up-telework-switch
 date: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-13
 review_by: 2027-01-31   # 時事：12月利用分からの値上げ（2027年1月請求分）。初回請求の後に、料金・特典・解除料の記述を最新に直す
 program_id: gmo-hikari
 keyword: "ソフトバンク光 値上げ 乗り換え 在宅ワーク"
@@ -18,7 +18,7 @@ keyword: "ソフトバンク光 値上げ 乗り換え 在宅ワーク"
 
 ソフトバンクは、2026年11月以前に契約した人も含めて、「SoftBank 光」と「SoftBank Air」の対象プランの月額基本料金を一律330円（税込）上げると告知しています。値上げは2026年12月以降、順次始まります。サービス名も2026年12月から「SoftBank 光＋」に変わりました（[ソフトバンク公式：一部月額基本料金改定および「SoftBank 光」名称変更のお知らせ](https://www.softbank.jp/internet/special/information2026/)、2026年12月7日確認）。公式FAQでは、NTTの回線を使う従来のサービスが「SoftBank 光＋（N）」と書かれています（[公式FAQ](https://www.softbank.jp/support/faq/view/60958)、2026年12月7日確認）。
 
-SoftBank Air を使っている人は、端末の残り代金を含めた比べ方を「[SoftBank Air値上げで乗り換える？端末残債込みの総額で比べる](softbank-air-price-up-switch-total-cost.html)」にまとめています。
+SoftBank Air を使っている人は、端末の残り代金を含めた比べ方を「[SoftBank Air値上げで乗り換える？端末残債込みの総額で比べる](softbank-air-price-up-switch-total-cost.html)」にまとめています。auひかりも2027年1月利用分から値上げされます。auひかりを使っている人は「[auひかりの値上げ、乗り換えるなら1/31までに。在宅ワークを止めない順番](auhikari-price-up-telework-switch.html)」をご覧ください。
 
 いつから上がるかは、契約しているプランで違います（[ソフトバンク公式FAQ：料金改定について](https://www.softbank.jp/support/faq/view/197384)、2026年12月7日確認）。
 
