@@ -23,6 +23,24 @@ CATEGORIES = [
     ("desk", "在宅ワークの道具", ("チェア", "椅子", "デスク"), "#F3EFE6", "#6B5532"),
 ]
 _DEFAULT = ("telework", "在宅ワークの通信", (), "#E3F0FB", "#1F3A5F")
+# 見出し画像の2行の文言と、著者欄の説明（サイトごとに config.yaml の site.design で上書きする）
+TAGLINE = ("在宅ワークの", "困りごとを解決")
+AUTHOR_NOTE = "在宅ワークの通信の困りごとを、公式情報と仕様をもとに確かめて整理しています。"
+
+
+def configure(site: dict) -> None:
+    """config.yaml の site.design で分類・色・文言を差し替える（無ければ在宅ワーク道具箱の既定のまま）。"""
+    global CATEGORIES, _DEFAULT, TAGLINE, AUTHOR_NOTE
+    d = (site or {}).get("design") or {}
+    if d.get("categories"):
+        CATEGORIES = [(c["key"], c["label"], tuple(c.get("words", [])), c["bg"], c["ink"]) for c in d["categories"]]
+    if d.get("default"):
+        c = d["default"]
+        _DEFAULT = (c["key"], c["label"], (), c["bg"], c["ink"])
+    if d.get("tagline"):
+        TAGLINE = tuple(d["tagline"])[:2]
+    if d.get("author_note"):
+        AUTHOR_NOTE = d["author_note"]
 
 
 def category(a: dict) -> tuple:
@@ -98,8 +116,8 @@ def eyecatch_svg(a: dict, site_name: str) -> str:
             f'{_laptop(620, 300, ink)}{_icon(key, ink, acc)}'
             f'<rect x="60" y="90" width="{60 + 44 * len(label)}" height="76" rx="38" fill="{ink}"/>'
             f'<text x="90" y="142" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="40" fill="#fff">{html.escape(label)}</text>'
-            f'<text x="64" y="250" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">在宅ワークの</text>'
-            f'<text x="64" y="320" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">困りごとを解決</text>'
+            f'<text x="64" y="250" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[0])}</text>'
+            f'<text x="64" y="320" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[1])}</text>'
             f'<text x="64" y="400" font-family="system-ui,sans-serif" font-weight="700" font-size="30" fill="{ink}" opacity=".7">{html.escape(site_name)}</text>'
             f'</svg>')
 
@@ -193,7 +211,7 @@ def author_card(site_name: str, author: str) -> str:
             '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="14" width="44" height="30" rx="5" fill="#fff" stroke="currentColor" stroke-width="4"/>'
             '<path d="M4 48 H60 L56 54 H8 Z" fill="currentColor"/></svg></div>'
             f'<div><p class="author-name">この記事を書いた人：{who}</p>'
-            '<p class="meta">在宅ワークの通信の困りごとを、公式情報と仕様をもとに確かめて整理しています。'
+            f'<p class="meta">{html.escape(AUTHOR_NOTE)}'
             '料金や条件は記事内の確認日時点のものです。申し込む前に公式サイトで最新の内容をご確認ください。</p></div></aside>')
 
 

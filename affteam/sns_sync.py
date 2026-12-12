@@ -14,9 +14,9 @@ from __future__ import annotations
 import json
 import re
 
-from .config import ARTICLES_DIR, ROOT, SNS_DIR, parse_front_matter
+from .config import ARTICLES_DIR, DATA_DIR, SNS_DIR, parse_front_matter
 
-STATE = ROOT / "data" / "sns_posted.json"
+STATE = DATA_DIR / "sns_posted.json"
 
 COUNT = re.compile(r"([0-9０-９]+)\s*(つ|点|項目|案|個|ステップ|パターン|選|件|問)")
 RULES = [

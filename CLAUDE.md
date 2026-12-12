@@ -61,3 +61,4 @@
 - `python -m affteam produce --plan data/plans/<file>.json` … 記事を作る
 - `python -m affteam rewrite --slug <slug> [--note 方針]` … 公開済み記事を Claude API で改稿（Actions「11. 改稿」がチェック・PR・自動公開判定まで行う）
 - `python -m affteam build` … `_site/` を生成
+- `AFF_SITE=<id> python -m affteam build` … 在宅ワーク道具箱以外のサイト（`properties/<id>/`、2026-12-13〜。jikka・shikaku・soumu）を生成。どのコマンドも `AFF_SITE` で対象サイトを切り替える

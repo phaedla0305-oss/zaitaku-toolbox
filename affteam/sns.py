@@ -11,11 +11,11 @@ from pathlib import Path
 import re
 import os
 
-from .config import ROOT, REPORTS_DIR, SNS_DIR, is_dry_run, load_config, today, write_json, write_text
+from .config import DATA_DIR, ROOT, REPORTS_DIR, SNS_DIR, is_dry_run, load_config, today, write_json, write_text
 
-STATE = ROOT / "data" / "sns_posted.json"
-VALUE = ROOT / "data" / "sns_value_posts.json"  # リンクなし・案件名なしの役立つ投稿（ChatGPT 作成 → 検証済み）
-VIDEO = ROOT / "data" / "sns_video_posts.json"  # 動画付きの告知（Veo で作成、運営者確認済み。date の日から1件ずつ。2026-12-10）
+STATE = DATA_DIR / "sns_posted.json"
+VALUE = DATA_DIR / "sns_value_posts.json"  # リンクなし・案件名なしの役立つ投稿（ChatGPT 作成 → 検証済み）
+VIDEO = DATA_DIR / "sns_video_posts.json"  # 動画付きの告知（Veo で作成、運営者確認済み。date の日から1件ずつ。2026-12-10）
 VALUE_EVERY = 3  # 既定は3投稿に1回。config の sns.value_every で変えられる
 
 
