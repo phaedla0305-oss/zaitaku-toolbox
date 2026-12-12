@@ -119,8 +119,15 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     head.append(_cf_beacon(s.get("cf_beacon_token", ""), s.get("url", "")))
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
-<main><p class="pr">{html.escape(cfg['compliance']['pr_label'])}</p>{body}</main>
+<main>{_pr_label(cfg)}{body}</main>
 <footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}</body></html>"""
+
+
+def _pr_label(cfg: dict) -> str:
+    """ページ冒頭のPR表記。広告（ASPの案件・Amazon）がまだ1つもないサイトでは出さない（2026-12-13、新サイトの立ち上げ）。"""
+    if not cfg.get("programs") and not (cfg.get("amazon") or {}).get("tracking_id"):
+        return ""
+    return f'<p class="pr">{html.escape(cfg["compliance"]["pr_label"])}</p>'
 
 
 def _asp_names(cfg: dict) -> list[str]:
