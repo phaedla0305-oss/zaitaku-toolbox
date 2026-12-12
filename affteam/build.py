@@ -148,6 +148,12 @@ def _amazon_privacy(cfg: dict) -> str:
             "Cookie等を使用することがあります。" + disc + "</p>")
 
 
+# AIで生成した画像（content/images/ai/ に置く）があれば、フッターにまとめて書き添える（運営者方針 2026-12-13）。
+# 画像ごとの「イメージ（AI生成）」の注記の代わり。広告・商品の近くの画像など、実物と誤解されうるものは画像の下にも書く（CLAUDE.md）
+AI_IMAGE_NOTE = "当サイトの写真風・風景の画像の一部は、AIで生成したイメージです。実在の場所・人物・出来事や、商品・サービスの実物を写したものではありません。"
+_uses_ai_images = False
+
+
 def _footer_disclosure(cfg: dict) -> str:
     """フッター最下部の参加表示（運営者方針 2026-12-10：文字は最小限、目立ちにくい色・位置。ただし規約・法令に反しない範囲）。
     ・全ページの最下部に、11px・本文と同じ控えめな文字色（背景とのコントラスト比 4.5:1 以上を保ち、読めなくはしない）
@@ -158,6 +164,8 @@ def _footer_disclosure(cfg: dict) -> str:
     text = f"当サイトはアフィリエイトプログラム（{'・'.join(asps)}）に参加しています。"
     if a.get("tracking_id") and a.get("disclosure"):
         text += a["disclosure"]
+    if _uses_ai_images:
+        text += AI_IMAGE_NOTE
     return html.escape(text)
 
 
@@ -344,6 +352,8 @@ def run() -> int:
     img_src = ARTICLES_DIR.parent / "images"  # 記事で使う画像（content/images/ → _site/images/）
     if img_src.exists():
         shutil.copytree(img_src, SITE_DIR / "images")
+    global _uses_ai_images
+    _uses_ai_images = any(p.is_file() for p in (img_src / "ai").rglob("*")) if (img_src / "ai").exists() else False
 
     articles = []
     for path in sorted(ARTICLES_DIR.glob("*.md")):
