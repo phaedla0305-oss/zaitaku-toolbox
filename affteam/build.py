@@ -284,6 +284,31 @@ def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | Non
     return f'<nav class="related"><p>あわせて読みたい</p><ul>{items}</ul></nav>'
 
 
+def _sites_overview() -> list[dict]:
+    """作業場ページの「4サイトの状況」：在宅ワーク道具箱と properties/<id>/ の各サイト（2026-12-13）。"""
+    import yaml
+    roots = [ROOT] + sorted(p.parent for p in (ROOT / "properties").glob("*/config.yaml"))
+    out = []
+    for r in roots:
+        try:
+            c = yaml.safe_load((r / "config.yaml").read_text(encoding="utf-8")) or {}
+        except Exception:
+            continue
+        s = c.get("site", {})
+        dates = []
+        arts = sorted((r / "content" / "articles").glob("*.md"))
+        for f in arts:
+            m, _ = parse_front_matter(f.read_text(encoding="utf-8"))
+            d = str(m.get("updated") or m.get("date") or "")
+            if d:
+                dates.append(d)
+        out.append({"name": s.get("name", r.name), "url": s.get("url", ""), "published": bool(s.get("published", True)),
+                    "articles": len(arts), "updated": max(dates) if dates else "",
+                    "programs": len([p for p in c.get("programs", []) or [] if not p.get("disabled")]),
+                    "goal": (c.get("goal") or {}).get("monthly_revenue", 0)})
+    return out
+
+
 def run() -> int:
     cfg = load_config()
     s = cfg["site"]
@@ -296,7 +321,8 @@ def run() -> int:
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
     if team_tpl.exists() and s.get("team_page", True):
-        write_text(SITE_DIR / "team" / "index.html", team_tpl.read_text(encoding="utf-8"))
+        sites_json = json.dumps(_sites_overview(), ensure_ascii=False).replace("</", "<\\/")
+        write_text(SITE_DIR / "team" / "index.html", team_tpl.read_text(encoding="utf-8").replace("/*SITES*/[]", sites_json))
     img_src = ARTICLES_DIR.parent / "images"  # 記事で使う画像（content/images/ → _site/images/）
     if img_src.exists():
         shutil.copytree(img_src, SITE_DIR / "images")
