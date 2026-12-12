@@ -15,7 +15,7 @@ site:
   established: 2026年12月
   privacy_revised: 2026年12月
   team_page: false
-  published: false   # 公開先（Cloudflare Pages）とドメインがつながったら true（作業場ページの表示に使う）
+  published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
   entry_points: []
   related: {}
   design:
