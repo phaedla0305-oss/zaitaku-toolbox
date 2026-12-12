@@ -26,17 +26,25 @@ _DEFAULT = ("telework", "在宅ワークの通信", (), "#E3F0FB", "#1F3A5F")
 # 見出し画像の2行の文言と、著者欄の説明（サイトごとに config.yaml の site.design で上書きする）
 TAGLINE = ("在宅ワークの", "困りごとを解決")
 AUTHOR_NOTE = "在宅ワークの通信の困りごとを、公式情報と仕様をもとに確かめて整理しています。"
+# サイトごとの見た目（config.yaml の site.design.theme。2026-12-13〜）。無ければ在宅ワーク道具箱の既定のまま
+# style：見出し・枠の型（STYLE_CSS のキー）／motif：アイキャッチの主役の絵／vars・dark：色（CSS変数）
+THEME: dict = {}
+ICONS: dict = {}  # 分類キー → 右上の小さな絵（_badge の種類）
 
 
 def configure(site: dict) -> None:
     """config.yaml の site.design で分類・色・文言を差し替える（無ければ在宅ワーク道具箱の既定のまま）。"""
-    global CATEGORIES, _DEFAULT, TAGLINE, AUTHOR_NOTE
+    global CATEGORIES, _DEFAULT, TAGLINE, AUTHOR_NOTE, THEME, ICONS
     d = (site or {}).get("design") or {}
+    THEME = d.get("theme") or {}
     if d.get("categories"):
         CATEGORIES = [(c["key"], c["label"], tuple(c.get("words", [])), c["bg"], c["ink"]) for c in d["categories"]]
+        ICONS.update({c["key"]: c["icon"] for c in d["categories"] if c.get("icon")})
     if d.get("default"):
         c = d["default"]
         _DEFAULT = (c["key"], c["label"], (), c["bg"], c["ink"])
+        if c.get("icon"):
+            ICONS[c["key"]] = c["icon"]
     if d.get("tagline"):
         TAGLINE = tuple(d["tagline"])[:2]
     if d.get("author_note"):
@@ -106,18 +114,106 @@ def _icon(key: str, ink: str, acc: str) -> str:
     return _wifi(940, 150, acc, 1)
 
 
+# --- サイトごとの主役の絵（THEME["motif"]）。外部素材は使わず自作のSVG -----------------------
+
+def _house(ink: str, acc: str) -> str:  # 離れた実家：家
+    return ('<g transform="translate(690,190)">'
+            f'<rect x="282" y="30" width="40" height="80" fill="#fff" stroke="{ink}" stroke-width="10"/>'
+            f'<rect x="40" y="140" width="300" height="220" fill="#fff" stroke="{ink}" stroke-width="10"/>'
+            f'<path d="M0 160 L190 22 L380 160" fill="none" stroke="{ink}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<rect x="78" y="190" width="86" height="72" fill="{ink}" opacity=".14" stroke="{ink}" stroke-width="6"/>'
+            f'<path d="M121 190 V262 M78 226 H164" stroke="{ink}" stroke-width="5"/>'
+            f'<rect x="212" y="226" width="80" height="134" rx="4" fill="{acc}"/><circle cx="276" cy="296" r="6" fill="#fff"/>'
+            f'<path d="M-50 362 H430" stroke="{ink}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M-20 362 C-20 320 20 300 30 330 C40 300 70 320 60 362" fill="{ink}" opacity=".2"/></g>')
+
+
+def _book(ink: str, acc: str) -> str:  # 資格と給付金：開いた本と鉛筆
+    lines = "".join(f'<path d="M{x0} {y} H{x0 + 150}" stroke="{ink}" stroke-width="7" stroke-linecap="round" opacity=".3"/>'
+                    for x0 in (35, 255) for y in (110, 150, 190, 230))
+    return ('<g transform="translate(680,170)">'
+            f'<path d="M0 50 Q110 6 220 50 V320 Q110 276 0 320 Z" fill="#fff" stroke="{ink}" stroke-width="10" stroke-linejoin="round"/>'
+            f'<path d="M220 50 Q330 6 440 50 V320 Q330 276 220 320 Z" fill="#fff" stroke="{ink}" stroke-width="10" stroke-linejoin="round"/>'
+            f'{lines}<path d="M255 110 H330" stroke="{acc}" stroke-width="12" stroke-linecap="round"/>'
+            f'<g transform="translate(380,250) rotate(-35)"><rect x="0" y="0" width="150" height="28" rx="4" fill="{acc}" stroke="{ink}" stroke-width="6"/>'
+            f'<path d="M150 0 L190 14 L150 28 Z" fill="#fff" stroke="{ink}" stroke-width="6" stroke-linejoin="round"/></g></g>')
+
+
+def _console(ink: str, acc: str) -> str:  # ひとり総務のIT：管理画面（利用者の一覧とオン・オフ）
+    rows = ""
+    for i, on in enumerate((True, False, True, True)):
+        y = 86 + i * 56
+        rows += (f'<circle cx="168" cy="{y + 18}" r="15" fill="{ink}" opacity=".35"/>'
+                 f'<rect x="196" y="{y + 6}" width="150" height="13" rx="6" fill="{ink}" opacity=".35"/>'
+                 f'<rect x="196" y="{y + 26}" width="96" height="10" rx="5" fill="{ink}" opacity=".18"/>'
+                 f'<rect x="372" y="{y + 4}" width="58" height="30" rx="15" fill="{acc if on else "#fff"}" stroke="{ink}" stroke-width="{0 if on else 5}" opacity="{1 if on else .6}"/>'
+                 f'<circle cx="{415 if on else 387}" cy="{y + 19}" r="10" fill="#fff" stroke="{ink}" stroke-width="{0 if on else 4}"/>')
+    return ('<g transform="translate(650,160)">'
+            f'<rect x="0" y="0" width="460" height="330" rx="14" fill="#fff" stroke="{ink}" stroke-width="10"/>'
+            f'<path d="M0 56 H460" stroke="{ink}" stroke-width="8"/>'
+            + "".join(f'<circle cx="{x}" cy="28" r="9" fill="{ink}" opacity=".35"/>' for x in (32, 60, 88)) +
+            f'<rect x="22" y="76" width="104" height="232" rx="8" fill="{ink}" opacity=".1"/>'
+            + "".join(f'<rect x="38" y="{y}" width="72" height="12" rx="6" fill="{ink}" opacity=".3"/>' for y in (96, 126, 156)) +
+            f'{rows}</g>')
+
+
+_MOTIFS = {"house": _house, "book": _book, "console": _console}
+
+
+def _badge(kind: str, ink: str, acc: str) -> str:
+    """右上の丸い札の中の小さな絵（分類ごと）。"""
+    g = {
+        "doc": f'<rect x="-34" y="-44" width="68" height="88" rx="6" fill="#fff" stroke="{ink}" stroke-width="7"/>'
+               f'<path d="M-20 -22 H20 M-20 -4 H20 M-20 14 H6" stroke="{ink}" stroke-width="6" stroke-linecap="round"/>'
+               f'<circle cx="20" cy="30" r="13" fill="{acc}"/>',
+        "yen": f'<circle r="44" fill="#fff" stroke="{ink}" stroke-width="7"/><path d="M-20 -26 L0 0 L20 -26 M0 0 V30 M-18 4 H18 M-18 18 H18" '
+               f'fill="none" stroke="{acc}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+        "key": f'<circle cx="-18" cy="-14" r="22" fill="#fff" stroke="{ink}" stroke-width="8"/><circle cx="-18" cy="-14" r="7" fill="{acc}"/>'
+               f'<path d="M-2 2 L36 40 M20 24 L32 12 M30 34 L40 24" stroke="{ink}" stroke-width="8" stroke-linecap="round"/>',
+        "tag": f'<path d="M-40 -10 L-10 -40 H36 V6 L6 36 Z" fill="#fff" stroke="{ink}" stroke-width="7" stroke-linejoin="round"/>'
+               f'<circle cx="20" cy="-24" r="7" fill="{acc}"/>',
+        "calendar": f'<rect x="-40" y="-34" width="80" height="74" rx="8" fill="#fff" stroke="{ink}" stroke-width="7"/><rect x="-40" y="-34" width="80" height="20" rx="6" fill="{acc}"/>'
+                    + "".join(f'<rect x="{x}" y="{y}" width="12" height="10" rx="2" fill="{ink}" opacity=".45"/>' for x in (-26, -6, 14) for y in (-4, 16)),
+        "book": f'<path d="M0 -26 Q-22 -38 -42 -30 V32 Q-22 24 0 36 Q22 24 42 32 V-30 Q22 -38 0 -26 Z" fill="#fff" stroke="{ink}" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M0 -26 V36" stroke="{acc}" stroke-width="6"/>',
+        "cert": f'<rect x="-40" y="-36" width="80" height="58" rx="6" fill="#fff" stroke="{ink}" stroke-width="7"/><circle cx="0" cy="22" r="14" fill="{acc}"/>'
+                f'<path d="M-8 34 L-14 50 L0 44 L14 50 L8 34" fill="{acc}"/><path d="M-24 -18 H24 M-24 -4 H10" stroke="{ink}" stroke-width="5" stroke-linecap="round"/>',
+        "mail": f'<rect x="-42" y="-30" width="84" height="60" rx="6" fill="#fff" stroke="{ink}" stroke-width="7"/>'
+                f'<path d="M-40 -26 L0 6 L40 -26" fill="none" stroke="{acc}" stroke-width="7" stroke-linejoin="round"/>',
+        "user": f'<circle cx="0" cy="-14" r="18" fill="#fff" stroke="{ink}" stroke-width="7"/>'
+                f'<path d="M-34 40 C-34 10 34 10 34 40" fill="{acc}" stroke="{ink}" stroke-width="7"/>',
+        "server": "".join(f'<rect x="-40" y="{y}" width="80" height="24" rx="5" fill="#fff" stroke="{ink}" stroke-width="6"/>'
+                          f'<circle cx="26" cy="{y + 12}" r="5" fill="{acc}"/>' for y in (-40, -12, 16)),
+    }.get(kind)
+    if g is None:
+        return f'<g transform="translate(1060,140)">{_wifi(0, 20, acc, .5)}</g>' if kind == "wifi" else ""
+    return f'<g transform="translate(1060,140)"><circle r="70" fill="#fff" opacity=".9"/>{g}</g>'
+
+
 def eyecatch_svg(a: dict, site_name: str) -> str:
     key, label, _, bg, ink = category(a)
-    acc = "#F28C28"
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="{ink}" opacity=".18"/>' for x in range(40, 560, 48) for y in range(470, 620, 48))
+    acc = THEME.get("accent", "#F28C28")
+    font = THEME.get("svg_font", "system-ui,'Hiragino Sans','Noto Sans JP',sans-serif")
+    pattern = THEME.get("pattern", "dots")
+    if pattern == "grid":
+        dots = "".join(f'<path d="M{x} 0 V630" stroke="{ink}" stroke-width="2" opacity=".07"/>' for x in range(0, 1200, 40)) + \
+               "".join(f'<path d="M0 {y} H1200" stroke="{ink}" stroke-width="2" opacity=".07"/>' for y in range(0, 630, 40))
+    elif pattern == "stripes":
+        dots = "".join(f'<path d="M{x} 640 L{x + 200} 440" stroke="{ink}" stroke-width="10" opacity=".07"/>' for x in range(-160, 600, 44))
+    elif pattern == "none":
+        dots = f'<path d="M0 560 H1200" stroke="{ink}" stroke-width="2" opacity=".15"/>'
+    else:
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="{ink}" opacity=".18"/>' for x in range(40, 560, 48) for y in range(470, 620, 48))
+    motif = _MOTIFS.get(THEME.get("motif", ""))
+    art = (motif(ink, acc) + _badge(ICONS.get(key, THEME.get("default_icon", "")), ink, acc)) if motif else f'{_laptop(620, 300, ink)}{_icon(key, ink, acc)}'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="{html.escape(label)}のイラスト">'
             f'<rect width="1200" height="630" fill="{bg}"/>{dots}'
             f'<circle cx="930" cy="330" r="250" fill="#fff" opacity=".55"/>'
-            f'{_laptop(620, 300, ink)}{_icon(key, ink, acc)}'
+            f'{art}'
             f'<rect x="60" y="90" width="{60 + 44 * len(label)}" height="76" rx="38" fill="{ink}"/>'
             f'<text x="90" y="142" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="40" fill="#fff">{html.escape(label)}</text>'
-            f'<text x="64" y="250" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[0])}</text>'
-            f'<text x="64" y="320" font-family="system-ui,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[1])}</text>'
+            f'<text x="64" y="250" font-family="{html.escape(font, quote=False)}" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[0])}</text>'
+            f'<text x="64" y="320" font-family="{html.escape(font, quote=False)}" font-weight="800" font-size="54" fill="{ink}">{html.escape(TAGLINE[1])}</text>'
             f'<text x="64" y="400" font-family="system-ui,sans-serif" font-weight="700" font-size="30" fill="{ink}" opacity=".7">{html.escape(site_name)}</text>'
             f'</svg>')
 
@@ -273,3 +369,66 @@ a.card.post .meta{font-size:12px;line-height:1.6}
 :root{--warn-bg:#fff5f4;--mail-bg:#fbfaf7;--stripe:#faf6ee;--cta-bg:#fff8ef;--fill-orange:#B35400;--fill-orange-dark:#7a3900;--fill-red:#B33A35;--fill-green:#2F7D4A}
 @media (prefers-color-scheme:dark){:root{--warn-bg:#2a1a1a;--mail-bg:#181b20;--stripe:#181b20;--cta-bg:#241c12;--fill-orange:#F28C28;--fill-orange-dark:#9c560f;--fill-red:#e57373;--fill-green:#6cc48a}}
 """
+
+# --- サイトごとの見出し・枠の型（THEME["style"]）。2026-12-13、新サイト3つを道具箱と見分けられるように -------------
+_SERIF = '"Hiragino Mincho ProN","Yu Mincho",YuMincho,"BIZ UDPMincho","Noto Serif JP",serif'
+STYLE_CSS = {
+    # 離れた実家：40〜60代向け。明朝の見出し、紙のような地、二重線の見出し、少し大きい本文
+    "jikka": f"""
+body{{font-size:17px;line-height:1.95;letter-spacing:.02em}}
+h1,h2,h3,.site-header a,a.card.post strong,.author-name{{font-family:{_SERIF};font-weight:700}}
+.site-header a::before{{width:.8em;height:.72em;border-radius:0;background:var(--orange);clip-path:polygon(50% 0,100% 46%,86% 46%,86% 100%,14% 100%,14% 46%,0 46%)}}
+h2{{background:none;color:var(--navy);border:0;border-top:3px double var(--navy);border-bottom:1px solid var(--line);border-radius:0;padding:.7em .1em .5em;font-size:1.4rem}}
+h2 a{{color:var(--navy)}}
+h3{{padding-left:.9em}}h3::before{{width:.28em;height:1.05em;top:.42em;border-radius:2px}}
+.hero{{background-image:none;border:1px solid var(--line)}}.hero::after{{display:none}}
+.hero h1{{font-size:1.9rem;letter-spacing:.06em}}
+.box-summary>h2{{margin:0 0 12px;border-top:0;padding-top:0}}
+.card::after{{display:none}}.card,a.card.post{{border-radius:4px}}.card:hover{{box-shadow:0 6px 18px rgba(0,0,0,.08)}}
+a.card.post img{{border-bottom:1px solid var(--line)}}
+@media (prefers-color-scheme:dark){{h2,h2 a{{color:var(--navy)}}}}
+""",
+    # 資格と給付金：25〜45歳の会社員向け。明るい地、左の太線＋薄い塗りの見出し、丸いカード、手順を目立たせる
+    "shikaku": """
+h2{background:var(--h2-bg);color:var(--navy);border:0;border-left:8px solid var(--orange);border-radius:4px 12px 12px 4px;padding:.55em .8em}
+h2 a{color:var(--navy)}
+h3{padding-left:1.3em}h3::before{width:.62em;height:.62em;border-radius:2px;transform:rotate(45deg);top:.52em}
+.site-header a::before{border-radius:50%}
+.hero{background-image:repeating-linear-gradient(135deg,var(--dot1) 0 2px,transparent 2px 14px);background-size:auto}
+.hero::after{background:linear-gradient(100deg,var(--box) 45%,transparent 95%)}
+.card,a.card.post{border-radius:18px}.cat{border-radius:6px}
+ol.steps>li::before{border-radius:8px}
+.box-summary>h2{border-radius:4px 12px 0 0}
+@media (prefers-color-scheme:dark){h2,h2 a{color:var(--navy)}}
+""",
+    # ひとり総務のIT：管理画面・ヘルプセンターの型。白地、細い線、角の小さい枠、上に色の帯
+    "soumu": """
+.site-header{border-top:4px solid var(--navy)}
+.site-header a::before{width:.9em;height:.9em;border-radius:2px;vertical-align:-.08em;background:linear-gradient(var(--navy) 0 0) 0 0/44% 44% no-repeat,linear-gradient(var(--orange) 0 0) 100% 0/44% 44% no-repeat,linear-gradient(var(--orange) 0 0) 0 100%/44% 44% no-repeat,linear-gradient(var(--navy) 0 0) 100% 100%/44% 44% no-repeat}
+h2{background:none;color:var(--fg);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.4em 0 .4em .9em;font-size:1.3rem;position:relative}
+h2::before{content:"";position:absolute;left:0;top:.5em;bottom:.5em;width:4px;border-radius:2px;background:var(--navy)}
+h2 a{color:var(--fg)}
+h3::before{border-radius:1px;width:.45em;height:.45em;top:.62em;background:var(--navy)}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:0 0;border:1px solid var(--line)}
+.hero::after{background:linear-gradient(100deg,var(--box) 40%,transparent 90%)}
+.card,a.card.post,.box,.toc,.related,.table-wrap,.author{border-radius:6px}
+.card::after{display:none}.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.cat{border-radius:4px}
+ol.steps>li::before{border-radius:4px}
+.box-summary>h2{margin:0 0 12px;padding-top:0}
+main code{background:var(--stripe);padding:0 .3em;border-radius:3px}
+@media (prefers-color-scheme:dark){h2,h2 a{color:var(--fg)}}
+""",
+}
+
+
+def theme_css() -> str:
+    """config の theme から、色（CSS変数）と見出し・枠の型を足す。道具箱（theme なし）は空文字で今までどおり。"""
+    if not THEME:
+        return ""
+    def _vars(d: dict) -> str:
+        return ";".join(f"--{k}:{v}" for k, v in (d or {}).items())
+    out = f"\n:root{{{_vars(THEME.get('vars'))}}}\n"
+    if THEME.get("dark"):
+        out += f"@media (prefers-color-scheme:dark){{:root{{{_vars(THEME['dark'])}}}}}\n"
+    return out + STYLE_CSS.get(THEME.get("style", ""), "")

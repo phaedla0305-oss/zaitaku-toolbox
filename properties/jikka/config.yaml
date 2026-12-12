@@ -22,6 +22,14 @@ site:
     - 離れた実家の
     - やることを整理
     author_note: 離れた実家の相続・管理・売却の手続きを、法務局・国税庁・自治体などの公式情報をもとに確かめて整理しています。
+    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
+      style: jikka
+      motif: house
+      accent: '#B5562B'
+      pattern: none
+      svg_font: "'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"
+      vars: {bg: '#F6F3EE', fg: '#2A2622', muted: '#6B645C', accent: '#2F5D50', navy: '#2F5D50', orange: '#B5562B', pr: '#F3E6DA', line: '#E2DBD0', box: '#FFFFFF', glass: 'rgba(246,243,238,.82)', dot1: 'rgba(47,93,80,.22)', dot2: 'rgba(181,86,43,.2)', fill-orange: '#A0471F', fill-orange-dark: '#6E2F14', stripe: '#F8F5F0', cta-bg: '#FBF4EC'}
+      dark: {bg: '#161714', fg: '#EEEAE3', muted: '#A8A39A', accent: '#9CC7B6', navy: '#9CC7B6', orange: '#E08A5F', pr: '#3a2a1e', line: '#2E2F2A', box: '#1E1F1B', glass: 'rgba(22,23,20,.82)', fill-orange: '#E08A5F', stripe: '#1B1C19', cta-bg: '#241d16'}
     categories:
     - key: touki
       label: 相続登記・名義
@@ -29,8 +37,9 @@ site:
       - 登記
       - 名義
       - 相続人申告
-      bg: '#E3F0FB'
-      ink: '#1F3A5F'
+      bg: '#E7EFEA'
+      ink: '#2F5D50'
+      icon: doc
     - key: zei
       label: 税金・特例
       words:
@@ -38,8 +47,9 @@ site:
       - 特例
       - 税
       - 固定資産税
-      bg: '#FFF4D6'
-      ink: '#7F5800'
+      bg: '#F5EBDD'
+      ink: '#7A4A12'
+      icon: yen
     - key: kanri
       label: 空き家の管理
       words:
@@ -49,8 +59,9 @@ site:
       - 害獣
       - 雨漏り
       - 帰省
-      bg: '#E6F4EA'
-      ink: '#276B3F'
+      bg: '#ECEFE3'
+      ink: '#4A5A23'
+      icon: key
     - key: baikyaku
       label: 売却・買取
       words:
@@ -58,13 +69,15 @@ site:
       - 買取
       - 査定
       - 解体
-      bg: '#FDEBD6'
-      ink: '#A34E00'
+      bg: '#F6E6DF'
+      ink: '#8A3B1C'
+      icon: tag
     default:
       key: jikka
       label: 離れた実家
-      bg: '#F3EFE6'
-      ink: '#6B5532'
+      bg: '#EFEAE2'
+      ink: '#5C4A36'
+      icon: doc
 goal:
   monthly_revenue: 50000
 research:
