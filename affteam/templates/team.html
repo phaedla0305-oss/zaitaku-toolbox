@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>アフィリエイトワークショップ</title>
+<title>アフィリエイトワークショップ｜4サイト運営の24時間の作業場</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -36,6 +36,18 @@ h1 small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);lette
 .stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0}
 .stat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat span{font-size:.75rem;color:var(--muted);font-weight:700}
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.site{border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;background:var(--paper)}
+.site h3{margin:0 0 2px;font-size:.92rem;line-height:1.35}
+.site a{color:inherit}
+.site .dom{font-family:var(--mono);font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .badge{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:6px 4px 4px 0;border:2px solid var(--line)}
+.site .badge.on{background:#E6F4EA;color:#276B3F;border-color:#b9dfc4}
+.site .badge.prep{background:#FFF4D6;color:#7F5800;border-color:#f0d58a}
+.site dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:4px 0 0;font-size:.78rem}
+.site dt{color:var(--muted);font-weight:700}
+.site dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;min-width:0}
 .panel h2{margin:0 0 10px;font-size:.9rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .panel h2 em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted)}
@@ -109,7 +121,7 @@ footer{font-size:.75rem;color:var(--muted)}
   <header class="top">
     <div class="brand">
       <div class="logo" aria-hidden="true"><span>A</span></div>
-      <h1><small>在宅ワーク道具箱チーム ＋ 別の案 ／ 24時間の作業場</small>アフィリエイトワークショップ</h1>
+      <h1><small>4サイト運営チーム ＋ 別の案 ／ 24時間の作業場</small>アフィリエイトワークショップ</h1>
     </div>
     <span class="live" id="live"><i></i><span id="livetext">読み込み中…</span><span class="clock" id="clock"></span></span>
   </header>
@@ -123,13 +135,17 @@ footer{font-size:.75rem;color:var(--muted)}
     <div class="stat"><span>直近24時間の失敗</span><b id="s-ng">―</b></div>
     <div class="stat"><span>今月の売上</span><b id="s-yen">―</b></div>
   </section>
+  <section class="panel" aria-label="4サイトの状況">
+    <h2>4サイトの状況 <em>公開のたびに更新。記事数・最終更新・広告の提携</em></h2>
+    <div class="sites" id="sites"></div>
+  </section>
 
   <section class="panel" aria-label="作業場">
     <h2>作業場 <em>調査 → 企画 → 執筆 → レビュー → 確認 → 承認 → 公開 → 告知 → 成果・売上</em></h2>
     <div class="scene" tabindex="0" aria-label="作業場の絵（横にスクロールできます）"><svg id="room" viewBox="0 0 960 660" role="img" aria-label="調査から告知までの8つの作業台を記事のカードがベルトで流れ、その先に読まれた回数・広告のクリック・成果・売上が並ぶ作業場の絵"></svg></div>
     <p class="scene-hint">← 絵は横にスクロールできます →</p>
     <div class="legend">
-      <span><i style="background:#fff;border-color:#d9cdb6"></i>白：道具箱の流れのイメージ（ずっと動く）</span>
+      <span><i style="background:#fff;border-color:#d9cdb6"></i>白：記事づくりの流れのイメージ（ずっと動く）</span>
       <span><i style="background:#F3EEFF;border-color:#cfc2f7"></i>薄紫：別の案の流れのイメージ</span>
       <span><i style="background:var(--yellow);border-color:#e0a800"></i>金色：実際の出来事（GitHub から読み込み）</span>
       <span><i style="background:#ffd6d6;border-color:var(--ng)"></i>赤：失敗した出来事</span>
@@ -149,13 +165,21 @@ footer{font-size:.75rem;color:var(--muted)}
   </div>
 
   <section class="panel" aria-label="工程">
-    <h2>工程ごとの回数 <em>直近24時間・道具箱の GitHub</em></h2>
+    <h2>工程ごとの回数 <em>直近24時間・4サイト共通の GitHub</em></h2>
     <div class="lane" id="lane"></div>
   </section>
-  <footer>実際の出来事は、在宅ワーク道具箱の GitHub の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
+  <footer>実際の出来事は、4サイト共通の GitHub（在宅ワーク道具箱のリポジトリ）の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
 </div>
 <script>
 (function(){
+/* ---------- 4サイトの状況（公開時に build.py が埋め込む） ---------- */
+const SITES=/*SITES*/[];
+(function(){const box=document.getElementById("sites");if(!box)return;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+box.innerHTML=SITES.map(x=>`<div class="site"><h3>${x.published?`<a href="${esc(x.url)}" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</h3>`+
+`<div class="dom">${esc(x.url.replace(/^https?:\/\//,""))}</div>`+
+`<span class="badge ${x.published?"on":"prep"}">${x.published?"公開中":"公開準備中"}</span><span class="badge">${x.programs>0?"提携 "+x.programs+"件":"広告の提携前"}</span>`+
+`<dl><dt>記事</dt><dd>${x.articles}本</dd><dt>最終更新</dt><dd>${x.updated?esc(String(x.updated).slice(5).replace("-","/").replace(/^0/,"").replace("/0","/")):"―"}</dd><dt>目標</dt><dd>${x.goal?"月"+(Number(x.goal)/10000).toLocaleString("ja-JP")+"万円":"―"}</dd></dl></div>`).join("")||"<p>サイトの情報がありません</p>";})();
 "use strict";
 const REPO="phaedla0305-oss/zaitaku-toolbox", API="https://api.github.com/repos/"+REPO, POLL_MS=6*60*1000;
 const NS="http://www.w3.org/2000/svg", svg=document.getElementById("room");
@@ -304,13 +328,13 @@ tickClock();setInterval(tickClock,1000);
 /* ---------- 定時の作業（日本時間） ---------- */
 // days：0=日〜6=土。dur：だいたいの所要（分）。予定の時刻から dur の間は「実行中（予定）」と表示する
 const JOBS=[
-  {pj:"engine",t:["04:17"],days:[0,1,2,3,4,5,6],what:"別の案：日々の調査から記事の下書き",sub:"クラウド。企画→執筆→レビュー→記入案、1日3本",dur:60,st:1},
-  {pj:"team",t:["08:00"],days:[0,1,2,3,4,5,6],what:"道具箱：本日の自走運営",sub:"クラウドの定期タスク",dur:10,st:4},
-  {pj:"team",t:["08:17","12:17","20:17"],days:[0,1,2,3,4,5,6],what:"道具箱：X の告知",sub:"Actions「5. SNS告知」（1日3件まで）",dur:5,st:7},
-  {pj:"team",t:["09:17"],days:[1,2,3,4,5],what:"道具箱：企画",sub:"Actions「1. 企画」（集中期間外は月・木）",dur:15,st:1},
-  {pj:"team",t:["07:00"],days:[1],what:"道具箱：効果測定",sub:"Actions「6. 効果測定」",dur:15,st:0},
+  {pj:"engine",t:["04:17"],days:[0,1,2,3,4,5,6],what:"日々の調査から記事の下書き",sub:"クラウド。企画→執筆→レビュー→記入案、1日3本",dur:60,st:1},
+  {pj:"team",t:["08:00"],days:[0,1,2,3,4,5,6],what:"本日の自走運営",sub:"クラウドの定期タスク",dur:10,st:4},
+  {pj:"team",t:["08:17","12:17","20:17"],days:[0,1,2,3,4,5,6],what:"X の告知",sub:"Actions「5. SNS告知」（1日3件まで）",dur:5,st:7},
+  {pj:"team",t:["09:17"],days:[1,2,3,4,5],what:"企画",sub:"Actions「1. 企画」（集中期間外は月・木）",dur:15,st:1},
+  {pj:"team",t:["07:00"],days:[1],what:"効果測定",sub:"Actions「6. 効果測定」",dur:15,st:0},
   {pj:"all",t:["19:41"],days:[2,5],what:"AIトレンド調査と機能導入",sub:"X のトレンドから使える道具を確かめる（週2回）",dur:60,st:0},
-  {pj:"team",t:["23:00"],days:[0,1,2,3,4,5,6],what:"道具箱：夜の改善",sub:"既存の記事・設定の改善を1つ1PRで",dur:60,st:3},
+  {pj:"team",t:["23:00"],days:[0,1,2,3,4,5,6],what:"夜の改善",sub:"既存の記事・設定の改善を1つ1PRで",dur:60,st:3},
 ];
 const PJ={team:"道具箱",engine:"別の案",all:"全体"};
 function nextOf(job,fromMs){ // 次の開始（UTC ms）と、いま実行中の予定か
@@ -345,7 +369,7 @@ function renderSched(){
 }
 renderSched();setInterval(renderSched,30e3);
 
-/* ---------- 実際の出来事（道具箱の GitHub の公開情報） ---------- */
+/* ---------- 実際の出来事（4サイト共通の GitHub の公開情報） ---------- */
 const STAGES=["調査","企画","執筆","レビュー","確認","承認","公開","告知"],lane=document.getElementById("lane"),stageEls={};
 STAGES.forEach(s=>{const d=document.createElement("div");d.className="stage";d.innerHTML=s+"<b>0</b>";lane.appendChild(d);stageEls[s]=d});
 const WF={"1":"企画","2":"執筆","3":"確認","4":"公開","5":"告知","6":"調査","7":"確認","8":"調査","9":"告知","10":"企画","11":"執筆","12":"告知","13":"執筆"};
@@ -392,7 +416,7 @@ async function poll(){const liveEl=document.getElementById("live"),lt=document.g
     const snsRuns=runs.workflow_runs.filter(r=>/^5\./.test(r.name)&&jd(r.created_at)===today&&r.conclusion==="success");
     document.getElementById("s-sns").textContent=posted?"投稿済み":(snsRuns.length?"確認済み・未投稿":"まだ");
     const rev=open.filter(p=>(p.labels||[]).some(l=>l.name==="needs-review")).length;
-    document.getElementById("s-pr").textContent=`${open.length}件・要確認${rev}`;
+    document.getElementById("s-pr").textContent=`${open.length}件（要確認 ${rev}件）`;
     const running=runs.workflow_runs.filter(r=>r.status!=="completed");
     document.getElementById("s-run").textContent=running.length?running.map(r=>stageOf(r.name)||r.name).join("・"):"なし";
     const ng=runs.workflow_runs.filter(r=>now-new Date(r.created_at)<864e5&&r.conclusion==="failure").length;document.getElementById("s-ng").textContent=ng+"件";

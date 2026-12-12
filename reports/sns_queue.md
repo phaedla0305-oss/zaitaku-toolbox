@@ -2,18 +2,18 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## jikka-no-internet-telework-tethering（案 v2）
-
-```
-【PR】帰省先で仕事をする予定なら、出発前に「会社への確認・通信量の見積もり・接続テスト・予備の連絡手段」をチェックしてみませんか。記事では各項目の確認方法と提携サービスを紹介しています。
-https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v2
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
 
 ```
 【PR】年末年始に自宅以外で働く方へ。出発前・当日・休み明けのチェックリストを記事にまとめました。まずは会社のルールとIT担当の対応日を確認。固定IPが必要な方向けの提携先案内も掲載。
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
+```
+
+## jikka-no-internet-telework-tethering（案 v3）
+
+```
+【PR】実家でネットにつながっても、会社のIP制限によって社内ツールに入れないことがあります。回線を選ぶ前に、接続元の制限や私物回線の利用可否を確認してください。記事では確認手順と提携サービスを紹介します。
+https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v3
 ```
 
 ## note-kisei-tsushin-keiyaku（案 v3）
@@ -36,6 +36,13 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 ```
 【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
+## auhikari-price-up-telework-switch（案 v1）
+
+```
+【PR】auひかりの値上げ、乗り換えるなら解約の申し出は1/31まで。ただ、解除料が0円になっても工事費の残りは別です。据え置きと乗り換えを36か月の総額で比べる記事です。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/auhikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=auhikari-price-up-telework-switch&utm_content=v1
 ```
 
 ## note-chintai-haisen-mae（案 v1）

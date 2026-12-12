@@ -15,10 +15,10 @@ import json
 import os
 import re
 
-from .config import ROOT, load_config
+from .config import ARTICLES_DIR, DATA_DIR, load_config
 
-VALUE = ROOT / "data" / "sns_value_posts.json"
-LOG = ROOT / "data" / "x_self_replies.json"
+VALUE = DATA_DIR / "sns_value_posts.json"
+LOG = DATA_DIR / "x_self_replies.json"
 KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
 
 
@@ -93,7 +93,7 @@ def run() -> int:
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 0
     t, v = hit
-    meta, _ = parse_front_matter((ROOT / "content" / "articles" / f"{v['slug']}.md").read_text(encoding="utf-8"))
+    meta, _ = parse_front_matter((ARTICLES_DIR / f"{v['slug']}.md").read_text(encoding="utf-8"))
     base = cfg["site"]["url"].rstrip("/")
     text = reply_text(v["slug"], base, meta.get("title", v["slug"]))
     r = client.create_tweet(text=text, in_reply_to_tweet_id=t["id"])

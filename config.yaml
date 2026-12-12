@@ -21,7 +21,7 @@ site:
   entry_points:
     - title: "自宅のネット回線を決めたい"
       note: "光回線・ホームルーター・引っ越し時のつなぎ回線・値上げをきっかけにした見直し"
-      slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost"]
+      slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost", "auhikari-price-up-telework-switch"]
     - title: "ホームルーターにしたら会社につながらない"
       note: "VPNがつながらない・遅い、社内システムのIP制限で入れない"
       slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied"]
@@ -49,6 +49,7 @@ site:
     # 12/10公開の2記事（2026-12-11）。値上げの2記事は互いに、実家のネットは帰省の準備と行き来させる
     softbank-hikari-price-up-telework-switch: ["softbank-air-price-up-switch-total-cost", "zaitaku-home-router-erabikata"]
     softbank-air-price-up-switch-total-cost: ["softbank-hikari-price-up-telework-switch", "zaitaku-home-router-erabikata"]
+    auhikari-price-up-telework-switch: ["moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch"]
     jikka-no-internet-telework-tethering: ["kisei-telework-ip-seigen-checklist", "nenmatsu-nenshi-telework-junbi-matome"]
     nenmatsu-nenshi-telework-junbi-matome: ["jikka-no-internet-telework-tethering", "year-end-overseas-remote-work-checklist"]
     home-router-company-vpn-troubleshooting: ["home-router-ip-restriction-access-denied", "zaitaku-home-router-erabikata"]

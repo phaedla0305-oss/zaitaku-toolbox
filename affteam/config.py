@@ -11,16 +11,28 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "prompts"
-PLANS_DIR = ROOT / "data" / "plans"
-ARTICLES_DIR = ROOT / "content" / "articles"
-SNS_DIR = ROOT / "content" / "sns"
-REPORTS_DIR = ROOT / "reports"
-METRICS_DIR = ROOT / "data" / "metrics"
-SITE_DIR = ROOT / "_site"
+
+# 複数サイト（2026-12-13 運営者決定の4サイト運営）。環境変数 AFF_SITE でサイトを選ぶ。
+# 未指定・"zaitaku" は在宅ワーク道具箱（これまでどおりリポジトリ直下の config.yaml・content/・data/・reports/・_site/）。
+# それ以外は properties/<id>/ の下に同じ構成（config.yaml・content/・data/・reports/・_site/、任意で prompts/）を置く
+DEFAULT_SITE = "zaitaku"
+SITE_ID = (os.getenv("AFF_SITE") or "").strip() or DEFAULT_SITE
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", SITE_ID):
+    raise SystemExit(f"AFF_SITE が不正です: {SITE_ID!r}（英小文字・数字・ハイフン）")
+SITE_ROOT = ROOT if SITE_ID == DEFAULT_SITE else ROOT / "properties" / SITE_ID
+if not (SITE_ROOT / "config.yaml").exists():
+    raise SystemExit(f"サイト {SITE_ID} の設定がありません: {SITE_ROOT / 'config.yaml'}")
+DATA_DIR = SITE_ROOT / "data"
+PLANS_DIR = DATA_DIR / "plans"
+ARTICLES_DIR = SITE_ROOT / "content" / "articles"
+SNS_DIR = SITE_ROOT / "content" / "sns"
+REPORTS_DIR = SITE_ROOT / "reports"
+METRICS_DIR = DATA_DIR / "metrics"
+SITE_DIR = SITE_ROOT / "_site"
 
 
 def load_config() -> dict:
-    with open(ROOT / "config.yaml", encoding="utf-8") as f:
+    with open(SITE_ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -34,7 +46,8 @@ def today() -> str:
 
 def render(name: str, **values) -> str:
     """prompts/<name>.md を読み、{{key}} を値で置き換える。"""
-    text = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
+    own = SITE_ROOT / "prompts" / f"{name}.md"  # サイト専用のプロンプトがあれば優先する
+    text = (own if own.exists() else PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     for key, val in values.items():
         if not isinstance(val, str):
             val = json.dumps(val, ensure_ascii=False, indent=2)

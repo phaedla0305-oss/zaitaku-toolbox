@@ -32,7 +32,11 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         for m in re.finditer(rule["pattern"], body):
             issues.append({"severity": rule["level"], "quote": m.group(0), "reason": rule["reason"], "where": "記事"})
 
-    if not meta.get("program_id") or not program_by_id(cfg, meta["program_id"]):
+    # 提携前のサイト（compliance.allow_no_program: true）は program_id: none の広告なし記事を認める（2026-12-13、新サイト3つの立ち上げ）
+    no_ad = meta.get("program_id") == "none" and cfg["compliance"].get("allow_no_program")
+    if no_ad and "[[aff:" in body:
+        issues.append({"severity": "critical", "quote": "program_id: none", "reason": "広告なしの記事に広告リンクがある", "where": "front matter"})
+    if not no_ad and (not meta.get("program_id") or not program_by_id(cfg, meta["program_id"])):
         issues.append({"severity": "critical", "quote": str(meta.get("program_id")), "reason": "config.yaml に無い案件ID", "where": "front matter"})
     if re.search(r"https?://\S*(a8\.net|moshimo|valuecommerce|afb|accesstrade)", body):
         issues.append({"severity": "critical", "quote": "生の広告URL", "reason": "広告リンクは [[aff:案件ID|文言]] 形式で書く（計測と rel=sponsored のため）", "where": "記事"})
@@ -54,7 +58,7 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     labeled = all(re.search(r"（(広告|PR)）", ln) for ln in ad_lines)  # リンクごとに（広告）を付ける書き方も可（セカイVPN記事）
     if notice and ad_lines and notice not in body and not labeled:
         issues.append({"severity": "critical", "quote": notice[:20], "reason": "広告の章の冒頭の注記がない、または古い文言（config の compliance.pr_notice と同じ文にする）", "where": "記事"})
-    if "[[aff:" not in body:
+    if "[[aff:" not in body and not no_ad:
         issues.append({"severity": "warn", "quote": "", "reason": "広告リンクが1つもない", "where": "記事"})
     for m in re.finditer(r"<!--\s*要確認[:：]?(.*?)-->", body, re.S):
         issues.append({"severity": "warn", "quote": m.group(1).strip()[:40], "reason": "人による事実確認が必要", "where": "記事"})

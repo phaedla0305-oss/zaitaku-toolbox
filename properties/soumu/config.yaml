@@ -1,0 +1,148 @@
+# ひとり総務のIT（https://hitori-soumu.com）の設定。2026-12-13 作成（運営者決定の4サイト運営、NEW-008）
+# 使い方：AFF_SITE=soumu python -m affteam build（出力は properties/soumu/_site/）
+# 未設定：GA4・Cloudflare Web Analytics・Search Console・Amazon のトラッキングID・X アカウント・A8 の提携（programs）。決まったら運営者の判断で足す
+# 定時の自動企画は止めている（schedule.pause_until）。自動公開もしない（automation.auto_merge: false）
+site:
+  name: ひとり総務のIT
+  url: https://hitori-soumu.com
+  ga4_id: ''
+  cf_beacon_token: ''
+  gsc_verification: ''
+  gsc_property: ''
+  author: 編集部
+  asps:
+  - A8.net
+  established: 2026年12月
+  privacy_revised: 2026年12月
+  team_page: false
+  published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
+  entry_points: []
+  related: {}
+  design:
+    topics: {title: 作業から探す, note: やりたい作業を選ぶと、その手順の記事をまとめて見られます。}  # トップの分類別の入口（2026-12-13）
+    tagline:
+    - 小さな会社の
+    - ITを手順で
+    author_note: 小さな会社のIT（メール・アカウント・回線・サーバー）の手順を、各サービスの公式マニュアルと仕様をもとに確かめて整理しています。
+    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
+      style: soumu
+      motif: console
+      accent: '#0E9F6E'
+      pattern: grid
+      vars: {bg: '#F6F7F9', fg: '#1F2328', muted: '#59636E', accent: '#0A5BC4', navy: '#0A5BC4', orange: '#0E9F6E', pr: '#EEF2F7', line: '#D8DEE4', box: '#FFFFFF', glass: 'rgba(255,255,255,.85)', grid: 'rgba(10,91,196,.07)', dot1: 'rgba(10,91,196,.2)', dot2: 'rgba(14,159,110,.2)', fill-orange: '#0A5BC4', fill-orange-dark: '#073F8A', stripe: '#F6F8FA', cta-bg: '#F1F6FD'}
+      dark: {bg: '#0F1217', fg: '#E6EDF3', muted: '#9AA4AF', accent: '#6CB0FF', navy: '#6CB0FF', orange: '#3FB68B', pr: '#1c2533', line: '#2A313A', box: '#161B22', glass: 'rgba(15,18,23,.85)', grid: 'rgba(108,176,255,.08)', fill-orange: '#6CB0FF', stripe: '#161B22', cta-bg: '#132033'}
+    categories:
+    - key: mail
+      label: メール・ドメイン
+      words:
+      - メール
+      - ドメイン
+      - DNS
+      bg: '#E6F0FC'
+      ink: '#0A4FA8'
+      icon: mail
+    - key: account
+      label: アカウント管理
+      words:
+      - アカウント
+      - 退職
+      - 入社
+      - パスワード
+      bg: '#E5F4EE'
+      ink: '#1D6B4F'
+      icon: user
+    - key: net
+      label: 回線・Wi-Fi
+      words:
+      - 回線
+      - 光
+      - Wi-Fi
+      - ルーター
+      bg: '#EEF0F3'
+      ink: '#3D4652'
+      icon: wifi
+    - key: server
+      label: サーバー
+      words:
+      - サーバー
+      - バックアップ
+      bg: '#ECE9F7'
+      ink: '#4B3B8F'
+      icon: server
+    default:
+      key: it
+      label: 小さな会社のIT
+      bg: '#EEF1F5'
+      ink: '#2F3A47'
+      icon: key
+goal:
+  monthly_revenue: 50000
+research:
+  max_searches: 8
+  article_searches: 6
+  rewrite_searches: 15
+niche: 情報システム担当のいない小さな会社のメール・アカウント・回線・サーバーの手順
+target: 従業員5〜50人の会社でITを任された総務担当・経営者
+plan:
+  ideas_per_run: 10
+  plans_per_run: 2
+schedule:
+  pause_until: '2099-01-01'
+budget:
+  usd_per_month: 120
+  usd_per_plan_run: 5
+amazon:
+  tracking_id: ''
+  disclosure: ''
+programs: []
+compliance:
+  allow_no_program: true
+  pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
+  sns_tags:
+  - '#PR'
+  - '#広告'
+  pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
+  advertiser_domains: []
+  advertiser_link_level: critical
+  ng_patterns:
+  - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
+    level: critical
+    reason: 効果の断定（景表法・薬機法）
+  - pattern: 必ず(痩せ|治|稼げ|儲か|効)
+    level: critical
+    reason: 効果の断定（景表法・薬機法）
+  - pattern: (完治|治る|治ります|治療でき)
+    level: critical
+    reason: 医薬品的な効能表現（薬機法）
+  - pattern: 副作用(が|は)?(ない|なし|ゼロ)
+    level: critical
+    reason: 安全性の断定（薬機法）
+  - pattern: 誰でも(簡単に)?(稼げ|儲か)
+    level: critical
+    reason: 収益の断定（景表法）
+  - pattern: (No\.?1|ナンバーワン|業界一|日本一|世界一)
+    level: warn
+    reason: No.1表示は客観的根拠と出典の明記が必要
+  - pattern: (最安|最安値|業界最安)
+    level: warn
+    reason: 最安表示は調査日・範囲の明記が必要
+  - pattern: 100\s*[%％]
+    level: warn
+    reason: 100%表現は根拠が必要
+sns:
+  platform: x
+  handle: ''
+  posts_per_day: 0
+  live: false
+  quiet_hours_jst:
+  - 0
+  - 7
+  min_hours_between: 4
+  value_every: 2
+github:
+  copilot_assignee: '@copilot'
+automation:
+  auto_approve_plans: true
+  auto_merge: false
+  no_experience_claims: true
+  block_sensitive_in_prompts: true
