@@ -19,6 +19,7 @@ site:
   entry_points: []
   related: {}
   design:
+    topics: {title: やることから探す, note: 手続き・税金・管理・売却のうち、いま必要なものから選べます。}  # トップの分類別の入口（2026-12-13）
     tagline:
     - 離れた実家の
     - やることを整理

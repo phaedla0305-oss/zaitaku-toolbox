@@ -19,6 +19,7 @@ site:
   entry_points: []
   related: {}
   design:
+    topics: {title: 作業から探す, note: やりたい作業を選ぶと、その手順の記事をまとめて見られます。}  # トップの分類別の入口（2026-12-13）
     tagline:
     - 小さな会社の
     - ITを手順で

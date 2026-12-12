@@ -19,6 +19,8 @@ site:
   entry_points: []
   related: {}
   design:
+    badges: {field: benefit, label: '扱う給付金の種類', note: '対象の講座と指定の期間は講座ごとに決まっています。申し込む前に', note_url: 'https://www.kyufu.mhlw.go.jp/kensaku/', note_link: '厚生労働省の教育訓練講座検索システムで確かめてください'}  # 記事の札（2026-12-13）
+    topics: {title: 知りたいことから探す, note: 給付金の手続き・試験・講座選びのうち、知りたいものから選べます。}  # トップの分類別の入口（2026-12-13）
     tagline:
     - 働きながら取る
     - 資格と給付金

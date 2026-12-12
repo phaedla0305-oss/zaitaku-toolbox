@@ -268,6 +268,24 @@ _TETHER_CALC_JS = ("<script>(function(){document.querySelectorAll('[data-calc=\"
                    "if(e&&!sent){sent=true;gtag('event','calc_use',{article:'jikka-no-internet-telework-tethering'})}}"
                    "f.addEventListener('input',run);f.addEventListener('change',run);run()})})();</script>")
 
+def _badges(a: dict, s: dict, full: bool = True) -> str:
+    """記事の札（site.design.badges。例：資格サイトの「給付金の種類」。ユーキャンの講座一覧の型、2026-12-13）。
+    front matter の値は「、」か「,」区切り。full=False は一覧カード用（注記なし）。"""
+    b = (s.get("design") or {}).get("badges")
+    val = str(a.get(b["field"], "")) if b else ""
+    names = [x.strip() for x in re.split(r"[,、]", val) if x.strip()]
+    if not names:
+        return ""
+    chips = "".join(f'<span class="bdg">{html.escape(n)}</span>' for n in names)
+    if not full:
+        return f'<span class="bdgs">{chips}</span>'
+    note = ""
+    if b.get("note"):
+        link = f'<a href="{html.escape(b["note_url"])}" rel="noopener">{html.escape(b.get("note_link", "公式の検索"))}</a>' if b.get("note_url") else ""
+        note = f'<span class="bdg-note">{html.escape(b["note"])}{link}</span>'
+    return f'<p class="bdgs"><span class="bdg-label">{html.escape(b.get("label", ""))}</span>{chips}{note}</p>'
+
+
 def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | None = None) -> str:
     by_slug = {a["slug"]: a for a in all_articles}
     chosen = [by_slug[s] for s in (curated or {}).get(me["slug"], []) if s in by_slug and s != me["slug"]]
@@ -333,7 +351,7 @@ def run() -> int:
         articles.append({"slug": str(meta.get("slug") or path.stem), "title": meta.get("title", path.stem),
                          "desc": meta.get("description", ""), "date": str(meta.get("date", "")),
                          "updated": str(meta.get("updated", meta.get("date", ""))),
-                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "body": body})
+                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "benefit": meta.get("benefit", ""), "body": body})
     for a in articles:  # 記事ごとのイラストのアイキャッチ（自作SVG）
         write_text(SITE_DIR / "images" / "eyecatch" / f"{a['slug']}.svg", design.eyecatch_svg(a, s["name"]))
     write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", design.eyecatch_svg({"title": ""}, s["name"]))
@@ -369,7 +387,7 @@ def run() -> int:
         ]
         updated = f" ／ 更新 {a['updated']}" if a["updated"] != a["date"] else ""
         page = (f"<p><span class=\"cat\" style=\"--chip-bg:{cat[3]};--chip-fg:{cat[4]}\">{html.escape(cat[1])}</span></p>"
-                f"<h1>{html.escape(a['title'])}</h1>"
+                f"<h1>{html.escape(a['title'])}</h1>{_badges(a, s)}"
                 f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
                 f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
                 f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''))}{_related(a, articles, curated=s.get('related'))}")
@@ -404,12 +422,12 @@ def run() -> int:
 <p class="meta">制定：{s.get("established", "2026年11月7日")}／最終改定：{s.get("privacy_revised", "2026年12月10日")}</p>"""  # 本文を変えたら最終改定日も直す
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
 
-    def _card(a: dict) -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
+    def _card(a: dict, pre: str = "") -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
         c = design.category(a)
-        return (f'<li><a class="card post" href="articles/{a["slug"]}.html">'
-                f'<img src="images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
+        return (f'<li><a class="card post" href="{pre}articles/{a["slug"]}.html">'
+                f'<img src="{pre}images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
                 f'<div class="post-body"><span class="cat" style="--chip-bg:{c[3]};--chip-fg:{c[4]}">{html.escape(c[1])}</span>'
-                f'<strong>{html.escape(a["title"])}</strong><div class="meta">{a["updated"] or a["date"]} 更新</div></div></a></li>')
+                f'<strong>{html.escape(a["title"])}</strong>{_badges(a, s, False)}<div class="meta">{a["updated"] or a["date"]} 更新</div></div></a></li>')
     items = "".join(_card(a) for a in sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": s["name"], "url": f"{base}/", "inLanguage": "ja"}]
     intro = f"<p>{html.escape(cfg['niche'])}を、公式情報と仕様をもとに比較・解説します。</p>"
@@ -426,6 +444,23 @@ def run() -> int:
             entries += (f'<div class="related card"><p>{html.escape(ep["title"])}</p>'
                         f'<div class="meta">{html.escape(ep.get("note", ""))}</div><ul>{links}</ul></div>')
     entry_html = f"<h2>目的から探す</h2>{entries}" if entries else ""
+    tp = (s.get("design") or {}).get("topics")
+    if tp:  # 作業・目的から探す（分類ごとの入口）。記事が少ない分類ページは noindex（中身の薄いページを検索に出さない）
+        cards = ""
+        for c in design.categories():
+            mine = [a for a in articles if design.category(a)[0] == c[0]]
+            style = f' style="--chip-bg:{c[3]};--chip-fg:{c[4]}"'
+            inner = f'{design.topic_icon(c[0], c[4])}<span><b>{html.escape(c[1])}</b><small>{f"{len(mine)}本" if mine else "記事を準備中"}</small></span>'
+            if mine:
+                cards += f'<li><a href="topics/{c[0]}.html"{style}>{inner}</a></li>'
+                body_t = (f'<h1>{html.escape(c[1])}</h1><p>{html.escape(tp.get("title", "分類"))}：{html.escape(c[1])}の記事です。</p>'
+                          f'<ul class="grid">{"".join(_card(a, "../") for a in sorted(mine, key=lambda a: a["updated"] or a["date"], reverse=True))}</ul>')
+                write_text(SITE_DIR / "topics" / f"{c[0]}.html", _page(cfg, f"{c[1]}｜{s['name']}", f"{s['name']}の「{c[1]}」の記事一覧です。",
+                                                                       body_t, "../", path=f"topics/{c[0]}.html", noindex=len(mine) < 3))
+            else:
+                cards += f'<li><span class="soon"{style}>{inner}</span></li>'
+        note = f'<p class="meta">{html.escape(tp["note"])}</p>' if tp.get("note") else ""
+        entry_html = f'<h2>{html.escape(tp.get("title", "分類から探す"))}</h2>{note}<ul class="topics">{cards}</ul>' + entry_html
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
                                               f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld))
 
