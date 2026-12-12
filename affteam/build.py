@@ -500,5 +500,24 @@ def run() -> int:
     from urllib.parse import urlparse, quote
     if urlparse(base).path in ("", "/"):
         write_text(SITE_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
+    if s.get("pretty_urls"):
+        _prettify_site(base)
     print(f"[実装] サイト生成: 記事 {len(articles)} 本 → {SITE_DIR.relative_to(ROOT)}/")
     return len(articles)
+
+
+def _prettify_site(base: str) -> None:
+    """拡張子なしのURLにそろえる（site.pretty_urls: true のサイトだけ。2026-12-13）。
+    Cloudflare（Pages・Workers）は /x.html を /x へリダイレクトするため、canonical・内部リンク・sitemap が .html だと
+    リダイレクト先と食い違う。生成後のファイルで、自サイト内（相対パスか base で始まるURL）の .html だけを外す。外部サイトのURLは変えない。"""
+    b = re.escape(base)
+    pat = re.compile(r'((?:href|content|src)="|<loc>|<link href=")((?:' + b + r')?(?![a-z][a-z0-9+.-]*:|//)[^"<>#?]*?)(?:index)?\.html(?=["<#?])')
+    def fix(m: re.Match) -> str:
+        url = m.group(2)
+        return m.group(1) + (url if url else "./")
+    absolute = re.compile(r'(' + b + r'/[^"<>#?\s]*?)(?:index)?\.html(?=["<#?\s])')  # 構造化データ・フィードの自サイトURL
+    for f in list(SITE_DIR.rglob("*.html")) + list(SITE_DIR.glob("*.xml")):
+        t = f.read_text(encoding="utf-8")
+        n = absolute.sub(lambda m: m.group(1), pat.sub(fix, t))
+        if n != t:
+            f.write_text(n, encoding="utf-8")
