@@ -33,15 +33,6 @@ site:
       vars: {bg: '#F6F7F9', fg: '#1F2328', muted: '#59636E', accent: '#0A5BC4', navy: '#0A5BC4', orange: '#0E9F6E', pr: '#EEF2F7', line: '#D8DEE4', box: '#FFFFFF', glass: 'rgba(255,255,255,.85)', grid: 'rgba(10,91,196,.07)', dot1: 'rgba(10,91,196,.2)', dot2: 'rgba(14,159,110,.2)', fill-orange: '#0A5BC4', fill-orange-dark: '#073F8A', stripe: '#F6F8FA', cta-bg: '#F1F6FD'}
       dark: {bg: '#0F1217', fg: '#E6EDF3', muted: '#9AA4AF', accent: '#6CB0FF', navy: '#6CB0FF', orange: '#3FB68B', pr: '#1c2533', line: '#2A313A', box: '#161B22', glass: 'rgba(15,18,23,.85)', grid: 'rgba(108,176,255,.08)', fill-orange: '#6CB0FF', stripe: '#161B22', cta-bg: '#132033'}
     categories:
-    - key: mail
-      label: メール・ドメイン
-      words:
-      - メール
-      - ドメイン
-      - DNS
-      bg: '#E6F0FC'
-      ink: '#0A4FA8'
-      icon: mail
     - key: account
       label: アカウント管理
       words:
@@ -52,6 +43,15 @@ site:
       bg: '#E5F4EE'
       ink: '#1D6B4F'
       icon: user
+    - key: mail
+      label: メール・ドメイン
+      words:
+      - メール
+      - ドメイン
+      - DNS
+      bg: '#E6F0FC'
+      ink: '#0A4FA8'
+      icon: mail
     - key: net
       label: 回線・Wi-Fi
       words:
