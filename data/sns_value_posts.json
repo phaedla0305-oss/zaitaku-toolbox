@@ -206,7 +206,8 @@
     {
       "text": "帰省先で社内ツールに入れるか迷ったら、自宅で入れている理由を確かめます。会社のVPNにつないでいるのか、自宅回線のIPが登録されているのか、そもそも制限がないのか。分からなければIT担当に聞きます。",
       "source": "Claude 2026-12-07 / kisei-telework-ip-seigen-checklist",
-      "slug": "kisei-telework-ip-seigen-checklist"
+      "slug": "kisei-telework-ip-seigen-checklist",
+      "posted": "2026-12-12"
     },
     {
       "text": "会議の直前、ドック経由の有線LANがスリープ明けに切れたら、再起動より先に試すことがあります。ファイルを保存してからPCとドックのUSB-Cケーブルを抜き差しし、ドックに電源があれば入れ直します。戻らなければWi-Fiで先に会議へ。",
