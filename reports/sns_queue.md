@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## jikka-no-internet-telework-tethering（案 v2）
-
-```
-【PR】帰省先で仕事をする予定なら、出発前に「会社への確認・通信量の見積もり・接続テスト・予備の連絡手段」をチェックしてみませんか。記事では各項目の確認方法と提携サービスを紹介しています。
-https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v2
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v2）
 
 ```
