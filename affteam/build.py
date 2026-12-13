@@ -492,7 +492,8 @@ def run() -> int:
         note = f'<p class="meta">{html.escape(tp["note"])}</p>' if tp.get("note") else ""
         entry_html = f'<h2>{html.escape(tp.get("title", "分類から探す"))}</h2>{note}<ul class="topics">{cards}</ul>' + entry_html
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
-                                              f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld))
+                                              f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld,
+                                              og_image=f"{base}/images/og/site.png" if (ARTICLES_DIR.parent / "images" / "og" / "site.png").exists() else ""))
 
     # 404ページ（GitHub Pages はルートの 404.html を使う。どの階層のURLでも崩れないよう絶対パスで組む。noindex）
     popular = [by_slug[sl] for ep in s.get("entry_points", []) for sl in ep.get("slugs", []) if sl in by_slug]
