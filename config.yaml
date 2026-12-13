@@ -38,16 +38,16 @@ site:
       note: "住まいが変わる前、休みに入る前に確かめること"
       pin_until: "2027-01-04"  # 年末年始の準備が検索される時期だけトップの先頭に出す。過ぎると上の順（6番目）に戻る
       slugs: ["nenmatsu-nenshi-telework-junbi-matome", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
-  # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は同じ案件の新しい記事）
+  # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は build が同じ分類で被リンクの少ない記事を選ぶ）
   related:
-    cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist"]
+    cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist", "hotel-wifi-company-vpn-shucchou"]
     kisei-telework-ip-seigen-checklist: ["year-end-overseas-remote-work-checklist", "sekai-vpn-myip-difference"]
     freelance-kotei-ip-hitsuyou-mail-template: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist"]
     zaitaku-home-router-erabikata: ["moving-fiber-waiting-telework-internet", "home-router-company-vpn-troubleshooting"]
     moving-fiber-waiting-telework-internet: ["zaitaku-home-router-erabikata", "kisei-telework-ip-seigen-checklist"]
     sekai-vpn-myip-difference: ["freelance-kotei-ip-hitsuyou-mail-template", "cafe-free-wifi-safety-vpn"]
     # 12/10公開の2記事（2026-12-11）。値上げの2記事は互いに、実家のネットは帰省の準備と行き来させる
-    softbank-hikari-price-up-telework-switch: ["softbank-air-price-up-switch-total-cost", "zaitaku-home-router-erabikata"]
+    softbank-hikari-price-up-telework-switch: ["softbank-air-price-up-switch-total-cost", "zaitaku-home-router-erabikata", "auhikari-price-up-telework-switch"]
     softbank-air-price-up-switch-total-cost: ["softbank-hikari-price-up-telework-switch", "zaitaku-home-router-erabikata"]
     auhikari-price-up-telework-switch: ["moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch"]
     jikka-no-internet-telework-tethering: ["kisei-telework-ip-seigen-checklist", "nenmatsu-nenshi-telework-junbi-matome"]
