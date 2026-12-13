@@ -52,7 +52,7 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 - 切り替えたあと、落ち着いたらTTLを元の値に戻す
 - **切り替えた後でTTLを短くしても、すでに保存された情報は早く消えません**（[AWS：DNSの変更が反映されない場合](https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html)）
 
-<!-- 要確認: MXレコードの切り替え前にTTLを短くする手順を、JPRSまたは国内の主なDNSサービスの公式マニュアルで確かめて出典を差し替える -->
+国内のサービスのマニュアルでも、同じ手順が案内されています。たとえばカゴヤ・ジャパンのメールサーバー移転ガイドでは、切り替えの前にTTLを**600秒など短い値**に変え、移転が終わったら**必ず元の値に戻す**よう書かれています（[カゴヤ・ジャパン：他社からのメールサーバー移転ガイド DNSの切り替え](https://support.kagoya.jp/kir/manual/move_mail/dnsrecord.html)、2026年12月14日確認）。
 
 ## 切り替えの手順
 
@@ -64,7 +64,15 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 6. **新しいアドレスから、Gmail・Yahoo!メールなどのアドレスあてに試しに送る。** 迷惑メールに入らないか、ヘッダーでSPF・DKIMが「pass」になっているかを確かめる
 7. **古いアドレスはしばらく残す。** 取引先がアドレスを変えるまで、古いアドレスに届いたメールを確かめられるようにする
 
-**古いメールの移し方**も先に決めます。メールソフトで古いアカウントと新しいアカウントを両方つなぎ、フォルダごとコピーする方法や、サービスの移行ツールを使う方法があります。<!-- 要確認: IMAPでのメール移行の手順を、主要なメールサービスの公式マニュアルで確かめて追記する -->
+**古いメールの移し方**も先に決めます。公式に手順が示されている方法の例です（2026年12月14日確認）。
+
+| 方法 | 向いている場合 | 公式の手順 |
+|---|---|---|
+| Outlook（クラシック）で、古いアカウントのメールを .pst ファイルに書き出し、新しいアカウントに取り込む | 人数が少なく、各自のパソコンのOutlookで移せる | [Microsoft：.pst ファイルへのエクスポート](https://support.microsoft.com/ja-jp/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file)・[.pst ファイルからのインポート](https://support.microsoft.com/ja-jp/outlook/import-email-contacts-and-calendar-from-an-outlook-pst-file) |
+| Google Workspace の「データ移行サービス」で、IMAPサーバーからまとめて移す | 移行先が Google Workspace。管理者がまとめて移せる。移行後に届いた分を取り込むこともできる | [Google：IMAP アカウントからメールを移行する](https://knowledge.workspace.google.com/admin/migrate/migrate-email-from-an-imap-account?hl=ja) |
+| 新しいサービスの移行手順書に沿う | 移行先のサービスに手順書や作業代行がある | 例：[カゴヤ・ジャパン：他社からメールサーバーを移行する](https://support.kagoya.jp/kir/manual/move_mail/index.html) |
+
+.pst で移す場合は、書き出す前に、古いアカウントの**全期間のメールがパソコンに同期されているか**を確かめます。
 
 ## メールサーバーを選ぶときに見る点
 
