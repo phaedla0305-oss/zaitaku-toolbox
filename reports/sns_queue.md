@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## nenmatsu-nenshi-telework-junbi-matome（案 v2）
-
-```
-【PR】年末年始に自宅以外で働く方へ。出発前・当日・休み明けのチェックリストを記事にまとめました。まずは会社のルールとIT担当の対応日を確認。固定IPが必要な方向けの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v2
-```
-
 ## jikka-no-internet-telework-tethering（案 v3）
 
 ```
