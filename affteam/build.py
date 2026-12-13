@@ -123,7 +123,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
 <main>{_pr_label(cfg)}{body}</main>
-<footer>© {html.escape(s['name'])} ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}</body></html>"""
 
 
 def _pr_label(cfg: dict) -> str:
@@ -512,6 +512,41 @@ def run() -> int:
 <p>掲載情報は、各記事に記載した確認日時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>
 <p class="meta">制定：{s.get("established", "2026年11月7日")}／最終改定：{s.get("privacy_revised", "2026年12月10日")}</p>"""  # 本文を変えたら最終改定日も直す
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
+
+    # 運営者情報・編集方針（2026-12-13）。誰がどう確かめて書いているか、広告とAIの扱いを示す。privacy と同じ作り方。
+    # <!-- 要確認: 運営者名・連絡先・資格の掲載は運営者判断 --> 氏名・住所・メール・資格は運営者が決めるまで書かない
+    x_handle = str((cfg.get("sns") or {}).get("handle") or "").strip().lstrip("@")
+    contact = (f'<p>記事の誤りや古くなった情報に気づいたときは、<a href="https://x.com/{html.escape(x_handle)}" rel="noopener">X（@{html.escape(x_handle)}）</a>でお知らせください。</p>'
+               if x_handle else "<p>お問い合わせの窓口は準備中です。</p>")
+    ai_img = f"<li>{html.escape(AI_IMAGE_NOTE)}</li>" if _uses_ai_images else ""
+    about = f"""<h1>運営者情報・編集方針</h1>
+<h2>このサイトについて</h2>
+<p>{name}は、{html.escape(cfg['niche'])}を、公的機関やサービス提供会社の公式情報をもとに整理して解説するサイトです。{html.escape(design.AUTHOR_NOTE)}</p>
+<p>運営：{name} {html.escape(s.get('author', ''))}</p>
+<h2>編集方針</h2>
+<ul>
+<li>料金・制度・手続き・仕様は、公的機関（省庁・自治体・試験の実施団体など）やサービス提供会社の公式ページ・資料（一次情報）で確かめてから書きます。</li>
+<li>記事には、情報を確かめた日（確認日）を書きます。確認日より後に変わることがあるため、申し込みや手続きの前に公式の最新情報をご確認ください。</li>
+<li>体験談や口コミは載せません。使った感想を作って書くことはしません。</li>
+<li>公式の情報で確かめられない点は書きません。</li>
+<li>誤りが分かったときは記事を直し、更新日を改めます。</li>
+</ul>
+<h2>誤りのご指摘・お問い合わせ</h2>
+{contact}
+<h2>広告について</h2>
+<p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。</p>
+<ul>
+<li>広告を含むページには、ページの冒頭と広告の近くに「PR」「広告」などの表記をします。</li>
+<li>記事内の順位や評価は、広告の有無や報酬の額で変えません。</li>
+</ul>
+<h2>生成AIの使い方</h2>
+<ul>
+<li>記事の構成や下書きなど、執筆の補助に生成AIを使っています。</li>
+<li>料金・制度などの事実は、人とAIで公式の出典を確かめてから載せます。</li>{ai_img}
+</ul>
+<p>個人情報やアクセス解析の扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+<p class="meta">制定：{s.get("about_established", "2026年12月13日")}</p>"""
+    write_text(SITE_DIR / "about.html", _page(cfg, f"運営者情報・編集方針｜{s['name']}", f"{s['name']}の運営者情報・編集方針・広告と生成AIの扱い", about, "", path="about.html"))
 
     def _card(a: dict, pre: str = "") -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
         c = design.category(a)
