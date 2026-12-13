@@ -383,6 +383,35 @@
       "text": "会議の映像が止まるとき、回線を契約し直す前に試せることがあります。PCとルーターをLANケーブルでつなぐ、ルーターを会議の部屋に近づける、会議中に大きな同期やOSの更新を重ねない。会社PCは会社のルールに従ってください。",
       "source": "Claude 2026-12-11 / zaitaku-home-router-erabikata",
       "slug": "zaitaku-home-router-erabikata"
+    },
+    {
+      "text": "auひかりの値上げを理由に解約するとき、契約解除料がかからないのは1/31までに申し出て2/28までに手続きが済んだ場合です（au公式、12/13確認）。工事費の分割の残りや、なくなるスマホのセット割は別に考えます。",
+      "source": "Claude 2026-12-13 / auhikari-price-up-telework-switch",
+      "slug": "auhikari-price-up-telework-switch",
+      "expires": "2027-02-01"
+    },
+    {
+      "text": "auひかりから他社の光回線へ移るときは新しく工事が要り、開通まで数週間〜1か月以上かかることがあります。在宅で働くなら、先に新しい回線を申し込み、開通日が決まってから解約を申し出るとネットが止まる日を作らずに済みます。",
+      "source": "Claude 2026-12-13 / auhikari-price-up-telework-switch",
+      "slug": "auhikari-price-up-telework-switch",
+      "expires": "2027-03-01"
+    },
+    {
+      "text": "回線の乗り換えは、月額の差だけでなく同じ期間（たとえば36か月）の総額で比べます。乗り換え先の事務手数料、今の回線の工事費の残り、なくなるスマホのセット割×月数を足すと、思ったより差が小さいこともあります。",
+      "source": "Claude 2026-12-13 / auhikari-price-up-telework-switch",
+      "slug": "auhikari-price-up-telework-switch"
+    },
+    {
+      "text": "海外から社内システムに入れない主な原因は、IP制限・国別のアクセス制限・会社VPNの設定・二段階認証の4つ。どれに当たるかは会社の設定で決まるので、出発前にIT担当へ「海外から仕事をしてよいか」「どの方法でつなぐか」を聞いておきます。",
+      "source": "Claude 2026-12-13 / year-end-overseas-remote-work-checklist",
+      "slug": "year-end-overseas-remote-work-checklist",
+      "expires": "2027-01-05"
+    },
+    {
+      "text": "二段階認証のコードがSMSで届く設定なら、海外へ行く前に確認を。現地SIMに差し替えると、日本の番号宛てのSMSは届かなくなります。日本の回線のまま国際ローミングで受け取るか、別の認証方法にできるかをIT担当に確かめておきます。",
+      "source": "Claude 2026-12-13 / year-end-overseas-remote-work-checklist",
+      "slug": "year-end-overseas-remote-work-checklist",
+      "expires": "2027-01-05"
     }
   ]
 }
