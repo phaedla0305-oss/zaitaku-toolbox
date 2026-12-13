@@ -95,7 +95,29 @@ budget:
 amazon:
   tracking_id: ''
   disclosure: ''
-programs: []
+programs:
+  - id: xserver-business
+    name: "XServerビジネス（エックスサーバー株式会社）"
+    asp: "A8.net"
+    # 2026-12-14 提携完了。A8 管理画面「広告リンク作成」で掲載サイト＝ひとり総務のIT、素材ID 012（テキスト）の通常広告用コードから
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIPPT+A5K9AQ+CO4+3T09QA"
+    impression: "https://www15.a8.net/0.gif?a8mat=4BIPPT+A5K9AQ+CO4+3T09QA"
+    link_text: "法人向けレンタルサーバー『XServerビジネス』"  # A8 素材の文言（改変禁止）
+    reward: "成約（6か月以上の契約）：共有サーバー 10,000円／マネージド専用サーバー 仮想タイプ 20,000円（2026-12-14 A8 管理画面）"
+    rules: >-
+      法人向けのレンタルサーバー（Web・メール）。リスティング広告の条件は A8 の詳細に従う。
+      広告素材の「国内シェアNo.1」「27万社」「メールアドレス無制限」などの文言は記事に転載しない（根拠の確認が要る・公式の仕様ページと食い違う）。
+      料金・仕様は公式サイトの記載に従い、断定や誇張をしない
+    facts:
+      checked: "2026-12-14"
+      source: "https://business.xserver.ne.jp/price/"
+      items:
+        - "料金（https://business.xserver.ne.jp/price/）: 共有サーバーは月額3,762円〜（税込。契約期間分を1か月あたりに換算した額）。マネージド専用サーバー 仮想タイプは月額19,800円〜"
+        - "無料お試し: 14日間（料金ページ・機能一覧ページ）"
+        - "設定おまかせサポート（https://business.xserver.ne.jp/functions/detail_daiko.php）: メールアドレス作成（100アカウントまで）・独自ドメイン設定（10ドメインまで）などを代行、所要2営業日。料金ページでは共有サーバーで無料"
+        - "サーバー移転代行: 料金ページで共有サーバーは無料と表示"
+        - "独自ドメイン永久無料特典: サーバー契約中、.co.jp など16種類から2つ（料金ページ）"
+        - "未確認（記事では書かない、または『公式サイトで確認』と書く）: 共有サーバーで作れるメールアドレスの上限数、退職者のメールの転送・保存の具体的な手順"
 compliance:
   allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
