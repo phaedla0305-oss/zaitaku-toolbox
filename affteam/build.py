@@ -39,6 +39,11 @@ footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-siz
 """
 
 
+
+# 運営者の情報（4サイト共通）。2026-12-13 運営者決定：名前は出さない。資格は2級FP技能士。窓口はGoogleフォーム。
+OPERATOR_CREDENTIAL = "2級ファイナンシャル・プランニング技能士"
+OPERATOR_CAREER = "広告と金融（保険）の業界で、営業や家計・保険の見直しの相談に携わってきました。社内の業務改善やIT化、人事制度づくりの実務にも関わっています。"
+OPERATOR_CONTACT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe3Rni1_s3UWC-DYCczswmDwV4M7IfDGqT0L5YeYCpmMbaR5w/viewform"
 def _ga(ga4_id: str, site_url: str = "") -> str:
     if not ga4_id:
         return "<script>window.gtag=function(){};</script>"
@@ -481,7 +486,7 @@ def run() -> int:
                 f"<h1>{html.escape(a['title'])}</h1>{_badges(a, s)}"
                 f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
                 f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
-                f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''))}{_related(a, articles, curated=s.get('related'))}")
+                f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''), credential=OPERATOR_CREDENTIAL)}{_related(a, articles, curated=s.get('related'))}")
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
                          path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld, og_image=og))
@@ -499,30 +504,39 @@ def run() -> int:
                 f"setTimeout(go,1200);</script>")
         write_text(SITE_DIR / "go" / f"{p['id']}.html", _page(cfg, p["name"], "", body, "../", path=f"go/{p['id']}.html", noindex=True))
 
+    # 運営者の情報（4サイト共通、2026-12-13 運営者決定：名前は出さない・FP2級・窓口はGoogleフォーム。経歴は運営者が文面を確認）
+    form_url = s.get("contact_form") or OPERATOR_CONTACT_FORM
     name = html.escape(s["name"])
     privacy = f"""<h1>プライバシーポリシー</h1>
 <h2>アクセス解析ツールについて</h2>
 <p>{name}（以下「当サイト」）は、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスはデータの収集のためにCookieを使用します。このデータは匿名で収集されており、個人を特定するものではありません。</p>
 <p>この機能はブラウザの設定でCookieを無効にすることで、収集を拒否できます。詳しくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" rel="noopener">Googleアナリティクス利用規約</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご覧ください。Googleアナリティクスによる計測を止めたい場合は、Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>も使えます。</p>
 <p>また、Cloudflare社のアクセス解析「Cloudflare Web Analytics」で、ページの表示回数と表示速度を計測しています。この計測はCookieを使わず、閲覧者個人を追跡しません。詳しくは<a href="https://www.cloudflare.com/ja-jp/web-analytics/" rel="noopener">Cloudflare Web Analytics</a>および<a href="https://www.cloudflare.com/ja-jp/privacypolicy/" rel="noopener">Cloudflareのプライバシーポリシー</a>をご覧ください。</p>
+<h2>お問い合わせで受け取る情報</h2>
+<p>お問い合わせは<a href="{html.escape(form_url)}" rel="noopener">Googleフォーム</a>で受け付けています。返信を希望された場合に限り、メールアドレスを受け取ります。いただいた内容とメールアドレスは、お問い合わせへの返信と記事の修正のためだけに使い、法令に基づく場合を除いて第三者に提供しません。</p>
 <h2>広告について</h2>
 <p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>{_amazon_privacy(cfg)}
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
 <p>掲載情報は、各記事に記載した確認日時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>
-<p class="meta">制定：{s.get("established", "2026年11月7日")}／最終改定：{s.get("privacy_revised", "2026年12月10日")}</p>"""  # 本文を変えたら最終改定日も直す
+<p class="meta">制定：{s.get("established", "2026年11月7日")}／最終改定：{s.get("privacy_revised", "2026年12月13日")}</p>"""  # 本文を変えたら最終改定日も直す
     write_text(SITE_DIR / "privacy.html", _page(cfg, f"プライバシーポリシー｜{s['name']}", f"{s['name']}のプライバシーポリシー", privacy, "", path="privacy.html"))
 
     # 運営者情報・編集方針（2026-12-13）。誰がどう確かめて書いているか、広告とAIの扱いを示す。privacy と同じ作り方。
-    # <!-- 要確認: 運営者名・連絡先・資格の掲載は運営者判断 --> 氏名・住所・メール・資格は運営者が決めるまで書かない
     x_handle = str((cfg.get("sns") or {}).get("handle") or "").strip().lstrip("@")
-    contact = (f'<p>記事の誤りや古くなった情報に気づいたときは、<a href="https://x.com/{html.escape(x_handle)}" rel="noopener">X（@{html.escape(x_handle)}）</a>でお知らせください。</p>'
-               if x_handle else "<p>お問い合わせの窓口は準備中です。</p>")
+    contact = (f'<p>記事の誤りや古くなった情報に気づいたときは、<a href="{html.escape(form_url)}" rel="noopener">お問い合わせフォーム（Googleフォーム）</a>でお知らせください。</p>'
+               + (f'<p>Xの<a href="https://x.com/{html.escape(x_handle)}" rel="noopener">@{html.escape(x_handle)}</a>でも受け付けています。</p>' if x_handle else "")
+               + '<p>相続・税金・給付金の受給可否など、個別のご相談にはお答えできません。公的な窓口や専門家にご相談ください。</p>')
     ai_img = f"<li>{html.escape(AI_IMAGE_NOTE)}</li>" if _uses_ai_images else ""
     about = f"""<h1>運営者情報・編集方針</h1>
 <h2>このサイトについて</h2>
 <p>{name}は、{html.escape(cfg['niche'])}を、公的機関やサービス提供会社の公式情報をもとに整理して解説するサイトです。{html.escape(design.AUTHOR_NOTE)}</p>
-<p>運営：{name} {html.escape(s.get('author', ''))}</p>
+<h2>運営者</h2>
+<ul>
+<li>資格：{html.escape(OPERATOR_CREDENTIAL)}</li>
+<li>経歴：{html.escape(OPERATOR_CAREER)}</li>
+</ul>
+<p>運営者の名前は公開していません。記事は運営者が編集し、上の編集方針に沿って確かめてから公開しています。</p>
 <h2>編集方針</h2>
 <ul>
 <li>料金・制度・手続き・仕様は、公的機関（省庁・自治体・試験の実施団体など）やサービス提供会社の公式ページ・資料（一次情報）で確かめてから書きます。</li>

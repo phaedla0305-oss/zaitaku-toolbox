@@ -317,12 +317,13 @@ def decorate(body: str) -> str:
     return body
 
 
-def author_card(site_name: str, author: str, about_href: str = "../about.html") -> str:
+def author_card(site_name: str, author: str, about_href: str = "../about.html", credential: str = "") -> str:
     who = html.escape(f"{site_name} {author}".strip())
     return ('<aside class="author"><div class="author-icon" aria-hidden="true">'
             '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="10" y="14" width="44" height="30" rx="5" fill="#fff" stroke="currentColor" stroke-width="4"/>'
             '<path d="M4 48 H60 L56 54 H8 Z" fill="currentColor"/></svg></div>'
             f'<div><p class="author-name">この記事を書いた人：{who}</p>'
+            + (f'<p class="meta">運営者の資格：{html.escape(credential)}</p>' if credential else '') +
             f'<p class="meta">{html.escape(AUTHOR_NOTE)}'
             '料金や条件は記事内の確認日時点のものです。申し込む前に公式サイトで最新の内容をご確認ください。'
             f'<a href="{about_href}">運営者情報・編集方針</a></p></div></aside>')  # 2026-12-13
