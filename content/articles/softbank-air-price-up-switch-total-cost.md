@@ -3,7 +3,7 @@ title: "SoftBank Air値上げで乗り換える？端末残債込みの総額で
 description: "SoftBank Airの月330円値上げで乗り換えるか迷う人へ。乗り換えずに割引で抑える方法と、継続・今替える・端末代を払い終えてから替えるの3択を端末の残り代金まで含めた総額で比べる計算表、在宅ワークの切替日程をまとめました。"
 slug: softbank-air-price-up-switch-total-cost
 date: 2026-12-10
-updated: 2026-12-12
+updated: 2026-12-13
 program_id: gmo-homewifi
 keyword: "SoftBank Air 値上げ 乗り換え 端末残債"
 ---
@@ -25,7 +25,7 @@ keyword: "SoftBank Air 値上げ 乗り換え 端末残債"
 
 ここに載せていないプランの金額は、公式のお知らせページの表で確かめてください。
 
-SoftBank 光を使っている人は「[ソフトバンク光の値上げ、自分は対象？据え置きと乗り換えの比べ方](softbank-hikari-price-up-telework-switch.html)」をご覧ください。
+SoftBank 光を使っている人は「[ソフトバンク光の値上げ、自分は対象？据え置きと乗り換えの比べ方](softbank-hikari-price-up-telework-switch.html)」を、auひかりを使っている人は「[auひかりの値上げ、乗り換えるなら1/31までに。在宅ワークを止めない順番](auhikari-price-up-telework-switch.html)」をご覧ください。
 
 ### 上がる時期はプランによって違う
 
