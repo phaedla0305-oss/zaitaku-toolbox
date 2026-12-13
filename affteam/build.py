@@ -35,6 +35,7 @@ pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-si
 .hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
 .next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
 footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-size:11px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:0 .4em;padding:0;margin:14px 0 6px;font-size:12px;line-height:1.6;color:var(--muted)}.crumbs li:not(:last-child)::after{content:"＞";margin-left:.4em}.crumbs a{color:var(--muted)}.crumbs [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22em}a.cat{text-decoration:none}
 """
 
 
@@ -452,6 +453,14 @@ def run() -> int:
             body_html += _TETHER_CALC_JS
         cat = design.category(a)
         url = f"{base}/articles/{a['slug']}.html"
+        # 分類ページ（topics/<key>.html）があるときだけ分類を入れる。どの分類にも当たらない記事（既定の分類）には分類ページがない
+        has_topics = bool((s.get("design") or {}).get("topics")) and cat[0] in {c[0] for c in design.categories()}
+        cat_style = f'style="--chip-bg:{cat[3]};--chip-fg:{cat[4]}"'
+        cat_chip = (f'<a class="cat" {cat_style} href="../topics/{cat[0]}.html">{html.escape(cat[1])}</a>' if has_topics
+                    else f'<span class="cat" {cat_style}>{html.escape(cat[1])}</span>')
+        crumbs = ('<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../">トップ</a></li>'
+                  + (f'<li><a href="../topics/{cat[0]}.html">{html.escape(cat[1])}</a></li>' if has_topics else "")
+                  + f'<li aria-current="page">{html.escape(a["title"])}</li></ol></nav>')
         # 共有画像（scripts/make_og_images.py でローカル生成して content/images/og/ にコミット。なければ従来の小さいカード）
         og = f"{base}/images/og/{a['slug']}.png" if (ARTICLES_DIR.parent / "images" / "og" / f"{a['slug']}.png").exists() else ""
         jsonld = [
@@ -462,12 +471,13 @@ def run() -> int:
              # 運営者にサイトのURLとロゴ（サイトのアイコン 180x180）を添える（2026-12-10）
              "publisher": {"@type": "Organization", "name": s["name"], "url": f"{base}/",
                            "logo": {"@type": "ImageObject", "url": f"{base}/images/icon-180.png", "width": 180, "height": 180}}},
+            # パンくず：トップ ＞ 分類（分類ページがあるサイトだけ）＞ 記事（2026-12-13、見えるパンくずと同じ階層）
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": s["name"], "item": f"{base}/"},
-                {"@type": "ListItem", "position": 2, "name": a["title"], "item": url}]},
+                {"@type": "ListItem", "position": i + 1, "name": nm, "item": it} for i, (nm, it) in enumerate(
+                    [(s["name"], f"{base}/")] + ([(cat[1], f"{base}/topics/{cat[0]}.html")] if has_topics else []) + [(a["title"], url)])]},
         ]
         updated = f" ／ 更新 {a['updated']}" if a["updated"] != a["date"] else ""
-        page = (f"<p><span class=\"cat\" style=\"--chip-bg:{cat[3]};--chip-fg:{cat[4]}\">{html.escape(cat[1])}</span></p>"
+        page = (f"{crumbs}<p>{cat_chip}</p>"
                 f"<h1>{html.escape(a['title'])}</h1>{_badges(a, s)}"
                 f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
                 f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
