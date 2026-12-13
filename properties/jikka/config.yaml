@@ -18,7 +18,17 @@ site:
   pretty_urls: true   # 拡張子なしのURL（Cloudflare のリダイレクト先に合わせる、2026-12-13）
   published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
   entry_points: []
-  related: {}
+  related:   # 次に読むなら（手で選ぶ。2026-12-13 SEO：被リンク0の記事をなくす）
+    akiya-gaijuu-enpou: ["kisei-jikka-tenken", "jikka-amamori-enpou", "akiya-shiroari-tachiai-nashi"]
+    akiya-shiroari-tachiai-nashi: ["kisei-jikka-tenken", "akiya-gaijuu-enpou", "jikka-amamori-enpou"]
+    jikka-akiya-saisho-1kagetsu: ["kisei-jikka-tenken", "souzoku-touki-deadline-2027", "souzoku-akiya-uru-nokosu"]
+    jikka-amamori-enpou: ["kisei-jikka-tenken", "akiya-shiroari-tachiai-nashi", "akiya-gaijuu-enpou"]
+    kisei-jikka-tenken: ["jikka-amamori-enpou", "akiya-shiroari-tachiai-nashi", "akiya-gaijuu-enpou"]
+    oya-genki-uchi-jikka-kanri: ["oya-mimamori-hikaku", "souzoku-akiya-uru-nokosu", "jikka-akiya-saisho-1kagetsu"]
+    oya-mimamori-hikaku: ["oya-genki-uchi-jikka-kanri", "kisei-jikka-tenken", "jikka-akiya-saisho-1kagetsu"]
+    souzoku-akiya-uru-nokosu: ["souzoku-touki-deadline-2027", "souzoku-touki-shorui-nai", "jikka-akiya-saisho-1kagetsu"]
+    souzoku-touki-deadline-2027: ["souzoku-touki-shorui-nai", "souzoku-akiya-uru-nokosu", "jikka-akiya-saisho-1kagetsu"]
+    souzoku-touki-shorui-nai: ["souzoku-touki-deadline-2027", "souzoku-akiya-uru-nokosu", "oya-genki-uchi-jikka-kanri"]
   design:
     topics: {title: やることから探す, note: 手続き・税金・管理・売却のうち、いま必要なものから選べます。}  # トップの分類別の入口（2026-12-13）
     tagline:

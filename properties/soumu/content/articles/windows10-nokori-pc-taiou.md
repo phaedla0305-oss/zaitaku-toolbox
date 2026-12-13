@@ -29,7 +29,7 @@ Microsoftの案内では、2025年10月14日以降、Windows 10には次のも�
 
 出典：[Microsoft：Windows 10 のサポート終了](https://www.microsoft.com/ja-jp/windows/end-of-support)、[Microsoft Learn：Extended Security Updates (ESU) program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates)（2026年11月12日更新）、いずれも2026年12月13日確認。
 
-**「動くから大丈夫」ではありません。** 新しく見つかった弱点（脆弱性）が直らないまま使い続けることになります。IPAの「5分でできる!情報セキュリティ自社診断」も、対策の1番目に「サポートが有効なOS、ソフトウェア、ネットワーク機器を利用する」を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/5minutes.html)、自社診断 解説編 2026年9月版、2026年12月13日確認）。
+**「動くから大丈夫」ではありません。** 新しく見つかった弱点（脆弱性）が直らないまま使い続けることになります。IPAの「5分でできる!情報セキュリティ自社診断」も、対策の1番目に「サポートが有効なOS、ソフトウェア、ネットワーク機器を利用する」を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/5minutes.html)、自社診断 解説編 2026年9月版、2026年12月13日確認）。この自社診断は、補助金で求められるSECURITY ACTIONの二つ星の宣言にも使います（[SECURITY ACTIONの宣言の順番](security-action-sengen)）。
 
 ## 法人向けの拡張セキュリティ更新プログラム（ESU）
 
@@ -88,7 +88,7 @@ Windows 10 のサポート終了のページには、個人向けのESU（追加
 | 決めた対応 | 上げる／買い替える／ESU／廃棄 | 手順4で決める |
 | 期限 | いつまでに済ませるか | 手順4で決める |
 
-**自宅で使っているPCや、共用の受付PC、専用の機器につながったPCを忘れがちです。** 台帳は「社内にあるPC」ではなく「会社のデータに触るPC」で作ります。
+**自宅で使っているPCや、共用の受付PC、専用の機器につながったPCを忘れがちです。** 台帳は「社内にあるPC」ではなく「会社のデータに触るPC」で作ります。ルーターなどネット機器も台帳にまとめるなら、[会社のルーターのサポート終了の確かめ方](kaisha-router-koushin)も参考にしてください。
 
 ## 手順2：Windows 11に上げられるか確かめる
 
