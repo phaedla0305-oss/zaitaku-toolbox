@@ -81,7 +81,7 @@ keyword: "FP2級 働きながら CBT 受験資格 協会 きんざい 違い 費
 
 受験料は両方で11,700円（非課税）です。払込みや決済の手数料は受ける人の負担です。
 
-講座で学ぶ場合、**一般教育訓練の指定講座なら、受講料の20%（上限10万円）**が雇用保険から戻ります（[厚生労働省 教育訓練給付制度](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html)）。
+講座で学ぶ場合、**一般教育訓練の指定講座なら、受講料の20%（上限10万円）**が雇用保険から戻ります（[厚生労働省 教育訓練給付制度](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html)）。講座が検索で見つからないときの探し方は[教育訓練給付金の対象講座が見つからない時の探し方](kyufukin-taishou-kouza-sagashikata)にまとめています。
 
 [厚生労働省の教育訓練講座検索システム](https://www.kyufu.mhlw.go.jp/kensaku/)で「ファイナンシャル」と検索すると、FP2級・AFP向けの講座が見つかります（2026年12月13日確認）。探すときのこつ：
 

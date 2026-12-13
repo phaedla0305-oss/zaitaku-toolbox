@@ -18,7 +18,16 @@ site:
   pretty_urls: true   # 拡張子なしのURL（Cloudflare のリダイレクト先に合わせる、2026-12-13）
   published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
   entry_points: []
-  related: {}
+  related:   # 次に読むなら（手で選ぶ。2026-12-13 SEO：被リンク0の記事をなくす）
+    boki-2027-kaitei-hataraki-nagara: ["kyufukin-taishou-kouza-sagashikata", "fp2-hataraki-nagara-cbt", "kyouiku-kunren-before-start"]
+    career-consultant-hataraki-nagara: ["kunren-mae-career-consulting", "kyufukin-taishou-kouza-sagashikata", "kyouiku-kunren-before-start"]
+    fp2-hataraki-nagara-cbt: ["boki-2027-kaitei-hataraki-nagara", "sharoushi-hataraki-nagara", "kyufukin-taishou-kouza-sagashikata"]
+    kunren-mae-career-consulting: ["kyouiku-kunren-before-start", "kyufukin-heijitsu-yasumenai", "career-consultant-hataraki-nagara"]
+    kyouiku-kunren-before-start: ["kunren-mae-career-consulting", "kyufukin-heijitsu-yasumenai", "kyouiku-kunren-kyuka-kyufukin"]
+    kyouiku-kunren-kyuka-kyufukin: ["kyouiku-kunren-before-start", "kyufukin-taishou-kouza-sagashikata", "kunren-mae-career-consulting"]
+    kyufukin-heijitsu-yasumenai: ["kyouiku-kunren-before-start", "kunren-mae-career-consulting", "kyufukin-taishou-kouza-sagashikata"]
+    kyufukin-taishou-kouza-sagashikata: ["kyouiku-kunren-before-start", "sharoushi-hataraki-nagara", "boki-2027-kaitei-hataraki-nagara"]
+    sharoushi-hataraki-nagara: ["kyufukin-taishou-kouza-sagashikata", "fp2-hataraki-nagara-cbt", "career-consultant-hataraki-nagara"]
   design:
     badges: {field: benefit, label: '扱う給付金の種類', note: '対象の講座と指定の期間は講座ごとに決まっています。申し込む前に', note_url: 'https://www.kyufu.mhlw.go.jp/kensaku/', note_link: '厚生労働省の教育訓練講座検索システムで確かめてください'}  # 記事の札（2026-12-13）
     topics: {title: 知りたいことから探す, note: 給付金の手続き・試験・講座選びのうち、知りたいものから選べます。}  # トップの分類別の入口（2026-12-13）
