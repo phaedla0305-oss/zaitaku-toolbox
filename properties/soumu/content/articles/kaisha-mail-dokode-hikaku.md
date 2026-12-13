@@ -2,8 +2,8 @@
 title: "会社のメールはどこで持つ？Google Workspace・Microsoft 365・レンタルサーバーを人数と費用で比べる"
 description: "小さな会社の独自ドメインのメールを、Google Workspace・Microsoft 365・レンタルサーバー（XServerビジネス）のどれで持つかを、1人あたりの料金・人数が増えたときの費用・容量・付いてくる道具・稼働率の保証で比べました。料金は各社の公式サイトの表示（Google・Microsoftは税別、XServerは税込）で、10人の会社の月の目安も計算しています。"
 slug: kaisha-mail-dokode-hikaku
-date: 2026-12-14
-updated: 2026-12-14
+date: 2026-12-13
+updated: 2026-12-13
 review_by: 2027-06-30   # 料金：Google・Microsoftは改定が多い（Microsoftは2026年7月に改定）。半年ごとに公式の料金ページと照合
 program_id: xserver-business
 keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサーバー 費用"

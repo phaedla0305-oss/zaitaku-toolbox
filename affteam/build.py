@@ -335,6 +335,11 @@ def _sites_overview() -> list[dict]:
     return out
 
 
+def _today_jst() -> str:
+    """今日の日付（日本時間、YYYY-MM-DD）。Actions は UTC で動くため、日本時間で数える。"""
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
+
+
 def run() -> int:
     cfg = load_config()
     s = cfg["site"]
@@ -362,6 +367,12 @@ def run() -> int:
                          "desc": meta.get("description", ""), "date": str(meta.get("date", "")),
                          "updated": str(meta.get("updated", meta.get("date", ""))),
                          "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "benefit": meta.get("benefit", ""), "body": body})
+    # 未来の日付は今日（日本時間）に抑える。表示・構造化データ・sitemap の lastmod・フィードすべてに効く（2026-12-13）。
+    # 原稿の未来日付は check が warn で知らせる（compliance.py）
+    for a in articles:
+        for k in ("date", "updated"):
+            if a[k] and a[k] > _today_jst():
+                a[k] = _today_jst()
     for a in articles:  # 記事ごとのイラストのアイキャッチ（自作SVG）
         write_text(SITE_DIR / "images" / "eyecatch" / f"{a['slug']}.svg", design.eyecatch_svg(a, s["name"]))
     write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", design.eyecatch_svg({"title": ""}, s["name"]))

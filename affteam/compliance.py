@@ -67,6 +67,12 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         import datetime as _dt
         if _dt.date.today().isoformat() >= str(meta["review_by"]):
             issues.append({"severity": "warn", "quote": str(meta["review_by"]), "reason": "時事の見直し日（review_by）を過ぎている。日付入りの節やタイトルを書き換えるか削除する", "where": "front matter"})
+    # 公開日・更新日が未来（日本時間の今日より後）。build は今日に抑えて出すが、原稿の日付も直す（2026-12-13）
+    import datetime as _dt2
+    today_jst = (_dt2.datetime.now(_dt2.timezone.utc) + _dt2.timedelta(hours=9)).date().isoformat()
+    for k in ("date", "updated"):
+        if meta.get(k) and str(meta[k]) > today_jst:
+            issues.append({"severity": "warn", "quote": f"{k}: {meta[k]}", "reason": f"未来の日付（今日は {today_jst}）。公開する日の日付にする", "where": "front matter"})
     if cfg.get("automation", {}).get("no_experience_claims"):
         # 体験談の言い回しだけを拾う（「実際に使うツール」のような普通の表現は対象外）
         for m in re.finditer(r"(使ってみ(た|まし)|使った感想|実際に使って(み|い)|個人の感想|愛用して)", body):
