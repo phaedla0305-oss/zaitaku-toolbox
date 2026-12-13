@@ -3,7 +3,7 @@ title: "【年末年始2026-27】帰省・海外・新居でのテレワーク�
 description: "年末年始に帰省先・海外・カフェ・新居で在宅勤務する人向けに、出発前に1つだけ確かめることを場面別の早見表にまとめました。IT担当が休みに入る前に聞くこと、仕事始めの朝に確かめる順番、出発前・当日・休み明けのチェックリスト付き。"
 slug: nenmatsu-nenshi-telework-junbi-matome
 date: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-13
 review_by: 2027-01-04   # 時事：タイトルの【年末年始2026-27】と日付入りの節（「休み前の締め切りの目安」など）。この日から、次の長期休暇（春休み・GWなど）向けに書き換えるか判断する。「仕事始めの朝に在宅で確かめること」の章は1月中に読まれるので消さない（日付だけ直す）
 program_id: myip
 keyword: "年末年始 テレワーク 準備 ネット"
@@ -27,7 +27,7 @@ keyword: "年末年始 テレワーク 準備 ネット"
 | カフェ・外出先のWi-Fi | 公共Wi-Fiを使ってよいか、VPNが必要か | [公共・フリーWi-Fiは危険？](cafe-free-wifi-safety-vpn.html) |
 | 引っ越し直後 | 光回線の開通日と、それまでのつなぎ回線 | [光回線の開通まで、テレワークの回線は？](moving-fiber-waiting-telework-internet.html) |
 | ホームルーター | 会社のVPN・社内ツールにつながらない原因の切り分け | [ホームルーターで会社のVPNがつながらない](home-router-company-vpn-troubleshooting.html) |
-| 回線の値上げ | 切り替えを休み中に入れない | [ソフトバンク光の値上げ](softbank-hikari-price-up-telework-switch.html)・[SoftBank Airの値上げ](softbank-air-price-up-switch-total-cost.html) |
+| 回線の値上げ | 切り替えを休み中に入れない。auひかりは解約の申し出が1/31まで | [ソフトバンク光の値上げ](softbank-hikari-price-up-telework-switch.html)・[SoftBank Airの値上げ](softbank-air-price-up-switch-total-cost.html)・[auひかりの値上げ](auhikari-price-up-telework-switch.html) |
 | 出張先のホテルで働く | 部屋の有線LAN端子と、会社のPCにLANアダプターを挿してよいか | [ホテルのWi-Fiで会社のVPNがつながらない](hotel-wifi-company-vpn-shucchou.html) |
 | 年明けから単身赴任 | 社宅で回線を引いてよいかと、会社の回線の決まり | [単身赴任先のテレワーク回線](tanshin-funin-telework-kaisen-shinsei.html) |
 | 固定IPが必要と言われた | 会社の許可と、管理者側でIPを登録してもらえるか | [フリーランスに固定IPは必要？](freelance-kotei-ip-hitsuyou-mail-template.html) |
@@ -114,8 +114,9 @@ IP制限の確かめ方や、出発前の準備の詳細は「[リモート帰�
 - まず自分が値上げの対象かどうかを調べる
 - 乗り換える場合は、在宅勤務の予定が少ない休み明けの日に切り替える
 - 旧回線の解約日を新回線の開通日より後にして、ネットが使えない日を作らない
+- auひかりを使っている人は、値上げを理由に**1/31までに申し出て、2/28までに手続きが済めば**契約解除料がかかりません。他社の光回線へは新しく工事が要り、開通まで数週間〜1か月以上かかることがあるため、乗り換えるなら休みに入る前に申し込みと工事日の確保だけ済ませておくと、切り替え自体は休み明けにできます
 
-対象かどうかの調べ方、据え置きと乗り換えの比べ方、在宅ワーカー向けの切り替え日程は「[ソフトバンク光の値上げ、自分は対象？据え置きと乗り換えの比べ方](softbank-hikari-price-up-telework-switch.html)」にまとめています。SoftBank Airを使っている人は、端末の残り代金まで含めた総額で比べる「[SoftBank Air値上げで乗り換える？端末残債込みの総額で比べる](softbank-air-price-up-switch-total-cost.html)」をご覧ください。
+対象かどうかの調べ方、据え置きと乗り換えの比べ方、在宅ワーカー向けの切り替え日程は「[ソフトバンク光の値上げ、自分は対象？据え置きと乗り換えの比べ方](softbank-hikari-price-up-telework-switch.html)」にまとめています。SoftBank Airを使っている人は、端末の残り代金まで含めた総額で比べる「[SoftBank Air値上げで乗り換える？端末残債込みの総額で比べる](softbank-air-price-up-switch-total-cost.html)」をご覧ください。auひかりの人は、解除料のほかにかかる費用と、ネットを止めずに解約を申し出る順番を「[auひかりの値上げ、乗り換えるなら1/31までに。在宅ワークを止めない順番](auhikari-price-up-telework-switch.html)」にまとめています。
 
 ## 固定IPが要るのはどんな人か
 
