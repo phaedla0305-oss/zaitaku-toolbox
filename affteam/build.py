@@ -17,7 +17,7 @@ import shutil
 import markdown
 from markdown.extensions.toc import slugify_unicode  # 日本語の見出しをそのままIDにする
 
-from . import design
+from . import design, tools, visual
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
 
 CSS = """
@@ -342,7 +342,7 @@ def run() -> int:
     design.configure(s)
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", CSS + design.CSS + design.theme_css() + design.MODEL_CSS)
+    write_text(SITE_DIR / "style.css", CSS + design.CSS + design.theme_css() + design.MODEL_CSS + visual.CSS + tools.CSS)
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
@@ -376,6 +376,15 @@ def run() -> int:
         body_html = md.convert(_aff_links(body, a["slug"], progs))
         toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
         body_html = design.decorate(body_html)
+        body_html = visual.apply(body_html)  # 図解・章ごとの要約図・蛍光線・比較表のチェック欄（2026-12-14）
+        # 比較系の記事には実質月額の比較ツールを入れる（図解の直後。データは data/compare/、2026-12-14 運営者の指示）
+        tool_html = "".join(tools.render(k, a["slug"], lambda pid: _aff_links(f"[[aff:{pid}]]", a["slug"], progs)) for k in tools.kinds_for(a))
+        if tool_html:
+            i = body_html.find("</figure>", body_html.find('class="vi-flow"')) if 'class="vi-flow"' in body_html else -1
+            i = i + len("</figure>") if i >= 0 else max(body_html.find("<h2 "), 0)
+            body_html = body_html[:i] + tool_html + body_html[i:] + tools.JS
+        if "cmp-ui" in body_html:
+            body_html += visual.COMPARE_JS
         body_html = _quick_jump(body_html, a["slug"])
         if 'data-calc="tether"' in body_html:  # テザリングの通信量計算機（記事に置いた枠だけを動かす）
             body_html += _TETHER_CALC_JS
