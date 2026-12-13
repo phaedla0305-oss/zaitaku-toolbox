@@ -2,6 +2,8 @@
 ブランドの型（クリーム背景・左上に小さなマーク・紺の游ゴシックBold・オレンジの短い下線）。文字は描画で入れる。
 ローカル（Windows）では游ゴシックで作ってコミットする。画像のない記事は、公開（Actions「4. 公開」）のときに Noto Sans CJK で自動で作る（2026-12-10）。
 使い方：python scripts/make_og_images.py [slug ...]（省略時は画像がない記事だけ作る。--all で全部作り直す）
+他のサイトは AFF_SITE=<id> を付ける（properties/<id>/content/images/og/ に出力。色は config.yaml の site.design.theme.vars の
+bg・navy・orange、マークは道具箱専用なので付けずに色の小さな四角にする。2026-12-13）。--top でトップページ用 site.png も作る
 """
 import re
 import sys
@@ -12,10 +14,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_brand_headers import mark, NAVY, ORANGE, CREAM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "content/articles"
-OUT = ROOT / "content/images/og"
-W, H, K = 1200, 630, 2
+sys.path.insert(0, str(ROOT))
+from affteam.config import ARTICLES_DIR, SITE_ID, DEFAULT_SITE, load_config  # noqa: E402
+
+ART = ARTICLES_DIR
+OUT = ARTICLES_DIR.parent / "images/og"
 GRAY = "#5B6573"
+_CFG = load_config()
+_V = ((((_CFG.get("site") or {}).get("design") or {}).get("theme") or {}).get("vars")) or {}
+if SITE_ID != DEFAULT_SITE:  # サイトごとの配色（道具箱は従来どおり make_brand_headers の色）
+    NAVY, ORANGE, CREAM = _V.get("navy", NAVY), _V.get("orange", ORANGE), _V.get("bg", CREAM)
+    GRAY = _V.get("muted", GRAY)
+W, H, K = 1200, 630, 2
 
 
 def _font(*paths):
@@ -83,7 +93,11 @@ def render(slug: str, title: str, site: str):
     main, _, sub = title.partition("｜")
     im = Image.new("RGB", (W * K, H * K), CREAM)
     d = ImageDraw.Draw(im)
-    mark(d, 84, 78, 64, K)
+    if SITE_ID == DEFAULT_SITE:
+        mark(d, 84, 78, 64, K)
+    else:
+        d.rounded_rectangle([62 * K, 56 * K, 106 * K, 100 * K], radius=10 * K, fill=NAVY)
+        d.rounded_rectangle([86 * K, 80 * K, 106 * K, 100 * K], radius=6 * K, fill=ORANGE)
     fs = ImageFont.truetype(FR, 28 * K)
     d.text((130 * K, 62 * K), site, font=fs, fill=NAVY)
     size = 68
@@ -113,8 +127,11 @@ def render(slug: str, title: str, site: str):
 
 
 def main(argv):
-    site = "在宅ワーク道具箱"
+    site = (_CFG.get("site") or {}).get("name") or "在宅ワーク道具箱"
     every = "--all" in argv
+    if "--top" in argv:  # トップページ用（build.py が images/og/site.png を見て og:image にする）
+        render("site", f"{site}｜{_CFG.get('niche', '')}", site)
+        print("made site")
     want = [a for a in argv if not a.startswith("--")]
     for p in sorted(ART.glob("*.md")):
         slug = p.stem
