@@ -111,6 +111,8 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     ]
     if noindex:
         head.append('<meta name="robots" content="noindex">')
+    else:  # 検索結果・Discover で大きな画像の表示を許可する（2026-12-13）
+        head.append('<meta name="robots" content="max-image-preview:large">')
     if s.get("gsc_verification"):
         head.append(f'<meta name="google-site-verification" content="{html.escape(s["gsc_verification"])}">')
     for ld in jsonld or []:
@@ -448,7 +450,16 @@ def run() -> int:
                 f'<div class="post-body"><span class="cat" style="--chip-bg:{c[3]};--chip-fg:{c[4]}">{html.escape(c[1])}</span>'
                 f'<strong>{html.escape(a["title"])}</strong>{_badges(a, s, False)}<div class="meta">{a["updated"] or a["date"]} 更新</div></div></a></li>')
     items = "".join(_card(a) for a in sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True))
-    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": s["name"], "url": f"{base}/", "inLanguage": "ja"}]
+    # トップの構造化データ：運営元（Organization）と、それを publisher にした WebSite（2026-12-13）。
+    # ロゴはサイトのアイコンがあるときだけ、sameAs は config の sns.handle（X）があるときだけ
+    org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{base}/#organization", "name": s["name"], "url": f"{base}/"}
+    if (ARTICLES_DIR.parent / "images" / "icon-180.png").exists():
+        org["logo"] = {"@type": "ImageObject", "url": f"{base}/images/icon-180.png", "width": 180, "height": 180}
+    x_handle = str((cfg.get("sns") or {}).get("handle") or "").strip().lstrip("@")
+    if x_handle:
+        org["sameAs"] = [f"https://x.com/{x_handle}"]
+    site_ld = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{base}/#website", "name": s["name"], "url": f"{base}/",
+                     "inLanguage": "ja", "publisher": {"@id": f"{base}/#organization"}}]
     intro = f"<p>{html.escape(cfg['niche'])}を、公式情報と仕様をもとに比較・解説します。</p>"
     by_slug = {a["slug"]: a for a in articles}
     entries = ""
