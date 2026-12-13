@@ -294,6 +294,9 @@ def decorate(body: str) -> str:
     body = re.sub(r'<div class="table-wrap"><table>(\s*<thead>\s*<tr>\s*<th[^>]*>比べること)', r'<div class="table-wrap compare"><table>\1', body)
     # 番号つきリストはステップ表示
     body = body.replace("<ol>", '<ol class="steps">')
+    # 「- [ ] 項目」のチェックリスト：□ の付いた点線区切りの箇条書きにする（2026-12-14、お手本の check_list の型）
+    body = re.sub(r'<ul>(\s*<li>\[ \] )', r'<ul class="checklist">\1', body)
+    body = body.replace("<li>[ ] ", "<li>")
 
     # 「よくある質問」の節：H3 を Q、続く本文を A として表示
     def faq(m: re.Match) -> str:
@@ -479,4 +482,61 @@ CSS += """
 .compare tr:nth-child(even) td{background:transparent}
 .compare tr:nth-child(even) td:first-child{background:var(--stripe)}
 @media (prefers-color-scheme:dark){.compare thead th:nth-child(2),.compare thead th:nth-child(3){color:#121417}}
+"""
+
+
+# --- 読みやすさ優先の型（2026-12-14、運営者が挙げたお手本「Wi-Fiの森 光回線おすすめ」の構成に倣う） -------------
+# 見た目そのものは写さず、効いている「型」だけを取り入れる：白い地・広い本文、塗りの帯のH2、2色の下線のH3、
+# 上に帯のある囲み、チェック付きの箇条書き（点線の区切り）、太字に黄色のマーカー、目次の枠、影付きの丸いボタン。
+# 色はサイトごとの --navy（主色）をそのまま使い、4サイトを見分けられるようにする。build.py で最後に足すので各サイトの型より優先。
+MODEL_CSS = """
+:root{--marker:#FCF3A0;--th-bg:#F3F5F8;--cta:#D9363E;--cta-dark:#A3262C}
+@media (prefers-color-scheme:light){body{background:#FDFDFD}.site-header{background:rgba(253,253,253,.88)}}
+@media (prefers-color-scheme:dark){:root{--marker:rgba(240,214,80,.28);--th-bg:#1d2229;--cta:#E5484D;--cta-dark:#9c2a2e}}
+main,footer,.site-header>div{max-width:860px}
+body{line-height:1.8}
+main p{margin:0 0 1.4em}
+h1,h2,h3,.site-header a,a.card.post strong,.author-name{font-family:inherit}
+main h2{background:var(--navy);color:#fff;border:0;border-radius:0;padding:.7em 1em;font-size:1.3rem;line-height:1.45;margin:2.4em 0 1.1em;letter-spacing:.02em}
+main h2::before{display:none}
+main h2 a{color:#fff}
+main h3:not(.faq-q){position:relative;padding:0 .3em .45em;margin:2em 0 .9em;color:var(--fg);font-size:1.15rem}
+main h3:not(.faq-q)::before{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:3px;border-radius:0;transform:none;background:linear-gradient(90deg,var(--navy) 0 30%,var(--line) 30% 100%)}
+main :is(p,li,td)>strong{background:linear-gradient(transparent 62%,var(--marker) 62%);padding:0 2px;font-weight:700}
+.box{border:1.5px solid var(--navy);border-radius:0;padding:0 20px 8px;margin:28px 0;background:var(--box)}
+.box-label{position:static;display:block;margin:0 -20px 14px;padding:7px 12px;border-radius:0;text-align:center;font-size:15px;font-weight:700;letter-spacing:.04em}
+.box-conclusion{border-color:var(--navy);background:var(--box)}
+.box-conclusion .box-label{background:var(--navy)}
+.box-warn{border-color:var(--fill-red)}
+.box-point{border-color:var(--fill-green)}
+.box-note,.box-mail{border:1.5px dashed var(--line)}
+.box-summary{padding-top:0}.box-summary>h2{margin:0 -20px 14px}
+.box ul{list-style:none;padding-left:0;margin:0 0 6px}
+.box ul>li{position:relative;padding:0 0 .6em 1.8em;margin:0 0 .6em;border-bottom:1px dashed var(--line)}
+.box ul>li:last-child{border-bottom:0;margin-bottom:0}
+.box ul>li::before{content:"";position:absolute;left:.2em;top:.48em;width:.72em;height:.38em;background:none;border:0;border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);border-radius:0;transform:rotate(-45deg)}
+.box-warn ul>li::before{border-color:var(--fill-red)}
+.box-point ul>li::before{border-color:var(--fill-green)}
+ul.checklist{list-style:none;padding:14px 18px;margin:12px 0 20px;border:1.5px solid var(--line);background:var(--box)}
+ul.checklist>li{position:relative;padding:0 0 .6em 1.9em;margin:0 0 .6em;border-bottom:1px dashed var(--line)}
+ul.checklist>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+ul.checklist>li::before{content:"";position:absolute;left:0;top:.3em;width:1.05em;height:1.05em;border:2px solid var(--navy);border-radius:3px;background:var(--box)}
+.table-wrap{border-radius:0;border:1px solid var(--line)}
+.table-wrap th{background:var(--th-bg);color:var(--fg);font-size:14px;border-bottom:2px solid var(--navy)}
+.table-wrap td{font-size:15px}
+.table-wrap th,.table-wrap td{padding:10px 12px;border-right:1px solid var(--line)}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+details.toc{border:1px solid var(--line);border-radius:0;background:var(--box);padding:16px 22px;margin:28px 0}
+details.toc>div.toc{padding:0;margin:0;border:0;background:none}
+details.toc summary{font-size:17px;padding-bottom:.6em;margin-bottom:.6em;border-bottom:1px dashed var(--line)}
+details.toc ul{list-style:none;padding-left:0;counter-reset:tc}
+details.toc li{counter-increment:tc;padding:.2em 0 .2em 2em;position:relative}
+details.toc li::before{content:counter(tc);position:absolute;left:0;top:.35em;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;font-size:.8em;font-weight:700;color:#fff;background:var(--navy);border-radius:50%}
+.cta-box{border:1.5px solid var(--line);border-radius:6px;background:var(--cta-bg)}
+.cta-box .cta{background:var(--cta);color:#fff;border-radius:999px;box-shadow:0 2px 2px rgba(0,0,0,.1),0 6px 12px -4px rgba(0,0,0,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta-box .cta:hover{transform:translateY(-2px);box-shadow:0 4px 4px rgba(0,0,0,.1),0 10px 16px -6px rgba(0,0,0,.3)}
+.cta-box img.a8px{position:absolute;left:0;bottom:0;width:1px;height:1px}
+.faq h3.faq-q{border-radius:0}
+.author,.related,.card,a.card.post{border-radius:6px}
+@media (prefers-color-scheme:dark){main h2,main h2 a,.box-label,details.toc li::before{color:#121417}.cta-box .cta{color:#fff}}
 """

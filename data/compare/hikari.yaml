@@ -1,0 +1,69 @@
+# 光回線の実質月額の比較ツールのデータ（affteam/tools.py）。各社の公式サイトだけで確認（代理店・比較サイトは使わない）
+# 値は税込の円。discounts は {monthly: 月あたり, months: 月数} または {once: 1回}。area は ["全国"] か都道府県の一覧
+# 入れていないもの（2026-12-14）：OCN光（新規受付終了）、eo光・コミュファ光・BBIQ のマンション（建物ごとに料金が違う）、
+#   コミュファ光（公式で提供する県を確かめられなかった）。確かめられたら足す
+# 半年ごと、または値上げ・改定のニュースが出たら、出典のURLで確かめ直す
+checked: "2026-12-14"
+calc_note: >-
+  実質月額＝（月額料金×月数＋事務手数料＋工事費−公式の月額割引・工事費の割引＋使う期間の最後に解約したときの解約金（更新月なら0円）−スマホのセット割）÷月数。税込。
+  キャッシュバックやポイントでの還元（dポイント・楽天ポイントなど）は、申し込む窓口・時期・条件で変わるため含めていません。
+  工事費は、分割分を月額から割り引く「実質無料」の場合、途中でやめると残りを請求されます（その分も含めて計算）。必須の機器代（ホームゲートウェイなど）は月額に含めています。
+  提供エリアは都道府県で絞り込めますが、住所によっては使えません。申し込む前に各社の公式サイトで提供エリアと最新の料金を確かめてください。
+plans:
+  - {service: ドコモ光 1ギガ, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5720, contract_years: 2, penalty: 5500, admin_fee: 4950, construction_fee: 28600, area: [全国], smartphone_set: {ドコモ: 1210},
+     note: "タイプA・2年定期契約。工事料相当のdポイント（最大28,600pt）はポイントのため含めていない。セット割は対象プランで最大1,210円/月", official_url: "https://www.docomo.ne.jp/hikari/", sources: ["https://www.docomo.ne.jp/hikari/charge/"]}
+  - {service: ドコモ光 1ギガ, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4400, contract_years: 2, penalty: 4180, admin_fee: 4950, construction_fee: 28600, area: [全国], smartphone_set: {ドコモ: 1210},
+     note: "タイプA。工事料相当のdポイントは含めていない", official_url: "https://www.docomo.ne.jp/hikari/", sources: ["https://www.docomo.ne.jp/hikari/charge/"]}
+  - {service: ドコモ光 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6380, contract_years: 2, penalty: 5500, admin_fee: 4950, construction_fee: 28600, discounts: [{monthly: 3410, months: 12}], area: [全国], smartphone_set: {ドコモ: 1210},
+     note: "1年まるっと割（新規・2年定期で最大12か月2,970円/月、2026/12/1〜）を反映。提供は一部エリア", official_url: "https://www.docomo.ne.jp/hikari/", sources: ["https://www.docomo.ne.jp/hikari/charge/"]}
+  - {service: SoftBank 光＋ 1ギガ, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 6050, contract_years: 2, penalty: 6050, admin_fee: 4950, construction_fee: 47520, discounts: [{monthly: 1980, months: 24}], area: [全国], smartphone_set: {ソフトバンク: 550, ワイモバイル: 1100},
+     note: "立会い工事あり（47,520円）を1,980円×24か月で割引。セット割は必要な指定オプション（550円/月〜）を引いた額", official_url: "https://www.softbank.jp/internet/sbhikari/", sources: ["https://www.softbank.jp/internet/sbhikari/price/", "https://www.softbank.jp/internet/campaigns/list/sbhikari-koujihi-2026/"]}
+  - {service: SoftBank 光＋ 1ギガ, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4510, contract_years: 2, penalty: 4510, admin_fee: 4950, construction_fee: 47520, discounts: [{monthly: 1980, months: 24}], area: [全国], smartphone_set: {ソフトバンク: 550, ワイモバイル: 1100},
+     note: "立会い工事ありの場合（なしは5,280円）。セット割は指定オプション代を引いた額", official_url: "https://www.softbank.jp/internet/sbhikari/", sources: ["https://www.softbank.jp/internet/sbhikari/price/"]}
+  - {service: SoftBank 光＋ 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6930, contract_years: 2, penalty: 6380, admin_fee: 4950, construction_fee: 47520, discounts: [{monthly: 1980, months: 24}], area: [全国], smartphone_set: {ソフトバンク: 550, ワイモバイル: 1100},
+     note: "基本料6,380円＋必須のホームゲートウェイ550円。提供は一部エリア", official_url: "https://www.softbank.jp/internet/sbhikari/", sources: ["https://www.softbank.jp/support/faq/view/195405"]}
+  - {service: ビッグローブ光 1ギガ, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5478, contract_years: 3, penalty: 4100, admin_fee: 3300, construction_fee: 0, area: [全国],
+     note: "新規工事費は実質無料（分割と同額を月額から割引。途中でやめると残りを請求、その分は含めていない）。auスマートバリュー等は光電話の契約が必要なため含めていない", official_url: "https://join.biglobe.ne.jp/ftth/hikari/", sources: ["https://join.biglobe.ne.jp/ftth/hikari/price/"]}
+  - {service: ビッグローブ光 1ギガ, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4378, contract_years: 3, penalty: 3000, admin_fee: 3300, construction_fee: 0, area: [全国],
+     note: "新規工事費は実質無料（途中解約の残りは含めていない）", official_url: "https://join.biglobe.ne.jp/ftth/hikari/", sources: ["https://join.biglobe.ne.jp/ftth/hikari/price/"]}
+  - {service: ビッグローブ光 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6270, contract_years: 2, penalty: 4620, admin_fee: 1100, construction_fee: 0, area: [全国],
+     note: "新規工事費は実質無料（途中解約の残りは含めていない）。提供は一部エリア", official_url: "https://join.biglobe.ne.jp/ftth/hikari/", sources: ["https://join.biglobe.ne.jp/ftth/hikari/price/"]}
+  - {service: GMOとくとくBB光 1ギガ, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5390, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 26400, discounts: [{monthly: 733, months: 36}], area: [全国], program_id: gmo-hikari,
+     note: "契約期間の縛りなし・解約違約金0円。工事費（派遣工事26,400円）は36回分割分を月額から割引。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
+  - {service: GMOとくとくBB光 1ギガ, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4290, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 25300, discounts: [{monthly: 703, months: 36}], area: [全国], program_id: gmo-hikari,
+     note: "派遣工事25,300円（派遣なしは3,300円）を36回分割分で割引。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
+  - {service: GMOとくとくBB光 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6330, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 0, area: [全国], program_id: gmo-hikari,
+     note: "月額5,940円＋10ギガ対応ルーター390円。工事費は実質0円（10ギガの工事費の額は未確認、途中解約の残りは含めていない）。提供は一部エリア", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/"]}
+  - {service: 楽天ひかり, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5280, contract_years: 2, penalty: 5280, admin_fee: 880, construction_fee: 22000, area: [全国],
+     note: "工事費相当の楽天ポイント（24か月）はポイントのため含めていない", official_url: "https://network.mobile.rakuten.co.jp/hikari/", sources: ["https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/"]}
+  - {service: 楽天ひかり, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4180, contract_years: 2, penalty: 4180, admin_fee: 880, construction_fee: 22000, area: [全国],
+     note: "工事費相当の楽天ポイントは含めていない", official_url: "https://network.mobile.rakuten.co.jp/hikari/", sources: ["https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/"]}
+  - {service: NURO 光（H）, line: 独自回線, building: 戸建て, speed_gbps: 2.5, monthly: 5720, contract_years: 3, penalty: 3643, admin_fee: 3300, construction_fee: 55000, discounts: [{monthly: 1528, months: 36}, {monthly: 1190, months: 24}, {monthly: 550, months: 24}],
+     area: [北海道, 東京都, 神奈川県, 埼玉県, 千葉県, 茨城県, 栃木県, 群馬県, 愛知県, 静岡県, 岐阜県, 三重県, 大阪府, 兵庫県, 京都府, 滋賀県, 奈良県, 広島県, 岡山県, 福岡県, 佐賀県],
+     note: "基本料5,170円＋必須のホームゲートウェイ550円。2年割（1,190円×24か月）とゲートウェイ無料（24か月）、工事費の36回分割分の割引を反映。キャッシュバックは含めていない", official_url: "https://www.nuro.jp/hikari/", sources: ["https://www.nuro.jp/hikari/house/price/"]}
+  - {service: NURO 光（M）, line: 独自回線, building: マンション, speed_gbps: 2.5, monthly: 4730, contract_years: 3, penalty: 2653, admin_fee: 3300, construction_fee: 55000, discounts: [{monthly: 1528, months: 36}, {monthly: 1200, months: 24}, {monthly: 550, months: 24}],
+     area: [北海道, 東京都, 神奈川県, 埼玉県, 千葉県, 茨城県, 栃木県, 群馬県, 愛知県, 静岡県, 岐阜県, 三重県, 大阪府, 兵庫県, 京都府, 滋賀県, 奈良県, 広島県, 岡山県, 福岡県, 佐賀県],
+     note: "40戸以上の建物（39戸以下は戸建てと同じ料金）。キャッシュバックは含めていない", official_url: "https://www.nuro.jp/hikari/", sources: ["https://www.nuro.jp/hikari/mansion/price/"]}
+  - {service: NURO 光 10ギガ（H）, line: 独自回線, building: 戸建て, speed_gbps: 10, monthly: 6600, contract_years: 3, penalty: 4523, admin_fee: 3300, construction_fee: 55000, discounts: [{monthly: 1528, months: 36}, {monthly: 2070, months: 24}, {monthly: 550, months: 24}],
+     area: [北海道, 東京都, 神奈川県, 埼玉県, 千葉県, 茨城県, 栃木県, 群馬県, 愛知県, 静岡県, 岐阜県, 三重県, 大阪府, 兵庫県, 京都府, 滋賀県, 奈良県, 広島県, 岡山県, 福岡県, 佐賀県, 宮城県, 福島県, 山形県, 熊本県],
+     note: "基本料6,050円＋ホームゲートウェイ550円。キャッシュバックは含めていない", official_url: "https://www.nuro.jp/hikari/", sources: ["https://www.nuro.jp/hikari/house/price/"]}
+  - {service: auひかりプラス ホーム 1ギガ, line: 独自回線, building: 戸建て, speed_gbps: 1, monthly: 6578, contract_years: 2, penalty: 3102, admin_fee: 4950, construction_fee: 39600, discounts: [{monthly: 1650, months: 24}], area: [全国], smartphone_set: {au: 1100},
+     note: "ネット5,720円＋必須ルーター858円（プロバイダBIGLOBEの例）。2026年9月からauひかりはauひかりプラスとして案内。セット割は最大額で、加入条件は公式で確認", official_url: "https://www.au.com/internet/auhikari_plus-home/", sources: ["https://www.au.com/internet/auhikari_plus-home/"]}
+  - {service: auひかりプラス マンション 1ギガ, line: 独自回線, building: マンション, speed_gbps: 1, monthly: 5500, contract_years: 2, penalty: 3102, admin_fee: 4950, construction_fee: 26400, discounts: [{monthly: 1100, months: 24}], area: [全国], smartphone_set: {au: 1100},
+     note: "ネット4,642円＋ルーター858円。設備のある建物のみ", official_url: "https://www.au.com/internet/auhikari_plus-mansion/", sources: ["https://www.au.com/internet/auhikari_plus-mansion/"]}
+  - {service: auひかりプラス ホーム 10ギガ, line: 独自回線, building: 戸建て, speed_gbps: 10, monthly: 7238, contract_years: 2, penalty: 3102, admin_fee: 4950, construction_fee: 39600, discounts: [{monthly: 1650, months: 24}], area: [全国], smartphone_set: {au: 1100},
+     note: "ネット6,380円＋ルーター858円。提供は一部エリア", official_url: "https://www.au.com/internet/auhikari_plus-home/", sources: ["https://www.au.com/internet/auhikari_plus-home/"]}
+  - {service: eo光ネット 1ギガ, line: 独自回線, building: 戸建て, speed_gbps: 1, monthly: 5500, contract_years: 2, penalty: 0, admin_fee: 3300, construction_fee: 29700, discounts: [{monthly: 1238, months: 24}, {monthly: 2220, months: 12}], area: [大阪府, 京都府, 兵庫県, 奈良県, 滋賀県, 和歌山県, 福井県],
+     note: "即割（2年）。工事費は24回分割分を割引（平日の工事のみ）。12か月目まで3,280円/月の割引を反映。解約精算金の額は公式で確かめられず含めていない。関西の一部の市町村のみ", official_url: "https://eonet.jp/", sources: ["https://eonet.jp/home/charge/pricelist/"]}
+  - {service: eo光 シンプルプラン 10ギガ, line: 独自回線, building: 戸建て, speed_gbps: 10, monthly: 5500, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 29700, discounts: [{monthly: 1238, months: 24}, {monthly: 5250, months: 12}], area: [大阪府, 京都府, 兵庫県, 奈良県, 滋賀県, 和歌山県, 福井県],
+     note: "1〜6か月目0円・7〜12か月目500円を反映。契約期間と解約金は公式で確かめられず含めていない。関西の一部のみ", official_url: "https://eonet.jp/", sources: ["https://eonet.jp/home/charge/pricelist/"]}
+  - {service: ピカラ光ねっと 1G ホーム, line: 独自回線, building: 戸建て, speed_gbps: 1, monthly: 4950, contract_years: 2, penalty: 4950, admin_fee: 0, construction_fee: 0, discounts: [{once: 4950}], area: [徳島県, 香川県, 愛媛県, 高知県],
+     note: "ステップ2コース。公式に「初期費用が無料」とあり、事務手数料・工事費は0円として計算。開通月の基本料無料を反映。最低利用期間内の解約は宅内工事費の精算（最大24,200円）があり、含めていない", official_url: "https://www.pikara.jp/", sources: ["https://www.pikara.jp/net/home.html"]}
+  - {service: ピカラ光ねっと 1G マンション, line: 独自回線, building: マンション, speed_gbps: 1, monthly: 3740, contract_years: 2, penalty: 3740, admin_fee: 0, construction_fee: 0, discounts: [{once: 3740}], area: [徳島県, 香川県, 愛媛県, 高知県],
+     note: "公式に「初期費用が無料」とあり0円として計算", official_url: "https://www.pikara.jp/", sources: ["https://www.pikara.jp/net/mansion.html"]}
+  - {service: ピカラ光ねっと 10G ホーム, line: 独自回線, building: 戸建て, speed_gbps: 10, monthly: 6600, contract_years: 2, penalty: 6600, admin_fee: 0, construction_fee: 0, area: [徳島県, 香川県, 愛媛県, 高知県],
+     note: "ステップ2コースの1〜2年目の額。初期費用は0円として計算。四国の一部の市町のみ", official_url: "https://www.pikara.jp/", sources: ["https://www.pikara.jp/net/10g.html"]}
+  - {service: BBIQ 1ギガ ホーム, line: 独自回線, building: 戸建て, speed_gbps: 1, monthly: 5830, contract_years: 3, penalty: 0, admin_fee: 880, construction_fee: 0, discounts: [{once: 5830}, {monthly: 2530, months: 11}], area: [福岡県, 佐賀県, 長崎県, 熊本県, 大分県, 宮崎県, 鹿児島県],
+     note: "つづけて割（3年）。九電割（330円）は外した額。開通月0円・11か月の割引（Web・電話の申込みは2027/1/28まで）を反映。工事費は実質無料。解約料の額は公式で確かめられず含めていない", official_url: "https://www.bbiq.jp/", sources: ["https://www.bbiq.jp/hikari/internet/price/"]}
+  - {service: BBIQ 10ギガ ホーム, line: 独自回線, building: 戸建て, speed_gbps: 10, monthly: 6820, contract_years: 3, penalty: 0, admin_fee: 880, construction_fee: 0, discounts: [{once: 6820}, {monthly: 2860, months: 11}], area: [福岡県, 長崎県, 宮崎県, 熊本県],
+     note: "九電割は外した額。開通月0円・2〜12か月目3,960円（2027/1/28まで）を反映。提供は一部の地域のみ", official_url: "https://www.bbiq.jp/", sources: ["https://www.bbiq.jp/"]}
