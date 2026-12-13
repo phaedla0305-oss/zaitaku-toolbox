@@ -1,0 +1,14 @@
+[
+  {
+    "severity": "warn",
+    "quote": "期限切れの証明書でChromeが出す画面の文言とエラー名（NET::ERR_CE",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Chromeの証明書を開くメニューの名前（版により「この接続は保護されています」",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
