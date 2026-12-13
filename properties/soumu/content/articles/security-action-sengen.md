@@ -1,6 +1,6 @@
 ---
 title: "SECURITY ACTIONとは。補助金で求められる宣言の順番"
-description: "IPAのSECURITY ACTIONは、中小企業が情報セキュリティ対策に取り組むことを自ら宣言する制度です。デジタル化・AI導入補助金（旧IT導入補助金）では一つ星か二つ星の宣言が申請の必須要件で、2026年4月からは補助金と同じGビズIDで申し込む必要があります。一つ星と二つ星の違い、申込みの流れ、情報セキュリティ6か条、自社診断25項目と基本方針の作り方を、IPAと各補助金の公式情報から整理しました。"
+description: "SECURITY ACTIONは、中小企業が情報セキュリティ対策への取り組みを自ら宣言するIPAの制度で、デジタル化・AI導入補助金（旧IT導入補助金）では一つ星か二つ星の宣言が必須です。宣言の方法と順番、6か条、自社診断と基本方針の作り方を整理しました。"
 slug: security-action-sengen
 date: 2026-12-14
 updated: 2026-12-14
@@ -128,7 +128,7 @@ IPAの「自己宣言の申込方法」に沿って並べます（[IPA：自己�
 
 出典：[IPA：「一つ星」を宣言する](https://www.ipa.go.jp/security/security-action/onestar/)、2026年12月13日確認。各条の具体的な対策例は、同ページからダウンロードできる資料（[情報セキュリティ6か条](https://www.ipa.go.jp/security/security-action/download/infosec6to-dos.pdf)、PDF・2ページ）の2ページ目にあります。右の列は、自社診断の設問をもとに当サイトで書いた例です。
 
-1番目の「最新の状態」は、Windows 10のPCが残っている会社では特に関係します。サポートが終わったOSには、セキュリティ更新が届きません。順番は[Windows 10のPCが残っている会社へ。サポート終了後にやる順番](/articles/windows10-nokori-pc-taiou.html)にまとめています。
+1番目の「最新の状態」は、Windows 10のPCが残っている会社では特に関係します。サポートが終わったOSには、セキュリティ更新が届きません。順番は[Windows 10サポート終了後、会社に残るPCの対応順](/articles/windows10-nokori-pc-taiou.html)にまとめています。
 
 4番目の「共有設定」は、退職した人のアカウントや共有が残っていないかも含めて見直します。[退職者のメールアカウント、消す前にやる順番](/articles/taishokusha-mail-account.html)もあわせて確かめてください。
 
