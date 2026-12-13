@@ -2,8 +2,8 @@
 title: "会社のメールを独自ドメインに移す順番。届かなくならないためのSPF・DKIM・DMARC"
 description: "プロバイダのメールやフリーメールから、会社の独自ドメインのメールに移すときは、新しいメールサーバーの準備、送信ドメイン認証（SPF・DKIM・DMARC）の設定、MXレコードの切り替えの順に進めます。2024年2月からGmailはすべての送信者にSPFかDKIMを求めています。IT担当のいない会社向けに、公式情報から手順を整理しました。"
 slug: dokuji-domain-mail-ikou
-date: 2026-12-14
-updated: 2026-12-14
+date: 2026-12-13
+updated: 2026-12-13
 review_by: 2027-06-30   # 仕様：受信側の要件（Gmail・Yahoo!メール）は変わることがある。半年ごとに公式ページと照合
 program_id: none
 keyword: "会社 メール 独自ドメイン 移行 手順 SPF DKIM DMARC"

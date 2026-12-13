@@ -3,7 +3,7 @@ title: "退職者のメールアカウント、消す前にやる順番（M365�
 description: "退職者のアカウントをすぐ削除すると、メールやファイルを戻せる期間はMicrosoft 365で30日、Google Workspaceで20日です。取引先からのメールを受け続けたいなら、削除せずに転送や共有メールボックスを使います。IT担当（情報システム部門）のいない会社向けに、公式の手順を順番に整理しました。"
 slug: taishokusha-mail-account
 date: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-13
 review_by: 2027-06-30   # 仕様：各社のヘルプは更新が多い。半年ごとに公式ページと照合
 program_id: xserver-business
 keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google Workspace"

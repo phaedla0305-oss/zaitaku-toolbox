@@ -2,8 +2,8 @@
 title: "SECURITY ACTIONとは。補助金で求められる宣言の順番"
 description: "IPAのSECURITY ACTIONは、中小企業が情報セキュリティ対策に取り組むことを自ら宣言する制度です。デジタル化・AI導入補助金（旧IT導入補助金）では一つ星か二つ星の宣言が申請の必須要件で、2026年4月からは補助金と同じGビズIDで申し込む必要があります。一つ星と二つ星の違い、申込みの流れ、情報セキュリティ6か条、自社診断25項目と基本方針の作り方を、IPAと各補助金の公式情報から整理しました。"
 slug: security-action-sengen
-date: 2026-12-14
-updated: 2026-12-14
+date: 2026-12-13
+updated: 2026-12-13
 review_by: 2027-04-30   # 仕様：SECURITY ACTIONの申込方法は2026年4月に変わったばかり。補助金の年度替わり（2027年度の公募要領）に合わせてIPA・各補助金の公式と照合
 program_id: none
 keyword: "SECURITY ACTION 宣言 方法 一つ星 二つ星 IT導入補助金 デジタル化・AI導入補助金 自己宣言ID"
