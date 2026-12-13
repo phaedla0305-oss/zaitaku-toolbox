@@ -300,14 +300,63 @@ def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | Non
     if chosen:  # 手で選んだ「次に読むなら」を優先（読者の次の疑問に合う記事だけ）
         items = "".join(f'<li><a href="{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in chosen)
         return f'<nav class="related"><p>次に読むなら</p><ul>{items}</ul></nav>'
-    others = [a for a in all_articles if a["slug"] != me["slug"]]
-    others.sort(key=lambda a: a["date"], reverse=True)  # 新しい順
-    others.sort(key=lambda a: a["program_id"] != me["program_id"])  # 同じ案件の記事を優先（安定ソート）
-    picks = others[:n]
+    picks = [by_slug[s] for s in _related_plan(all_articles, n, curated).get(me["slug"], [])]
     if not picks:
         return ""
     items = "".join(f'<li><a href="{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in picks)
     return f'<nav class="related"><p>あわせて読みたい</p><ul>{items}</ul></nav>'
+
+
+_related_cache: dict = {}
+
+
+def _related_plan(all_articles: list[dict], n: int, curated: dict | None) -> dict[str, list[str]]:
+    """「あわせて読みたい」をサイト全体でまとめて決める（2026-12-13）。
+    以前は「同じ案件→新しい順」で、同じ数本に被リンクが集中し、関連記事から1本もリンクされない記事があった。
+    ・同じ分類（design.category）の記事を優先し、その中で被リンクの少ない記事から埋める（次に同じ案件、新しい順）
+    ・手で選んだ related（config）はそのまま使い、その被リンクも数に入れる
+    ・最後に、被リンク0の記事があれば、被リンク2本以上の記事と入れ替えて全記事が1本以上リンクされるようにする"""
+    key = (tuple(a["slug"] for a in all_articles), n, json.dumps(curated or {}, sort_keys=True))
+    if _related_cache.get("key") == key:
+        return _related_cache["plan"]
+    by_slug = {a["slug"]: a for a in all_articles}
+    cat = {a["slug"]: design.category(a)[0] for a in all_articles}
+    indeg = {a["slug"]: 0 for a in all_articles}
+    fixed = set()
+    for src, dsts in (curated or {}).items():
+        if src not in by_slug:
+            continue
+        ok = [d for d in dsts if d in by_slug and d != src]
+        if ok:
+            fixed.add(src)
+            for d in ok:
+                indeg[d] += 1
+    plan: dict[str, list[str]] = {}
+    order = sorted((a for a in all_articles if a["slug"] not in fixed), key=lambda a: (a["date"], a["slug"]))
+    for me in order:
+        others = [a for a in all_articles if a["slug"] != me["slug"]]
+        others.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)  # 新しい順（安定ソートの土台）
+        others.sort(key=lambda a: (cat[a["slug"]] != cat[me["slug"]], indeg[a["slug"]], a["program_id"] != me["program_id"]))
+        plan[me["slug"]] = [a["slug"] for a in others[:n]]
+        for s in plan[me["slug"]]:
+            indeg[s] += 1
+    for orphan in [s for s in indeg if indeg[s] == 0]:  # 被リンク0の記事を、余っている枠と入れ替えて埋める
+        best = None
+        for src, picks in plan.items():
+            if src == orphan:
+                continue
+            for i, s in enumerate(picks):
+                if indeg[s] >= 2:
+                    score = (cat[src] != cat[orphan], -indeg[s])
+                    if best is None or score < best[0]:
+                        best = (score, src, i)
+        if best:
+            _, src, i = best
+            indeg[plan[src][i]] -= 1
+            plan[src][i] = orphan
+            indeg[orphan] += 1
+    _related_cache.update(key=key, plan=plan)
+    return plan
 
 
 def _sites_overview() -> list[dict]:
