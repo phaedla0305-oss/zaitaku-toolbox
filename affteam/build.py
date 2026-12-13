@@ -133,9 +133,17 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
 
 def _pr_label(cfg: dict) -> str:
     """ページ冒頭のPR表記。広告（ASPの案件・Amazon）がまだ1つもないサイトでは出さない（2026-12-13、新サイトの立ち上げ）。"""
-    if not cfg.get("programs") and not (cfg.get("amazon") or {}).get("tracking_id"):
+    if not _has_ads(cfg):
         return ""
     return f'<p class="pr">{html.escape(cfg["compliance"]["pr_label"])}</p>'
+
+
+def _has_ads(cfg: dict) -> bool:
+    """広告（ASPの案件・Amazon）を1つでも載せているか。ないサイトでは「参加しています」と書かない（2026-12-14、資格サイト）。"""
+    return bool(cfg.get("programs")) or bool((cfg.get("amazon") or {}).get("tracking_id"))
+
+
+NO_ADS_NOTE = "現在、当サイトに広告は掲載していません。"
 
 
 def _asp_names(cfg: dict) -> list[str]:
@@ -169,7 +177,7 @@ def _footer_disclosure(cfg: dict) -> str:
     ・広告そのものの「PR」表記（リンク直前・広告の章の注記）は景表法ステマ告示の対象なので、この方針の対象外（目立たなくしない）"""
     asps = _asp_names(cfg)
     a = cfg.get("amazon") or {}
-    text = f"当サイトはアフィリエイトプログラム（{'・'.join(asps)}）に参加しています。"
+    text = f"当サイトはアフィリエイトプログラム（{'・'.join(asps)}）に参加しています。" if _has_ads(cfg) else NO_ADS_NOTE
     if a.get("tracking_id") and a.get("disclosure"):
         text += a["disclosure"]
     if _uses_ai_images:
@@ -506,6 +514,14 @@ def run() -> int:
 
     # 運営者の情報（4サイト共通、2026-12-13 運営者決定：名前は出さない・FP2級・窓口はGoogleフォーム。経歴は運営者が文面を確認）
     form_url = s.get("contact_form") or OPERATOR_CONTACT_FORM
+    if _has_ads(cfg):
+        _asp = "・".join(_asp_names(cfg))
+        about_ads = f"<p>当サイトは、{_asp}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。</p>"
+        privacy_ads = (f"<p>当サイトは、{_asp}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。"
+                       "広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>")
+    else:
+        about_ads = f"<p>{NO_ADS_NOTE}掲載を始めるときは、このページでお知らせします。</p>"
+        privacy_ads = f"<p>{NO_ADS_NOTE}掲載を始めるときは、このページで計測の方法などをお知らせします。</p>"
     name = html.escape(s["name"])
     privacy = f"""<h1>プライバシーポリシー</h1>
 <h2>アクセス解析ツールについて</h2>
@@ -515,7 +531,7 @@ def run() -> int:
 <h2>お問い合わせで受け取る情報</h2>
 <p>お問い合わせは<a href="{html.escape(form_url)}" rel="noopener">Googleフォーム</a>で受け付けています。返信を希望された場合に限り、メールアドレスを受け取ります。いただいた内容とメールアドレスは、お問い合わせへの返信と記事の修正のためだけに使い、法令に基づく場合を除いて第三者に提供しません。</p>
 <h2>広告について</h2>
-<p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。広告が表示されたときや広告リンクを経由した場合、ASP・広告主がCookie等を用いて表示回数や成果を計測することがあります。</p>{_amazon_privacy(cfg)}
+{privacy_ads}{_amazon_privacy(cfg)}
 <p>記事の内容は、公式情報などをもとに当サイトが独自に作成しています。</p>
 <h2>免責事項</h2>
 <p>掲載情報は、各記事に記載した確認日時点のものです。料金・仕様などの最新情報は、各サービスの公式サイトでご確認ください。</p>
@@ -548,7 +564,7 @@ def run() -> int:
 <h2>誤りのご指摘・お問い合わせ</h2>
 {contact}
 <h2>広告について</h2>
-<p>当サイトは、{"・".join(_asp_names(cfg))}のアフィリエイトプログラムに参加しています。記事内のリンクから商品・サービスを申し込むと、当サイトが広告主から報酬を受け取る場合があります。</p>
+{about_ads}
 <ul>
 <li>広告を含むページには、ページの冒頭と広告の近くに「PR」「広告」などの表記をします。</li>
 <li>記事内の順位や評価は、広告の有無や報酬の額で変えません。</li>
