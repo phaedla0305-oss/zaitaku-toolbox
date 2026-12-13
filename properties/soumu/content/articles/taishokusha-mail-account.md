@@ -1,6 +1,6 @@
 ---
-title: "退職者のメールアカウント、消す前にやる順番（M365・Google）"
-description: "退職者のアカウントをすぐ削除すると、メールやファイルを戻せる期間はMicrosoft 365で30日、Google Workspaceで20日です。取引先からのメールを受け続けたいなら、削除せずに転送や共有メールボックスを使います。IT担当（情報システム部門）のいない会社向けに、公式の手順を順番に整理しました。"
+title: "退職者のメールアカウント削除前にやる順番（M365・Google）"
+description: "退職者のメールアカウントは、すぐに削除せず、サインインを止めてメールやファイルを引き継いでから削除します。削除後に戻せるのはMicrosoft 365で30日、Google Workspaceで20日です。IT担当のいない会社向けに公式の手順を順番に整理しました。"
 slug: taishokusha-mail-account
 date: 2026-12-13
 updated: 2026-12-13
@@ -14,7 +14,7 @@ keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google 
 - 削除した後に戻せる期間は、**Microsoft 365は30日**、**Google Workspaceは20日**です。それを過ぎると、メールやファイルは戻せません
 - 取引先からのメールを受け続けたいときは、Microsoft 365なら**転送か共有メールボックス**（50GB未満ならライセンス不要）、Google Workspaceなら**別のユーザーへのリダイレクトや、アドレスの付け替え**を使います。転送・共有メールボックスを使う間は、**アカウントを削除しない**でください
 
-## Microsoft 365の順番
+## Microsoft 365で退職者のアカウントを削除するまでの順番
 
 Microsoftの公式ドキュメント「元従業員をMicrosoft 365から削除する」は、次の順番を示しています（[Microsoft Learn：Remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee)、2026年11月19日更新、2026年12月13日確認）。
 
@@ -34,7 +34,7 @@ Microsoftの公式ドキュメント「元従業員をMicrosoft 365から削除�
 
 <!-- 要確認: 共有メールボックスに変換したとき、割り当て済みのライセンスが自動で外れるか（手動で外す必要があるか）をMicrosoftのページで確かめる -->
 
-## Google Workspaceの順番
+## Google Workspaceで退職者のアカウントを削除するまでの順番
 
 Googleの管理者ヘルプ「組織からユーザーを削除する」をもとにまとめます（[Google Workspace 管理者ヘルプ：Delete or remove a user from your organization](https://knowledge.workspace.google.com/admin/users/delete-or-remove-a-user-from-your-organization)、2026年12月13日確認）。
 

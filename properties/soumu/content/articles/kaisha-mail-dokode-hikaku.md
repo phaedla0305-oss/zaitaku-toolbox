@@ -1,6 +1,6 @@
 ---
-title: "会社のメールはどこで持つ？Google Workspace・Microsoft 365・レンタルサーバーを人数と費用で比べる"
-description: "小さな会社の独自ドメインのメールを、Google Workspace・Microsoft 365・レンタルサーバー（XServerビジネス）のどれで持つかを、1人あたりの料金・人数が増えたときの費用・容量・付いてくる道具・稼働率の保証で比べました。料金は各社の公式サイトの表示（Google・Microsoftは税別、XServerは税込）で、10人の会社の月の目安も計算しています。"
+title: "会社メール比較｜Google・M365・レンタルサーバーの費用"
+description: "会社のメールをGoogle Workspace・Microsoft 365・レンタルサーバーで比較しました。メールだけなら人数で費用が変わらないレンタルサーバー、共有ドライブや会議も使うならGoogleかMicrosoft。10人の会社の月額も計算しています。"
 slug: kaisha-mail-dokode-hikaku
 date: 2026-12-13
 updated: 2026-12-13
@@ -14,7 +14,7 @@ keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサ
 - **共有ドライブ・ビデオ会議・予定表まで一緒に使いたい**なら、Google Workspace か Microsoft 365 です。料金は**1人あたりの月額**なので、人数に比例して増えます
 - **WordやExcelのデスクトップ版を全員に入れたい**なら、Microsoft 365 Business Standard 以上です（Business Basic はWeb版とモバイル版だけ）
 
-## 3つの違いを一覧で比べる
+## 会社メール3つの違いを一覧で比較
 
 | 比べること | Google Workspace（Business Starter） | Microsoft 365（Business Basic） | レンタルサーバー（XServerビジネス スタンダード） |
 |---|---|---|---|
@@ -30,7 +30,7 @@ keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサ
 
 **税込か税別かに注意します。** Google と Microsoft の料金は税別（税抜）の表示、XServerビジネスは税込の表示です。
 
-## 10人の会社だと月にいくらか
+## 費用の比較：10人の会社だと月にいくらか
 
 公式の表示をもとに、10人分のメールを持つときの月額を計算しました（税込は10%で計算）。
 
