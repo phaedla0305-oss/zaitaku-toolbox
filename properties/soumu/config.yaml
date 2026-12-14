@@ -144,7 +144,8 @@ compliance:
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
   advertiser_domains: [xserver.ne.jp]  # 提携先（XServerビジネス）。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
-  source_domains: [jprs.jp, pc3r.jp]  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
+  # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
+  source_domains: [jprs.jp, pc3r.jp, kagoya.jp, zoho.com, onamae.com, sakura.ad.jp, ntt-east.co.jp, flets.com, aterm.jp, buffalo.jp, digicert.com, whatsnewmail.yahoo.co.jp, monodukuri-hojo.jp]  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
     level: critical
