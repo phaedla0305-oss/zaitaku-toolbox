@@ -132,6 +132,7 @@ compliance:
   # 提携先の公式サイト。本文からの直リンクは A8 を通らない申込みになるため critical（2026-12-15、パソナ提携に合わせて追加）
   advertiser_domains: ["100-year-career.net"]
   advertiser_link_level: critical
+  source_domains: [kentei.ne.jp, career-shiken.org, jcda-careerex.org, shakaihokenroumushi.jp]  # 公共・中立の出典（試験の実施団体・連合会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
     level: critical
