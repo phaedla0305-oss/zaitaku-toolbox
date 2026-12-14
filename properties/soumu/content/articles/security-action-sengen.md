@@ -32,7 +32,7 @@ IPAの説明をまとめます（[IPA：SECURITY ACTIONとは？](https://www.ip
 
 出典：[IPA：SECURITY ACTIONとは？](https://www.ipa.go.jp/security/security-action/sa/)、[IPA：よくある質問](https://www.ipa.go.jp/security/security-action/faq/)、[IPA：自己宣言の申込方法](https://www.ipa.go.jp/security/security-action/entry/)、いずれも2026年12月13日確認。
 
-<!-- 要確認: 自己宣言そのものの申込料の有無。IPAのページで「ロゴマークは無料」との記載は確認できたが、申込料について明記した箇所は見つけられなかった。FAQ・問い合わせページで確かめて追記する（2026-12-14 公式で確認できず：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/sa/ 。いずれも申込料の記載はなく、無料と明記されているのはロゴマークの使用だけ）【期限 2026-12-21／確かめ方：IPA SECURITY ACTIONのFAQ・申込みページを再確認。なければ運営者がIPAに問い合わせ】-->
+<!-- 要確認: 自己宣言そのものの申込料の有無。IPAのページで「ロゴマークは無料」との記載は確認できたが、申込料について明記した箇所は見つけられなかった。FAQ・問い合わせページで確かめて追記する（2026-12-14 公式で確認できず：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/sa/ 。いずれも申込料の記載はなく、無料と明記されているのはロゴマークの使用だけ）（2026-12-15 確認：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/ 、https://www.ipa.go.jp/security/security-action/news/sa-notice-202602.html 、https://sme-security.ipa.go.jp/ 。いずれも申込料・手数料の記載はなく、費用の記載はFAQの「ロゴマークは無料でご使用いただけます。」だけ）【期限 2026-12-28／確かめ方：IPA SECURITY ACTIONのFAQ・申込みページを再確認。なければ運営者がIPAに問い合わせ】-->
 
 ### 一つ星と二つ星の違い
 
