@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{bo
 pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}main p img.a8px{display:inline;width:1px;height:1px;margin:0;border:0;border-radius:0}.cta-lead{display:inline-block;font-size:14px;color:var(--muted);margin-top:8px}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
 .hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
 .next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
-footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-size:11px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-size:11px;line-height:1.5;margin:8px 0 0;color:var(--muted)}.sources{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--muted)}.sources .sources-h{margin:0 0 4px;font-weight:700}.sources ul{margin:0;padding-left:1.2em}.sources li{margin:0}.sources p{margin:0 0 4px}.sources a{color:var(--muted)}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:0 .4em;padding:0;margin:14px 0 6px;font-size:12px;line-height:1.6;color:var(--muted)}.crumbs li:not(:last-child)::after{content:"＞";margin-left:.4em}.crumbs a{color:var(--muted)}.crumbs [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22em}a.cat{text-decoration:none}
 """
 
@@ -447,6 +447,17 @@ def _today_jst() -> str:
     return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
 
 
+def _split_sources(body: str) -> tuple[str, str]:
+    """本文の最後の「## 出典」の節を取り出し、<section class="sources"> にして返す。無ければ空文字"""
+    m = list(re.finditer(r"^##\s*出典\s*$", body, flags=re.M))
+    if not m:
+        return body, ""
+    head, src = body[:m[-1].start()], body[m[-1].end():]
+    src_html = markdown.markdown(src.strip(), extensions=["tables"])
+    src_html = src_html.replace("<a href=", '<a rel="nofollow noopener" target="_blank" href=')
+    return head.rstrip() + "\n", f'<section class="sources" aria-label="出典"><p class="sources-h">出典</p>{src_html}</section>'
+
+
 def run() -> int:
     cfg = load_config()
     s = cfg["site"]
@@ -491,6 +502,8 @@ def run() -> int:
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
         body = design.fix_lists(body)
+        # 記事末尾の「## 出典」は本文と分け、小さく控えめな文字で最後に出す（目次にも入れない。2026-12-14 運営者方針）
+        body, sources_html = _split_sources(body)
         progs = _resolve_programs(cfg)
         body = _campaign_boxes(body, progs, today())
         body_html = md.convert(_aff_links(body, a["slug"], progs))
@@ -505,6 +518,7 @@ def run() -> int:
             body_html = body_html[:i] + tool_html + body_html[i:] + tools.JS
         if "cmp-ui" in body_html:
             body_html += visual.COMPARE_JS
+        body_html += sources_html
         body_html = _quick_jump(body_html, a["slug"])
         if 'data-calc="tether"' in body_html:  # テザリングの通信量計算機（記事に置いた枠だけを動かす）
             body_html += _TETHER_CALC_JS
