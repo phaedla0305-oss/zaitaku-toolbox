@@ -216,6 +216,9 @@ def run(max_posts: int | None = None) -> int:
             linked = pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}"
             if _x_len(linked) <= 280:
                 text = linked
+        elif any(k in text for k in (cfg["sns"].get("value_pr_keywords") or [])):
+            # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので【PR】を付ける（2026-12-14）
+            text = pr_first(text)
         pid = _post_x(text)
         print(f"[販売] X に投稿（役立つ投稿 #{i + 1}{'・トップのURL付き' if 'utm_campaign=value' in text else ''}）(id={pid})")
         data = json.loads(VALUE.read_text(encoding="utf-8"))
