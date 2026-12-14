@@ -542,3 +542,10 @@ details.toc li::before{content:counter(tc);position:absolute;left:0;top:.35em;wi
 .author,.related,.card,a.card.post{border-radius:6px}
 @media (prefers-color-scheme:dark){main h2,main h2 a,.box-label,details.toc li::before{color:#121417}.cta-box .cta{color:#fff}}
 """
+
+# キーボードで移動したとき、いまどこにいるかを見せる枠（2026-12-14、UI UX Pro Max 優先度1「Keyboard nav」・MotionSites review「Hover/focus states」）
+# :focus-visible なので、マウス・タップでは出ない。色はサイトの主色（--navy、ダークモードでは明るい色）。
+MODEL_CSS += """
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.cta-box .cta:focus-visible{outline-offset:4px}
+"""
