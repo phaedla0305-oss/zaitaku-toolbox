@@ -1,0 +1,21 @@
+{
+  "slug": "vdsl-telework-muri-mansion",
+  "title": "VDSLでテレワークは無理？マンションで先に確かめる順番",
+  "keyword": "VDSL テレワーク 無理",
+  "keyword_ab": "A",
+  "keyword_evidence": {
+    "checked": "2026-12-14",
+    "suggest": "「VDSL テレワーク」の検索候補に「vdsl テレワーク 無理」「vdsl 方式 テレワーク」。悩みが細かい長い語句（A群の選び方）",
+    "serp_top10": "上位9件：Yahoo!知恵袋、note.com、1hitsystem.jp、hikari.i6i6.biz、x.com、best-housing.co.jp、internet.watch.impress.co.jp、yutori-man.raindrop.jp、hikari.news.mynavi.jp。大手は2件で、競合は弱い"
+  },
+  "search_intent": "マンションの回線がVDSL方式だとわかり、テレワーク（Web会議・大きなファイル）に足りるのか、どうすれば改善するのかを知りたい",
+  "persona": "築20年ほどの賃貸マンションに住む会社員。週3日在宅勤務。夜や会議中に遅く、調べたらVDSL方式らしいとわかった",
+  "pain": "プロバイダを変えれば速くなるのか、光配線にできるのか、ホームルーターにすべきかがわからない",
+  "program_id": "gmo-hikari",
+  "angle": "プロバイダを変えても建物内の配線（VDSL）は変わらない。まず方式と速度を確かめ、光配線にできるかを管理会社とNTTに確かめ、無理ならホームルーターなどを比べる",
+  "outline": ["結論", "VDSLかどうかの確かめ方", "テレワークに足りるかを測る", "プロバイダを変えても配線は変わらない", "光配線にできるかを確かめる", "光配線にできないときの選択肢", "チェックリスト"],
+  "cta": "光配線の建物ならGMOとくとくBB光、工事ができないならとくとくBBホームWi-Fiの公式サイトで条件を確認する",
+  "evidence_needed": ["NTT東日本 VDSL→光配線の切り替え案内", "NTT東日本 光スプリッタ設置要望の特設窓口", "Zoom公式の推奨帯域", "GMOの料金・制限（config facts）"],
+  "risk_notes": "NTT西日本は公式ページ（2024-12-24更新）で確認。工事費無料の期間は過ぎているため最新は問い合わせと書く。VDSLの具体的な最大速度は断定しない。乗り換えで速くなると断定しない",
+  "score": null
+}
