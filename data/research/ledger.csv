@@ -129,3 +129,17 @@ date,field,url,topic,knowledge_id,status
 2026-12-14,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート未開始の確認（12/14）,TRD-007,更新
 2026-12-14,⑤トレンド,https://gmobb.jp/support/news/20261208.html,GMOとくとくBB 会員ページのSMS二段階認証必須化（年末年始案内は未掲載）,TRD-010,新規
 2026-12-14,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku_qa.html,教育訓練給付の指定期間（3年）と受講開始日・受講形態の変更,TRD-011,新規
+2026-12-15,④AIらしさ,https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf,公用文作成の考え Ⅲ-3 文の書き方（一文50〜60字で意識・一文一論点）,WRT-009,新規
+2026-12-15,④AIらしさ,https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf#III-4,公用文作成の考え Ⅲ-4 構成（結論を早め・しなくてよいことを明示・選択肢を重ねない）,WRT-010,新規
+2026-12-15,④AIらしさ,https://www.moj.go.jp/isa/content/930006072.pdf,在留支援のためのやさしい日本語ガイドライン（書き言葉・推測表現・曖昧な時間）,WRT-011,新規
+2026-12-15,④AIらしさ,https://kuis.repo.nii.ac.jp/record/1193/files/%E8%A8%80%E8%AA%9E%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B621_03%2847-63%29.pdf,書き換えの理解への効果（学習者は再生1.5倍・母語話者は差なし）,WRT-012,新規
+2026-12-15,④AIらしさ,content/articles/*.md（自サイト計測）,公開21記事の文の長さ（60字超14.7%、HTMLを除く）・推測表現・二重否定,WRT-009,更新（検証）
+2026-12-15,⑦新サイト,（検索結果）相続した実家 遠方 空き家 やること 順番,NEW-006 広い語の競合度（高）,NEW-006,更新
+2026-12-15,⑦新サイト,（検索結果）キャリアコンサルタント 養成講習 給付金 いくら戻る,NEW-007 競合度の確かめ直し（中〜高）,NEW-007,更新
+2026-12-15,⑦新サイト,（検索結果）退職者 共有メールボックス 変換,NEW-008 競合度の確かめ直し（この語は中）,NEW-008,更新
+2026-12-15,⑦新サイト,https://learn.microsoft.com/ja-jp/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox,Microsoft 365 共有メールボックスへの変換（ライセンス・50GB・アカウントを消さない）,PRD-011,新規
+2026-12-15,⑤トレンド,https://gmobb.jp/support/startguide/passkey/,GMOとくとくBB パスキーの対応OS・登録数（年末年始の案内は12/15も未掲載）,TRD-010,更新
+2026-12-15,⑤トレンド,https://www.hellowork.mhlw.go.jp/doc/tokutei_ippan.pdf,教育訓練給付の受講開始日（通学＝開講日・通信＝教材発送日）と3年以内の再受給,TRD-012,新規
+2026-12-15,⑤トレンド,https://www.ntt-east.co.jp/release/detail/20260930_02.html,NTT東日本 2027年の料金・工事費改定（フレッツ光工事費・HGW・VPN）,TRD-013,新規
+2026-12-15,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート未開始（12/15、件数に数えない）,TRD-007,変化なし
+2026-12-15,⑤トレンド,https://houmukyoku.moj.go.jp/tokyo/page000001_01072.html,住所等変更登記の義務化（2026-04-01〜、2年以内、スマート変更登記）※ChatGPT案の確認,TRD-014,新規
