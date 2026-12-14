@@ -67,6 +67,7 @@ def build(snap: dict) -> dict:
             # 記事以外のページの表示と、計測した場所（ホスト名）。計測の点検用（記事の評価には使わない）
             "other_pages": g.get("other_paths") if ga_ok else None,
             "hosts": g.get("hosts") if ga_ok else None, "prod_host": g.get("prod_host") if ga_ok else None,
+            "sessions": g.get("sessions") if ga_ok else None,
             "other_host_events": g.get("other_host_events") if ga_ok else None,
             "click_check": _click_check(g if ga_ok else None, a8.get("clicks") if ok else None)}
 
@@ -173,6 +174,18 @@ def markdown(f: dict, cands: list[dict]) -> str:
         lines += [f"| {k} | {v:,} |" for k, v in sorted(other.items(), key=lambda x: -x[1])[:10]]
         if len(other) > 10:
             lines.append(f"（ほか {len(other) - 10} 件）")
+    ss = f.get("sessions")
+    lines += ["", "### 訪問（自動アクセスの疑いを除いた数）", ""]
+    if not ga_ok or not ss:
+        lines.append("未取得")
+    else:
+        from .metrics import BOT_RULE
+        lines += [f"- 読者の訪問：**{ss['readers']:,}**（全体 {ss['all']:,}、うち自動アクセスの疑い {ss['suspected_bot']:,} を除外）",
+                  f"- 除いた条件：{BOT_RULE}。記事の表示数からも除いている（除いた表示 {ss.get('bot_pageviews', 0):,}）"]
+        if ss.get("readers_by_channel"):
+            lines.append("- 読者の流入元：" + "、".join(f"{k} {v:,}" for k, v in sorted(ss["readers_by_channel"].items(), key=lambda x: -x[1])))
+        if ss.get("bot_by_country"):
+            lines.append("- 除いた訪問の国：" + "、".join(f"{k} {v:,}" for k, v in sorted(ss["bot_by_country"].items(), key=lambda x: -x[1])[:5]))
     hosts = f.get("hosts")
     lines += ["", "### 計測した場所（ホスト名）", ""]
     if not ga_ok or hosts is None:
