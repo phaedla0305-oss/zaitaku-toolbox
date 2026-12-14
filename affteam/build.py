@@ -400,6 +400,45 @@ def _sites_overview() -> list[dict]:
     return out
 
 
+def _roadmap() -> dict:
+    """作業場ページの「ロードマップ」：計画値は data/roadmap.yaml だけから読む（2026-12-14）。
+    実績のうち記事数・公開月ごとの本数（コホート）はここで数える。A8 の数字はページがリポジトリから直接読む。"""
+    import yaml
+    p = ROOT / "data" / "roadmap.yaml"
+    try:
+        plan = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    except Exception:
+        plan = {}
+
+    def norm(v):  # 日付・月のキーを文字列にそろえる（YAML は 2027-10-11 を日付型にする）
+        if isinstance(v, dict):
+            return {str(k): norm(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [norm(x) for x in v]
+        return v.isoformat() if isinstance(v, (datetime.date, datetime.datetime)) else v
+
+    plan = norm(plan)
+    roots = [ROOT] + sorted(q.parent for q in (ROOT / "properties").glob("*/config.yaml"))
+    today_m = _today_jst()[:7]
+    cohort = []
+    for r in roots:
+        try:
+            c = yaml.safe_load((r / "config.yaml").read_text(encoding="utf-8")) or {}
+        except Exception:
+            continue
+        months: dict[str, int] = {}
+        for f in (r / "content" / "articles").glob("*.md"):
+            m, _ = parse_front_matter(f.read_text(encoding="utf-8"))
+            d = str(m.get("date") or "")[:7]
+            if re.fullmatch(r"\d{4}-\d{2}", d):
+                d = min(d, today_m)  # 未来の日付は今月に数える（公開時の扱いと同じ）
+                months[d] = months.get(d, 0) + 1
+        cohort.append({"name": (c.get("site") or {}).get("name", r.name), "months": dict(sorted(months.items()))})
+    plan["cohort"] = cohort
+    plan["built"] = _today_jst()
+    return plan
+
+
 def _today_jst() -> str:
     """今日の日付（日本時間、YYYY-MM-DD）。Actions は UTC で動くため、日本時間で数える。"""
     return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
@@ -418,7 +457,9 @@ def run() -> int:
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
     if team_tpl.exists() and s.get("team_page", True):
         sites_json = json.dumps(_sites_overview(), ensure_ascii=False).replace("</", "<\\/")
-        write_text(SITE_DIR / "team" / "index.html", team_tpl.read_text(encoding="utf-8").replace("/*SITES*/[]", sites_json))
+        roadmap_json = json.dumps(_roadmap(), ensure_ascii=False).replace("</", "<\\/")
+        write_text(SITE_DIR / "team" / "index.html", team_tpl.read_text(encoding="utf-8")
+                   .replace("/*SITES*/[]", sites_json).replace("/*ROADMAP*/{}", roadmap_json))
     img_src = ARTICLES_DIR.parent / "images"  # 記事で使う画像（content/images/ → _site/images/）
     if img_src.exists():
         shutil.copytree(img_src, SITE_DIR / "images")
