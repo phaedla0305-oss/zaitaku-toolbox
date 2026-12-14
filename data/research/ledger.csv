@@ -116,3 +116,16 @@ date,field,url,topic,knowledge_id,status
 2026-12-13,②成功事例,https://alejandrorioja.com/ja/search-console-impressions-spike-ctr-drop/,表示急増とCTR低下の単一サイト例,CAS-004,新規
 2026-12-13,⑦新サイト,https://www.bengo4.com/c_4/c_1498/m_1074758/,相続登記の期限の検索の競合度（確かめ直し）,NEW-006,更新（最終確認日のみ）
 2026-12-13,⑦新サイト,https://aurant-technologies.com/blog/gmail-14670/,退職者のメールの検索の競合度（確かめ直し）,NEW-008,更新（最終確認日のみ）
+2026-12-14,①SEO,https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports,Search Console 生成AIパフォーマンスレポート（表示回数、8/31全サイト）,SEO-010,新規
+2026-12-14,①SEO,https://developers.google.com/search/blog/2026/12/search-generative-ai-insights,生成AIレポートのクリック・CTR追加とクエリグループ（12/1）,SEO-010,新規
+2026-12-14,①SEO,_site/sitemap.xml・_site/articles（自サイト点検）,未登録2本の内部リンクとサイトマップ掲載（Q-020）,SEO-004,更新
+2026-12-14,①SEO,_site/articles（自サイト点検）,公開19記事の title と h1 の一致（Q-021前半）,SEO-005,更新
+2026-12-14,①SEO,https://developers.google.com/search/docs/appearance/site-names?hl=ja,サイト名の決まり方（WebSite構造化データ・ドメインごとに1つ）,SEO-011,新規
+2026-12-14,⑦新サイト,https://developers.google.com/search/docs/essentials/spam-policies?hl=ja,誘導ページの不正使用の例（複数サイトの線引き、Q-037）,NEW-010,新規
+2026-12-14,⑥商品,https://knowledge.workspace.google.com/admin/users/suspend-a-user-temporarily?hl=ja,Google Workspace 停止中のユーザーも同額の課金,PRD-007,新規
+2026-12-14,⑥商品,https://learn.microsoft.com/ja-jp/microsoft-365/admin/add-users/remove-former-employee,Microsoft 365 退職者の手順とライセンス削除後30日,PRD-008,新規
+2026-12-14,⑥商品,https://www.mhlw.go.jp/content/11800000/001764865.pdf,キャリアコンサルタント養成講習一覧 2026.10（22講習・受講料の幅）,PRD-009,新規
+2026-12-14,⑥商品,config.yaml programs（myip・gmo-hikari facts）,提携案件が向かない場合（Q-014）,PRD-010,新規
+2026-12-14,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート未開始の確認（12/14）,TRD-007,更新
+2026-12-14,⑤トレンド,https://gmobb.jp/support/news/20261208.html,GMOとくとくBB 会員ページのSMS二段階認証必須化（年末年始案内は未掲載）,TRD-010,新規
+2026-12-14,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku_qa.html,教育訓練給付の指定期間（3年）と受講開始日・受講形態の変更,TRD-011,新規
