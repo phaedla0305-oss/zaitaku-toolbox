@@ -235,6 +235,8 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
             lead = f'<span class="cta-lead">{html.escape(label)}</span><br>' if label else ""
             return (f'{lead}<a class="cta" href="{html.escape(p["url"])}" target="_blank" rel="nofollow sponsored noopener" '
                     f'{click}>{html.escape(p["link_text"])}</a>{img}')
+        if "a8.net" in str(p.get("url", "")):  # A8 は素材の改変も、広告URLへ転送するURLを広告の着地先にすることも認めていない（2026-12-14 A8回答）
+            raise ValueError(f"A8 の案件 {pid} に link_text（素材の文言）がありません。config に素材の文言を入れてください")
         return (f'<a class="cta" href="../go/{pid}.html?from={slug}" target="_blank" rel="sponsored noopener" '
                 f'{click}>{html.escape(label or "公式サイトを見る")}</a>{img}')
     return re.sub(r"\[\[aff:([a-zA-Z0-9_-]+)(?:\|([^\]]+))?\]\]", repl, body_md)
@@ -542,8 +544,10 @@ def run() -> int:
                          path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld, og_image=og))
 
     # 広告リンクの中継ページ（クリック計測 → 広告URLへ移動）。検索結果には出さない
+    # 素材の文言（link_text）がある案件は記事から広告URLへ直接つなぐので、中継ページを作らない。
+    # A8 の回答（2026-12-14）：広告URLへ転送するURLを SNS 広告の着地先にするのは禁止。使わないページを公開しておかない
     for p in _resolve_programs(cfg).values():
-        if p.get("disabled") or p.get("amazon_search"):  # Amazon は記事から直接リンクする（中継ページを作らない）
+        if p.get("disabled") or p.get("amazon_search") or p.get("link_text"):  # Amazon は記事から直接リンクする（中継ページを作らない）
             continue
         url = json.dumps(p["url"])
         body = (f"<p>{html.escape(p['name'])} の公式サイトへ移動します…</p>"
