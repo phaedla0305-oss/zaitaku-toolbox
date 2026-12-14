@@ -19,6 +19,7 @@ site:
   published: true   # 公開先（Cloudflare）とドメインがつながったら true（作業場ページの表示に使う）
   entry_points: []
   related:   # 次に読むなら（手で選ぶ。2026-12-13 SEO：被リンク0の記事をなくす）
+    dokuji-domain-mail-muryou: ["dokuji-domain-mail-ikou", "kaisha-mail-dokode-hikaku", "kaisha-domain-kigen-meigi"]
     dokuji-domain-mail-ikou: ["kaisha-mail-dokode-hikaku", "kaisha-domain-kigen-meigi", "taishokusha-mail-account"]
     hp-server-iten-junban: ["ssl-shoumeisho-kigen-tanshuku", "kaisha-domain-kigen-meigi", "dokuji-domain-mail-ikou"]
     kaisha-domain-kigen-meigi: ["hp-server-iten-junban", "dokuji-domain-mail-ikou", "ssl-shoumeisho-kigen-tanshuku"]
