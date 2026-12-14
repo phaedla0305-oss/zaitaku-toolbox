@@ -20,6 +20,7 @@ site:
   entry_points: []
   related:   # 次に読むなら（手で選ぶ。2026-12-13 SEO：被リンク0の記事をなくす）
     dokuji-domain-mail-muryou: ["dokuji-domain-mail-ikou", "kaisha-mail-dokode-hikaku", "kaisha-domain-kigen-meigi"]
+    dokuji-domain-mail-tsukurikata: ["dokuji-domain-mail-muryou", "kaisha-mail-dokode-hikaku", "kaisha-domain-kigen-meigi"]
     dokuji-domain-mail-ikou: ["kaisha-mail-dokode-hikaku", "kaisha-domain-kigen-meigi", "taishokusha-mail-account"]
     gmail-sashidashinin-2027: ["kaisha-mail-dokode-hikaku", "dokuji-domain-mail-ikou", "dokuji-domain-mail-muryou"]
     hp-server-iten-junban: ["ssl-shoumeisho-kigen-tanshuku", "kaisha-domain-kigen-meigi", "dokuji-domain-mail-ikou"]
