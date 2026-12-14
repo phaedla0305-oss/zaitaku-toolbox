@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warn",
+    "quote": ".com の登録条件。この記事では各登録サービスの規約を確かめていない。「条件を",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "XServerビジネスで、ネームサーバーを XServerビジネスに向けたとき ",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Google Workspace のグループ・Microsoft 365 の共有",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
