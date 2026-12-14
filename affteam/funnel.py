@@ -11,7 +11,11 @@
 """
 from __future__ import annotations
 
-from .config import ARTICLES_DIR, DATA_DIR, load_config, parse_front_matter
+import datetime as dt
+import json
+import statistics
+
+from .config import ARTICLES_DIR, DATA_DIR, PLANS_DIR, load_config, parse_front_matter
 
 # 判断に必要な最低サンプル（これ未満は結論を保留）
 MIN_IMPRESSIONS = 100
@@ -25,6 +29,53 @@ def _titles() -> dict:
         meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
         out[p.stem] = {"title": meta.get("title", p.stem), "program_id": meta.get("program_id", "")}
     return out
+
+
+def _keyword_ab() -> dict:
+    """企画書（data/plans/*.json）の keyword_ab（語句選びA/Bテスト、docs/policy-keyword-ab_2026-12-14.md）を記事ごとに返す"""
+    out = {}
+    for p in sorted(PLANS_DIR.glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if d.get("keyword_ab") in ("A", "B") and d.get("slug"):
+            out[d["slug"]] = d["keyword_ab"]
+    return out
+
+
+def _ab_section(f: dict) -> list[str]:
+    """語句選びA/Bテストの表。週次の数字（この期間の7日分）を並べ、群ごとの中央値を出す。
+    判定（公開28日後の表示回数）は docs/policy-keyword-ab_2026-12-14.md のとおり別に行う"""
+    groups = _keyword_ab()
+    if not groups:
+        return []
+    dates = {}
+    for p in ARTICLES_DIR.glob("*.md"):
+        meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
+        dates[p.stem] = str(meta.get("date", ""))
+    end = dt.date.fromisoformat(f["period"]["end"])
+    lines = ["", "### 語句選びA/Bテスト（SEO-AB1）", "",
+             "| 群 | 記事 | 公開 | 経過日数 | 検索表示 | 検索クリック | 記事表示 | 広告クリック |", "|---|---|---|---|---|---|---|---|"]
+    by = {"A": [], "B": []}
+    for r in f["rows"]:
+        grp = groups.get(r["slug"])
+        if not grp:
+            continue
+        try:
+            days = (end - dt.date.fromisoformat(dates.get(r["slug"], "")[:10])).days
+        except ValueError:
+            days = None
+        by[grp].append(r)
+        lines.append(f"| {grp} | {r['title'][:24]} | {dates.get(r['slug'], '')[:10]} | {_fmt(days)} | {_fmt(r['impressions'])} | "
+                     f"{_fmt(r['search_clicks'])} | {_fmt(r['pageviews'])} | {_fmt(r['ad_clicks'])} |")
+    lines.append("")
+    for grp in ("A", "B"):
+        imps = [r["impressions"] for r in by[grp] if r["impressions"] is not None]
+        med = statistics.median(imps) if imps else None
+        lines.append(f"- {grp}群：{len(by[grp])}本、この期間の検索表示の中央値 {_fmt(med)}")
+    lines.append("- 判定は各群6本以上、または 2027-02-28 の早い方。公開28日後の表示回数で比べる（docs/policy-keyword-ab_2026-12-14.md）")
+    return lines
 
 
 def _rate(a, b):
@@ -158,6 +209,7 @@ def markdown(f: dict, cands: list[dict]) -> str:
     for r in f["rows"]:
         for ch, v in (r.get("sources") or {}).items():
             srcs[ch] = srcs.get(ch, 0) + v
+    lines += _ab_section(f)
     lines += ["", "### 記事表示の流入元（GA4の既定チャネル）", "",
               ("、".join(f"{ch} {v}回" for ch, v in sorted(srcs.items(), key=lambda x: -x[1])) or
                ("データなし" if f["sources"]["ga4"] == "取得" else "未取得"))]
