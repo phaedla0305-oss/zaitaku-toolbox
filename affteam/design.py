@@ -556,3 +556,16 @@ MODEL_CSS += """
 main [id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
+
+# スマホで押す場所を44px以上に（2026-12-14、UI UX Pro Max 優先度2「Touch：Min size 44×44px」）
+# 点検でヘッダーのサイト名・パンくず・目次のリンクが16〜25pxだった。指で操作する端末（pointer:coarse）だけに効かせ、
+# ヘッダー・パンくずは負のマージンで見た目の高さを変えずに押せる範囲だけ広げる。
+MODEL_CSS += """
+@media (pointer:coarse){
+.site-header a{display:inline-block;padding:10px 0;margin:-10px 0}
+.crumbs a{display:inline-block;padding:14px 0;margin:-14px 0}
+details.toc summary{display:block;min-height:44px;box-sizing:border-box;padding-top:10px}
+details.toc li a{display:inline-block;padding:8px 0}
+details.toc li::before{top:calc(.35em + 8px)}
+}
+"""
