@@ -1,0 +1,22 @@
+{
+  "slug": "home-router-yoru-osoi-telework",
+  "title": "ホームルーターが夜だけ遅い｜テレワーク前の切り分け順",
+  "keyword": "ホームルーター 夜 遅い",
+  "keyword_ab": "B",
+  "keyword_evidence": {
+    "checked": "2026-12-14",
+    "suggest": "Googleの検索候補で「ホームルーター 遅い」→「原因」「対策」「au」「ドコモ」、「ホームルーター 遅い 夜」→「ホームルーター 夜 遅い」「ドコモ ホームルーター 夜 遅い」が出た",
+    "serp_top10": "「ホームルーター 夜 遅い」の上位9件：Yahoo!知恵袋、mayabs.co.jp、xmobile.ne.jp、prtimes.jp、kaisenzamurai.jp、k-tai.watch.impress.co.jp、pixela.co.jp、my-best.com、gmobb.jp。Q&A・小さなサイトが4件以上（知恵袋・mayabs・kaisenzamurai・xmobile）で、B群の条件を満たす",
+    "rejected": "「テザリング テレワーク 通信量」は小さなサイトが7件と条件を満たしたが、既存記事 jikka-no-internet-telework-tethering と内容が重なるため見送った"
+  },
+  "search_intent": "昼は普通に使えるホームルーターが夜だけ遅くなる。夜のWeb会議や作業の前に、原因が回線の混雑か家の中のWi-Fiかを切り分け、自分で直せるか、回線を変えるべきかを決めたい",
+  "persona": "賃貸マンションで在宅勤務をする会社員。ホームルーターを1年ほど使っている。海外との会議や残業で夜にWeb会議があり、その時間だけ映像が止まる",
+  "pain": "夜だけ遅い理由がわからず、ルーターを買い替えるべきか、回線を変えるべきか判断できない",
+  "program_id": "gmo-hikari",
+  "angle": "時間帯と場所を変えて測るだけで、原因を「回線の混雑」「家の中のWi-Fi」「つないでいる台数」に切り分ける。直せない原因のときだけ回線の見直しに進む",
+  "outline": ["結論", "夜だけ遅くなる3つの原因", "昼と夜に同じ場所で測る", "ルーターの近く・有線で測る", "置き場所と周波数帯を見直す", "直らないときの選択肢", "チェックリスト"],
+  "cta": "光回線が引ける人向けに GMOとくとくBB光 の公式サイトでエリア・料金を確認する",
+  "evidence_needed": ["GMOとくとくBB Wi-Fiの設置場所FAQ", "とくとくBBホームWi-Fiの速度制限の注記（config facts）", "Zoom公式の推奨帯域", "GMOとくとくBB光の料金（config facts）"],
+  "risk_notes": "「光回線なら速い」と断定しない（ベストエフォート）。体験談を作らない。特典の金額を本文に書かない",
+  "score": null
+}
