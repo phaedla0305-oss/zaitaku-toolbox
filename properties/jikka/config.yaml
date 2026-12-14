@@ -189,6 +189,8 @@ programs:
         - "直接買取のため諸経費がかからないと案内（トップページ）"
         - "流れ：お問い合わせ → 現地調査・査定（無料）→ 契約 → 決済・引き渡し（トップページ「買取の流れ」）"
 compliance:
+  # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
+  source_domains: [japanpost.jp, zojirushi.co.jp, secom.co.jp, alsok.co.jp]
   allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
   sns_tags:
