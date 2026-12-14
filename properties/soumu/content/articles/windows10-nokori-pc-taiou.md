@@ -54,7 +54,7 @@ Microsoft Learnの法人向けの説明をまとめます（[Microsoft Learn：E
 
 **いま（2026年12月）から入るときの目安。** 公式の説明は「1年目61米ドル、毎年倍、累積」です。ここから計算すると、2年目から入る場合は1台あたり1年目61米ドル＋2年目122米ドルの**計183米ドル**を払う形になります。ただし、2年目の価格はMicrosoftのページに数字では書かれていない（「倍になる」との説明のみ）ため、実際の金額は購入先で見積もりを取ってください。
 
-<!-- 要確認: 2年目・3年目の実際の価格と、日本円での価格（購入先・為替で変わる）を、ボリュームライセンスの価格表またはCSPの見積もりで確かめる（2026-12-14 公式で確認できず：https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates 、https://techcommunity.microsoft.com/blog/windows-itpro-blog/when-to-use-windows-10-extended-security-updates/4102628 。どちらも1年目61米ドルと「毎年倍」だけで、2年目・3年目の金額と円の価格は書かれていない。ブログは地域の価格は注文時の為替で変わるとしている） -->
+<!-- 要確認: 2年目・3年目の実際の価格と、日本円での価格（購入先・為替で変わる）を、ボリュームライセンスの価格表またはCSPの見積もりで確かめる（2026-12-14 公式で確認できず：https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates 、https://techcommunity.microsoft.com/blog/windows-itpro-blog/when-to-use-windows-10-extended-security-updates/4102628 。どちらも1年目61米ドルと「毎年倍」だけで、2年目・3年目の金額と円の価格は書かれていない。ブログは地域の価格は注文時の為替で変わるとしている）【期限 2027-01-31／確かめ方：Microsoftの公式ページで2年目の価格の掲載を再確認】-->
 **ESUの年の区切り。** MicrosoftのESUのよくある質問の表では、Windows 10 のESUは2025年10月14日に始まり、1年目は2026年10月13日、2年目は2027年10月12日、3年目は2028年10月10日に終わります。2026年12月はすでに2年目に入っています。
 
 **申し込みから使うまでの流れ**（[Enable Windows 10 Extended Security Updates (ESU)](https://learn.microsoft.com/en-us/windows/whats-new/enable-extended-security-updates)）

@@ -61,7 +61,7 @@ keyword: "教育訓練給付金 対象講座 見つからない 検索システ�
 
 出典：[厚生労働省 教育訓練講座検索システム](https://www.kyufu.mhlw.go.jp/kensaku/)（2026年12月13日確認）。
 
-検索システムのトップには、掲載している講座の情報がいつ時点のものかが書かれています（2026年12月13日の確認時は「令和8年10月31日時点の情報」）。講座の指定は年2回で、4月1日からの指定と10月1日からの指定があります（[厚生労働省 教育訓練給付制度](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html)）。**新しく指定された講座や、新しく始まったコースが、まだ載っていない時期がある**ことも覚えておきます。厚生労働省は、たとえば2026年10月1日付けの専門実践教育訓練の指定講座を、2026年8月6日に公表しています。<!-- 要確認: 指定の結果が検索システムに反映される時期（指定開始日の何日前か）を厚労省ページで確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html 、https://www.mhlw.go.jp/stf/newpage_75305.html 、https://www.kyufu.mhlw.go.jp/kensaku/ 。公表日はあるが、検索システムへの掲載時期は書かれていない） -->
+検索システムのトップには、掲載している講座の情報がいつ時点のものかが書かれています（2026年12月13日の確認時は「令和8年10月31日時点の情報」）。講座の指定は年2回で、4月1日からの指定と10月1日からの指定があります（[厚生労働省 教育訓練給付制度](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html)）。**新しく指定された講座や、新しく始まったコースが、まだ載っていない時期がある**ことも覚えておきます。厚生労働省は、たとえば2026年10月1日付けの専門実践教育訓練の指定講座を、2026年8月6日に公表しています。<!-- 要確認: 指定の結果が検索システムに反映される時期（指定開始日の何日前か）を厚労省ページで確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html 、https://www.mhlw.go.jp/stf/newpage_75305.html 、https://www.kyufu.mhlw.go.jp/kensaku/ 。公表日はあるが、検索システムへの掲載時期は書かれていない）【期限 2027-02-28／確かめ方：次回（4月1日付け）指定の公表時期と、検索システムの反映日を照らし合わせる】-->
 
 また、厚生労働省は指定を取り消した講座を検索システムのトップで知らせています。取消しの日以降に受講を始めた人は給付の対象になりません。
 

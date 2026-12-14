@@ -32,7 +32,7 @@ IPAの説明をまとめます（[IPA：SECURITY ACTIONとは？](https://www.ip
 
 出典：[IPA：SECURITY ACTIONとは？](https://www.ipa.go.jp/security/security-action/sa/)、[IPA：よくある質問](https://www.ipa.go.jp/security/security-action/faq/)、[IPA：自己宣言の申込方法](https://www.ipa.go.jp/security/security-action/entry/)、いずれも2026年12月13日確認。
 
-<!-- 要確認: 自己宣言そのものの申込料の有無。IPAのページで「ロゴマークは無料」との記載は確認できたが、申込料について明記した箇所は見つけられなかった。FAQ・問い合わせページで確かめて追記する（2026-12-14 公式で確認できず：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/sa/ 。いずれも申込料の記載はなく、無料と明記されているのはロゴマークの使用だけ） -->
+<!-- 要確認: 自己宣言そのものの申込料の有無。IPAのページで「ロゴマークは無料」との記載は確認できたが、申込料について明記した箇所は見つけられなかった。FAQ・問い合わせページで確かめて追記する（2026-12-14 公式で確認できず：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/sa/ 。いずれも申込料の記載はなく、無料と明記されているのはロゴマークの使用だけ）【期限 2026-12-21／確かめ方：IPA SECURITY ACTIONのFAQ・申込みページを再確認。なければ運営者がIPAに問い合わせ】-->
 
 ### 一つ星と二つ星の違い
 
@@ -92,7 +92,7 @@ IPAは、SECURITY ACTIONを申請や加点の要件にしている補助金・�
 
 都道府県・市区町村の補助金は、年度ごとに要件が変わります。**出す補助金の最新の公募要領で「SECURITY ACTION」と検索して確かめる**のが確実です。
 
-<!-- 要確認: 2027年度のデジタル化・AI導入補助金（名称・SECURITY ACTIONの要件・スケジュール）が公表されたら更新する（2026-12-14 公式で確認できず：https://it-shien.smrj.go.jp/ の新着情報は2026年度分のみで、2027年度・次の公募の告知はまだない） -->
+<!-- 要確認: 2027年度のデジタル化・AI導入補助金（名称・SECURITY ACTIONの要件・スケジュール）が公表されたら更新する（2026-12-14 公式で確認できず：https://it-shien.smrj.go.jp/ の新着情報は2026年度分のみで、2027年度・次の公募の告知はまだない）【期限 2027-04-30／確かめ方：中小機構の2027年度公募の発表を確認（記事の review_by と同じ日）】-->
 
 ## 宣言の手順
 
