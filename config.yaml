@@ -315,7 +315,7 @@ sns:
   season_boost:
     from: "2026-12-12"
     to: "2026-12-30"
-    slugs: [kisei-telework-ip-seigen-checklist, nenmatsu-nenshi-telework-junbi-matome, year-end-overseas-remote-work-checklist, jikka-no-internet-telework-tethering, note-kisei-tsushin-keiyaku]
+    slugs: [kisei-telework-ip-seigen-checklist, nenmatsu-nenshi-telework-junbi-matome, year-end-overseas-remote-work-checklist, jikka-no-internet-telework-tethering, note-kisei-tsushin-keiyaku, note-kisei-setsuzoku-test]  # 最後の1件は 2026-12-14 流入増の施策で追加
     # この日（日本時間）を過ぎたら、次の言葉を含む投稿文は出さずに飛ばす（1月に「年末年始の準備」を流さない。2026-12-10）
     stale_after: "2027-01-03"
     stale_words: ["年末", "年始", "正月", "年越し", "冬休み"]
