@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## note-kisei-setsuzoku-test（案 v3）
+
+```
+【PR】帰省先でつながらないときは「家の回線 → VPN → 社内ツール」の順に見ると、どこで止まっているかが分かります。出発前の5分チェックと一緒にnoteにまとめました。リンク先のサイトに広告を含みます。
+https://note.com/ripe_serval3577/n/n94c37eca22a9
+```
+
 ## jikka-no-internet-telework-tethering（案 v3）
 
 ```
@@ -36,6 +43,20 @@ https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?
 ```
 【PR】帰省先のWi-Fiにつないだのに、社内ツールに入れない。まず会社のルールを確認し、IT担当（情報システム部門）に聞きます。出発前に自宅以外の回線で会社のVPNを試す手順と、回線が変わるとIP制限で入れなくなることがある理由をまとめました。
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
+```
+
+## flets-hikari-koujihi-neage-moushikomi（案 v1）
+
+```
+【PR】4月の引っ越し。工事費の値上げも、新居で在宅勤務を始められるかも気になりますね。申込期限と開通希望日を分けて考える手順を記事で紹介します。提携先のGMOとくとくBB光の案内も含みます。
+https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?utm_source=x&utm_medium=social&utm_campaign=flets-hikari-koujihi-neage-moushikomi&utm_content=v1
+```
+
+## yasumiake-kaisha-vpn-tsunagaranai（案 v1）
+
+```
+【PR】休み前はつながっていた会社のVPNに、仕事始めの朝は入れない。始業が迫ると焦りますね。自分で確かめてよい範囲と、情シスへの連絡例文を記事にまとめました。
+https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=yasumiake-kaisha-vpn-tsunagaranai&utm_content=v1
 ```
 
 ## auhikari-price-up-telework-switch（案 v1）
