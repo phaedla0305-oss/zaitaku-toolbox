@@ -33,9 +33,9 @@
     "cvr": {
       "overall_click_to_confirmed": "0.4–1.2%（中央値0.7%、A8の確定率を織り込んだ想定）",
       "by_offer_click_to_confirmed": {
-        "myip": "1.0–3.0%（単価1,000円、確定率は未確認のため幅広く仮定）",
-        "gmo_home_wifi": "0.3–0.8%（確定率86%を内数化）",
-        "gmo_hikari": "0.2–0.6%（確定率73%を内数化）"
+        "myip": "1.0–3.0%（単価・確定率は仮定）",
+        "gmo_home_wifi": "0.3–0.8%（A8の確定率を内数化）",
+        "gmo_hikari": "0.2–0.6%（A8の確定率を内数化）"
       }
     },
     "pv_per_article_month": {

@@ -16,6 +16,8 @@ permissions:
 concurrency: { group: chatgpt-share, cancel-in-progress: false }
 jobs:
   share:
+    # コミットメッセージに [skip-share] があれば送らない（過去の共有文を直すだけのとき。2026-12-15）
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip-share]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
