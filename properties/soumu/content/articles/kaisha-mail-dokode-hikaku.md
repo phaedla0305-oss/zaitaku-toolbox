@@ -26,7 +26,7 @@ keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサ
 | 稼働率の保証（SLA） | 月99.9%以上 | 公式の数値は確かめられず | 月99.99%以上 |
 | 無料で試せる期間 | 14日 | 1か月（登録にカードが必要） | 14日 |
 
-出典：[Google Workspace 料金](https://workspace.google.com/intl/ja/pricing.html)・[SLA](https://workspace.google.com/intl/ja/terms/sla.html)、[Microsoft 365 Business のプランと価格](https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-plans-and-pricing)・[Business Basic](https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic)、[XServerビジネス 料金](https://business.xserver.ne.jp/price/)・[機能一覧](https://business.xserver.ne.jp/functions/)・[SLA](https://business.xserver.ne.jp/feature/detail_sla.php)、[メール容量の変更（XServerマニュアル）](https://support.xserver.ne.jp/manual/man_mail_change_capacity.php)（いずれも2026年12月13日確認）。
+出典：[Google Workspace 料金](https://workspace.google.com/intl/ja/pricing.html)・[SLA](https://workspace.google.com/intl/ja/terms/sla.html)、[Microsoft 365 Business のプランと価格](https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-plans-and-pricing)・[Business Basic](https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic)、XServerビジネス 料金・エックスサーバーの機能一覧・エックスサーバーのSLA、メール容量の変更（XServerマニュアル）（いずれも2026年12月13日確認）。
 
 **税込か税別かに注意します。** Google と Microsoft の料金は税別（税抜）の表示、XServerビジネスは税込の表示です。
 
@@ -78,7 +78,7 @@ XServerビジネスでは、迷惑メールのフィルタ（Cloudmark社の高�
 
 メールの人数が多く、ホームページも一緒に持ちたいなら、法人向けレンタルサーバーの「XServerビジネス」があります。公式サイトでは次のように案内されています（2026年12月13日確認）。
 
-- **メールアカウントは無制限**、メール容量は1アカウント最大20,000MB（[機能一覧](https://business.xserver.ne.jp/functions/)）
+- **メールアカウントは無制限**、メール容量は1アカウント最大20,000MB（エックスサーバーの機能一覧）
 - **稼働率99.99%以上の保証**（SLA、メールサーバーも対象）
 - 指定の独自ドメインから**2つ無料**
 - 料金：月3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月4,180円）。初期費用16,500円。14日間の無料お試しあり

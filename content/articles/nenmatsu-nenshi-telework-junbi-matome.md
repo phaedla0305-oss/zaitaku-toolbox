@@ -148,7 +148,7 @@ IP制限の確かめ方や、出発前の準備の詳細は「[リモート帰�
 | 支払い方法 | クレジットカード・NTT支払い・口座振替 | 2026-11-07時点、公式サイトより |
 | 解約 | 公式FAQで退会方法を案内。特定商取引法の表記では返品は原則不可 | 2026-11-07時点、公式サイトより |
 
-出典：[マイIP 料金](https://www.interlink.or.jp/service/myip/price.html)、[無料体験](https://www.interlink.or.jp/taiken.md?view)、[公式FAQ（同時接続）](https://faq.interlink.or.jp/faq2/View/wcDisplayContent.aspx?id=1270)、[公式FAQ（無料体験）](https://faq.interlink.or.jp/faq2/View/wcDisplayContent.aspx?id=542)
+出典：マイIP 料金、マイIP（インターリンク）の無料体験、マイIP（インターリンク）の公式FAQ（同時接続）、マイIP（インターリンク）の公式FAQ（無料体験）
 
 **公式サイトで確認できなかったこと**（公式サイトに記載がないため、必要な人は問い合わせで確認してください）
 - 業務利用の可否（規約上の条件）。公式の活用事例ページには、テレワークや会社・クライアントのサーバーへの接続（SSH・FTPなど）が載っていますが、規約上の条件は書かれていません

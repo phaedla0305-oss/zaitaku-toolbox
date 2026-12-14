@@ -101,7 +101,7 @@ MXレコードは、「このドメインあてのメールは、どのサーバ
 
 ### アドレスの作り方（例：XServerビジネス）
 
-管理画面での作り方は、どのサービスもおおむね「ドメインを登録 → アドレス（アカウント）を追加 → パスワードと容量を決める」の順です。XServerビジネスの手順書では、次のように案内されています（[XServerビジネス：メールアカウントの追加](https://support.xserver.ne.jp/manual/man_mail_add.php)、2026年12月14日確認）。
+管理画面での作り方は、どのサービスもおおむね「ドメインを登録 → アドレス（アカウント）を追加 → パスワードと容量を決める」の順です。XServerビジネスの手順書では、次のように案内されています（XServerビジネス：メールアカウントの追加、2026年12月14日確認）。
 
 1. 先に「ドメイン設定」で、使うドメインを追加しておく
 2. サーバーパネルの「メールアカウント設定」→「メールアカウントを追加」
@@ -135,10 +135,10 @@ MXレコードは、「このドメインあてのメールは、どのサーバ
 **設定する順番**
 
 1. **SPF**：送信に使うサーバーを、TXTレコードで宣言します。Microsoft 365 の場合、手順書の値は `v=spf1 include:spf.protection.outlook.com -all` です。**SPFレコードはドメインに1つ**にし、ほかのサービスからも送るなら、その値を同じ1行に足します（Microsoft 365 の手順書）
-2. **DKIM**：メールに電子署名を付けます。メールサーバーの管理画面で有効にし、案内される値をDNSに書きます。XServerビジネスでは、サーバーパネルの「DKIM設定」でONにし、他社のネームサーバーを使っている場合は「DKIM設定一覧」の［表示］で出るレコードを他社側のDNSに追加します（[XServerビジネス：DKIM設定](https://support.xserver.ne.jp/manual/man_mail_dkim.php)）
+2. **DKIM**：メールに電子署名を付けます。メールサーバーの管理画面で有効にし、案内される値をDNSに書きます。XServerビジネスでは、サーバーパネルの「DKIM設定」でONにし、他社のネームサーバーを使っている場合は「DKIM設定一覧」の［表示］で出るレコードを他社側のDNSに追加します（XServerビジネス：DKIM設定）
 3. **DMARC**：SPF・DKIMに失敗したメールを受け取った側がどう扱うかと、結果のレポートの送り先を、`_dmarc.ドメイン名` のTXTレコードで宣言します。Google は、**DMARCを有効にする48時間以上前から SPF と DKIM で認証されている**状態にし、最初は **p=none（何もしない）**から始めて、様子を見て強めるよう案内しています（[Google Workspace：DMARC を設定する](https://knowledge.workspace.google.com/admin/security/set-up-dmarc?hl=ja)）
 
-出典：[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider)、[XServerビジネス：SPF設定](https://support.xserver.ne.jp/manual/man_mail_spf.php)・[DMARC設定](https://support.xserver.ne.jp/manual/man_mail_dmarc.php)（いずれも2026年12月14日確認）。
+出典：[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider)、XServerビジネス：SPF設定・エックスサーバーのDMARC設定（いずれも2026年12月14日確認）。
 
 XServerビジネスの DMARC 設定では、ポリシーを「何もしない」「迷惑メールとして配送する」「メールを配送しない」から選び、レポートの通知先アドレスを指定します。手順書では「何もしない」から始めてレポートを受け取る方法がすすめられています。また、**レポートの通知先アドレスはDNSに書かれるので外から見える**と注意書きがあります。レポート用には、個人のアドレスではなく専用のアドレスを作っておくと安心です。
 
@@ -148,7 +148,7 @@ XServerビジネスの DMARC 設定では、ポリシーを「何もしない」
 
 ### メールソフト・スマホの設定
 
-Webメールだけで使うなら設定は要りません。Outlook やスマホのメールアプリで読むときは、サービスの手順書にあるサーバー名とポート番号を入れます。XServerビジネスの手順書の値は次のとおりです（[XServerビジネス：メールソフトの設定](https://support.xserver.ne.jp/manual/man_mail_setting.php)、2026年12月14日確認）。
+Webメールだけで使うなら設定は要りません。Outlook やスマホのメールアプリで読むときは、サービスの手順書にあるサーバー名とポート番号を入れます。XServerビジネスの手順書の値は次のとおりです（XServerビジネス：メールソフトの設定、2026年12月14日確認）。
 
 | 項目 | 入れる値 |
 |---|---|
@@ -189,10 +189,10 @@ JPRSは、期限切れで廃止されたドメインが第三者に登録し直�
 
 ドメインの取得・メールサーバー・DNSを1か所でそろえて、手順を減らしたい会社には、法人向けレンタルサーバーの「XServerビジネス」があります。公式サイトでは次のように案内されています（2026年12月14日確認）。
 
-- **独自ドメイン永久無料特典**：サーバーの契約期間中、.co.jp などを含む16種類から最大2つを無料で取得でき、契約期間中の更新費用は運営会社の負担（[料金](https://business.xserver.ne.jp/price/)）。ただし、**サーバーを解約すると特典の利用権も終わり**（2026年3月30日から、[お知らせ](https://business.xserver.ne.jp/news/detail.php?view_id=17937)）、他社へ移すときは**特典の解除手数料として1年分の更新料金**がかかります（[特典ドメインのマニュアル](https://support.xserver.ne.jp/manual/man_order_present_domain.php)）。.co.jp などの属性型JPは、個人・個人事業主は取得できません
-- **設定おまかせサポート**：メールアドレスの作成（100アカウントまで）や独自ドメインの設定を代行（共有サーバーは無料、所要2営業日。[設定おまかせサポート](https://business.xserver.ne.jp/functions/detail_daiko.php)）
-- **DKIM・DMARC の設定**をサーバーパネルから行える（[DKIM設定](https://support.xserver.ne.jp/manual/man_mail_dkim.php)・[DMARC設定](https://support.xserver.ne.jp/manual/man_mail_dmarc.php)）
-- **料金**：共有サーバーは月額3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月額4,180円）。14日間の無料お試しあり（お試し中はメールアカウントを作れません）（[料金](https://business.xserver.ne.jp/price/)・[無料お試しの制限](https://support.xserver.ne.jp/manual/man_order_free_trial.php)）
+- **独自ドメイン永久無料特典**：サーバーの契約期間中、.co.jp などを含む16種類から最大2つを無料で取得でき、契約期間中の更新費用は運営会社の負担（エックスサーバーの料金）。ただし、**サーバーを解約すると特典の利用権も終わり**（2026年3月30日から、エックスサーバーのお知らせ）、他社へ移すときは**特典の解除手数料として1年分の更新料金**がかかります（エックスサーバーの特典ドメインのマニュアル）。.co.jp などの属性型JPは、個人・個人事業主は取得できません
+- **設定おまかせサポート**：メールアドレスの作成（100アカウントまで）や独自ドメインの設定を代行（共有サーバーは無料、所要2営業日。エックスサーバーの設定おまかせサポート）
+- **DKIM・DMARC の設定**をサーバーパネルから行える（エックスサーバーのDKIM設定・エックスサーバーのDMARC設定）
+- **料金**：共有サーバーは月額3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月額4,180円）。14日間の無料お試しあり（お試し中はメールアカウントを作れません）（エックスサーバーの料金・エックスサーバーの無料お試しの制限）
 
 [[aff:xserver-business|法人向けレンタルサーバー『XServerビジネス』]]
 
