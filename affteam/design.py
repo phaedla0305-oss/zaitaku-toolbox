@@ -494,7 +494,7 @@ CSS += """
 MODEL_CSS = """
 :root{--marker:#FCF3A0;--th-bg:#F3F5F8;--cta:#D9363E;--cta-dark:#A3262C}
 @media (prefers-color-scheme:light){body{background:#FDFDFD}.site-header{background:rgba(253,253,253,.88)}}
-@media (prefers-color-scheme:dark){:root{--marker:rgba(240,214,80,.28);--th-bg:#1d2229;--cta:#E5484D;--cta-dark:#9c2a2e}}
+@media (prefers-color-scheme:dark){:root{--marker:rgba(240,214,80,.28);--th-bg:#1d2229;--cta:#C8343A;--cta-dark:#8a2428}}  /* 2026-12-14 白文字とのコントラスト 3.91→5.24（UI UX Pro Max：本文サイズは4.5以上） */
 main,footer,.site-header>div{max-width:860px}
 body{line-height:1.8}
 main p{margin:0 0 1.4em}
