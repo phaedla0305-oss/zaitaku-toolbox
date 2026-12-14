@@ -22,6 +22,42 @@ def _programs(cfg: dict, meta: dict, md: str):
 
 STUB_REVIEW = json.dumps({"verdict": "pass", "issues": []})
 
+# 出典として既定で認める公共・中立のドメイン（2026-12-15 ChatGPTとの会議で採用）。
+# 末尾一致。サイトごとの追加は config の compliance.source_domains に書く
+SOURCE_DOMAINS = (
+    "go.jp", "lg.jp", "ac.jp", "ed.jp", "or.jp", "gr.jp", "metro.tokyo.jp",
+    "microsoft.com", "google.com", "apple.com", "amazon.com", "cloudflare.com",
+    "letsencrypt.org", "rfc-editor.org", "cabforum.org",
+)
+AFF_HOSTS = re.compile(r"(a8\.net|moshimo|valuecommerce|afb|accesstrade)")
+# 都道府県・政令市などで lg.jp でないもの（www.pref.ibaraki.jp、www.city.sapporo.jp）
+LOCAL_GOV = re.compile(r"(^|\.)(pref|city|town|vill)\.[a-z-]+\.jp$")
+PR_IN_SNS = re.compile(r"#PR(?![A-Za-z])|#広告|【PR】")
+
+
+def _domain_match(host: str, doms) -> bool:
+    return any(host == d or host.endswith("." + d) for d in doms)
+
+
+def external_domains(body: str) -> list[str]:
+    """本文の外部リンク（markdownリンク・生URL・href）のドメイン。HTMLコメント内は除く。出てきた順・重複なし。"""
+    from urllib.parse import urlsplit
+    text = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    hosts = []
+    for m in re.finditer(r"https?://[^\s)<>\]\"'）」]+", text):
+        host = (urlsplit(m.group(0)).hostname or "").lower()
+        if host and host not in hosts:
+            hosts.append(host)
+    return hosts
+
+
+def site_issues(cfg: dict) -> list[dict]:
+    """サイトの設定の漏れ。広告案件があるのに提携先ドメインが空だと、直リンクのチェックが働かない（2026-12-15 shikaku）。"""
+    if cfg.get("programs") and not cfg["compliance"].get("advertiser_domains"):
+        return [{"severity": "critical", "quote": "advertiser_domains: []", "where": "サイトの設定",
+                 "reason": "広告案件（programs）があるのに compliance.advertiser_domains が空。提携先の公式サイトへの直リンクを止められないため、各案件の広告主の公式ドメインを入れる"}]
+    return []
+
 
 def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     md = (ARTICLES_DIR / f"{slug}.md").read_text(encoding="utf-8")
@@ -32,11 +68,15 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         for m in re.finditer(rule["pattern"], body):
             issues.append({"severity": rule["level"], "quote": m.group(0), "reason": rule["reason"], "where": "記事"})
 
+    issues += site_issues(cfg)
     # 提携前のサイト（compliance.allow_no_program: true）は program_id: none の広告なし記事を認める（2026-12-13、新サイト3つの立ち上げ）
     no_ad = meta.get("program_id") == "none" and cfg["compliance"].get("allow_no_program")
     if no_ad and "[[aff:" in body:
         issues.append({"severity": "critical", "quote": "program_id: none", "reason": "広告なしの記事に広告リンクがある", "where": "front matter"})
-    if not no_ad and (not meta.get("program_id") or not program_by_id(cfg, meta["program_id"])):
+    # 空欄・未定義は認めない（広告なしは none と書く。2026-12-15）
+    if not str(meta.get("program_id") or "").strip():
+        issues.append({"severity": "critical", "quote": repr(meta.get("program_id")), "reason": "program_id が空欄または未定義。案件IDを書く（広告なしの記事は none）", "where": "front matter"})
+    elif not no_ad and not program_by_id(cfg, meta["program_id"]):
         issues.append({"severity": "critical", "quote": str(meta.get("program_id")), "reason": "config.yaml に無い案件ID", "where": "front matter"})
     if re.search(r"https?://\S*(a8\.net|moshimo|valuecommerce|afb|accesstrade)", body):
         issues.append({"severity": "critical", "quote": "生の広告URL", "reason": "広告リンクは [[aff:案件ID|文言]] 形式で書く（計測と rel=sponsored のため）", "where": "記事"})
@@ -52,6 +92,15 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
                                "reason": ("出典としての提携先サイトへの直リンク。A8を通らない申込みになるため、出典はリンクなしの文字で書く（会社名・ページ名・確認日）" if is_source
                                           else "本文から提携先の公式サイトへの直リンク。A8を通らない申込みになり成果が付かない。文字だけにするか [[aff:案件ID|文言]] にする"),
                                "where": "記事"})
+    # 外部リンクの分類（2026-12-15）。提携先・広告・自サイト・公共/中立の出典のどれでもないドメインは warn で知らせる
+    from urllib.parse import urlsplit
+    own = (urlsplit(cfg.get("site", {}).get("url", "")).hostname or "").removeprefix("www.")
+    known = list(doms) + list(SOURCE_DOMAINS) + list(cfg["compliance"].get("source_domains", [])) + ([own] if own else [])
+    for host in external_domains(body):
+        if AFF_HOSTS.search(host) or LOCAL_GOV.search(host) or _domain_match(host, known):
+            continue
+        issues.append({"severity": "warn", "quote": host, "where": "記事",
+                       "reason": f"未分類の外部リンク：{host}。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"})
     # 広告の章の注記（inline の案件＝文中にPRラベルが付くものだけの記事は不要）
     notice = cfg["compliance"].get("pr_notice")
     inline_ids = {p["id"] for p in cfg.get("programs", []) if p.get("inline")}
@@ -91,6 +140,12 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     if sns_path.exists():
         sns = json.loads(sns_path.read_text(encoding="utf-8"))
         # 広告なしの記事（program_id: none）のX文面は #PR / #広告 を求めない（2026-12-15）
+        if no_ad:
+            # 逆に、広告のない記事の投稿に広告表示を付けない（2026-12-15）。投稿済みの分は直せないので見ない
+            for i, post in sns_sync.unposted(slug):
+                if m := PR_IN_SNS.search(post):
+                    issues.append({"severity": "critical", "quote": post[:40], "where": f"X文面 v{i + 1}（未投稿）",
+                                   "reason": f"広告のない記事（program_id: none）の投稿に「{m.group(0)}」がある。広告でない投稿に広告表示を付けない"})
         for post in ([] if no_ad else sns.get("x_posts", [])):
             if not any(t in post for t in cfg["compliance"]["sns_tags"]):
                 issues.append({"severity": "critical", "quote": post[:40], "reason": "SNS投稿に #PR / #広告 がない（ステマ規制）", "where": "SNS"})
