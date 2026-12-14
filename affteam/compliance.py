@@ -61,8 +61,16 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         issues.append({"severity": "critical", "quote": notice[:20], "reason": "広告の章の冒頭の注記がない、または古い文言（config の compliance.pr_notice と同じ文にする）", "where": "記事"})
     if "[[aff:" not in body and not no_ad:
         issues.append({"severity": "warn", "quote": "", "reason": "広告リンクが1つもない", "where": "記事"})
+    import datetime as _dt0
+    _today = (_dt0.datetime.now(_dt0.timezone.utc) + _dt0.timedelta(hours=9)).date().isoformat()
     for m in re.finditer(r"<!--\s*要確認[:：]?(.*?)-->", body, re.S):
         issues.append({"severity": "warn", "quote": m.group(1).strip()[:40], "reason": "人による事実確認が必要", "where": "記事"})
+        # 要確認には【期限 YYYY-MM-DD／確かめ方：…】を付けて追いかける（2026-12-14 運営者の指示。一覧は python -m affteam.youkakunin）
+        due = re.search(r"【期限 (\d{4}-\d{2}-\d{2})", m.group(1))
+        if not due:
+            issues.append({"severity": "warn", "quote": m.group(1).strip()[:40], "reason": "要確認に期限がない。末尾に【期限 YYYY-MM-DD／確かめ方：…】を付ける", "where": "記事"})
+        elif due.group(1) <= _today:
+            issues.append({"severity": "warn", "quote": m.group(1).strip()[:40], "reason": f"要確認の期限（{due.group(1)}）が来た。確かめ方のとおり確認して本文を直すか、期限を延ばす", "where": "記事"})
     # 時事の記事は front matter の review_by（YYYY-MM-DD）の日から、書き換え・削除を促す。warn のみで公開は止めない
     if meta.get("review_by"):
         import datetime as _dt

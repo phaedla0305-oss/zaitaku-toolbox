@@ -54,9 +54,9 @@ keyword: "キャリアコンサルタント 養成講座 比較 費用 働きな
 | 教育訓練給付金（各社の案内） | 専門実践の指定講座 | 専門実践の対象講座 | 専門実践の指定講座 | 専門実践の指定講座 |
 | 説明会 | 無料のオンライン・電話説明会 | 無料説明会（対面かオンライン、約120分） | 個別説明会 | 無料体験セミナー・資格説明会（来校かオンライン） |
 
-<!-- 要確認: 日本マンパワーの入会金・教材費の有無、スクーリングの曜日（土日・平日）。公式の料金・日程ページに記載が見つからなかった（2026-12-14 公式で確認できず：https://www.nipponmanpower.co.jp/cc/ 、https://www.nipponmanpower.co.jp/cc/training_course/schedule/ 、https://www.nipponmanpower.co.jp/cc/training_course/program/ 、https://www.nipponmanpower.co.jp/cc/information/kyufu/ 。検索システムの訓練経費は入学料0円・受講料396,000円） -->
-<!-- 要確認: リバースの受講料198,000円が税込か、キャンペーン価格の期限（2026-12-14 公式で確認できず：https://caricon.co/yousei/ 、https://caricon.co/yousei/yousei-fee/ 。講習ページは「キャンペーン中」と通常298,000円を表示、検索システムの受講料は298,000円） -->
-<!-- 要確認: ヒューマンアカデミーの教材費の金額（2026-12-14 公式で確認できず：https://haa.athuman.com/academy/career/ 、https://haa.athuman.com/schedule/?ccd=59035&code=041039 。標準の期間は検索システムで訓練期間4か月と確認） -->
+<!-- 要確認: 日本マンパワーの入会金・教材費の有無、スクーリングの曜日（土日・平日）。公式の料金・日程ページに記載が見つからなかった（2026-12-14 公式で確認できず：https://www.nipponmanpower.co.jp/cc/ 、https://www.nipponmanpower.co.jp/cc/training_course/schedule/ 、https://www.nipponmanpower.co.jp/cc/training_course/program/ 、https://www.nipponmanpower.co.jp/cc/information/kyufu/ 。検索システムの訓練経費は入学料0円・受講料396,000円）【期限 2026-12-28／確かめ方：公式の募集要項・資料を再確認】-->
+<!-- 要確認: リバースの受講料198,000円が税込か、キャンペーン価格の期限（2026-12-14 公式で確認できず：https://caricon.co/yousei/ 、https://caricon.co/yousei/yousei-fee/ 。講習ページは「キャンペーン中」と通常298,000円を表示、検索システムの受講料は298,000円）【期限 2026-12-28／確かめ方：講習ページでキャンペーン表示の有無と税表記を再確認】-->
+<!-- 要確認: ヒューマンアカデミーの教材費の金額（2026-12-14 公式で確認できず：https://haa.athuman.com/academy/career/ 、https://haa.athuman.com/schedule/?ccd=59035&code=041039 。標準の期間は検索システムで訓練期間4か月と確認）【期限 2026-12-28／確かめ方：公式の料金ページ・募集要項を再確認】-->
 
 出典（いずれも2026年12月14日確認）：[厚生労働省 養成講習一覧](https://www.mhlw.go.jp/content/11800000/001764865.pdf)、[ヒューマンアカデミー](https://haa.athuman.com/academy/career/)、[日本マンパワー](https://www.nipponmanpower.co.jp/cc/)・[同 日程と申込](https://www.nipponmanpower.co.jp/cc/tps_details/13)、[リバース（キャリコン.シーオー）講習ページ](https://caricon.co/yousei/)・[同 費用](https://caricon.co/yousei/yousei-fee/)、[リカレント](https://www.recurrent.co.jp/cc/)・[同 コース詳細](https://www.recurrent.co.jp/cc/kcc/course/attendance.html)
 

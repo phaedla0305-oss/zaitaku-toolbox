@@ -44,7 +44,7 @@ keyword: "教育訓練給付金 平日 行けない 電子申請 郵送 代理�
 
 出典：[ハローワークインターネットサービス：教育訓練給付金](https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html)に掲載のパンフレット（[専門実践](https://www.hellowork.mhlw.go.jp/doc/senmonjissenkyouikukunrennokyuuhunogoannai.pdf) 8〜10ページ、[特定一般](https://www.hellowork.mhlw.go.jp/doc/tokutei_ippan.pdf) 7〜11ページ、[一般](https://www.hellowork.mhlw.go.jp/doc/kyouiku_kyufu.pdf) 3〜4ページ）、[厚生労働省：専門実践教育訓練給付金のQ＆A](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197058.html)（Q7・Q10・Q13）（2026年12月13日確認）。
 
-- 「パンフレットに記載なし」の2つは、パンフレットの本文に「本人または代理人の来所、郵送のいずれか」とだけ書かれているものです。一方、同じパンフレットのe-Govの説明は手続きを限っていないため、電子申請ができないとまでは書かれていません。e-Gov電子申請の手続検索で「教育訓練給付」と入れると（2026年12月14日）、専門実践の資格取得・就職による追加分には「専門実践教育訓練給付金［訓練追加給付金］の申請」という手続がありました。一方、特定一般の追加分と、専門実践の賃金上昇による追加分だけを名前に掲げた手続は、一覧に見当たりませんでした。<!-- 要確認: 特定一般の追加分（資格取得・就職）と、専門実践の賃金上昇による追加分を、e-Govで出せるかをハローワークで確かめる（2026-12-14 公式で確認できず：https://www.hellowork.mhlw.go.jp/doc/tokutei_ippan.pdf （10ページ）、https://shinsei.e-gov.go.jp/recept/procedure/lists/search?gtaTetName=%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B4%E7%B5%A6%E4%BB%98 。一覧の13件に、この2つを名前に掲げた手続はない） -->
+- 「パンフレットに記載なし」の2つは、パンフレットの本文に「本人または代理人の来所、郵送のいずれか」とだけ書かれているものです。一方、同じパンフレットのe-Govの説明は手続きを限っていないため、電子申請ができないとまでは書かれていません。e-Gov電子申請の手続検索で「教育訓練給付」と入れると（2026年12月14日）、専門実践の資格取得・就職による追加分には「専門実践教育訓練給付金［訓練追加給付金］の申請」という手続がありました。一方、特定一般の追加分と、専門実践の賃金上昇による追加分だけを名前に掲げた手続は、一覧に見当たりませんでした。<!-- 要確認: 特定一般の追加分（資格取得・就職）と、専門実践の賃金上昇による追加分を、e-Govで出せるかをハローワークで確かめる（2026-12-14 公式で確認できず：https://www.hellowork.mhlw.go.jp/doc/tokutei_ippan.pdf （10ページ）、https://shinsei.e-gov.go.jp/recept/procedure/lists/search?gtaTetName=%E6%95%99%E8%82%B2%E8%A8%93%E7%B7%B4%E7%B5%A6%E4%BB%98 。一覧の13件に、この2つを名前に掲げた手続はない）【期限 2027-01-31／確かめ方：e-Govの手続一覧を再確認、運営者がハローワークに問い合わせ】-->
 - 郵送の期限は「消印有効」と書かれています。期限の日に投函すれば間に合う扱いですが、書類の不足で戻されると出し直しになるため、日にちに余裕を持って送ります
 - 支給要件照会は、**電話では受け付けていません**（トラブル防止と個人情報の管理のため）。照会をしても、支給申請は別に必要です
 - 受講前の訓練前キャリアコンサルティング（面談）は、ハローワークに出す書類とは別の手続きです。こちらはオンラインでも受けられます（詳しくは[訓練前キャリアコンサルティングの記事](/articles/kunren-mae-career-consulting.html)）
@@ -69,7 +69,7 @@ keyword: "教育訓練給付金 平日 行けない 電子申請 郵送 代理�
 - 同じ案内では、電子申請なら**ハローワークの開庁時間を気にせず申請できる**と書かれています。平日に休めない人には、一番使いやすい方法です
 - e-Govのアプリケーションは、**Windows 11**と**Mac（macOS 14・15・26）**で使えます。Windows 10 は対応OSの一覧に載っていません。対応OSは変わることがあるので、インストールの前に[e-Gov：インストール要件](https://shinsei.e-gov.go.jp/contents/preparation/install.html)で確かめてください <!-- 出典：https://shinsei.e-gov.go.jp/contents/preparation/install.html （2026-12-13確認。インストール要件の表に Windows 11、macOS 14 / 15 / 26。Windows 10 はサポート終了のため掲載なしと注記） -->
 - **電子申請でも郵送が要る書類があります。** 専門実践のパンフレットでは、受給資格確認のときの**写真2枚**（以後の支給申請でマイナカードを提示しない場合）と、支給申請のときの**教育訓練給付金受給資格者証**は、電子申請の場合も郵送で出すと書かれています
-- マイナポータルから教育訓練給付金を申請できるとする案内は、今回確かめた厚生労働省・ハローワークのページにはありませんでした。パンフレットに出てくるマイナポータルは、給付金の振込先に**公金受取口座**を指定する場面です <!-- 要確認: マイナポータル経由で教育訓練給付金の手続きができるかをハローワークで確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku_00014.html 、https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html 、https://www.mhlw.go.jp/content/000607627.pdf 。マイナポータルで雇用保険の加入記録を見られる案内はあるが、給付金の申請の案内はない） -->
+- マイナポータルから教育訓練給付金を申請できるとする案内は、今回確かめた厚生労働省・ハローワークのページにはありませんでした。パンフレットに出てくるマイナポータルは、給付金の振込先に**公金受取口座**を指定する場面です <!-- 要確認: マイナポータル経由で教育訓練給付金の手続きができるかをハローワークで確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku_00014.html 、https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html 、https://www.mhlw.go.jp/content/000607627.pdf 。マイナポータルで雇用保険の加入記録を見られる案内はあるが、給付金の申請の案内はない）【期限 2027-01-31／確かめ方：厚労省・マイナポータルの案内を再確認、運営者がハローワークに問い合わせ】-->
 
 ## 郵送・代理人で出すときに要るもの
 
@@ -108,7 +108,7 @@ keyword: "教育訓練給付金 平日 行けない 電子申請 郵送 代理�
 出典：[東京労働局 ハローワーク新宿：在職中など平日昼間の利用が難しい方](https://jsite.mhlw.go.jp/tokyo-hellowork/list/shinjuku/yakan-doyo.html)（2026年12月13日確認）。
 
 - ハローワーク新宿のページでは、夜間・土曜開庁のときは、職業訓練の相談・申込み、雇用保険給付関係、**教育訓練関係の業務を行っていない**と書かれています。夜間・土曜に開いているのは、主に職業相談・紹介と求人情報の閲覧のためです
-- ほかのハローワークでも、夜間・土曜の窓口で教育訓練給付を扱うかはそれぞれ違う可能性があります。管轄のハローワークのページで確かめてください。所在地は[厚生労働省のハローワーク所在地一覧](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/hellowork.html)から探せます <!-- 要確認: 夜間・土曜開庁の時間帯に教育訓練給付の手続きを扱うハローワークがあるか（全国の一覧）を確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/hellowork.html 、https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html 。夜間・土曜の業務を全国でまとめた一覧は見つからなかった） -->
+- ほかのハローワークでも、夜間・土曜の窓口で教育訓練給付を扱うかはそれぞれ違う可能性があります。管轄のハローワークのページで確かめてください。所在地は[厚生労働省のハローワーク所在地一覧](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/hellowork.html)から探せます <!-- 要確認: 夜間・土曜開庁の時間帯に教育訓練給付の手続きを扱うハローワークがあるか（全国の一覧）を確かめる（2026-12-14 公式で確認できず：https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/hellowork.html 、https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html 。夜間・土曜の業務を全国でまとめた一覧は見つからなかった）【期限 2027-01-31／確かめ方：厚労省・都道府県労働局の夜間・土曜開庁の案内を再確認】-->
 - 窓口に行かずに済む手続きが多いため、平日の日中に時間を作るのは、**書類のことで相談が要るときだけ**にしぼれます
 
 ## 電話で先に聞いておくことのリスト
