@@ -112,6 +112,27 @@ ol.feed div{min-width:0;overflow-wrap:anywhere}
 @media (max-width:700px){.lane{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stage{border:2px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:.76rem;font-weight:700;background:var(--paper)}
 .stage b{display:block;font-family:var(--mono);font-size:1.1rem}
+/* ロードマップ（計画値は data/roadmap.yaml、2026-12-14） */
+.rm-goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.rm-goal .stat b{font-size:1.05rem}
+.rm-goal .stat small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;line-height:1.45;margin-top:2px}
+.rm-goal .stat.gate b{color:var(--purple)}
+.rm-sub{margin:14px 0 6px;font-size:.84rem;font-weight:900}
+.rm-sub em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted);margin-left:6px}
+.rm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--line);border-radius:14px}
+table.rm{border-collapse:collapse;width:100%;font-size:.78rem;white-space:nowrap}
+table.rm th,table.rm td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.rm th{background:var(--paper);font-weight:700;color:var(--muted);font-size:.72rem}
+table.rm th:first-child,table.rm td:first-child{text-align:left;font-family:var(--mono)}
+table.rm tr.cur td{background:rgba(255,201,60,.18);font-weight:700}
+table.rm tr.gate td:first-child::after{content:"関門";font-family:var(--display);font-size:.64rem;font-weight:900;color:#fff;background:var(--purple);border-radius:99px;padding:0 6px;margin-left:6px}
+table.rm td.na{color:var(--muted)}
+table.rm tr:last-child td{border-bottom:0}
+.rm-note{font-size:.72rem;color:var(--muted);margin:6px 0 0}
+table.rm-log td{text-align:left;white-space:normal;min-width:7em}
+table.rm-log td.st{white-space:nowrap;font-weight:700}
+table.rm-log td.st.ok{color:var(--green,#1a7f4b)}
+table.rm-log td.st.wait{color:var(--purple)}
 footer{font-size:.75rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -138,6 +159,18 @@ footer{font-size:.75rem;color:var(--muted)}
   <section class="panel" aria-label="4サイトの状況">
     <h2>4サイトの状況 <em>公開のたびに更新。記事数・最終更新・広告の提携</em></h2>
     <div class="sites" id="sites"></div>
+  </section>
+
+  <section class="panel" aria-label="ロードマップ">
+    <h2>ロードマップ <em id="rm-ver">計画値と実績</em></h2>
+    <div class="rm-goal" id="rm-goal"></div>
+    <h3 class="rm-sub">月別の計画と実績 <em>計画は暫定。実績は4サイト合計</em></h3>
+    <div class="rm-scroll" tabindex="0" aria-label="月別の計画と実績の表（横にスクロールできます）"><table class="rm" id="rm-plan"></table></div>
+    <p class="rm-note" id="rm-plan-note"></p>
+    <h3 class="rm-sub">公開月ごとの記事数 <em>サイトごと。記事の公開日から数える</em></h3>
+    <div class="rm-scroll" tabindex="0" aria-label="公開月ごとの記事数の表"><table class="rm" id="rm-cohort"></table></div>
+    <h3 class="rm-sub">決定と協議の記録 <em>運営者の決定と、両AIの案（未承認）を分けて残す</em></h3>
+    <div class="rm-scroll" tabindex="0" aria-label="決定と協議の記録の表"><table class="rm rm-log" id="rm-log"></table></div>
   </section>
 
   <section class="panel" aria-label="作業場">
@@ -168,7 +201,7 @@ footer{font-size:.75rem;color:var(--muted)}
     <h2>工程ごとの回数 <em>直近24時間・4サイト共通の GitHub</em></h2>
     <div class="lane" id="lane"></div>
   </section>
-  <footer>実際の出来事は、4サイト共通の GitHub（在宅ワーク道具箱のリポジトリ）の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価は載せていません。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
+  <footer>実際の出来事は、4サイト共通の GitHub（在宅ワーク道具箱のリポジトリ）の公開情報（実行・コミット・PR・Issue #39）を数分おきに、成果・売上は同じリポジトリの計測データ（週次の計測と A8 の成果の記録。どちらも公開のリポジトリにあるもの）を30分おきに読み込んでいます。売上は今月の確定と承認待ち（発生）の合計で、否認は数えません。案件ごとの報酬単価・確定率は載せていません。ロードマップの計画値は暫定で、同じリポジトリの data/roadmap.yaml から公開時に読み込みます。別の案は非公開のため、定時の予定だけを載せています。このページは検索に出ず、サイトからもリンクしていません。</footer>
 </div>
 <script>
 (function(){
@@ -429,6 +462,70 @@ async function poll(){const liveEl=document.getElementById("live"),lt=document.g
 }
 poll();setInterval(poll,POLL_MS);
 
+/* ---------- ロードマップ（計画値は data/roadmap.yaml を build.py が埋め込む。2026-12-14） ----------
+   実績：累計記事数と公開月ごとの本数は公開時に数えた値。A8 は下の metrics() が読んだ CSV を月ごとに足す。
+   Search Console・GA4 の月の数字はリポジトリにないため「未取得」と出す（推測で埋めない） */
+const ROADMAP=/*ROADMAP*/{};
+const rmEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ym2ja=m=>{const [y,mo]=String(m).split("-");return `${y}年${Number(mo)}月`};
+const daysTo=iso=>{const [y,m,d]=String(iso).split("-").map(Number),j=new Date(Date.now()+9*3600e3);
+  return Math.round((Date.UTC(y,m-1,d)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/864e5)};
+const rmMd=x=>x?String(x).slice(5).replace("-","/"):"";
+const leftTxt=n=>n>0?`あと${n}日`:(n===0?"今日":`${-n}日前に経過`);
+let rmA8=null,rmA8err="",rmSc=null;   // metrics() が入れる
+function renderRoadmap(){
+  const R=ROADMAP||{},goal=R.goal||{},gates=R.gates||[],cap=R.articles_cap||{},scen=R.scenarios||[],cohort=R.cohort||[];
+  const ver=document.getElementById("rm-ver");if(ver)ver.textContent=`${R.version||"計画値"}${R.updated?"・"+R.updated.slice(5).replace("-","/")+" 更新":""}`;
+  const box=document.getElementById("rm-goal");if(!box)return;
+  const j=new Date(Date.now()+9*3600e3),curM=`${j.getUTCFullYear()}-${p2(j.getUTCMonth()+1)}`;
+  const cards=[];
+  if(goal.deadline)cards.push(`<div class="stat"><span>目標 ${rmEsc(goal.label||"")}</span><b>${leftTxt(daysTo(goal.deadline))}</b><small>${rmEsc(goal.deadline.replace(/-/g,"/"))}までに達成</small></div>`);
+  if(goal.lead){const [ly,lm]=goal.lead.split("-").map(Number),end=`${ly}-${p2(lm)}-${p2(new Date(Date.UTC(ly,lm,0)).getUTCDate())}`;
+    cards.push(`<div class="stat"><span>先行目標</span><b>${ym2ja(goal.lead)}</b><small>その月の確定で達成を目指す（月末まで${leftTxt(daysTo(end))}）</small></div>`)}
+  gates.forEach(g=>cards.push(`<div class="stat gate"><span>${rmEsc(g.name||"関門")}（${rmEsc(String(g.date||"").replace(/-/g,"/"))}）</span><b>${g.date?leftTxt(daysTo(g.date)):"―"}</b><small>${rmEsc(g.rule||"")}</small></div>`));
+  box.innerHTML=cards.join("")||"<p>計画値がありません（data/roadmap.yaml）</p>";
+  // 月別の表：計画の月・シナリオの月・A8 の実績がある月・期限の月
+  const months=new Set([...Object.keys(cap),curM]);scen.forEach(s=>Object.keys(s.revenue||{}).concat(Object.keys(s.ad_spend||{}),Object.keys(s.articles_cap||{})).forEach(m=>months.add(m)));
+  if(goal.deadline)months.add(goal.deadline.slice(0,7));if(rmA8)Object.keys(rmA8).forEach(m=>months.add(m));
+  const ms=[...months].filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();
+  const gateM=new Set(gates.map(g=>String(g.date||"").slice(0,7)));
+  const cum=m=>cohort.reduce((a,s)=>a+Object.entries(s.months||{}).filter(([k])=>k<=m).reduce((b,[,v])=>b+v,0),0);
+  const builtM=String(R.built||"").slice(0,7);
+  const num=n=>Number(n).toLocaleString("ja-JP"),yenOr=n=>n==null?"―":"¥"+num(n);
+  const na=(t)=>`<td class="na">${t}</td>`;
+  const a8cell=(m,k)=>{if(m>curM)return na("―");if(!rmA8)return na(rmA8err?"読込失敗":"読込中");const v=(rmA8[m]||{})[k]||0;return `<td>${k==="yen"?yenOr(v):num(v)}</td>`};
+  const scenAd=scen.filter(s=>s.ad_spend&&Object.keys(s.ad_spend).length);
+  let h=`<thead><tr><th>月</th><th>累計記事の上限</th><th>累計記事（実績）</th><th>A8クリック</th><th>成果の発生</th><th>確定</th><th>確定報酬</th><th>検索クリック</th><th>自然検索の流入</th>`+
+    scen.map(s=>`<th>${rmEsc(s.label||s.id)}<br>確定報酬</th>`).join("")+scenAd.map(s=>`<th>${rmEsc(s.label||s.id)}<br>広告費</th>`).join("")+`</tr></thead><tbody>`;
+  ms.forEach(m=>{
+    const capV=(scen.find(s=>s.articles_cap&&s.articles_cap[m]!=null)||{articles_cap:cap}).articles_cap[m];
+    const cls=[m===curM?"cur":"",gateM.has(m)?"gate":""].filter(Boolean).join(" ");
+    h+=`<tr${cls?` class="${cls}"`:""}><td>${ym2ja(m)}</td><td>${capV!=null?num(capV):"―"}</td>`+
+      (m>builtM||!builtM?na("―"):`<td>${num(cum(m))}${m===builtM?"<small>（"+rmEsc(R.built.slice(5).replace("-","/"))+"時点）</small>":""}</td>`)+
+      a8cell(m,"click")+a8cell(m,"pend")+a8cell(m,"fix")+a8cell(m,"yen")+
+      (m>curM?na("―")+na("―"):na("未取得")+na("未取得"))+
+      scen.map(s=>`<td>${s.revenue&&s.revenue[m]!=null?yenOr(s.revenue[m]):"―"}</td>`).join("")+
+      scenAd.map(s=>`<td>${s.ad_spend[m]!=null?yenOr(s.ad_spend[m]):"―"}</td>`).join("")+`</tr>`});
+  document.getElementById("rm-plan").innerHTML=h+"</tbody>";
+  const sc=rmSc?`参考：在宅ワーク道具箱だけの週の検索クリックは ${num(rmSc.clicks)}回（${rmMd(rmSc.start)}〜${rmMd(rmSc.end)}、週次の計測）。`:"";
+  document.getElementById("rm-plan-note").textContent=`累計記事は公開時点の4サイト合計。A8は記録（data/metrics/asp）の月合計で、発生は承認待ち・確定は件数、否認は数えません。検索クリック（Search Console）と自然検索の流入（GA4）は、4サイト合計の月の数字がまだリポジトリにないため未取得です。${sc}`+
+    scen.map(s=>s.note?`${s.label}：${s.note}。`:"").join("");
+  // 公開月ごとの記事数（行＝公開月、列＝サイト）
+  const cm=[...new Set(cohort.flatMap(s=>Object.keys(s.months||{})))].sort();
+  let c=`<thead><tr><th>公開月</th>${cohort.map(s=>`<th>${rmEsc(s.name)}</th>`).join("")}<th>計</th></tr></thead><tbody>`;
+  cm.forEach(m=>{const vals=cohort.map(s=>(s.months||{})[m]||0);c+=`<tr${m===curM?' class="cur"':""}><td>${ym2ja(m)}</td>${vals.map(v=>v?`<td>${v}</td>`:na("0")).join("")}<td>${vals.reduce((a,b)=>a+b,0)}</td></tr>`});
+  const tot=cohort.map(s=>Object.values(s.months||{}).reduce((a,b)=>a+b,0));
+  c+=`<tr><td>計</td>${tot.map(v=>`<td>${v}</td>`).join("")}<td>${tot.reduce((a,b)=>a+b,0)}</td></tr>`;
+  document.getElementById("rm-cohort").innerHTML=cm.length?c+"</tbody>":"<tbody><tr><td>記事がありません</td></tr></tbody>";
+  // 決定と協議の記録（新しい順。status：決定＝運営者が決めた／案＝両AIの協議中で未承認／事実＝確かめた事実／試算＝仮定つきの計算）
+  const log=(R.decisions||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const cls={"決定":"ok","案":"wait"};
+  document.getElementById("rm-log").innerHTML=log.length?`<thead><tr><th>日付</th><th>区分</th><th>内容</th><th>出した人</th></tr></thead><tbody>`+
+    log.map(d=>`<tr><td>${rmEsc(String(d.date).slice(5).replace("-","/"))}</td><td class="st ${cls[d.status]||""}">${rmEsc(d.status||"")}</td><td>${rmEsc(d.text||"")}</td><td>${rmEsc(d.by||"")}</td></tr>`).join("")+"</tbody>"
+    :"<tbody><tr><td>記録がありません（data/roadmap.yaml の decisions）</td></tr></tbody>";
+}
+renderRoadmap();setInterval(renderRoadmap,60*60*1000);
+
 /* ---------- 成果・売上（チームのリポジトリの計測データ。30分おき） ----------
    週の数字：reports/metrics_snapshot.json（毎週月曜の週次で更新。GA4・Search Console・A8 のクリック）
    今月の成果と売上：data/metrics/asp/*.csv（A8 の管理画面から追記。確定・発生＝承認待ち。否認は数えない） */
@@ -445,16 +542,20 @@ async function metrics(){
     const sc=Object.values((snap.search_console||{}).pages||{});
     const imp=sc.reduce((a,v)=>a+(Number(v.impressions)||0),0),sclk=sc.reduce((a,v)=>a+(Number(v.clicks)||0),0);
     const adc=Object.values((snap.a8||{}).clicks||{}).reduce((a,v)=>a+(Number(v)||0),0);
+    rmSc=(snap.search_console||{}).status==="取得"?{clicks:sclk,start:per.start,end:per.end}:null;
     setTile("pv",pv+"回",`週 ${md(per.start)}〜${md(per.end)}`);
     setTile("imp",imp+"回",`検索からのクリック ${sclk}`);
     setTile("click",adc+"回","A8・同じ週");
     const j=new Date(Date.now()+9*3600e3),ym=`${j.getUTCFullYear()}-${p2(j.getUTCMonth()+1)}`;
-    let fixedN=0,fixedY=0,pendN=0,pendY=0;
+    let fixedN=0,fixedY=0,pendN=0,pendY=0;const byM={};   // byM：ロードマップの月別の実績（4サイト合計）
     const list=await get("/contents/data/metrics/asp");
     for(const f of (Array.isArray(list)?list:[]).filter(f=>/\.csv$/i.test(f.name))){
       const t=await (await fetch(f.download_url,{cache:"no-store"})).text();const rows=csvRows(t),h=rows.shift()||[];
       const ix=n=>h.indexOf(n),iD=ix("date"),iS=ix("status"),iC=ix("conversions"),iR=ix("revenue");
-      for(const x of rows){if(!String(x[iD]).startsWith(ym))continue;const n=Number(x[iC])||0,y=Number(x[iR])||0;
+      const iK=ix("clicks");
+      for(const x of rows){const m=String(x[iD]||"").slice(0,7);if(/^\d{4}-\d{2}$/.test(m)){const b=byM[m]||(byM[m]={click:0,pend:0,fix:0,yen:0});
+          if(x[iS]==="クリック")b.click+=Number(x[iK])||0;else if(x[iS]==="発生")b.pend+=Number(x[iC])||0;else if(x[iS]==="確定"){b.fix+=Number(x[iC])||0;b.yen+=Number(x[iR])||0}}
+        if(!String(x[iD]).startsWith(ym))continue;const n=Number(x[iC])||0,y=Number(x[iR])||0;
         if(x[iS]==="確定"){fixedN+=n;fixedY+=y}else if(x[iS]==="発生"){pendN+=n;pendY+=y}}
     }
     const total=fixedY+pendY,ratio=Math.min(1,total/GOAL);
@@ -463,8 +564,9 @@ async function metrics(){
     barFill.setAttribute("width",Math.max(total>0?16:0,ratio*barW));
     barLabel.textContent=`今月 ${yen(total)} ／ 目標 月¥200,000（${(ratio*100).toFixed(ratio<.1?1:0)}%）  確定 ${yen(fixedY)}・承認待ち ${yen(pendY)}`;
     document.getElementById("s-yen").textContent=yen(total);
+    rmA8=byM;rmA8err="";renderRoadmap();
     boardNote.textContent=`計測：毎週月曜に更新（${md(per.end)}まで）・今月の成果はA8の記録から`;
-  }catch(err){boardNote.textContent="計測データを読めませんでした（"+err.message+"）。30分後に再試行"}
+  }catch(err){boardNote.textContent="計測データを読めませんでした（"+err.message+"）。30分後に再試行";if(!rmA8){rmA8err=err.message;renderRoadmap()}}
 }
 metrics();setInterval(metrics,30*60*1000);
 })();

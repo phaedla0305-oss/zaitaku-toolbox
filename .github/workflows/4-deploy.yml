@@ -3,7 +3,7 @@ name: 4. 公開
 on:
   push:
     branches: [main]
-    paths: ["content/**", "affteam/build.py", "affteam/templates/**", "config.yaml"]
+    paths: ["content/**", "affteam/build.py", "affteam/templates/**", "config.yaml", "data/roadmap.yaml", "properties/*/content/articles/**", "properties/*/config.yaml"]  # 後ろ3つは作業場ページ（ロードマップ・4サイトの状況）のため
   workflow_dispatch:
 permissions:
   contents: read
