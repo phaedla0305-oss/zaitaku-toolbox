@@ -90,7 +90,8 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     sns_path = SNS_DIR / f"{slug}.json"
     if sns_path.exists():
         sns = json.loads(sns_path.read_text(encoding="utf-8"))
-        for post in sns.get("x_posts", []):
+        # 広告なしの記事（program_id: none）のX文面は #PR / #広告 を求めない（2026-12-15）
+        for post in ([] if no_ad else sns.get("x_posts", [])):
             if not any(t in post for t in cfg["compliance"]["sns_tags"]):
                 issues.append({"severity": "critical", "quote": post[:40], "reason": "SNS投稿に #PR / #広告 がない（ステマ規制）", "where": "SNS"})
     # 記事と未投稿のX文面の照合（数・用語・体験風の言い回し）。warn のみで公開は止めない

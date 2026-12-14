@@ -1,14 +1,1 @@
-[
-  {
-    "severity": "critical",
-    "quote": "",
-    "reason": "config.yaml に無い案件ID",
-    "where": "front matter"
-  },
-  {
-    "severity": "warn",
-    "quote": "",
-    "reason": "広告リンクが1つもない",
-    "where": "記事"
-  }
-]
+[]

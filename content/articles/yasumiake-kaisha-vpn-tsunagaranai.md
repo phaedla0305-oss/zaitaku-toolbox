@@ -3,7 +3,7 @@ title: "年末年始明け、会社のVPNにつながらない｜確かめる順
 description: "年末年始の休み明けに会社のVPNにつながらない時は、会社のお知らせ、PCの更新、パスワードや認証の期限、自宅回線の順に確かめます。自分で触ってよい範囲、情シスへの連絡例文、自宅回線が怪しい時の次の手順も紹介します。"
 slug: yasumiake-kaisha-vpn-tsunagaranai
 date: 2026-12-14
-program_id: ""
+program_id: none
 keyword: "年末年始 休み明け VPN つながらない"
 ---
 
@@ -25,7 +25,7 @@ keyword: "年末年始 休み明け VPN つながらない"
 
 ## まず会社からのお知らせを確かめる
 
-休み前後は、会社のシステム担当が機器の更新や点検をする時期です。IPA（情報処理推進機構）は長期休暇明けの対策として、休暇中に公開されたOSやソフトウェアの修正プログラムの適用を挙げ、その適用は「システム管理者の指示に従ってください」としています（[IPA「長期休暇における情報セキュリティ対策」](https://www.ipa.go.jp/security/anshin/measures/vacation.html)）。JPCERT/CCも、テレワークなどに使う、社外からアクセスできるサービスを狙った攻撃への注意を呼びかけてきました（[JPCERT/CC「長期休暇に備えて 2019/12」](https://www.jpcert.or.jp/newsflash/2019120501.html)）。
+休み前後は、会社のシステム担当が機器の更新や点検をする時期です。IPA（情報処理推進機構）は長期休暇明けの対策として、休暇中に公開されたOSやソフトウェアの修正プログラムの適用を挙げ、その適用は「システム管理者の指示に従ってください」としています（[IPA「長期休暇における情報セキュリティ対策」](https://www.ipa.go.jp/security/anshin/measures/vacation.html)）。少し古い情報ですが、JPCERT/CCも2019年12月の長期休暇向けの注意喚起で、テレワークなどに使うSSL VPN製品の脆弱性を悪用した攻撃の被害に触れ、社外からアクセスできる範囲を必要最小限にするよう呼びかけていました（[JPCERT/CC「長期休暇に備えて 2019/12」](https://www.jpcert.or.jp/newsflash/2019120501.html)）。
 
 こうした事情から、休み明けに会社のVPNの機器や接続方法が変わっている場合があります。年末にお知らせを読み飛ばしたまま休みに入った場合は、次の順に探します。
 
@@ -159,7 +159,7 @@ Windowsの更新状況は、Microsoftの案内では次の場所で見られま�
 
 **出典**（いずれも2026年12月14日確認）
 - IPA（独立行政法人情報処理推進機構）「長期休暇における情報セキュリティ対策」 https://www.ipa.go.jp/security/anshin/measures/vacation.html
-- JPCERT/CC「長期休暇に備えて 2019/12」 https://www.jpcert.or.jp/newsflash/2019120501.html
+- JPCERT/CC「長期休暇に備えて 2019/12」（2019年12月の注意喚起。最終更新2019年12月12日） https://www.jpcert.or.jp/newsflash/2019120501.html
 - Microsoft サポート「Windows Update: よくあるご質問」 https://support.microsoft.com/ja-jp/windows/deployment/updates-lifecycle/windows-update-faq
 - バッファロー「Wi-Fiルーター・中継機の初期化ボタンより初期化を行う方法」 https://www.buffalo.jp/support/faq/detail/170.html
 
