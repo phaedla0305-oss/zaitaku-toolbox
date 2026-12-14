@@ -33,6 +33,16 @@ def _period(days: int, include_today: bool = False) -> tuple[str, str]:
 
 
 # ---------------- GA4 ----------------
+BOT_RULE = "日本以外（国が不明を含む）から、かつ画面800×600またはページに留まった操作が0回の訪問"
+
+
+def _suspected_bot(country: str, resolution: str, engaged: float) -> bool:
+    """自動アクセスの疑い（2026-12-14 運営者決定で集計から除く）。
+    12/7〜14 の「直接」の訪問は、米国のデータセンターの町（Council Bluffs・Boardman・Ashburn など）から、
+    画面 800×600、トップに約1秒、操作0回が大半だった。日本語のサイトなので、日本以外で操作のない訪問は読者として数えない。"""
+    return country != "Japan" and (resolution == "800x600" or not engaged)  # 国が不明（(not set)）も日本以外として扱う
+
+
 def ga4(start: str, end: str) -> dict:
     prop = os.getenv("GA4_PROPERTY_ID") or str(load_config()["site"].get("ga4_property_id") or "")
     if not prop or not os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):
@@ -63,8 +73,13 @@ def ga4(start: str, end: str) -> dict:
         def is_article(host: str, path: str) -> bool:
             return any(host == h and path.startswith(pre) for h, pre in bases)
         pages, other_paths, hosts = {}, {}, {}
-        for (host, path), (pv, users) in run(["hostName", "pagePath"], ["screenPageViews", "totalUsers"]):
+        bot_pv = 0
+        for (host, path, country, res), (pv, users, eng) in run(["hostName", "pagePath", "country", "screenResolution"],
+                                                                ["screenPageViews", "totalUsers", "engagedSessions"]):
             hosts[host] = hosts.get(host, 0) + int(pv)
+            if _suspected_bot(country, res, eng):  # 海外のデータセンターなどからの自動アクセス（2026-12-14 運営者決定で集計から除く）
+                bot_pv += int(pv)
+                continue
             s = _slug(path)
             if s and is_article(host, path):
                 p = pages.setdefault(s, {"pageviews": 0, "users": 0})
@@ -93,7 +108,18 @@ def ga4(start: str, end: str) -> dict:
                 c[event] += int(cnt)
                 if event == "affiliate_click":
                     c["affiliate_click_users"] += int(users)
-        return {"status": "取得", "pages": pages, "other_paths": other_paths, "hosts": hosts, "prod_host": prod,
+        # 訪問（セッション）を、自動アクセスの疑いを除いた数と除いた数に分ける
+        sess = {"all": 0, "suspected_bot": 0, "readers": 0, "bot_pageviews": bot_pv, "readers_by_channel": {}, "bot_by_country": {}}
+        for (country, res, ch), (n, eng) in run(["country", "screenResolution", "sessionDefaultChannelGroup"],
+                                                ["sessions", "engagedSessions"]):
+            sess["all"] += int(n)
+            if _suspected_bot(country, res, eng):
+                sess["suspected_bot"] += int(n)
+                sess["bot_by_country"][country] = sess["bot_by_country"].get(country, 0) + int(n)
+            else:
+                sess["readers"] += int(n)
+                sess["readers_by_channel"][ch] = sess["readers_by_channel"].get(ch, 0) + int(n)
+        return {"status": "取得", "pages": pages, "other_paths": other_paths, "hosts": hosts, "prod_host": prod, "sessions": sess,
                 "other_host_events": other_host_events, "ad_events": list(clicks.values())}
     except Exception as e:  # 権限・API無効などはそのまま理由を返す
         return {"status": f"未取得（{type(e).__name__}: {str(e)[:200]}）"}
