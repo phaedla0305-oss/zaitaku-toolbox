@@ -129,6 +129,10 @@ table.rm tr.gate td:first-child::after{content:"関門";font-family:var(--displa
 table.rm td.na{color:var(--muted)}
 table.rm tr:last-child td{border-bottom:0}
 .rm-note{font-size:.72rem;color:var(--muted);margin:6px 0 0}
+table.rm-log td{text-align:left;white-space:normal;min-width:7em}
+table.rm-log td.st{white-space:nowrap;font-weight:700}
+table.rm-log td.st.ok{color:var(--green,#1a7f4b)}
+table.rm-log td.st.wait{color:var(--purple)}
 footer{font-size:.75rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -165,6 +169,8 @@ footer{font-size:.75rem;color:var(--muted)}
     <p class="rm-note" id="rm-plan-note"></p>
     <h3 class="rm-sub">公開月ごとの記事数 <em>サイトごと。記事の公開日から数える</em></h3>
     <div class="rm-scroll" tabindex="0" aria-label="公開月ごとの記事数の表"><table class="rm" id="rm-cohort"></table></div>
+    <h3 class="rm-sub">決定と協議の記録 <em>運営者の決定と、両AIの案（未承認）を分けて残す</em></h3>
+    <div class="rm-scroll" tabindex="0" aria-label="決定と協議の記録の表"><table class="rm rm-log" id="rm-log"></table></div>
   </section>
 
   <section class="panel" aria-label="作業場">
@@ -511,6 +517,12 @@ function renderRoadmap(){
   const tot=cohort.map(s=>Object.values(s.months||{}).reduce((a,b)=>a+b,0));
   c+=`<tr><td>計</td>${tot.map(v=>`<td>${v}</td>`).join("")}<td>${tot.reduce((a,b)=>a+b,0)}</td></tr>`;
   document.getElementById("rm-cohort").innerHTML=cm.length?c+"</tbody>":"<tbody><tr><td>記事がありません</td></tr></tbody>";
+  // 決定と協議の記録（新しい順。status：決定＝運営者が決めた／案＝両AIの協議中で未承認／事実＝確かめた事実）
+  const log=(R.decisions||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const cls={"決定":"ok","案":"wait"};
+  document.getElementById("rm-log").innerHTML=log.length?`<thead><tr><th>日付</th><th>区分</th><th>内容</th><th>出した人</th></tr></thead><tbody>`+
+    log.map(d=>`<tr><td>${rmEsc(String(d.date).slice(5).replace("-","/"))}</td><td class="st ${cls[d.status]||""}">${rmEsc(d.status||"")}</td><td>${rmEsc(d.text||"")}</td><td>${rmEsc(d.by||"")}</td></tr>`).join("")+"</tbody>"
+    :"<tbody><tr><td>記録がありません（data/roadmap.yaml の decisions）</td></tr></tbody>";
 }
 renderRoadmap();setInterval(renderRoadmap,60*60*1000);
 
