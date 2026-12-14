@@ -25,7 +25,7 @@ CA/Browser Forum は、2025年4月の投票（Ballot SC-081）で、証明書の
 | 2027年3月15日から | 100日 | 100日 |
 | 2029年3月15日から | 47日 | 10日 |
 
-出典：[CA/Browser Forum：Ballot SC-081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)、[CA/Browser Forum：Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)（1.2.2 Relevant Dates）、[DigiCert：TLS certificate lifetimes will officially reduce to 47 days](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days)、[XServerビジネス：オプション独自SSLの有効期間短縮に伴うご案内](https://business.xserver.ne.jp/news/detail.php?view_id=17614)（いずれも2026年12月13日確認）。
+出典：[CA/Browser Forum：Ballot SC-081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)、[CA/Browser Forum：Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)（1.2.2 Relevant Dates）、[DigiCert：TLS certificate lifetimes will officially reduce to 47 days](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days)、XServerビジネス：オプション独自SSLの有効期間短縮に伴うご案内（いずれも2026年12月13日確認）。
 
 - 新しい期間は、**その日以降に発行・更新される証明書**に当てはまります。すでに発行済みの証明書は、記載された期限まで使えます
 - 企業認証（OV）・EV の証明書で使う**会社の情報の確認結果**は、2026年3月15日から398日まで使い回せます（DigiCertの説明）。会社の情報の確認は、ドメインの確認とは別です
@@ -82,7 +82,7 @@ Let's Encrypt は、自動で更新している人の多くは何も変えなく
 
 ### 3. 自動更新が止まりやすい場面を知っておく
 
-サーバー会社の自動更新でも、ドメインの向き先が変わると更新できなくなることがあります。たとえば XServerビジネスのマニュアルでは、**ネームサーバーやDNSの設定がそのサーバーを向いていない**場合や、**ドメインにリダイレクトの設定をしている**場合に、自動更新に失敗することがあると説明されています（[XServerビジネス：無料独自SSL設定](https://support.xserver.ne.jp/manual/man_server_ssl.php)、2026年12月13日確認）。
+サーバー会社の自動更新でも、ドメインの向き先が変わると更新できなくなることがあります。たとえば XServerビジネスのマニュアルでは、**ネームサーバーやDNSの設定がそのサーバーを向いていない**場合や、**ドメインにリダイレクトの設定をしている**場合に、自動更新に失敗することがあると説明されています（XServerビジネス：無料独自SSL設定、2026年12月13日確認）。
 
 サーバーを移すときや、ドメインの管理会社を変えるときは、証明書の更新もいっしょに確かめます。手順は「[会社のホームページのサーバーを移す順番](/articles/hp-server-iten-junban.html)」と「[会社のドメイン、期限切れと名義を確かめる](/articles/kaisha-domain-kigen-meigi.html)」にまとめています。
 
@@ -97,7 +97,7 @@ Let's Encrypt は、自動で更新している人の多くは何も変えなく
 | 更新のお知らせが届くメールアドレスは、今も読まれているか | 退職者や担当を外れた人のアドレスに届いていないか |
 | 無料の自動更新の証明書に切り替えられるか | 会社の情報を証明書に載せる必要がなければ、選べることがある |
 
-有料の企業認証・EVの証明書は、会社の情報の確認（書類や電話など）が要るため、すべてを自動にできないことがあります。XServerビジネスの案内でも、有料の証明書のうち企業認証・EVなどは、お客様の手続きが要る場合があるとされています（[オプション独自SSLの有効期間短縮に伴うご案内](https://business.xserver.ne.jp/news/detail.php?view_id=17614)、2026年12月13日確認）。
+有料の企業認証・EVの証明書は、会社の情報の確認（書類や電話など）が要るため、すべてを自動にできないことがあります。XServerビジネスの案内でも、有料の証明書のうち企業認証・EVなどは、お客様の手続きが要る場合があるとされています（エックスサーバーのオプション独自SSLの有効期間短縮に伴うご案内、2026年12月13日確認）。
 
 ## 無料SSLの自動更新が付いたサーバー
 
@@ -105,10 +105,10 @@ Let's Encrypt は、自動で更新している人の多くは何も変えなく
 
 更新を自分で管理するのが負担なら、無料SSLの自動更新が付いたレンタルサーバーにまとめる方法もあります。法人向けレンタルサーバーの「XServerビジネス」では、公式サイトで次のように案内されています（2026年12月13日確認）。
 
-- **無料独自SSL**：Let's Encrypt の証明書を、サーバーで運用するドメインに無料で設定できる（[独自SSL](https://business.xserver.ne.jp/functions/ssl/)）。ドメイン設定を追加すると、無料独自SSLの設定も同時に追加される（ドメインの運用状況により使えない場合がある）（[ドメイン設定](https://support.xserver.ne.jp/manual/man_domain_setting.php)）
-- **自動更新**：有効期間は発行日から90日で、有効期限の30日前・25日前・20日前に自動で更新される。失敗したときはメールで連絡があり、サーバーパネルから手動でも更新できる（[無料独自SSL設定](https://support.xserver.ne.jp/manual/man_server_ssl.php)）
-- **今後の短縮について**：無料独自SSLは、これまでどおり運営会社が自動で更新するため、お客様の更新作業は不要と案内されている（[オプション独自SSLの有効期間短縮に伴うご案内](https://business.xserver.ne.jp/news/detail.php?view_id=17614)）
-- **料金**：共有サーバーは月額3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月額4,180円）。14日間の無料お試しがある（[料金](https://business.xserver.ne.jp/price/)）
+- **無料独自SSL**：Let's Encrypt の証明書を、サーバーで運用するドメインに無料で設定できる（エックスサーバーの独自SSL）。ドメイン設定を追加すると、無料独自SSLの設定も同時に追加される（ドメインの運用状況により使えない場合がある）（エックスサーバーのドメイン設定）
+- **自動更新**：有効期間は発行日から90日で、有効期限の30日前・25日前・20日前に自動で更新される。失敗したときはメールで連絡があり、サーバーパネルから手動でも更新できる（エックスサーバーの無料独自SSL設定）
+- **今後の短縮について**：無料独自SSLは、これまでどおり運営会社が自動で更新するため、お客様の更新作業は不要と案内されている（エックスサーバーのオプション独自SSLの有効期間短縮に伴うご案内）
+- **料金**：共有サーバーは月額3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月額4,180円）。14日間の無料お試しがある（エックスサーバーの料金）
 
 [[aff:xserver-business|法人向けレンタルサーバー『XServerビジネス』]]
 

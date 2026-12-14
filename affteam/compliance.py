@@ -47,8 +47,9 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
         for line in body.splitlines():
             for m in pat.finditer(line):
                 is_source = line.lstrip().startswith("|") or "出典" in line
-                issues.append({"severity": "warn" if is_source else cfg["compliance"].get("advertiser_link_level", "critical"), "quote": m.group(1)[:60],
-                               "reason": ("出典としての提携先サイトへの直リンク（A8を通らない申込みになりうる。扱いは運営者が決める）" if is_source
+                # 出典も文字で書く（2026-12-14 運営者決定：「GMOとくとくBBの料金ページ（2026年12月14日確認）」のようにリンクなし）
+                issues.append({"severity": cfg["compliance"].get("advertiser_link_level", "critical"), "quote": m.group(1)[:60],
+                               "reason": ("出典としての提携先サイトへの直リンク。A8を通らない申込みになるため、出典はリンクなしの文字で書く（会社名・ページ名・確認日）" if is_source
                                           else "本文から提携先の公式サイトへの直リンク。A8を通らない申込みになり成果が付かない。文字だけにするか [[aff:案件ID|文言]] にする"),
                                "where": "記事"})
     # 広告の章の注記（inline の案件＝文中にPRラベルが付くものだけの記事は不要）

@@ -142,7 +142,7 @@ compliance:
   - '#PR'
   - '#広告'
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
-  advertiser_domains: []
+  advertiser_domains: [xserver.ne.jp]  # 提携先（XServerビジネス）。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
