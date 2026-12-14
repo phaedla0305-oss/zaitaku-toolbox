@@ -16,6 +16,7 @@ import shutil
 
 import markdown
 from markdown.extensions.toc import slugify_unicode  # 日本語の見出しをそのままIDにする
+INDEXNOW_KEY = "de96a02fb066e9435f27d1faa52e7243"  # IndexNow の公開鍵（秘密ではない。変えるときは scripts/indexnow.py も同じ値に）
 
 from . import design, tools, visual
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
@@ -707,6 +708,9 @@ def run() -> int:
     from urllib.parse import urlparse, quote
     if urlparse(base).path in ("", "/"):
         write_text(SITE_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
+        # IndexNow（Bing など）の鍵ファイル。鍵は「このドメインの持ち主が送った」ことを示すだけの公開値で、秘密ではない（2026-12-14）。
+        # 送信は scripts/indexnow.py（Actions「14. IndexNow」が毎日、公開中のサイトマップから更新分を送る）
+        write_text(SITE_DIR / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     if s.get("pretty_urls"):
         _prettify_site(base)
     print(f"[実装] サイト生成: 記事 {len(articles)} 本 → {SITE_DIR.relative_to(ROOT)}/")
