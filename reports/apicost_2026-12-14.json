@@ -1,0 +1,51 @@
+{
+  "status": "取得",
+  "steps": {
+    "調査・企画": {
+      "runs": 5,
+      "claude_calls": 3,
+      "chatgpt_calls": 2,
+      "input": 114548,
+      "output": 29641,
+      "search": 8,
+      "usd_estimate": 1.13
+    },
+    "制作・点検": {
+      "runs": 24,
+      "claude_calls": 34,
+      "chatgpt_calls": 9,
+      "input": 2146744,
+      "output": 233486,
+      "search": 50,
+      "usd_estimate": 13.76
+    },
+    "効果測定": {
+      "runs": 0,
+      "claude_calls": 0,
+      "chatgpt_calls": 0,
+      "input": 0,
+      "output": 0,
+      "search": 0,
+      "usd_estimate": 0.0
+    },
+    "再チェック": {
+      "runs": 13,
+      "claude_calls": 23,
+      "chatgpt_calls": 0,
+      "input": 271930,
+      "output": 112540,
+      "search": 0,
+      "usd_estimate": 3.34
+    },
+    "SNS案": {
+      "runs": 0,
+      "claude_calls": 0,
+      "chatgpt_calls": 0,
+      "input": 0,
+      "output": 0,
+      "search": 0,
+      "usd_estimate": 0.0
+    }
+  },
+  "usd_estimate_total": 18.23
+}

@@ -1,0 +1,511 @@
+{
+  "period": {
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "note": "両端を含む。GA4・Search Console・A8 で同じ期間"
+  },
+  "sources": {
+    "ga4": "取得",
+    "search_console": "取得",
+    "a8": "取得"
+  },
+  "rows": [
+    {
+      "slug": "auhikari-price-up-telework-switch",
+      "title": "auひかり値上げ、乗り換えるなら1/31まで｜解約金と順番",
+      "program_id": "gmo-hikari",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "betsushitsu-lan-cable-chintai-zaitaku",
+      "title": "LANケーブルを別の部屋へ延ばす前に｜賃貸の在宅勤務の確認順",
+      "program_id": "amazon-lan",
+      "impressions": 1,
+      "search_clicks": 0,
+      "search_ctr": 0.0,
+      "pageviews": 6,
+      "users": 2,
+      "sources": {
+        "Unassigned": 5,
+        "Direct": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [
+        {
+          "query": "有線 lan 部屋 遠い",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 34,
+          "property": "sc-domain:zaitaku-toolbox.com"
+        }
+      ],
+      "all_queries": [
+        {
+          "query": "有線 lan 部屋 遠い",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 34,
+          "property": "sc-domain:zaitaku-toolbox.com"
+        }
+      ]
+    },
+    {
+      "slug": "cafe-free-wifi-safety-vpn",
+      "title": "フリーWi-Fiで仕事は危険？カフェ・帰省先の対策とVPN",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 1,
+      "users": 1,
+      "sources": {
+        "Direct": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "dock-yusen-lan-sleep-fukki-tsunagaranai",
+      "title": "ドッキングステーションの有線LANがスリープ後に切れる時",
+      "program_id": "amazon-usb-lan",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 2,
+      "users": 2,
+      "sources": {
+        "Direct": 1,
+        "Unassigned": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template",
+      "title": "フリーランスに固定IPは必要？取引先のIP登録とメール例文",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "home-router-company-vpn-troubleshooting",
+      "title": "ホームルーターで会社のVPNがつながらない・切れる時の切り分け",
+      "program_id": "gmo-hikari",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "home-router-ip-restriction-access-denied",
+      "title": "ホームルーターで社内システムに入れない？IP制限の確かめ方",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 1,
+      "users": 1,
+      "sources": {
+        "Direct": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "hotel-wifi-company-vpn-shucchou",
+      "title": "ホテルWi-Fiで会社のVPNにつながらない｜出張先の確かめ方",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 1,
+      "users": 1,
+      "sources": {
+        "Direct": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "jikka-no-internet-telework-tethering",
+      "title": "実家にネットがない帰省テレワーク｜テザリングで足りるか",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 12,
+      "users": 11,
+      "sources": {
+        "Direct": 6,
+        "Organic Social": 3,
+        "Unassigned": 2,
+        "Organic Search": 1
+      },
+      "ad_clicks": 1,
+      "ad_click_rate": 0.0833,
+      "ad_click_users": 1,
+      "user_click_rate": 0.0909,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "kisei-telework-ip-seigen-checklist",
+      "title": "リモート帰省で社内ツールに入れない？出発前のIP制限チェック",
+      "program_id": "myip",
+      "impressions": 8,
+      "search_clicks": 0,
+      "search_ctr": 0.0,
+      "pageviews": 4,
+      "users": 3,
+      "sources": {
+        "Direct": 2,
+        "Organic Social": 2
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 12.8,
+          "property": "sc-domain:zaitaku-toolbox.com"
+        },
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 5.8,
+          "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+        }
+      ],
+      "all_queries": [
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 12.8,
+          "property": "sc-domain:zaitaku-toolbox.com"
+        },
+        {
+          "query": "ﾘﾓｰﾄ帰省",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 5.8,
+          "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+        }
+      ]
+    },
+    {
+      "slug": "mansion-free-wifi-company-vpn",
+      "title": "マンションの無料Wi-Fiで会社のVPNにつながらない時",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 4,
+      "users": 4,
+      "sources": {
+        "Direct": 3,
+        "Organic Search": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "moving-fiber-waiting-telework-internet",
+      "title": "引っ越しで光回線の開通待ち｜テレワークのつなぎ回線4択",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 2,
+      "users": 1,
+      "sources": {
+        "Direct": 2
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "nenmatsu-nenshi-telework-junbi-matome",
+      "title": "年末年始のテレワーク準備まとめ｜帰省・海外・新居のネット",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 13,
+      "users": 10,
+      "sources": {
+        "Direct": 5,
+        "Organic Search": 4,
+        "Unassigned": 4
+      },
+      "ad_clicks": 1,
+      "ad_click_rate": 0.0769,
+      "ad_click_users": 1,
+      "user_click_rate": 0.1,
+      "redirects": 1,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "sekai-vpn-myip-difference",
+      "title": "セカイVPNとマイIPの違い｜IP登録・帰省先・海外ならどっち？",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "softbank-air-price-up-switch-total-cost",
+      "title": "SoftBank Air値上げで乗り換え？端末残債込みの総額比較",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 9,
+      "users": 9,
+      "sources": {
+        "Direct": 7,
+        "Organic Search": 1,
+        "Unassigned": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "softbank-hikari-price-up-telework-switch",
+      "title": "ソフトバンク光の値上げ、自分は対象？据え置きと乗り換えの比べ方",
+      "program_id": "gmo-hikari",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 6,
+      "users": 2,
+      "sources": {
+        "Unassigned": 5,
+        "Direct": 1
+      },
+      "ad_clicks": 3,
+      "ad_click_rate": 0.5,
+      "ad_click_users": 1,
+      "user_click_rate": 0.5,
+      "redirects": 2,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "tanshin-funin-telework-kaisen-shinsei",
+      "title": "単身赴任先で在宅勤務するには？回線と会社への申請、内示からの順番",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 0,
+      "users": 0,
+      "sources": {},
+      "ad_clicks": 0,
+      "ad_click_rate": null,
+      "ad_click_users": 0,
+      "user_click_rate": null,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "year-end-overseas-remote-work-checklist",
+      "title": "【年末年始】海外から社内システムに入れない？原因と出発前チェック",
+      "program_id": "myip",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 10,
+      "users": 10,
+      "sources": {
+        "Direct": 5,
+        "Organic Search": 4,
+        "Organic Social": 1
+      },
+      "ad_clicks": 0,
+      "ad_click_rate": 0.0,
+      "ad_click_users": 0,
+      "user_click_rate": 0.0,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    },
+    {
+      "slug": "zaitaku-home-router-erabikata",
+      "title": "オンライン会議にホームルーターは使える？光回線・テザリングと比較",
+      "program_id": "gmo-homewifi",
+      "impressions": 0,
+      "search_clicks": 0,
+      "search_ctr": null,
+      "pageviews": 3,
+      "users": 2,
+      "sources": {
+        "Organic Social": 2,
+        "Unassigned": 1
+      },
+      "ad_clicks": 1,
+      "ad_click_rate": 0.3333,
+      "ad_click_users": 1,
+      "user_click_rate": 0.5,
+      "redirects": 0,
+      "index": "Submitted and indexed",
+      "top_queries": [],
+      "all_queries": []
+    }
+  ],
+  "revenue": null,
+  "conversions": null,
+  "pending_conversions": null,
+  "pending_revenue": null,
+  "other_pages": {
+    "/": 114,
+    "/index.html": 4,
+    "localhost/": 2,
+    "localhost/articles/_pxtest.html": 2,
+    "/articles/": 2,
+    "/go/gmo-hikari.html": 2,
+    "phaedla0305-oss.github.io/zaitaku-toolbox/": 1,
+    "/feed.xml": 1,
+    "/go/myip.html": 1,
+    "/images/": 1
+  },
+  "hosts": {
+    "zaitaku-toolbox.com": 189,
+    "phaedla0305-oss.github.io": 11,
+    "localhost": 4
+  },
+  "prod_host": "zaitaku-toolbox.com",
+  "other_host_events": {},
+  "click_check": [
+    {
+      "program_id": "gmo-hikari",
+      "a8": 5,
+      "ga_click": 3,
+      "ga_redirect": 2,
+      "gap": 0
+    },
+    {
+      "program_id": "gmo-homewifi",
+      "a8": 6,
+      "ga_click": 2,
+      "ga_redirect": 0,
+      "gap": 4
+    },
+    {
+      "program_id": "myip",
+      "a8": 4,
+      "ga_click": 1,
+      "ga_redirect": 1,
+      "gap": 2
+    }
+  ],
+  "candidates": []
+}
