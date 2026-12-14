@@ -1,0 +1,44 @@
+[
+  {
+    "severity": "warn",
+    "quote": "Zoho Mail 無料プランを日本のデータセンター（日本語版の申し込み）で使え",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "2027年1月の「差出人」機能の終了に、自社で持つ独自ドメインのアドレス（Gma",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Zoho Mail 無料プランで、エイリアス（別名アドレス）やグループアドレスを",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Zoho Mail 無料プラン・Cloudflare Email Routing",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "XServerビジネス共有サーバーで作れるメールアドレスの上限数。機能一覧は「無",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "さくらのメールボックスの「月額88円から」がどの契約期間（3年・2年・1年・毎月",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "お名前メールは、2026年12月14日に見た公式ページに「臨時メンテナンスのため",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
