@@ -1,0 +1,14 @@
+[
+  {
+    "severity": "warn",
+    "quote": "独自ドメイン（Google 以外のサーバー）のアドレスを無料の Gmail に差",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Gmail モバイルアプリの扱い。answer/17101213 は「ウェブ版 ",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
