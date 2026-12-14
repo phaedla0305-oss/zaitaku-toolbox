@@ -1,0 +1,19 @@
+# 14. IndexNow: 4サイトの新しい・更新したページを Bing などに毎日知らせる（2026-12-14）
+# 公開中のサイトマップから直近2日の更新分だけ送る。送るのは公開URLだけで、秘密の値は使わない
+name: 14. IndexNow
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 日本時間 7:30（夜の改善・朝のマージ後の公開を拾う）
+  workflow_dispatch:
+    inputs:
+      days: { description: "何日前までの更新を送るか", default: "2" }
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/indexnow.py --days "${{ github.event.inputs.days || '2' }}"
