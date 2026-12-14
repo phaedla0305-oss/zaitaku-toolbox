@@ -549,3 +549,10 @@ MODEL_CSS += """
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .cta-box .cta:focus-visible{outline-offset:4px}
 """
+
+# 目次・「先に結論」から飛んだ見出しが、上に固定したヘッダーの下に隠れないようにする（2026-12-14、UI UX Pro Max 優先度9「Navigation」）
+# 動きを減らす設定の読者には、なめらかなスクロールを使わない（MotionSites craft「reduced motion respected」）。
+MODEL_CSS += """
+main [id]{scroll-margin-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+"""
