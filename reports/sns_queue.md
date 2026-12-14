@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## note-kisei-setsuzoku-test（案 v2）
+
+```
+【PR】自宅では入れる社内ツールが、テザリングだと入れない。そんなときはIP制限の可能性があります。試した日時・回線・エラーの文言を添えて、IT担当が休みに入る前に聞いておくのが確実です。noteに手順を書きました。リンク先のサイトに広告を含みます。
+https://note.com/ripe_serval3577/n/n94c37eca22a9
+```
+
 ## jikka-no-internet-telework-tethering（案 v3）
 
 ```
