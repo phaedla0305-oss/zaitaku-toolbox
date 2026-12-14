@@ -517,7 +517,7 @@ function renderRoadmap(){
   const tot=cohort.map(s=>Object.values(s.months||{}).reduce((a,b)=>a+b,0));
   c+=`<tr><td>計</td>${tot.map(v=>`<td>${v}</td>`).join("")}<td>${tot.reduce((a,b)=>a+b,0)}</td></tr>`;
   document.getElementById("rm-cohort").innerHTML=cm.length?c+"</tbody>":"<tbody><tr><td>記事がありません</td></tr></tbody>";
-  // 決定と協議の記録（新しい順。status：決定＝運営者が決めた／案＝両AIの協議中で未承認／事実＝確かめた事実）
+  // 決定と協議の記録（新しい順。status：決定＝運営者が決めた／案＝両AIの協議中で未承認／事実＝確かめた事実／試算＝仮定つきの計算）
   const log=(R.decisions||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const cls={"決定":"ok","案":"wait"};
   document.getElementById("rm-log").innerHTML=log.length?`<thead><tr><th>日付</th><th>区分</th><th>内容</th><th>出した人</th></tr></thead><tbody>`+
