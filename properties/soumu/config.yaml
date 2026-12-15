@@ -31,6 +31,7 @@ site:
     ssl-shoumeisho-kigen-tanshuku: ["hp-server-iten-junban", "kaisha-domain-kigen-meigi", "security-action-sengen"]
     taishokusha-mail-account: ["kaisha-mail-dokode-hikaku", "dokuji-domain-mail-ikou", "security-action-sengen"]
     windows10-nokori-pc-taiou: ["kaisha-router-koushin", "security-action-sengen", "taishokusha-mail-account"]
+    gyoumu-soft-shiryou-seikyu-mae: ["security-action-sengen", "taishokusha-mail-account", "kaisha-mail-dokode-hikaku"]
   design:
     topics: {title: 作業から探す, note: やりたい作業を選ぶと、その手順の記事をまとめて見られます。}  # トップの分類別の入口（2026-12-13）
     tagline:
@@ -145,7 +146,7 @@ compliance:
   advertiser_domains: [xserver.ne.jp]  # 提携先（XServerビジネス）。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
-  source_domains: [jprs.jp, pc3r.jp, kagoya.jp, zoho.com, onamae.com, sakura.ad.jp, ntt-east.co.jp, flets.com, aterm.jp, buffalo.jp, digicert.com, whatsnewmail.yahoo.co.jp, monodukuri-hojo.jp]  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
+  source_domains: [jprs.jp, pc3r.jp, kagoya.jp, zoho.com, onamae.com, sakura.ad.jp, ntt-east.co.jp, flets.com, aterm.jp, buffalo.jp, digicert.com, whatsnewmail.yahoo.co.jp, monodukuri-hojo.jp, goengoen.com]  # goengoen.com：資料請求の記事の出典（利用規約など、2026-12-15。A8で提携したら advertiser_domains へ移す）  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
     level: critical
