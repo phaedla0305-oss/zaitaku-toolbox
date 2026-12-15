@@ -1,6 +1,6 @@
 # SEO対策（検索・AI検索での見え方）
 
-- 更新：毎日の調査（`docs/policy-daily-research_2026-12-09.md`）。最終更新：2026-12-14
+- 更新：毎日の調査（`docs/policy-daily-research_2026-12-09.md`）。最終更新：2026-12-16（SEO-012 を追加）
 - 記録：`reports/research/daily/`
 
 ## いま有効な知見
@@ -15,6 +15,7 @@
 - **SEO-009** 広告・有料掲載のリンクには rel="sponsored" を推奨、nofollow も引き続き許容（2026-12-10、Google Search Central「外部リンクの関係性」。中継ページの扱いは記載なし）。当サイトは `affteam/build.py` で A8 リンクに rel="nofollow sponsored noopener" を付与済み（12/10 確認）。読者向けのPR表記とは別の点検項目として扱う（ChatGPT案を確かめて採用）
 - **SEO-010** Search Console の「検索の生成 AI パフォーマンス レポート」：AI による概要・AI モード・Discover の生成AI機能での表示回数を専用ビューで見られる（2026-06-03 発表、2026-08-31 に全サイトへ提供）。同じデータは通常の検索パフォーマンスにも含まれる。**2026-12-01 からクリック数・平均CTRが追加**。生成AI機能の検索語は個別には出ず、意味の近い「クエリグループ」と表示シェア（表示100超のグループだけ、20%刻み）で示す（段階的に提供）。YouTube・Instagram・TikTok・X のアカウントもプラットフォーム プロパティとして見られる（2026-12-14、Google公式ブログ https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports ・ /2026/12/search-generative-ai-insights 、一次。**SEO-007を補強**：生成AIの表示が0・グループが出ないことを「AIに出ていない・需要なし」と断定しない）
 - **SEO-011** サイト名はトップページの WebSite 構造化データ（name・url、任意で alternateName）が最も重く、og:site_name・title・見出しも参考にされる。サイト名はドメイン／サブドメインごとに1つ（サブディレクトリ単位は不可）。確かめるのは Schema Markup Validator（リッチリザルト テストは非対応）（2026-12-14、Google Search Central「サイト名」、検索結果の抜粋で確認）。当サイトは `affteam/build.py` でトップに WebSite（name・url）と og:site_name を出力済み、新サイト3つは別ドメイン（12/14 確認）
+- **SEO-012**（SEO-010 を補強、AIB-008 と対）Search Console の生成AI機能への掲載の切り替え（Google 公式ブログ https://blog.google/products-and-platforms/products/search/new-controls-website-owners/ 、2026-06-03公開・08-31更新、2026-12-16確認、一次）：AI による概要・AI モード・Discover の AI 概要に、サイトを表示し回答の根拠に使わせるかを選べる。外したサイトは生成AI機能からの表示・流入を受けない。生成AI機能の外では順位の要素ではない。6月に英国の一部で試験、**8/31 に全世界の全サイトへ提供**。ページごとの表示・国の情報も提供。**使い道**：12/21 の週次で4サイトの切り替えが「含める」になっているかを確かめる（設定は変えない。変えるなら運営者の判断）。SEO-010 のレポートが0のときは、切り替え→インデックス→スニペット表示の順に見る
 - **当サイトでの検証（2026-12-14）**：SEO-004 の未登録2本（年末年始まとめ・カフェWi-Fi）はサイトマップに載り、内部リンクもトップ＋記事7本／9本から張られていた＝追加の対処なし、12/24 にインデックス状態を見る（Q-020）。SEO-005 の title と h1 は公開19記事すべてで同じ言葉で始まる（Q-021 前半）
 
 ## 当サイトの現状（2026-12-09）

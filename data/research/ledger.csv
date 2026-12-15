@@ -143,3 +143,18 @@ date,field,url,topic,knowledge_id,status
 2026-12-15,⑤トレンド,https://www.ntt-east.co.jp/release/detail/20260930_02.html,NTT東日本 2027年の料金・工事費改定（フレッツ光工事費・HGW・VPN）,TRD-013,新規
 2026-12-15,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート未開始（12/15、件数に数えない）,TRD-007,変化なし
 2026-12-15,⑤トレンド,https://houmukyoku.moj.go.jp/tokyo/page000001_01072.html,住所等変更登記の義務化（2026-04-01〜、2年以内、スマート変更登記）※ChatGPT案の確認,TRD-014,新規
+2026-12-16,⑧AIビジネス,https://platform.claude.com/docs/en/build-with-claude/search-results,Claude API search_result ブロック（source・title付きの引用）,AIB-006,新規
+2026-12-16,⑧AIビジネス,https://platform.claude.com/docs/en/build-with-claude/batch-processing,Claude Message Batches（50%割引・24時間・29日保持）,AIB-007,新規
+2026-12-16,⑧AIビジネス,https://developers.google.com/search/docs/appearance/ai-features,Google AI機能とウェブサイト（特別な最適化・llms.txt不要）,AIB-008,新規
+2026-12-16,⑧AIビジネス,https://blog.google/products-and-platforms/products/search/new-controls-website-owners/,Search Console 生成AI機能への掲載の切り替え（8/31全世界）,SEO-012,新規
+2026-12-16,⑧AIビジネス,https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/,AI概要と1位CTR（約58%低い、2025/12）,AIB-009,新規
+2026-12-16,⑧AIビジネス,https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-2026-update,AI概要とCTR（2026/2に戻り、引用ブランド約2.2倍）,AIB-009,新規
+2026-12-16,③UI,https://www.nngroup.com/articles/in-page-links-content-navigation/,NN/g ページ内リンク（目次の誤解・ラベル）,UI-004,新規
+2026-12-16,③UI,https://www.nngroup.com/articles/table-of-contents/,NN/g 目次の置き場所・固定しない・スマホ,UI-005,新規
+2026-12-16,③UI,_site/articles/*.html（自サイト計測）,移動リンクの着地から広告までのPR表記・向かない条件（21記事）,UI-006,新規（検証）
+2026-12-16,③UI,affteam/build.py・_site/articles/*.html（自サイト計測）,目次の置き場所（導入文の前）・項目数,UI-007,新規（検証）
+2026-12-16,⑤トレンド,https://internet.watch.impress.co.jp/docs/news/2145058.html,NTT西日本の2027年改定（HGW月275円）・光コラボの発表なし,TRD-013,更新
+2026-12-16,⑤トレンド,https://gmobb.jp/support/news/20251211.html,GMOとくとくBB 前年の年末年始休業（今年は12/16も未掲載）,TRD-010,更新
+2026-12-16,⑤トレンド,https://blogs.windows.com/japan/2025/12/05/advancing-microsoft-365-new-capabilities-and-pricing-update/,Microsoft 365 法人向け価格改定（2026-07-01）,TRD-015,新規
+2026-12-16,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート予告のまま（12/16、件数に数えない）,TRD-007,変化なし
+2026-12-16,⑦新サイト,（検索結果）相続した実家 住所変更登記 親 施設 入居,NEW-006 細い語の競合度（低〜中）,NEW-006,更新
