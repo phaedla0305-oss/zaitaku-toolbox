@@ -150,7 +150,7 @@ SoftBank 光を使っている人は「[ソフトバンク光の値上げ、自�
 
 出典：とくとくBBホームWi-Fi 公式サイト、GMOとくとくBBの料金ページ
 
-表の端末代金はSpeed Wi-Fi HOME 5G L13のものです。Speed Wi-Fi HOME 5G L14の端末代・割引・申込み条件は確かめられていないため、L14を選ぶ場合は、機種ごとの端末代を公式サイトで確かめてから計算表の c・e に入れてください。<!-- 要確認: L14の端末代・割引・申込み条件（gmobb.jp公式。2026-12-11はページを取得できず未確認）（2026-12-14 公式で確認できず：https://gmobb.jp/gmohomewifi/device/ 、https://gmobb.jp/news/details/477/ 、https://gmobb.jp/wimax/device/l14/ 、https://www.gmobb.jp/wifi/ 。いずれも自動取得で403） （2026-12-14 Chromeで https://gmobb.jp/gmohomewifi/price/ と /gmohomewifi/device/ を確認：端末代33,264円・36回分割の記載は1種類で、機種ごとの区別やL14の端末代の記載なし）【期限 2026-12-21／確かめ方：ChromeでGMOとくとくBBホームWi-Fiの料金・端末ページを再確認】-->
+表の端末代金はSpeed Wi-Fi HOME 5G L13のものです。Speed Wi-Fi HOME 5G L14の端末代・割引・申込み条件は確かめられていないため、L14を選ぶ場合は、機種ごとの端末代を公式サイトで確かめてから計算表の c・e に入れてください。<!-- 要確認: L14の端末代・割引・申込み条件（gmobb.jp公式。2026-12-11はページを取得できず未確認）（2026-12-14 公式で確認できず：https://gmobb.jp/gmohomewifi/device/ 、https://gmobb.jp/news/details/477/ 、https://gmobb.jp/wimax/device/l14/ 、https://www.gmobb.jp/wifi/ 。いずれも自動取得で403） （2026-12-14 Chromeで https://gmobb.jp/gmohomewifi/price/ と /gmohomewifi/device/ を確認：端末代33,264円・36回分割の記載は1種類で、機種ごとの区別やL14の端末代の記載なし）（2026-12-16 Chromeで https://gmobb.jp/gmohomewifi/device/ を再確認：端末スペックのページの文字情報は Speed Wi-Fi HOME 5G L13 だけで、端末代33,264円（税込）・36回分割・分割相当の割引924円で36か月利用なら実質無料の記載。L14の記載なし。トップ https://gmobb.jp/gmohomewifi/ は画像だけで文字を取得できず）【期限 2026-12-28／確かめ方：申込みフォームの機種の選択肢と、A8の案件詳細（運営者のログイン）でL14を扱っているかを見る。L13だけなら、機種の節の「2つ掲載」とL14の案内を直す】-->
 
 端末代が実質0円になる利用期間は、公式サイト内に「24か月」と「36か月」の両方の表記があります（2026-12-07時点）。計算表の e（途中解約の費用）に関わるので、申込み前に公式サイトで確かめてください。料金は変わることがあるため、最新の金額も公式サイトで確かめてください。
 
