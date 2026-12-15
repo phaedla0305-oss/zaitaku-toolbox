@@ -1,0 +1,14 @@
+[
+  {
+    "severity": "warn",
+    "quote": "Windows 11の設定画面のパス（ネットワークとインターネット＞Wi-Fi＞",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Apple公式で、Optionキー＋Wi-Fiメニューの「PHYモード」表示と、",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
