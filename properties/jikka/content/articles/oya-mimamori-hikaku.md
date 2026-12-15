@@ -3,9 +3,9 @@ title: "離れて暮らす親の見守り比較｜郵便局・セコム・ALSOK�
 description: "離れて暮らす親の見守りを、郵便局・象印・セコム・ALSOK・自治体の5つで比較しました。様子を知りたいだけなら郵便局か象印、駆けつけが要るならセコムかALSOKです。月額・初期費用・1年目の総額、親の家にネット回線が要るかを公式ページから整理しています。"
 slug: oya-mimamori-hikaku
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-15
 review_by: 2027-06-30   # 料金は各社で改定がある。セコムは設置するセンサーで変わる。半年ごとに公式ページと照合
-program_id: none
+program_id: alsok-home
 keyword: "親 見守り 比較 離れて暮らす 郵便局 象印 セコム ALSOK 費用"
 ---
 
@@ -25,7 +25,7 @@ keyword: "親 見守り 比較 離れて暮らす 郵便局 象印 セコム ALS
 | セコム 親の見守りプラン（レンタル） | 救急ペンダントと、動きが止まると知らせるセンサー | 5,610円 | 54,890円＋保証金20,000円 | あり（24時間365日） | 要らない（家の電話・ネット回線を使わない） |
 | 自治体の緊急通報システム | ボタンで通報、駆けつけ員の派遣など | 区市町村で違う（例：文京区は月350円） | 区市町村で違う | 区市町村で違う | 区市町村で違う |
 
-出典：[郵便局のみまもりサービス](https://www.post.japanpost.jp/life/mimamori/)・[使い方](https://www.post.japanpost.jp/life/mimamori/howto.html)・[よくある質問](https://www.post.japanpost.jp/life/mimamori/faq.html)、[象印 みまもりほっとライン](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/product/)・[よくある質問](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/faq/)、[ALSOK みまもりサポート](https://www.alsok.co.jp/person/mimamori/)、[セコム 親の見守りプラン](https://www.secom.co.jp/homesecurity/plan/seniorparents/)、[文京区 救急通報システム](https://www.city.bunkyo.lg.jp/hoken/koresha/service/hitorigurashimimamori/kinkyuusystem.html)（いずれも2026年12月13日確認）。
+出典：[郵便局のみまもりサービス](https://www.post.japanpost.jp/life/mimamori/)・[使い方](https://www.post.japanpost.jp/life/mimamori/howto.html)・[よくある質問](https://www.post.japanpost.jp/life/mimamori/faq.html)、[象印 みまもりほっとライン](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/product/)・[よくある質問](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/faq/)、ALSOK みまもりサポート、[セコム 親の見守りプラン](https://www.secom.co.jp/homesecurity/plan/seniorparents/)、[文京区 救急通報システム](https://www.city.bunkyo.lg.jp/hoken/koresha/service/hitorigurashimimamori/kinkyuusystem.html)（いずれも2026年12月13日確認）。
 
 **セコムの料金は一例です。** 置くセンサーの数で変わると公式に書かれています。**ALSOKの料金は**、緊急通報の機器1台だけの場合です。持ち歩けるペンダント型のボタンは、レンタルなら月198円が加わります。
 
@@ -70,6 +70,26 @@ keyword: "親 見守り 比較 離れて暮らす 郵便局 象印 セコム ALS
 | 料金の選び方 | レンタルか買い取り | お買い上げ・レンタル・ゼロスタートの3つ |
 
 **親が自分でボタンを押せるか**を先に考えます。押せない状態に備えるなら、動きが止まったことをセンサーで知らせる方式が向いています。
+
+### 防犯・火災も一緒に備えるなら：ALSOKのホームセキュリティ
+
+※ここからはPRです。当サイトが提携しているサービスを紹介します。
+
+親がひとりで暮らす家では、体調の急変だけでなく、**空き巣や火災**も離れた家族には気づきにくい心配です。ALSOKは、見守り専用のみまもりサポートとは別に、家全体を見張る**ホームセキュリティ**を案内しています。公式ページ（一戸建て向け）で案内されている主な機能は次のとおりです。
+
+| 機能 | 公式の案内 |
+|---|---|
+| 侵入 | 窓やドアからの侵入を感知（在宅中の警備もできる） |
+| 非常 | 身の危険を感じたときにボタンを押して通報 |
+| 火災・ガス漏れ | 火災による温度の変化や煙、都市ガス・LPガスなどのガス漏れを感知 |
+| 救急情報 | 持病やかかりつけの病院などを登録しておき、救急搬送のときに救急隊員へ引き継ぐ |
+| 料金の選び方 | お買い上げ・レンタル・ゼロスタートの3つのプラン |
+
+料金は、家の間取りや付けるセンサーで変わると案内されており、公式ページではプランごとの例が示されています。**実家の間取りに合わせた金額は、パンフレットの請求や相談で確かめます**。WEBで資料請求すると、紙のパンフレットが届くと案内されています。
+
+見守り（みまもりサポート）とホームセキュリティのどちらが合うかは、上の「倒れたときの駆けつけ」だけが要るのか、防犯・火災まで要るのかで決めます。申し込む前に、契約期間と途中でやめるときの解約金も書面で確かめてください。
+
+- ALSOKのホームセキュリティのパンフレットを取り寄せる：[[aff:alsok-home|ALSOKホームセキュリティ]]
 
 ## 持病があるなら：自治体の緊急通報システム
 
@@ -126,4 +146,5 @@ A. やめられますが、条件があります。
 - 象印マホービン「[みまもりポット よくあるご質問](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/faq/)」（2026年12月14日確認）
 - セコム「[ホームセキュリティのご契約についてよくあるご質問](https://www.secom.co.jp/homesecurity/support/faq/contract.html)」（2026年12月14日確認）
 - セコム「[プラン別価格・費用比較一覧（親の見守りプラン）](https://www.secom.co.jp/homesecurity/price/?plan_type=seniorparents)」（2026年12月14日確認）
-- ALSOK「[個人向け商品のよくあるご質問](https://www.alsok.co.jp/person/faq/)」（2026年12月14日確認）
+- ALSOK「個人向け商品のよくあるご質問」（2026年12月14日確認）
+- ALSOK「一戸建て・一軒家向けの料金プラン」「料金プラン」「個人向けパンフレット一覧」（2026年12月15日確認）
