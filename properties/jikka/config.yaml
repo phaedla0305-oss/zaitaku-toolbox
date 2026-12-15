@@ -189,16 +189,33 @@ programs:
         - "遠方に住んでいても、オンライン面談・メール・チャット・電話などで売却の相談に対応と案内（よくある質問）"
         - "直接買取のため諸経費がかからないと案内（トップページ）"
         - "流れ：お問い合わせ → 現地調査・査定（無料）→ 契約 → 決済・引き渡し（トップページ「買取の流れ」）"
+  - id: alsok-home
+    name: "ALSOKホームセキュリティ（ALSOK株式会社）"
+    asp: "A8.net"
+    # 2026-12-15 提携完了。A8「広告リンク作成」で掲載サイト＝離れた実家の手引きのテキスト素材（素材ID 002）
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIRAJ+30CYF6+3ZES+5YRHE"
+    impression: "https://www12.a8.net/0.gif?a8mat=4BIRAJ+30CYF6+3ZES+5YRHE"
+    link_text: "ALSOKホームセキュリティ"  # A8 素材の文言（改変禁止）
+    rules: >-
+      ホームセキュリティの資料請求。成果は広告主新規、WEB申込後60日以内の資料到着と本人確認。否認：不正・重複、リスティング違反、1世帯2回以上、まもるっく（モバイルみまもりセキュリティ）希望、確認時に内容不十分。
+      リスティングNG：社名・商標。みまもりサポートの資料請求が成果になるかはA8に記載なし（記事ではホームセキュリティとして紹介する）
+    facts:
+      checked: "2026-12-15"
+      source: "https://www.alsok.co.jp/person/ikkodate/"
+      items:
+        - "侵入・非常・火災・ガス漏れ・救急情報・画像確認の機能を案内（一戸建て向けページ）"
+        - "料金はお買い上げ・レンタル・ゼロスタートの3プラン（料金プランのページ）"
+        - "WEBで資料請求すると紙のパンフレットを送ると案内（個人向けパンフレット一覧）"
 compliance:
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
-  source_domains: [japanpost.jp, zojirushi.co.jp, secom.co.jp, alsok.co.jp]
+  source_domains: [japanpost.jp, zojirushi.co.jp, secom.co.jp]
   allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
   sns_tags:
   - '#PR'
   - '#広告'
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
-  advertiser_domains: [sharing-tech.co.jp, amamorishuuri110ban.jp, akiya-kaitori.net, souzoku-no-madoguchi.net]  # 提携先。出典も文字で書く（2026-12-14 運営者決定）
+  advertiser_domains: [sharing-tech.co.jp, amamorishuuri110ban.jp, akiya-kaitori.net, souzoku-no-madoguchi.net, alsok.co.jp]  # 提携先。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
