@@ -45,6 +45,20 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
+## home-router-yoru-osoi-telework（案 v1）
+
+```
+【PR】ホームルーターが夜だけ遅い時、買い替える前に「昼と夜」「ルーターの近くと仕事の机」で同じように測って比べると、回線の混雑か家の中のWi-Fiかを切り分けやすくなります。測る順番を記事にまとめました。
+https://zaitaku-toolbox.com/articles/home-router-yoru-osoi-telework.html?utm_source=x&utm_medium=social&utm_campaign=home-router-yoru-osoi-telework&utm_content=v1
+```
+
+## vdsl-telework-muri-mansion（案 v1）
+
+```
+【PR】マンションの回線がVDSL方式でも、テレワークが無理とは限りません。仕事をする時間帯に上り（送信）の速度を測り、Web会議の推奨帯域を満たしていればそのまま使えることも。確かめる順番を記事にまとめました。
+https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=x&utm_medium=social&utm_campaign=vdsl-telework-muri-mansion&utm_content=v1
+```
+
 ## wimax-l14-telework-wifi7-company-pc（案 v1）
 
 ```
