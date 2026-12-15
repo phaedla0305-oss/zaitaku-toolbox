@@ -26,7 +26,8 @@ site:
     kisei-jikka-katazuke-junban: ["kisei-jikka-tenken", "jikka-akiya-saisho-1kagetsu", "oya-genki-uchi-jikka-kanri"]
     kisei-jikka-tenken: ["jikka-amamori-enpou", "akiya-shiroari-tachiai-nashi", "akiya-gaijuu-enpou"]
     oya-genki-uchi-jikka-kanri: ["oya-mimamori-hikaku", "souzoku-akiya-uru-nokosu", "jikka-akiya-saisho-1kagetsu"]
-    oya-mimamori-hikaku: ["oya-genki-uchi-jikka-kanri", "kisei-jikka-tenken", "jikka-akiya-saisho-1kagetsu"]
+    oya-mimamori-hikaku: ["oya-genki-uchi-jikka-kanri", "oya-nyuin-mimoto-hoshounin-enpou", "kisei-jikka-tenken"]
+    oya-nyuin-mimoto-hoshounin-enpou: ["oya-genki-uchi-jikka-kanri", "oya-mimamori-hikaku", "jikka-akiya-saisho-1kagetsu"]   # 2026-12-15 追加
     souzoku-akiya-uru-nokosu: ["souzoku-touki-deadline-2027", "souzoku-touki-shorui-nai", "jikka-akiya-saisho-1kagetsu"]
     souzoku-touki-deadline-2027: ["souzoku-touki-shorui-nai", "souzoku-akiya-uru-nokosu", "jikka-akiya-saisho-1kagetsu"]
     souzoku-touki-shorui-nai: ["souzoku-touki-deadline-2027", "souzoku-akiya-uru-nokosu", "oya-genki-uchi-jikka-kanri"]
