@@ -9,6 +9,13 @@
 https://note.com/ripe_serval3577/n/n94c37eca22a9
 ```
 
+## note-kisei-tsushin-keiyaku（案 v3）
+
+```
+【PR】借りる・足すなら、月額だけでなく「使う期間」「返却や解約の手間」「届くまでの日数」も比べます。帰省中だけ働く人向けの確認メモをnoteに書きました。Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n9d95f18380a8
+```
+
 ## jikka-no-internet-telework-tethering（案 v3）
 
 ```
@@ -16,11 +23,11 @@ https://note.com/ripe_serval3577/n/n94c37eca22a9
 https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v3
 ```
 
-## note-kisei-tsushin-keiyaku（案 v3）
+## nenmatsu-nenshi-telework-junbi-matome（案 v3）
 
 ```
-【PR】借りる・足すなら、月額だけでなく「使う期間」「返却や解約の手間」「届くまでの日数」も比べます。帰省中だけ働く人向けの確認メモをnoteに書きました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n9d95f18380a8
+【PR】帰省先では、自宅で使えていた社内ツールに入れないことがあります。会社のルールと、使う予定の回線での接続テストを休み前に。場面別の確認記事を紹介します。固定IPの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v3
 ```
 
 ## year-end-overseas-remote-work-checklist（案 v3）
@@ -31,13 +38,6 @@ https://note.com/ripe_serval3577/n/n9d95f18380a8
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
 ```
 
-## nenmatsu-nenshi-telework-junbi-matome（案 v3）
-
-```
-【PR】帰省先では、自宅で使えていた社内ツールに入れないことがあります。会社のルールと、使う予定の回線での接続テストを休み前に。場面別の確認記事を紹介します。固定IPの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v3
-```
-
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
@@ -45,11 +45,18 @@ https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
-## flets-hikari-koujihi-neage-moushikomi（案 v1）
+## wimax-l14-telework-wifi7-company-pc（案 v1）
 
 ```
-【PR】4月の引っ越し。工事費の値上げも、新居で在宅勤務を始められるかも気になりますね。申込期限と開通希望日を分けて考える手順を記事で紹介します。提携先のGMOとくとくBB光の案内も含みます。
-https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?utm_source=x&utm_medium=social&utm_campaign=flets-hikari-koujihi-neage-moushikomi&utm_content=v1
+【PR】端末代を払っても、Web会議の途切れ方が変わらなかったら困りますよね。WiMAX L14への買い替え前に確かめたいことを記事で紹介します。提携先のとくとくBBホームWi-Fiの案内も含みます。
+https://zaitaku-toolbox.com/articles/wimax-l14-telework-wifi7-company-pc.html?utm_source=x&utm_medium=social&utm_campaign=wimax-l14-telework-wifi7-company-pc&utm_content=v1
+```
+
+## company-vpn-changed-home-not-connecting（案 v1）
+
+```
+【PR】会社のVPNが変わってから、自宅でつながらない。会社PCの設定を触っていいのか迷いますよね。設定を変えずに確かめる手順と、情シスへの連絡例文を記事にまとめました。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/company-vpn-changed-home-not-connecting.html?utm_source=x&utm_medium=social&utm_campaign=company-vpn-changed-home-not-connecting&utm_content=v1
 ```
 
 ## yasumiake-kaisha-vpn-tsunagaranai（案 v1）
@@ -59,6 +66,13 @@ https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?
 https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=yasumiake-kaisha-vpn-tsunagaranai&utm_content=v1
 ```
 
+## flets-hikari-koujihi-neage-moushikomi（案 v1）
+
+```
+【PR】4月の引っ越し。工事費の値上げも、新居で在宅勤務を始められるかも気になりますね。申込期限と開通希望日を分けて考える手順を記事で紹介します。提携先のGMOとくとくBB光の案内も含みます。
+https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?utm_source=x&utm_medium=social&utm_campaign=flets-hikari-koujihi-neage-moushikomi&utm_content=v1
+```
+
 ## auhikari-price-up-telework-switch（案 v1）
 
 ```
@@ -66,18 +80,25 @@ https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_
 https://zaitaku-toolbox.com/articles/auhikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=auhikari-price-up-telework-switch&utm_content=v1
 ```
 
-## note-chintai-haisen-mae（案 v1）
-
-```
-【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n4ea2ddddaec5
-```
-
 ## note-dock-lan-kounyu-mae（案 v1）
 
 ```
 【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
 https://note.com/ripe_serval3577/n/n590740e465f4
+```
+
+## softbank-air-price-up-switch-total-cost（案 v1）
+
+```
+【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
+https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
+```
+
+## note-chintai-haisen-mae（案 v1）
+
+```
+【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
+https://note.com/ripe_serval3577/n/n4ea2ddddaec5
 ```
 
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
@@ -88,18 +109,11 @@ https://note.com/ripe_serval3577/n/n590740e465f4
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
-## softbank-air-price-up-switch-total-cost（案 v1）
+## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
-【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
-https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
-```
-
-## hotel-wifi-company-vpn-shucchou（案 v1）
-
-```
-【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
+【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
 ## mansion-free-wifi-company-vpn（案 v1）
@@ -109,11 +123,11 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
 ```
 
-## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
+## hotel-wifi-company-vpn-shucchou（案 v1）
 
 ```
-【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
-https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
 ## tanshin-funin-telework-kaisen-shinsei（案 v1）
