@@ -31,6 +31,7 @@ site:
     ssl-shoumeisho-kigen-tanshuku: ["hp-server-iten-junban", "kaisha-domain-kigen-meigi", "security-action-sengen"]
     taishokusha-mail-account: ["kaisha-mail-dokode-hikaku", "dokuji-domain-mail-ikou", "security-action-sengen"]
     windows10-nokori-pc-taiou: ["kaisha-router-koushin", "security-action-sengen", "taishokusha-mail-account"]
+    gyoumu-soft-shiryou-seikyu-mae: ["security-action-sengen", "taishokusha-mail-account", "kaisha-mail-dokode-hikaku"]
   design:
     topics: {title: 作業から探す, note: やりたい作業を選ぶと、その手順の記事をまとめて見られます。}  # トップの分類別の入口（2026-12-13）
     tagline:
