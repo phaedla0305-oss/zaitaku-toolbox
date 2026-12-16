@@ -1,68 +1,84 @@
 {
   "period": {
-    "start": "2026-12-03",
-    "end": "2026-12-09",
+    "start": "2026-12-10",
+    "end": "2026-12-15",
     "note": "両端を含む。GA4・Search Console・A8 で同じ期間"
   },
   "ga4": {
     "status": "取得",
     "pages": {
-      "nenmatsu-nenshi-telework-junbi-matome": {
-        "pageviews": 12,
-        "users": 10,
+      "betsushitsu-lan-cable-chintai-zaitaku": {
+        "pageviews": 5,
+        "users": 1,
         "sources": {
-          "Direct": 5,
-          "Organic Search": 4,
-          "Unassigned": 3
-        }
-      },
-      "year-end-overseas-remote-work-checklist": {
-        "pageviews": 10,
-        "users": 10,
-        "sources": {
-          "Direct": 5,
-          "Organic Search": 4,
-          "Organic Social": 1
-        }
-      },
-      "softbank-hikari-price-up-telework-switch": {
-        "pageviews": 4,
-        "users": 2,
-        "sources": {
-          "Unassigned": 3,
+          "Unassigned": 5,
           "Direct": 1
         }
       },
-      "kisei-telework-ip-seigen-checklist": {
-        "pageviews": 4,
-        "users": 3,
+      "jikka-no-internet-telework-tethering": {
+        "pageviews": 30,
+        "users": 28,
         "sources": {
-          "Direct": 2,
-          "Organic Social": 2
+          "Paid Other": 26,
+          "Direct": 6,
+          "Organic Social": 3,
+          "Unassigned": 2,
+          "Organic Search": 1
         }
       },
-      "moving-fiber-waiting-telework-internet": {
-        "pageviews": 2,
+      "dock-yusen-lan-sleep-fukki-tsunagaranai": {
+        "pageviews": 1,
         "users": 1,
         "sources": {
-          "Direct": 2
+          "Direct": 1,
+          "Unassigned": 1
         }
       },
-      "zaitaku-home-router-erabikata": {
-        "pageviews": 2,
+      "home-router-company-vpn-troubleshooting": {
+        "pageviews": 1,
+        "users": 2,
+        "sources": {
+          "Direct": 1
+        }
+      },
+      "hotel-wifi-company-vpn-shucchou": {
+        "pageviews": 1,
         "users": 1,
         "sources": {
-          "Organic Social": 2
+          "Direct": 1
+        }
+      },
+      "nenmatsu-nenshi-telework-junbi-matome": {
+        "pageviews": 1,
+        "users": 1,
+        "sources": {
+          "Unassigned": 1
         }
       },
       "sekai-vpn-myip-difference": {
         "pageviews": 1,
-        "users": 1,
+        "users": 2,
         "sources": {
-          "Organic Search": 1
+          "Organic Social": 1
         }
       },
-      "home-router-ip-restriction-access-denied": {
+      "softbank-air-price-up-switch-total-cost": {
+        "pageviews": 1,
+        "users": 1,
+        "sources": {
+          "Direct": 7,
+          "Organic Search": 1,
+          "Unassigned": 1
+        }
+      },
+      "softbank-hikari-price-up-telework-switch": {
+        "pageviews": 1,
+        "users": 1,
+        "sources": {
+          "Direct": 1
+        }
+      },
+      "zaitaku-home-router-erabikata": {
         "pageviews": 1,
         "users": 1,
         "sources": {
@@ -71,35 +87,49 @@
       }
     },
     "other_paths": {
-      "/": 55,
-      "/index.html": 3,
-      "localhost/": 2,
-      "localhost/articles/_pxtest.html": 2,
-      "/go/gmo-hikari.html": 2,
-      "phaedla0305-oss.github.io/zaitaku-toolbox/": 1,
-      "/go/myip.html": 1
+      "/": 12,
+      "/）の記事で、貴サービスを紹介しています": 3,
+      "/index.html": 1
     },
     "hosts": {
-      "zaitaku-toolbox.com": 86,
-      "phaedla0305-oss.github.io": 12,
-      "localhost": 4
+      "zaitaku-toolbox.com": 147
     },
     "prod_host": "zaitaku-toolbox.com",
+    "sessions": {
+      "all": 137,
+      "suspected_bot": 88,
+      "readers": 49,
+      "bot_pageviews": 88,
+      "readers_by_channel": {
+        "Unassigned": 10,
+        "Paid Other": 27,
+        "Direct": 7,
+        "Organic Social": 4,
+        "Referral": 1
+      },
+      "bot_by_country": {
+        "United States": 64,
+        "(not set)": 5,
+        "Canada": 3,
+        "China": 3,
+        "France": 2,
+        "Germany": 2,
+        "India": 1,
+        "Iran": 2,
+        "Netherlands": 2,
+        "South Korea": 1,
+        "Taiwan": 2,
+        "United Kingdom": 1
+      }
+    },
     "other_host_events": {},
     "ad_events": [
       {
-        "article": "softbank-hikari-price-up-telework-switch",
-        "program_id": "gmo-hikari",
-        "affiliate_click": 2,
-        "affiliate_click_users": 1,
-        "affiliate_redirect": 2
-      },
-      {
-        "article": "nenmatsu-nenshi-telework-junbi-matome",
-        "program_id": "myip",
+        "article": "jikka-no-internet-telework-tethering",
+        "program_id": "gmo-homewifi",
         "affiliate_click": 1,
         "affiliate_click_users": 1,
-        "affiliate_redirect": 1
+        "affiliate_redirect": 0
       }
     ]
   },
@@ -107,26 +137,65 @@
     "status": "取得",
     "property": "sc-domain:zaitaku-toolbox.com",
     "legacy": {
-      "https://phaedla0305-oss.github.io/zaitaku-toolbox/": "取得（2行）"
+      "https://phaedla0305-oss.github.io/zaitaku-toolbox/": "取得（1行）"
     },
     "pages": {
-      "kisei-telework-ip-seigen-checklist": {
-        "impressions": 3,
+      "betsushitsu-lan-cable-chintai-zaitaku": {
+        "impressions": 2,
         "clicks": 0,
         "queries": [
           {
-            "query": "リモート帰省",
+            "query": "有線 lan 部屋 遠い",
             "impressions": 2,
             "clicks": 0,
-            "position": 31.5,
-            "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+            "position": 33.5,
+            "property": "sc-domain:zaitaku-toolbox.com"
+          }
+        ]
+      },
+      "jikka-no-internet-telework-tethering": {
+        "impressions": 1,
+        "clicks": 0,
+        "queries": [
+          {
+            "query": "テレワーク 容量",
+            "impressions": 1,
+            "clicks": 0,
+            "position": 11,
+            "property": "sc-domain:zaitaku-toolbox.com"
+          }
+        ]
+      },
+      "kisei-telework-ip-seigen-checklist": {
+        "impressions": 10,
+        "clicks": 0,
+        "queries": [
+          {
+            "query": "ﾘﾓｰﾄ帰省",
+            "impressions": 6,
+            "clicks": 0,
+            "position": 12.7,
+            "property": "sc-domain:zaitaku-toolbox.com"
           },
           {
             "query": "ﾘﾓｰﾄ帰省",
-            "impressions": 1,
+            "impressions": 4,
             "clicks": 0,
-            "position": 7,
+            "position": 5.8,
             "property": "https://phaedla0305-oss.github.io/zaitaku-toolbox/"
+          }
+        ]
+      },
+      "zaitaku-home-router-erabikata": {
+        "impressions": 2,
+        "clicks": 0,
+        "queries": [
+          {
+            "query": "ルーター オンライン会議",
+            "impressions": 2,
+            "clicks": 0,
+            "position": 89,
+            "property": "sc-domain:zaitaku-toolbox.com"
           }
         ]
       }
@@ -134,22 +203,36 @@
     "sitemaps": [
       {
         "path": "https://zaitaku-toolbox.com/sitemap.xml",
-        "lastDownloaded": "2026-12-09T08:12:09.141Z",
+        "lastDownloaded": "2026-12-15T09:35:16.551Z",
         "errors": "0",
         "warnings": "0",
         "isPending": false
       }
     ],
     "index": {
-      "cafe-free-wifi-safety-vpn": "URL is unknown to Google",
+      "auhikari-price-up-telework-switch": "Submitted and indexed",
+      "betsushitsu-lan-cable-chintai-zaitaku": "Submitted and indexed",
+      "cafe-free-wifi-safety-vpn": "Submitted and indexed",
+      "company-vpn-changed-home-not-connecting": "Submitted and indexed",
+      "dock-yusen-lan-sleep-fukki-tsunagaranai": "Submitted and indexed",
+      "flets-hikari-koujihi-neage-moushikomi": "Submitted and indexed",
       "freelance-kotei-ip-hitsuyou-mail-template": "Submitted and indexed",
       "home-router-company-vpn-troubleshooting": "Submitted and indexed",
       "home-router-ip-restriction-access-denied": "Submitted and indexed",
+      "home-router-yoru-osoi-telework": "Submitted and indexed",
+      "hotel-wifi-company-vpn-shucchou": "Submitted and indexed",
+      "jikka-no-internet-telework-tethering": "Submitted and indexed",
       "kisei-telework-ip-seigen-checklist": "Submitted and indexed",
+      "mansion-free-wifi-company-vpn": "Submitted and indexed",
       "moving-fiber-waiting-telework-internet": "Submitted and indexed",
       "nenmatsu-nenshi-telework-junbi-matome": "Submitted and indexed",
       "sekai-vpn-myip-difference": "Submitted and indexed",
+      "softbank-air-price-up-switch-total-cost": "Submitted and indexed",
       "softbank-hikari-price-up-telework-switch": "Submitted and indexed",
+      "tanshin-funin-telework-kaisen-shinsei": "Submitted and indexed",
+      "vdsl-telework-muri-mansion": "Submitted and indexed",
+      "wimax-l14-telework-wifi7-company-pc": "Submitted and indexed",
+      "yasumiake-kaisha-vpn-tsunagaranai": "Submitted and indexed",
       "year-end-overseas-remote-work-checklist": "Submitted and indexed",
       "zaitaku-home-router-erabikata": "Submitted and indexed"
     }
@@ -158,9 +241,8 @@
     "status": "取得",
     "by_status": {},
     "clicks": {
-      "gmo-hikari": 3,
-      "myip": 2,
-      "gmo-homewifi": 1
+      "gmo-hikari": 1,
+      "gmo-homewifi": 2
     },
     "conversions": null,
     "revenue": null,
