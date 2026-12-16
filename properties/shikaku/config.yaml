@@ -147,6 +147,28 @@ programs:
         - "給付金（同）: 専門実践教育訓練給付金の指定講座（指定番号は公式トップと教育訓練講座検索システムで確認する。番号はカード番号検知に掛かるので書かない）。受講開始の原則2週間前までにハローワークで事前申請"
         - "通学＋オンラインのハイブリッドコース（330,000円・税込）は、料金比較ページで「現在こちらのコースは給付金使用できません」とある（日程ページの「全コースで教育訓練給付金」と食い違う）"
         - "説明会: 無料の講座説明会・質問受付会（Web申込）。A8の成果対象はWebからの申込（電話・LINEは対象外）"
+  - id: nipponmanpower-career-consultant
+    name: "キャリアコンサルタント養成講座（株式会社日本マンパワー）"
+    asp: "A8.net"
+    # 2026-12-16 提携完了（2026-12-17 定期確認で検出）。A8「広告リンク作成」で掲載サイト＝働きながら取る資格と給付金、テキスト素材「キャリアコンサルタント養成講座なら【日本マンパワー】」の通常広告用コードから
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIPPT+9SGP7U+5MF8+5YJRM"
+    impression: "https://www13.a8.net/0.gif?a8mat=4BIPPT+9SGP7U+5MF8+5YJRM"
+    link_text: "キャリアコンサルタント養成講座なら【日本マンパワー】"  # A8 素材の文言（改変禁止）。「受講者数累計5万人」などの数字入りの素材・PR文は集計条件を確かめていないので使わない
+    reward: "成果報酬の金額・成果条件・否認条件は A8 管理画面で確認する（会員限定の情報のため公開リポジトリには書かない、2026-12-17）"
+    rules: >-
+      リスティング広告は社名・商標に加え「キャリアコンサルタント」などの語もNG（A8 のプログラム詳細に従う）。
+      PR文の「最大8割」「受講者5万名」「説明会のクーポン」などは公式ページで条件を確かめるまで記事に転載しない。
+      料金・日程は公式サイトの記載に従い、合格や給付額を断定しない
+    facts:
+      checked: "2026-12-17"
+      source: "https://www.nipponmanpower.co.jp/cc/"
+      items:
+        - "一般受講料 396,000円（税込）。入会金・教材費の記載は公式ページになし（記事では要確認のまま）"
+        - "通学・オンラインで学べ、振替制度あり（通学とオンラインの行き来も可と案内）"
+        - "専門実践教育訓練給付制度の対象講座（公式トップのお知らせ 2026-12-01）"
+        - "2027年開講は2月19日開講（7月18日修了）・3月19日開講（8月18日修了）、対象は第36回試験（日程と申込ページ、2026-12-14確認）"
+        - "スクーリング12日間、出席76時間以上が修了条件（カリキュラムページ、2026-12-14確認）"
+        - "A8の成果対象はWebからのカタログ請求・講座説明会の参加・講座申込。LINE・チャットボット・法人窓口経由やイベント・個別相談会は対象外"
 compliance:
   allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
@@ -155,10 +177,10 @@ compliance:
   - '#広告'
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
   # 提携先の公式サイト。本文からの直リンクは A8 を通らない申込みになるため critical（2026-12-15、パソナ提携に合わせて追加）
-  advertiser_domains: ["100-year-career.net", "careerjp.work"]
+  advertiser_domains: ["100-year-career.net", "careerjp.work", "nipponmanpower.co.jp"]  # 日本マンパワーは 2026-12-17 に source_domains から移す
   advertiser_link_level: critical
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
-  source_domains: [kentei.ne.jp, career-shiken.org, jcda-careerex.org, shakaihokenroumushi.jp, recurrent.co.jp, nipponmanpower.co.jp, athuman.com, caricon.co]  # 公共・中立の出典（試験の実施団体・連合会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
+  source_domains: [kentei.ne.jp, career-shiken.org, jcda-careerex.org, shakaihokenroumushi.jp, recurrent.co.jp, athuman.com, caricon.co]  # 公共・中立の出典（試験の実施団体・連合会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
     level: critical
