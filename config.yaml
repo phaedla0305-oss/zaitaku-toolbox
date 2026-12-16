@@ -367,7 +367,8 @@ sns:
   # value_link: false のときも、ここにある名前を含む役立つ投稿には【PR】を付ける（回線・サービス名を出す値上げ・乗り換えの投稿）
   value_pr_keywords: [ソフトバンク, SoftBank, auひかり, ドコモ, docomo, 楽天モバイル, GMO, とくとく, NURO, ビッグローブ, BIGLOBE, NordVPN, Amazon]
   # 役立つ投稿が伸びたら記事リンク付きのリプライ（先頭に【PR】）を1回付ける（affteam/sns_reply.py、2026-12-09 試行）
-  reply_min_impressions: 1000
+  # 2026-12-16 運営者決定で 1000→200表示（試行後0件。reports/review_2026-12-16.md）。広告で宣伝した投稿は対象外：広告用の投稿は役立つ投稿（data/sns_value_posts.json）と文面が一致せず、12/11 に宣伝した通常投稿は reply_within_days を過ぎている
+  reply_min_impressions: 200
   reply_within_days: 3
   min_hours_between: 4
   # 季節の記事を先に投稿する期間（2026-12-09 運営者決定の試行）。期間中は slugs の未投稿分を、投稿回数の少ない記事より先に出す。
