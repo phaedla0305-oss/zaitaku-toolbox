@@ -135,7 +135,11 @@ def apply(body: str) -> str:
     if fig:  # 結論の囲みの直後（なければ最初のH2の前）に置く
         m = re.search(r'</section>', body) if body.lstrip().startswith('<section class="box box-conclusion"') else None
         if m:
-            body = body[:m.end()] + fig + body[m.end():]
+            end = m.end()
+            # 結論の直後に置いた囲み（3問の確認など、広告の約束を最初の画面で果たす要素）は結論と一緒に先に出す（2026-12-17）
+            nxt = re.match(r'\s*<aside class="box box-[a-z]+">.*?</aside>', body[end:], flags=re.S)
+            end += nxt.end() if nxt else 0
+            body = body[:end] + fig + body[end:]
         else:
             i = body.find("<h2 ")
             body = (body[:i] + fig + body[i:]) if i >= 0 else fig + body
