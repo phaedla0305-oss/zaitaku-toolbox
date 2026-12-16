@@ -3,9 +3,9 @@ title: "会社メールの独自ドメイン移行手順｜SPF・DKIM・DMARC"
 description: "会社のメールを独自ドメインに移行する手順は、新しいメールサーバーの準備、SPF・DKIM・DMARCの設定、MXレコードの切り替えの順です。Gmailは2024年2月からすべての送信者にSPFかDKIMを求めています。届かなくならない順番を公式情報から整理しました。"
 slug: dokuji-domain-mail-ikou
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-16
 review_by: 2027-06-30   # 仕様：受信側の要件（Gmail・Yahoo!メール）は変わることがある。半年ごとに公式ページと照合
-program_id: none
+program_id: kagoya-mail
 keyword: "会社 メール 独自ドメイン 移行 手順 SPF DKIM DMARC"
 ---
 
@@ -52,7 +52,7 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 - 切り替えたあと、落ち着いたらTTLを元の値に戻す
 - **切り替えた後でTTLを短くしても、すでに保存された情報は早く消えません**（[AWS：DNSの変更が反映されない場合](https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html)）
 
-国内のサービスのマニュアルでも、同じ手順が案内されています。たとえばカゴヤ・ジャパンのメールサーバー移転ガイドでは、切り替えの前にTTLを**600秒など短い値**に変え、移転が終わったら**必ず元の値に戻す**よう書かれています（[カゴヤ・ジャパン：他社からのメールサーバー移転ガイド DNSの切り替え](https://support.kagoya.jp/kir/manual/move_mail/dnsrecord.html)、2026年12月14日確認）。
+国内のサービスのマニュアルでも、同じ手順が案内されています。たとえばカゴヤ・ジャパンのメールサーバー移転ガイドでは、切り替えの前にTTLを**600秒など短い値**に変え、移転が終わったら**必ず元の値に戻す**よう書かれています（カゴヤ・ジャパン：他社からのメールサーバー移転ガイド「DNSの切り替え」、2026年12月14日確認）。
 
 ## メール移行の切り替え手順
 
@@ -70,7 +70,7 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 |---|---|---|
 | Outlook（クラシック）で、古いアカウントのメールを .pst ファイルに書き出し、新しいアカウントに取り込む | 人数が少なく、各自のパソコンのOutlookで移せる | [Microsoft：.pst ファイルへのエクスポート](https://support.microsoft.com/ja-jp/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file)・[.pst ファイルからのインポート](https://support.microsoft.com/ja-jp/outlook/import-email-contacts-and-calendar-from-an-outlook-pst-file) |
 | Google Workspace の「データ移行サービス」で、IMAPサーバーからまとめて移す | 移行先が Google Workspace。管理者がまとめて移せる。移行後に届いた分を取り込むこともできる | [Google：IMAP アカウントからメールを移行する](https://knowledge.workspace.google.com/admin/migrate/migrate-email-from-an-imap-account?hl=ja) |
-| 新しいサービスの移行手順書に沿う | 移行先のサービスに手順書や作業代行がある | 例：[カゴヤ・ジャパン：他社からメールサーバーを移行する](https://support.kagoya.jp/kir/manual/move_mail/index.html) |
+| 新しいサービスの移行手順書に沿う | 移行先のサービスに手順書や作業代行がある | 例：カゴヤ・ジャパンの「他社からメールサーバーを移行する」マニュアル |
 
 .pst で移す場合は、書き出す前に、古いアカウントの**全期間のメールがパソコンに同期されているか**を確かめます。
 
@@ -86,6 +86,22 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 | 退職者の扱い | アカウントの停止・転送・削除がすぐできるか |
 
 IT担当のいない会社では、**電話で聞けるサポート**と、**DNSに書く値が分かりやすく載ったマニュアル**があるかが、切り替えの日の安心につながります。Google Workspace・Microsoft 365・レンタルサーバーの料金の比べ方は[Google Workspace・Microsoft 365・レンタルサーバーの比較](kaisha-mail-dokode-hikaku)、ドメインの有効期限と名義の確かめ方は[会社のドメインの期限切れと名義の確認](kaisha-domain-kigen-meigi)にまとめています。
+
+### 人数が増えても料金が変わらないメールサーバー
+
+※ここからはPRです。当サイトが提携しているサービスを紹介します。
+
+アカウントごとに料金がかかるサービスでは、人や窓口のアドレスが増えるたびに月額が上がります。メールだけを定額で持ちたい会社には、カゴヤ・ジャパンのメールサーバー「KAGOYA MAIL」があります。公式の料金ページでは次のように案内されています（2026年12月16日確認）。
+
+- **ユーザー数・メールアドレス数に関係なく定額**（想定の人数を大きく超える使い方は別の見積もりになる場合がある、と注記されています）
+- 料金：いちばん小さい「ブロンズ」で月3,300円（税込、月払い）。12か月一括払いなら月2,640円。初期費用は無料で、契約した月の基本料金はかかりません
+- 容量は全体の合計で、ブロンズは100GB
+- 送信ドメイン認証（SPF・DKIM・DMARC）は、ブロンズは**送信のみ**、上の「シルバー」は送受信に対応
+- 他社からの乗り換えの相談と、導入後の設定の作業代行の窓口があります
+
+無料トライアル（2週間）は、2026年12月16日時点で受付を一時停止しています。申し込む前に、プランごとの機能を公式サイトで確かめてください。
+
+[[aff:kagoya-mail|KAGOYA MAIL]]
 
 ## 判断チェックリスト
 

@@ -3,7 +3,7 @@ title: "会社メール比較｜Google・M365・レンタルサーバーの費�
 description: "会社のメールをGoogle Workspace・Microsoft 365・レンタルサーバーで比較しました。メールだけなら人数で費用が変わらないレンタルサーバー、共有ドライブや会議も使うならGoogleかMicrosoft。10人の会社の月額も計算しています。"
 slug: kaisha-mail-dokode-hikaku
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-16
 review_by: 2027-06-30   # 料金：Google・Microsoftは改定が多い（Microsoftは2026年7月に改定）。半年ごとに公式の料金ページと照合
 program_id: xserver-business
 keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサーバー 費用"
@@ -84,6 +84,10 @@ XServerビジネスでは、迷惑メールのフィルタ（Cloudmark社の高�
 - 料金：月3,762円から（税込、36か月契約を1か月あたりに換算。12か月契約なら月4,180円）。初期費用16,500円。14日間の無料お試しあり
 
 [[aff:xserver-business|法人向けレンタルサーバー『XServerビジネス』]]
+
+ホームページは要らず、**メールだけを人数に関係なく定額で**持ちたいなら、メール専用のサーバー「KAGOYA MAIL」もあります。いちばん小さい「ブロンズ」は月3,300円（税込、月払い。12か月一括払いなら月2,640円）、初期費用は無料で、容量は全体で100GBです。送信ドメイン認証はブロンズが送信のみ、上のプランが送受信に対応しています。無料トライアルは受付を一時停止中です（公式の料金ページ・トライアルのページ、2026年12月16日確認）。
+
+[[aff:kagoya-mail|KAGOYA MAIL]]
 
 共有ドライブ・ビデオ会議が必要なら、メールは Google Workspace か Microsoft 365 にして、ホームページだけをレンタルサーバーに置く、という分け方もできます。
 

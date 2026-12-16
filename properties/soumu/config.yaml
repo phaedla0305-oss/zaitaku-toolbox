@@ -136,6 +136,30 @@ programs:
         - "無料SSL: Let's Encrypt。ドメイン設定の追加と同時に無料独自SSLも追加（https://support.xserver.ne.jp/manual/man_domain_setting.php）"
         - "独自ドメイン永久無料特典: サーバー契約中、.co.jp など16種類から2つ（料金ページ）"
         - "未確認（記事では書かない、または『公式サイトで確認』と書く）: 共有サーバーで作れるメールアドレスの上限数、退職者のメールの転送・保存の具体的な手順"
+  - id: kagoya-mail
+    name: "KAGOYA MAIL（カゴヤ・ジャパン株式会社）"
+    asp: "A8.net"
+    # 2026-12-16 提携完了（承認メール 12/16）。A8 管理画面「広告リンク作成」で掲載サイト＝ひとり総務のIT、素材ID 001（テキスト）の通常広告用コードから。同じ広告主の KAGOYA Cloud Platform は 12/16 見送り
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIPPT+9MIDXU+7YE+15OK2A"
+    impression: "https://www18.a8.net/0.gif?a8mat=4BIPPT+9MIDXU+7YE+15OK2A"
+    link_text: "KAGOYA MAIL"  # A8 素材の文言（改変禁止）
+    reward: "成果報酬の金額・成果条件・否認条件は A8 管理画面で確認する（会員限定の情報のため公開リポジトリには書かない）"
+    rules: >-
+      法人向けのメールサーバー（メールだけ、ユーザー数に関係なく月額定額）。リスティング広告は社名・商標（類似・ひらがな・カタカナ・ローマ字を含む）が NG。
+      広告素材・PR文の「27年の実績」「到達率を高い水準で維持」などは記事に転載しない（根拠の確認が要る）。
+      無料トライアルは受付停止中（2026-12-16 公式で確認）なので、お試しできるとは書かない。料金・仕様は公式の料金ページに従う
+    facts:
+      checked: "2026-12-16"
+      source: "https://www.kagoya.jp/mail/plan/"
+      items:
+        - "ブロンズ：税込 月3,300円（月払い）、12か月一括払いなら月2,640円（年31,680円）。初期費用無料"
+        - "シルバー1TB：税込 月13,200円（12か月一括なら月10,560円）。シルバー2TB：月25,300円（同 月20,240円）。初期費用無料"
+        - "契約月の月額基本料金は無料（支払い期間に関係なく）。1契約ごとに独自ドメイン1個無料（.jp・.co.jp も対象）"
+        - "容量は合計で、ブロンズ100GB・シルバー1TB/2TB。メールアドレス数・アカウント数は無制限（想定ユーザー数を大きく超える使い方は別見積もりの場合あり、と注記）"
+        - "送信ドメイン認証（SPF/DKIM/DMARC）：ブロンズは送信のみ対応、シルバーは送受信対応"
+        - "接続元IPアドレス制限・ブルートフォースアタック対策：全プランで対応。メールアーカイブはシルバーのみ（有料）"
+        - "無料トライアル（2週間）は受付を一時停止中（https://www.kagoya.jp/mail/trial/、2026-12-16確認）"
+        - "他社からのメール設定の引っ越し・ドメイン移管の相談、導入後の作業代行あり（料金プランのページ。代行の料金は未確認）"
 compliance:
   allow_no_program: true
   pr_label: 本ページはプロモーション（アフィリエイト広告）を含みます。
@@ -143,10 +167,10 @@ compliance:
   - '#PR'
   - '#広告'
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
-  advertiser_domains: [xserver.ne.jp]  # 提携先（XServerビジネス）。出典も文字で書く（2026-12-14 運営者決定）
+  advertiser_domains: [xserver.ne.jp, kagoya.jp]  # 提携先（XServerビジネス・KAGOYA MAIL 2026-12-16〜）。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
-  source_domains: [jprs.jp, pc3r.jp, kagoya.jp, zoho.com, onamae.com, sakura.ad.jp, ntt-east.co.jp, flets.com, aterm.jp, buffalo.jp, digicert.com, whatsnewmail.yahoo.co.jp, monodukuri-hojo.jp]  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
+  source_domains: [jprs.jp, pc3r.jp, zoho.com, onamae.com, sakura.ad.jp, ntt-east.co.jp, flets.com, aterm.jp, buffalo.jp, digicert.com, whatsnewmail.yahoo.co.jp, monodukuri-hojo.jp]  # 公共・中立の出典（JPドメインの登録管理・PCリサイクルの協会）。go.jp などの既定は affteam/compliance.py の SOURCE_DOMAINS（2026-12-15）
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
     level: critical
