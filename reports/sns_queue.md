@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## note-kisei-setsuzoku-test（案 v3）
-
-```
-【PR】帰省先でつながらないときは「家の回線 → VPN → 社内ツール」の順に見ると、どこで止まっているかが分かります。出発前の5分チェックと一緒にnoteにまとめました。リンク先のサイトに広告を含みます。
-https://note.com/ripe_serval3577/n/n94c37eca22a9
-```
-
 ## jikka-no-internet-telework-tethering（案 v3）
 
 ```
