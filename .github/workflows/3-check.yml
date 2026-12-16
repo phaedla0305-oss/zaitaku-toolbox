@@ -2,7 +2,7 @@
 name: 3. 法令チェック
 on:
   pull_request:
-    paths: ["content/**", "config.yaml"]
+    paths: ["content/**", "config.yaml", "properties/**"]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -20,3 +20,14 @@ jobs:
           echo "変更された記事: $slugs"
       - run: python -m affteam check --no-ai
       - run: python -m affteam build
+      # 新サイト（properties/<id>/、2026-12-13〜）の記事・設定が変わったら、そのサイトも同じチェックとビルドをかける（2026-12-16）
+      - name: 新サイトの記事もチェック
+        run: |
+          sites=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" \
+            | sed -n -E 's#^properties/([a-z0-9-]+)/.*#\1#p' | sort -u)
+          for s in $sites; do
+            [ -f "properties/$s/config.yaml" ] || continue
+            echo "== $s"
+            AFF_SITE="$s" python -m affteam check --no-ai
+            AFF_SITE="$s" python -m affteam build
+          done
