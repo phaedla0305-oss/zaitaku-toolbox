@@ -1,0 +1,56 @@
+[
+  {
+    "severity": "warn",
+    "quote": "eonet.jp",
+    "where": "記事",
+    "reason": "未分類の外部リンク：eonet.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  },
+  {
+    "severity": "warn",
+    "quote": "www.elecom.co.jp",
+    "where": "記事",
+    "reason": "未分類の外部リンク：www.elecom.co.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  },
+  {
+    "severity": "warn",
+    "quote": "pc.watch.impress.co.jp",
+    "where": "記事",
+    "reason": "未分類の外部リンク：pc.watch.impress.co.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  },
+  {
+    "severity": "warn",
+    "quote": "該当記述のページ番号と、公開時点で第5版が最新版かどうか【期限 2026-12-",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "該当記述のページ番号と、公開時点で第5版が最新版かどうか【期限 2026-12-",
+    "reason": "要確認の期限（2026-12-16）が来た。確かめ方のとおり確認して本文を直すか、期限を延ばす",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Windows 11・macOSの最新版での画面名と表示【期限 2026-12-",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Windows 11・macOSの最新版での画面名と表示【期限 2026-12-",
+    "reason": "要確認の期限（2026-12-16）が来た。確かめ方のとおり確認して本文を直すか、期限を延ばす",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "公開前に、リンク先が「USB LANアダプター」の検索結果になっているか・リンク",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "公開前に、リンク先が「USB LANアダプター」の検索結果になっているか・リンク",
+    "reason": "要確認の期限（2026-12-16）が来た。確かめ方のとおり確認して本文を直すか、期限を延ばす",
+    "where": "記事"
+  }
+]
