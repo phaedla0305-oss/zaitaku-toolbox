@@ -1,6 +1,6 @@
 # SEO対策（検索・AI検索での見え方）
 
-- 更新：毎日の調査（`docs/policy-daily-research_2026-12-09.md`）。最終更新：2026-12-16（SEO-012 を追加）
+- 更新：毎日の調査（`docs/policy-daily-research_2026-12-09.md`）。最終更新：2026-12-17（SEO-013〜016 を追加。それ以前：12/16 SEO-012）
 - 記録：`reports/research/daily/`
 
 ## いま有効な知見
@@ -16,6 +16,10 @@
 - **SEO-010** Search Console の「検索の生成 AI パフォーマンス レポート」：AI による概要・AI モード・Discover の生成AI機能での表示回数を専用ビューで見られる（2026-06-03 発表、2026-08-31 に全サイトへ提供）。同じデータは通常の検索パフォーマンスにも含まれる。**2026-12-01 からクリック数・平均CTRが追加**。生成AI機能の検索語は個別には出ず、意味の近い「クエリグループ」と表示シェア（表示100超のグループだけ、20%刻み）で示す（段階的に提供）。YouTube・Instagram・TikTok・X のアカウントもプラットフォーム プロパティとして見られる（2026-12-14、Google公式ブログ https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports ・ /2026/12/search-generative-ai-insights 、一次。**SEO-007を補強**：生成AIの表示が0・グループが出ないことを「AIに出ていない・需要なし」と断定しない）
 - **SEO-011** サイト名はトップページの WebSite 構造化データ（name・url、任意で alternateName）が最も重く、og:site_name・title・見出しも参考にされる。サイト名はドメイン／サブドメインごとに1つ（サブディレクトリ単位は不可）。確かめるのは Schema Markup Validator（リッチリザルト テストは非対応）（2026-12-14、Google Search Central「サイト名」、検索結果の抜粋で確認）。当サイトは `affteam/build.py` でトップに WebSite（name・url）と og:site_name を出力済み、新サイト3つは別ドメイン（12/14 確認）
 - **SEO-012**（SEO-010 を補強、AIB-008 と対）Search Console の生成AI機能への掲載の切り替え（Google 公式ブログ https://blog.google/products-and-platforms/products/search/new-controls-website-owners/ 、2026-06-03公開・08-31更新、2026-12-16確認、一次）：AI による概要・AI モード・Discover の AI 概要に、サイトを表示し回答の根拠に使わせるかを選べる。外したサイトは生成AI機能からの表示・流入を受けない。生成AI機能の外では順位の要素ではない。6月に英国の一部で試験、**8/31 に全世界の全サイトへ提供**。ページごとの表示・国の情報も提供。**使い道**：12/21 の週次で4サイトの切り替えが「含める」になっているかを確かめる（設定は変えない。変えるなら運営者の判断）。SEO-010 のレポートが0のときは、切り替え→インデックス→スニペット表示の順に見る
+- **SEO-013**（Q-041 の答え、SEO-001・003・WRT-005 の測り方を修正）Google 公式「コアアップデートとウェブサイト」（https://developers.google.com/search/updates/core-updates 、2026-12-17確認、一次）：Search Console での分析は**コアアップデートの完了から少なくとも丸1週間待つ**。比べるのは「完了1週後の週」と「展開開始前の週」。先に Search Status Dashboard で開始日・完了日を確かめる。上位のページ・検索語の順位の前後を見て、小さな変化（例 2位→4位）は大きな対処不要、大きな下落（例 4位→29位）は深く見直す。ウェブ・画像・動画・ニュースは分ける。サイト全体の改善が見えるまで数か月かかることがある。**当サイトへの当てはめ**：12月コアは 12/2 開始・最大3週間（TRD-007）＝12/21 の比較は途中経過として記録だけにする。判定は完了の1週後（早くても 12/31）以降、開始前の週（11/25〜12/1 ごろ）と比べる。表示が週数十回の規模では週単位の差は小さく、変えた記事と変えていない記事の差で見る（Q-066）。**ChatGPT 12/17 の指摘を採用（手元の事実で確認）**：当サイトは 12/6 に新ドメインへ移行しており、**新ドメインにはコア開始（12/2）前の比較期間がない**＝Google の「開始前の週と比べる」はそのまま使えない。12/31 以降は「判定日」ではなく「最初の観察日」とし、7日単位で記録・重ならない28日同士で傾向を見る。主に見るのはページ別の表示回数と表示されたページ数、順位は同じページ×同じ検索語の組み合わせだけ。完了日は見込みでなくダッシュボードの実際の完了日を起点にする。SEO-014 の「反映まで1〜2日」は効果の判定日の根拠にしない（Q-071）
+- **SEO-014**（SEO-004・005 を補強、二次）Google の Gary Illyes の講演（2026-10-02、Search Central Live バルセロナ）を参加者がまとめた所要時間の目安（Search Engine Journal 2026-10-04、https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/ 、2026-12-17確認）：新しいURLの発見 約20時間（遅いと数週〜見つからない）、サイトマップの処理 約24時間（最大14日）、タイトル・スニペットの変更 1〜2日（数週〜数か月）、コアアップデートからの回復 3〜6か月。**記事自身が「目安で期限ではない」「標本数・期間の記載なし」**と注記し、Google のスライドは未公開。使い方：期日を決めるときの目安だけ。合否の基準にしない
+- **SEO-015**（SEO-004 を補強、二次）John Mueller（Google、2026-11、Bluesky。Search Engine Roundtable 2026-11-10、https://www.seroundtable.com/google-new-sites-time-value-42489.html ）：インデックスが遅い新しいサイトに「独自の価値をシステムが理解するのに時間がかかる」、量より質、インデックス登録のリクエストに頼らず通常のクロールに任せる。使い方：12/24 の SEO-004 の比較で、URL 検査のリクエストは最後の手段。新サイト3つも本数より1本ごとの独自の手順（NEW-010 と同じ方向）
+- **SEO-016**（検証、SEO-011 と同じ出力の点検）Google は検索結果の簡素化で、2025-06 に7種（Book Actions・Course Info・Claim Review・Estimated Salary・Learning Video・Special Announcement・Vehicle Listing、https://developers.google.com/search/blog/2025/06/simplifying-search-results ）、2025-11 にさらに少数の型（https://developers.google.com/search/blog/2025/11/update-on-our-efforts 。型の名前は報道で Practice Problem・Nutrition Facts など）の対応を終えると発表（検索結果の抜粋で確認、2026-12-17）。**当サイトの出力は Article・BreadcrumbList・WebSite・Organization・ImageObject だけ（`affteam/build.py`）＝対象外で対処なし**。FAQ のリッチリザルトは 2023-08 から政府・健康の権威サイト中心（https://developers.google.com/search/blog/2023/08/howto-faq-changes ）なので、新サイトでも FAQ・HowTo の構造化データは足さない
 - **当サイトでの検証（2026-12-14）**：SEO-004 の未登録2本（年末年始まとめ・カフェWi-Fi）はサイトマップに載り、内部リンクもトップ＋記事7本／9本から張られていた＝追加の対処なし、12/24 にインデックス状態を見る（Q-020）。SEO-005 の title と h1 は公開19記事すべてで同じ言葉で始まる（Q-021 前半）
 
 ## 当サイトの現状（2026-12-09）
@@ -31,6 +35,9 @@
 - （12/14 Q-020 で確かめ済み：内部リンク・サイトマップとも漏れなし。上の「当サイトでの検証」へ）
 - サイト名が検索結果に出ないときは WebSite に alternateName（短い呼び名）を足す（SEO-011。小変更、別PR）
 - 12/21 の週次から、生成AIレポートの表示・クリックを通常の検索とは別の行で記録する（SEO-010）
+- 12/21 の週次は12月コアの更新期間中（TRD-007）。SEO-001 などは途中経過として記録し、判定は完了の1週後以降（SEO-013、運営者の了承待ち）
+
+- ChatGPT案（未確認、12/17）：Search Console の平均掲載順位は、低い順位の検索語が新たに表示されると、既存の語の順位が変わらなくても下がる場合がある＝「表示増・平均順位低下」を自動的に悪化と記録しない（SEO-013 の補強。確かめ方：Search Console ヘルプ「クリック数、表示回数、掲載順位とは」 https://support.google.com/webmasters/answer/7042828?hl=ja ）
 
 ## 外したもの
 - 体験・専門家コメントを想定で作る、ChatGPTに検索ボリュームを推定させる（理由：捏造・根拠なし。2026-12-09）
