@@ -158,3 +158,16 @@ date,field,url,topic,knowledge_id,status
 2026-12-16,⑤トレンド,https://blogs.windows.com/japan/2025/12/05/advancing-microsoft-365-new-capabilities-and-pricing-update/,Microsoft 365 法人向け価格改定（2026-07-01）,TRD-015,新規
 2026-12-16,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,12月コアアップデート予告のまま（12/16、件数に数えない）,TRD-007,変化なし
 2026-12-16,⑦新サイト,（検索結果）相続した実家 住所変更登記 親 施設 入居,NEW-006 細い語の競合度（低〜中）,NEW-006,更新
+2026-12-17,①SEO,https://developers.google.com/search/updates/core-updates,コアアップデート後の分析（完了から丸1週間待つ・開始前の週と比べる）,SEO-013,新規
+2026-12-17,⑤トレンド,https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X,12月コアアップデートは12/2開始（12/16に後から掲載、最大3週間）,TRD-007,更新（訂正）
+2026-12-17,①SEO,https://www.searchenginejournal.com/google-crawling-indexing-recovery-timing-ranges/,クロール・インデックス・タイトル変更・回復の所要時間の目安（講演の参加者のまとめ）,SEO-014,新規
+2026-12-17,①SEO,https://www.seroundtable.com/google-new-sites-time-value-42489.html,新しいサイトは独自の価値の理解に時間（Mueller、量より質）,SEO-015,新規
+2026-12-17,①SEO,https://developers.google.com/search/blog/2025/11/update-on-our-efforts,構造化データの整理（対象の型は当サイトで未使用＝検証）,SEO-016,新規（検証）
+2026-12-17,⑥商品,https://www.softbank.jp/business/service/cloud/microsoft-365/pdf/cidna-m365-20260701correctprice-notice.pdf,M365 2026-07改定の確定価格（販売店、既存契約は更新日から）,PRD-012,新規（新サイト向け）
+2026-12-17,⑥商品,https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic,M365 Business Basic 公式価格（年払い¥1,049・月間¥1,259、税抜）,PRD-012,更新（PRD-006 を確定）
+2026-12-17,⑥商品,https://learn.microsoft.com/en-us/partner-center/customers/create-a-new-subscription,NCE ライセンス数の削減は足した日から7日以内・割り当て解除では請求は減らない,PRD-013,新規（新サイト向け）
+2026-12-17,⑥商品,https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja,アーカイブ後24時間でライセンス再割り当て・データは共有ストレージに数える・価格記載なし,PRD-004,更新
+2026-12-17,⑥商品,https://povo.jp/spec/topping/24/,povo2.0 データ使い放題24時間 税込330円（海外不可・速度制限の条件）,PRD-015,新規（当サイト向け）
+2026-12-17,⑤トレンド,https://gmobb.jp/support/news/20261216.html,GMOとくとくBB 2026-2027年末年始の窓口（事務12/28まで・技術は休業なし）,TRD-010,更新
+2026-12-17,⑤トレンド,https://www.docomo.ne.jp/info/notice/page/260423_00.html,ドコモ光 工事料改定（2026-06-01申込分から28,600円）,TRD-016,新規
+2026-12-17,⑦新サイト,https://www.moj.go.jp/MINJI/minji05_00694.html,住所等変更登記Q&A（12/9現在）施設入所の項目なし・意思確認通知は原則本人回答,NEW-006,更新
