@@ -548,9 +548,14 @@ def run() -> int:
                     [(s["name"], f"{base}/")] + ([(cat[1], f"{base}/topics/{cat[0]}.html")] if has_topics else []) + [(a["title"], url)])]},
         ]
         updated = f" ／ 更新 {a['updated']}" if a["updated"] != a["date"] else ""
+        # 冒頭の要点（結論・この記事でわかること）を見出し画像と目次より前に出す（2026-12-17）。
+        # スマホでは画像と9項目の目次で最初の画面が埋まり、X広告から来た人が答えを見る前に離れていた
+        cut = [i for i in (body_html.find('<figure class="vi-flow"'), body_html.find("<h2")) if i > 0]
+        lead, body_html = (body_html[:min(cut)], body_html[min(cut):]) if cut else ("", body_html)
         page = (f"{crumbs}<p>{cat_chip}</p>"
                 f"<h1>{html.escape(a['title'])}</h1>{_badges(a, s)}"
                 f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
+                f"{lead}"
                 f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
                 f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''), credential=OPERATOR_CREDENTIAL)}{_related(a, articles, curated=s.get('related'))}")
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
