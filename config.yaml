@@ -178,6 +178,61 @@ programs:
     rules: >-
       amazon-lan と同じ。会社のPCに挿してよいかを先に確かめる文の近くに置く（会社の決まりを優先する）
 
+  - id: amazon-usbc-lan
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「USB-C 有線LANアダプター」検索結果。PCの空き端子がUSB-Cの人向け。会社のPCに挿してよいかを先に確かめる文の近くに置く（2026-12-16、ChatGPTとの相談：選ぶ手間を減らす）
+    amazon_search: "USB-C 有線LANアダプター"
+    link_text: "AmazonでUSB-C端子用のLANアダプターを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。特定の商品を「おすすめ」としない（使っていない商品を体験のように書かない）。検索語で条件を絞るだけにする
+
+  - id: amazon-usba-lan
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「USB-A 有線LANアダプター」検索結果。PCの空き端子がUSB-Aの人向け。置き場所は amazon-usbc-lan と同じ（2026-12-16、ChatGPTとの相談：選ぶ手間を減らす）
+    amazon_search: "USB-A 有線LANアダプター"
+    link_text: "AmazonでUSB-A端子用のLANアダプターを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。特定の商品を「おすすめ」としない（使っていない商品を体験のように書かない）。検索語で条件を絞るだけにする
+
+  - id: amazon-lan-flat
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「LANケーブル フラット」検索結果。ドアの下・カーペットの下を通す人向け（2026-12-16、ChatGPTとの相談：選ぶ手間を減らす）
+    amazon_search: "LANケーブル フラット"
+    link_text: "Amazonでフラット（平たい）LANケーブルを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。特定の商品を「おすすめ」としない（使っていない商品を体験のように書かない）。検索語で条件を絞るだけにする
+
+  - id: amazon-lan-slim
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「LANケーブル スリム」検索結果。部屋の隅を這わせる人向け（2026-12-16、ChatGPTとの相談：選ぶ手間を減らす）
+    amazon_search: "LANケーブル スリム"
+    link_text: "Amazonでスリム（細い）LANケーブルを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。特定の商品を「おすすめ」としない（使っていない商品を体験のように書かない）。検索語で条件を絞るだけにする
+
+  - id: amazon-lan-sukima
+    name: "Amazon.co.jp（Amazonアソシエイト）"
+    asp: "Amazonアソシエイト"
+    # リンク先＝Amazon の「隙間用 LANケーブル」検索結果。ドア・窓のわずかな隙間を通す人向け。両端の中継部品が要る点を本文に書いてある場所だけに使う（2026-12-16、ChatGPTとの相談：選ぶ手間を減らす）
+    amazon_search: "隙間用 LANケーブル"
+    link_text: "Amazonで隙間用（とても薄い）LANケーブルを探す"
+    inline: true
+    reward: "PC・周辺機器 2.0%（紹介料率表、2026-12-10確認）"
+    rules: >-
+      amazon-lan と同じ。特定の商品を「おすすめ」としない（使っていない商品を体験のように書かない）。検索語で条件を絞るだけにする
+
   - id: amazon-privacy-filter
     name: "Amazon.co.jp（Amazonアソシエイト）"
     asp: "Amazonアソシエイト"
