@@ -1,0 +1,26 @@
+[
+  {
+    "severity": "warn",
+    "quote": "www.elecom.co.jp",
+    "where": "記事",
+    "reason": "未分類の外部リンク：www.elecom.co.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  },
+  {
+    "severity": "warn",
+    "quote": "薄型・フラット型LANケーブルの注意点を説明したメーカー公式ページ（URL・確認",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "Amazonアソシエイト・プログラム運営規約（日本）の原文で、必須の表記文言を確",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "国土交通省「原状回復をめぐるトラブルとガイドライン」の掲載URL・該当箇所・確認",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  }
+]
