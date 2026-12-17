@@ -164,10 +164,21 @@ date,field,url,topic,knowledge_id,status
 2026-12-17,①SEO,https://www.seroundtable.com/google-new-sites-time-value-42489.html,新しいサイトは独自の価値の理解に時間（Mueller、量より質）,SEO-015,新規
 2026-12-17,①SEO,https://developers.google.com/search/blog/2025/11/update-on-our-efforts,構造化データの整理（対象の型は当サイトで未使用＝検証）,SEO-016,新規（検証）
 2026-12-17,⑥商品,https://www.softbank.jp/business/service/cloud/microsoft-365/pdf/cidna-m365-20260701correctprice-notice.pdf,M365 2026-07改定の確定価格（販売店、既存契約は更新日から）,PRD-012,新規（新サイト向け）
-2026-12-17,⑥商品,https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic,M365 Business Basic 公式価格（年払い¥1,049・月間¥1,259、税抜）,PRD-012,更新（PRD-006 を確定）
+2026-12-17,⑥商品,https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-business-basic,"M365 Business Basic 公式価格（年払い¥1,049・月間¥1,259、税抜）",PRD-012,更新（PRD-006 を確定）
 2026-12-17,⑥商品,https://learn.microsoft.com/en-us/partner-center/customers/create-a-new-subscription,NCE ライセンス数の削減は足した日から7日以内・割り当て解除では請求は減らない,PRD-013,新規（新サイト向け）
 2026-12-17,⑥商品,https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja,アーカイブ後24時間でライセンス再割り当て・データは共有ストレージに数える・価格記載なし,PRD-004,更新
 2026-12-17,⑥商品,https://povo.jp/spec/topping/24/,povo2.0 データ使い放題24時間 税込330円（海外不可・速度制限の条件）,PRD-015,新規（当サイト向け）
 2026-12-17,⑤トレンド,https://gmobb.jp/support/news/20261216.html,GMOとくとくBB 2026-2027年末年始の窓口（事務12/28まで・技術は休業なし）,TRD-010,更新
-2026-12-17,⑤トレンド,https://www.docomo.ne.jp/info/notice/page/260423_00.html,ドコモ光 工事料改定（2026-06-01申込分から28,600円）,TRD-016,新規
+2026-12-17,⑤トレンド,https://www.docomo.ne.jp/info/notice/page/260423_00.html,"ドコモ光 工事料改定（2026-06-01申込分から28,600円）",TRD-016,新規
 2026-12-17,⑦新サイト,https://www.moj.go.jp/MINJI/minji05_00694.html,住所等変更登記Q&A（12/9現在）施設入所の項目なし・意思確認通知は原則本人回答,NEW-006,更新
+2026-12-18,④AIらしさ,https://pubmed.ncbi.nlm.nih.gov/29241250/,服薬指示の平易な書き換えの無作為化実験（951人、正答55→63%）,WRT-013,新規
+2026-12-18,④AIらしさ,https://pubmed.ncbi.nlm.nih.gov/37548983/,平易な版と標準版の推奨文のRCT（268人、理解は有意差なし・満足は上昇）,WRT-014,新規
+2026-12-18,④AIらしさ,https://digital.gov/guides/plain-language/writing,米政府の平易な言葉の手引き（能動態で誰が何をするか・1文1論点）,WRT-015,新規
+2026-12-18,④AIらしさ,content/articles/（自サイト）,切り分け記事の「契約・買い替え不要」の明示の点検（Q-056）,WRT-010,更新
+2026-12-18,④AIらしさ,content/articles/（自サイト）,「必要です」の行為者・指示語の点検（Q-057）,WRT-015,新規
+2026-12-18,⑦新サイト,https://www.moj.go.jp/MINJI/minji05_00678.html,検索用情報の申出（スマート変更登記の前提・確認はメールか書面）,NEW-006,更新
+2026-12-18,⑦新サイト,https://www.kyufu.mhlw.go.jp/kensaku/,教育訓練講座検索：キャリアコンサルタント22講座すべて専門実践,NEW-011,新規
+2026-12-18,⑦新サイト,https://dxmagazine.jp/?p=911229,M365 解約後も請求が続く（退職者の割り当て解除は扱わず）＝競合度の確認,NEW-008,更新
+2026-12-18,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_75305.html,専門実践 2026-10-01 指定（新規138・累計3485、次回申請10〜11月）,NEW-011,新規
+2026-12-18,⑤トレンド,https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp,Google 2027年1月コアアップデートの予告（鮮度を含む）,TRD-017,新規
+2026-12-18,⑤トレンド,https://status.search.google.com/incidents.json,12月コア 12/18 朝時点で未完了,TRD-007,更新
