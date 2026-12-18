@@ -144,6 +144,7 @@ def apply(body: str) -> str:
             i = body.find("<h2 ")
             body = (body[:i] + fig + body[i:]) if i >= 0 else fig + body
     body = mark_compare_tables(body)
+    body = stack_tables(body)
     return body
 
 
@@ -167,6 +168,35 @@ def mark_compare_tables(body: str) -> str:
             return m.group(0)
         return f'<div class="{wrap_cls} cmp-ui" data-cmp="{mode}"><table>{table}</table></div>'
     return re.sub(r'<div class="(table-wrap(?: compare)?)"><table>(.*?)</table></div>', f, body, flags=re.S)
+
+
+def stack_tables(body: str) -> str:
+    """スマホで右端の列が隠れないようにする（2026-12-18 運営者の指摘）。
+    4列以上の表と、チェック欄が1列増える3列の表に stack を付け、狭い画面では1行を1枚のカードにして縦に並べる。
+    各セルに列の見出し（data-label）を持たせる。3列までの表は CSS で画面の幅に収める。"""
+    def f(m: re.Match) -> str:
+        cls, attrs, table = m.group(1), m.group(2), m.group(3)
+        head, sep, rest = table.partition("</thead>")
+        heads = [_plain(h) for h in re.findall(r"<th\b[^>]*>(.*?)</th>", head, flags=re.S)]
+        if not sep or not (len(heads) >= 4 or (len(heads) == 3 and 'data-cmp="rows"' in attrs)):
+            return m.group(0)
+
+        def row(r: re.Match) -> str:
+            i = -1
+
+            def cell(c: re.Match) -> str:
+                nonlocal i
+                i += 1
+                label = html.escape(heads[i], quote=True) if i < len(heads) else ""
+                # 1列目はカードの見出し。「1」のように短い値だけのときは、列の見出しも添える
+                kind = ""
+                if i == 0:
+                    kind = ' class="st-h st-s"' if len(_plain(c.group(2))) <= 2 else ' class="st-h"'
+                return f'<td{c.group(1)}{kind} data-label="{label}"><span class="st-v">{c.group(2)}</span></td>'
+            return re.sub(r"<td([^>]*)>(.*?)</td>", cell, r.group(0), flags=re.S)
+        rest = re.sub(r"<tr>.*?</tr>", row, rest, flags=re.S)
+        return f'<div class="{cls} stack"{attrs}><table>{head}{sep}{rest}</table></div>'
+    return re.sub(r'<div class="(table-wrap[^"]*)"([^>]*)><table>(.*?)</table></div>', f, body, flags=re.S)
 
 
 COMPARE_JS = ("<script>(function(){document.querySelectorAll('.cmp-ui').forEach(function(w){"
@@ -235,4 +265,27 @@ main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(
 .cmp-sort::after{content:" \\2195";font-size:.9em;color:var(--muted)}
 .cmp-sort[data-dir=asc]::after{content:" \\25B2"}.cmp-sort[data-dir=desc]::after{content:" \\25BC"}
 @media (prefers-color-scheme:dark){.cmp-bar .cmp-go:not(:disabled){color:#121417}}
+@media (max-width:640px){
+main{overflow-wrap:break-word}main :not(pre)>code{overflow-wrap:anywhere}
+.table-wrap table,.compare table{min-width:0}
+.table-wrap th{white-space:normal}
+.table-wrap:not(.stack) :is(th,td){padding:9px 8px;font-size:14px;overflow-wrap:anywhere}
+.compare:not(.stack) :is(th,td):first-child{width:5.5em}
+.table-wrap.stack{border:0;overflow:visible}
+.stack :is(table,tbody,tbody tr){display:block}
+.stack tbody tr{position:relative;margin:0 0 14px;border:1.5px solid var(--line);background:var(--box)}
+.stack tbody td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 10px;padding:8px 12px;border:0;border-bottom:1px dashed var(--line);background:none;overflow-wrap:anywhere}
+.stack tbody td:last-child{border-bottom:0}
+.stack tbody td::before{content:attr(data-label);font-size:13px;font-weight:700;color:var(--muted)}
+.stack tbody tr td.st-h{display:block;width:auto;min-width:0;background:var(--th-bg);color:var(--fg);font-weight:700;border-bottom:2px solid var(--navy)}
+.stack tbody td.st-h::before{content:none}
+.stack tbody td.st-s::before{content:attr(data-label) "："}
+.stack.cmp-ui tbody td.st-h:not(:first-child){padding-right:48px}
+.stack tbody td.cmp-col{position:absolute;right:4px;top:0;z-index:1;display:block;width:auto;padding:8px;border:0;background:none}
+.stack thead{display:block}
+.stack thead tr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stack thead th{display:none}
+.stack thead th:has(.cmp-sort,.cmp-ck){display:block;width:auto;padding:5px 10px;border:1px solid var(--line);font-size:13px}
+.stack [hidden]{display:none!important}
+}
 """

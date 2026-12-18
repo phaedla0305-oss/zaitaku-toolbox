@@ -88,10 +88,10 @@ def render(kind: str, slug: str, aff_link) -> str:
         init = (r.get("admin_fee") or 0) + (r.get("construction_fee") or 0) + (r.get("device_price") or 0)
         trs.append(
             f'<tr data-row="{_attr(r)}"><td class="cmp-col"><label class="cmp-l"><input type="checkbox" class="cmp-ck" aria-label="{name}を比べる"></label></td>'
-            f'<td class="tool-svc"><span class="tool-best" hidden>実質月額が最安</span><span class="tool-ini" aria-hidden="true">{html.escape(r["service"][:1])}</span>'
+            f'<td class="tool-svc st-h"><span class="tool-best" hidden>実質月額が最安</span><span class="tool-ini" aria-hidden="true">{html.escape(r["service"][:1])}</span>'
             f'<b>{name}</b><small>{html.escape(sub)}</small></td>'
-            f'<td class="num">{_yen(r["monthly"])}</td><td class="num tool-init">{_yen(init)}</td>'
-            f'<td class="num tool-eff"><strong>{_yen(total(r, 24) / 24)}</strong>'
+            f'<td class="num" data-label="月額">{_yen(r["monthly"])}</td><td class="num tool-init" data-label="初期費用">{_yen(init)}</td>'
+            f'<td class="num tool-eff" data-label="実質月額"><strong>{_yen(total(r, 24) / 24)}</strong>'
             f'<button type="button" class="tool-q" aria-label="計算の内訳" data-note="{notes}">?</button></td>'
             f'<td class="tool-go">{btn}</td></tr>')
     f_html = []
@@ -119,7 +119,7 @@ def render(kind: str, slug: str, aff_link) -> str:
             f'<p class="tool-lead">条件を選ぶと、使う期間の<strong>実質月額</strong>（かかるお金の合計÷月数）が安い順に並びます。気になるものにチェックを入れると、それだけを並べて比べられます。</p>'
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><span class="tool-count">{len(rows)}件</span><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'
-            f'<div class="table-wrap tool-wrap"><table><thead><tr><th class="cmp-col">比較</th><th>サービス</th><th>月額</th><th>初期費用</th>'
+            f'<div class="table-wrap tool-wrap stack"><table><thead><tr><th class="cmp-col">比較</th><th>サービス</th><th>月額</th><th>初期費用</th>'
             f'<th class="tool-eff-h">実質月額<br><small>（<span class="tool-y">2</span>年）</small></th><th>申し込み・確認</th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>'
             f'<p class="tool-calc">{html.escape(calc)}</p>'
@@ -181,5 +181,15 @@ CSS = """
 .tool-off{display:block;padding:8px 10px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none}
 .tool-calc{margin:10px 16px 4px;font-size:12.5px;color:var(--muted);line-height:1.7}
 .tool-src{margin:0 16px 12px;font-size:12.5px}.tool-src summary{cursor:pointer;color:var(--muted)}
+@media (max-width:640px){
+.tool-wrap table{min-width:0}
+.tool-wrap.stack tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool-wrap.stack tbody tr td.st-h{grid-column:1/-1;padding-right:48px}
+.tool-wrap.stack tbody td.num{display:block;text-align:center;padding:8px 4px;white-space:normal;border-right:1px dashed var(--line)}
+.tool-wrap.stack tbody td.tool-eff{border-right:0;background:var(--th-bg)}
+.tool-wrap.stack tbody td.num::before{display:block}
+.tool-wrap.stack tbody td.tool-go{grid-column:1/-1;display:block;min-width:0}
+.tool-wrap.stack tbody td.tool-go::before{content:none}
+}
 @media (prefers-color-scheme:dark){.tool-h,.tool-f label:has(input:checked),.tool-bar .cmp-go:not(:disabled){color:#121417}}
 """
