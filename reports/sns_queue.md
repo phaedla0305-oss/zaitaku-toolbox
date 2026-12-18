@@ -38,13 +38,6 @@ https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm
 https://zaitaku-toolbox.com/articles/lan-cable-door-gap-chintai.html?utm_source=x&utm_medium=social&utm_campaign=lan-cable-door-gap-chintai&utm_content=v1
 ```
 
-## vdsl-telework-muri-mansion（案 v1）
-
-```
-【PR】マンションの回線がVDSL方式でも、テレワークが無理とは限りません。仕事をする時間帯に上り（送信）の速度を測り、Web会議の推奨帯域を満たしていればそのまま使えることも。確かめる順番を記事にまとめました。
-https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=x&utm_medium=social&utm_campaign=vdsl-telework-muri-mansion&utm_content=v1
-```
-
 ## cafe-telework-vpn-screen-peeping（案 v1）
 
 ```
@@ -66,6 +59,13 @@ https://zaitaku-toolbox.com/articles/home-router-yoru-osoi-telework.html?utm_sou
 https://zaitaku-toolbox.com/articles/company-laptop-no-lan-port-usb-adapter.html?utm_source=x&utm_medium=social&utm_campaign=company-laptop-no-lan-port-usb-adapter&utm_content=v1
 ```
 
+## vdsl-telework-muri-mansion（案 v1）
+
+```
+【PR】マンションの回線がVDSL方式でも、テレワークが無理とは限りません。仕事をする時間帯に上り（送信）の速度を測り、Web会議の推奨帯域を満たしていればそのまま使えることも。確かめる順番を記事にまとめました。
+https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=x&utm_medium=social&utm_campaign=vdsl-telework-muri-mansion&utm_content=v1
+```
+
 ## wimax-l14-telework-wifi7-company-pc（案 v1）
 
 ```
@@ -80,18 +80,18 @@ https://zaitaku-toolbox.com/articles/wimax-l14-telework-wifi7-company-pc.html?ut
 https://zaitaku-toolbox.com/articles/company-vpn-changed-home-not-connecting.html?utm_source=x&utm_medium=social&utm_campaign=company-vpn-changed-home-not-connecting&utm_content=v1
 ```
 
-## yasumiake-kaisha-vpn-tsunagaranai（案 v1）
-
-```
-【PR】休み前はつながっていた会社のVPNに、仕事始めの朝は入れない。始業が迫ると焦りますね。自分で確かめてよい範囲と、情シスへの連絡例文を記事にまとめました。
-https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=yasumiake-kaisha-vpn-tsunagaranai&utm_content=v1
-```
-
 ## flets-hikari-koujihi-neage-moushikomi（案 v1）
 
 ```
 【PR】4月の引っ越し。工事費の値上げも、新居で在宅勤務を始められるかも気になりますね。申込期限と開通希望日を分けて考える手順を記事で紹介します。提携先のGMOとくとくBB光の案内も含みます。
 https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?utm_source=x&utm_medium=social&utm_campaign=flets-hikari-koujihi-neage-moushikomi&utm_content=v1
+```
+
+## yasumiake-kaisha-vpn-tsunagaranai（案 v1）
+
+```
+【PR】休み前はつながっていた会社のVPNに、仕事始めの朝は入れない。始業が迫ると焦りますね。自分で確かめてよい範囲と、情シスへの連絡例文を記事にまとめました。
+https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=yasumiake-kaisha-vpn-tsunagaranai&utm_content=v1
 ```
 
 ## auhikari-price-up-telework-switch（案 v1）
@@ -115,13 +115,6 @@ https://note.com/ripe_serval3577/n/n4ea2ddddaec5
 https://note.com/ripe_serval3577/n/n590740e465f4
 ```
 
-## softbank-air-price-up-switch-total-cost（案 v1）
-
-```
-【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
-https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
-```
-
 ## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
 
 ```
@@ -130,18 +123,11 @@ https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.htm
 https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
 ```
 
-## mansion-free-wifi-company-vpn（案 v1）
+## softbank-air-price-up-switch-total-cost（案 v1）
 
 ```
-【PR】無料Wi-Fi付きの賃貸で会社のVPNにつながらないと、誰に聞けばいいか迷いますね。管理会社と会社のIT担当に伝える内容を、文例付きの記事で紹介します。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
-```
-
-## tanshin-funin-telework-kaisen-shinsei（案 v1）
-
-```
-【PR】4月から単身赴任で、赴任先でも在宅勤務をする予定の方へ。回線を申し込む前に、在宅勤務の場所・使ってよい回線・IP登録の3つを会社に確かめておくと、着任後に慌てずに済みます。IT担当への問い合わせ例文も載せました。
-https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
+【PR】値上げは気になるけれど、端末代が残っていると替えどきに迷いますね。SoftBank Airを続ける場合と替える場合の総額を、同じ計算表で比べる記事です。提携先の案内も含みます。
+https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
 ```
 
 ## hotel-wifi-company-vpn-shucchou（案 v1）
@@ -151,6 +137,13 @@ https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?
 https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
+## mansion-free-wifi-company-vpn（案 v1）
+
+```
+【PR】無料Wi-Fi付きの賃貸で会社のVPNにつながらないと、誰に聞けばいいか迷いますね。管理会社と会社のIT担当に伝える内容を、文例付きの記事で紹介します。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_source=x&utm_medium=social&utm_campaign=mansion-free-wifi-company-vpn&utm_content=v1
+```
+
 ## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
@@ -158,11 +151,11 @@ https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_so
 https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
-## home-router-company-vpn-troubleshooting（案 v2）
+## tanshin-funin-telework-kaisen-shinsei（案 v1）
 
 ```
-【PR】Web会議の途中で会社のVPNが切れて、回線のせいか自分のパソコンのせいか分からない。そんな時のために、VPNありとなしで速度を比べる切り分け方をまとめました。提携先の光回線の紹介も含みます。
-https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
+【PR】4月から単身赴任で、赴任先でも在宅勤務をする予定の方へ。回線を申し込む前に、在宅勤務の場所・使ってよい回線・IP登録の3つを会社に確かめておくと、着任後に慌てずに済みます。IT担当への問い合わせ例文も載せました。
+https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
 ```
 
 ## home-router-ip-restriction-access-denied（案 v2）
@@ -170,6 +163,13 @@ https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.htm
 ```
 【PR】在宅で経費精算を開いたら「アクセスが許可されていません」。ほかのサイトは見られるのに、という場合は接続元IPの制限かもしれません。エラー画面の見方と、IT担当への問い合わせ例文をまとめました。
 https://zaitaku-toolbox.com/articles/home-router-ip-restriction-access-denied.html?utm_source=x&utm_medium=social&utm_campaign=home-router-ip-restriction-access-denied&utm_content=v2
+```
+
+## home-router-company-vpn-troubleshooting（案 v2）
+
+```
+【PR】Web会議の途中で会社のVPNが切れて、回線のせいか自分のパソコンのせいか分からない。そんな時のために、VPNありとなしで速度を比べる切り分け方をまとめました。提携先の光回線の紹介も含みます。
+https://zaitaku-toolbox.com/articles/home-router-company-vpn-troubleshooting.html?utm_source=x&utm_medium=social&utm_campaign=home-router-company-vpn-troubleshooting&utm_content=v2
 ```
 
 ## softbank-hikari-price-up-telework-switch（案 v3）
@@ -194,18 +194,18 @@ https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_sour
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
-## moving-fiber-waiting-telework-internet（案 v5）
-
-```
-【PR】新居にマンションの無料Wi-Fiが付いているなら、つなぎ回線を契約する前に、会社のVPNが使えるか試してみませんか。開通待ちの在宅勤務をどうしのぐか、4つの方法の選び方をまとめました
-https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
-```
-
 ## sekai-vpn-myip-difference（案 v5）
 
 ```
 【PR】出張先や帰省先からも、いつもと同じIPで取引先の管理画面に入りたい。そんなときの候補はどちらか。取引先に登録してもらえるかを先に確かめる理由も、セカイVPNとの違いと合わせて整理しました
 https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
+```
+
+## moving-fiber-waiting-telework-internet（案 v5）
+
+```
+【PR】新居にマンションの無料Wi-Fiが付いているなら、つなぎ回線を契約する前に、会社のVPNが使えるか試してみませんか。開通待ちの在宅勤務をどうしのぐか、4つの方法の選び方をまとめました
+https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
 ```
 
 ## cafe-free-wifi-safety-vpn（案 v5）
