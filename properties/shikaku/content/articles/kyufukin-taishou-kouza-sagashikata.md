@@ -3,7 +3,7 @@ title: "教育訓練給付金の対象講座が見つからない時の探し方
 description: "教育訓練給付金の対象講座が検索システムで見つからないときは、実施方法の選び方や短い言葉での検索を試し、指定期間が切れていないかを確かめます。講座詳細の指定番号・指定期間・給付率の見方、スクールに聞くことを厚生労働省の情報から整理しました。"
 slug: kyufukin-taishou-kouza-sagashikata
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 review_by: 2027-06-30   # 検索システムの画面・項目名と給付率は変わることがある。半年ごとに検索システムと厚労省ページで照合
 program_id: none
 benefit: "専門実践、特定一般、一般"   # 記事が扱う給付金の種類（記事の札に出る）
@@ -148,7 +148,7 @@ A. 検索システムには、指定期間中の講座のほか、指定開始�
 **Q. 同じスクールで、校舎によって出てきたり出てこなかったりします。**
 A. 検索結果は学校（教育訓練施設）ごとに分かれていて、校舎ごとに別の施設として載っていることがあります。通う校舎の名前で検索するか、講座詳細の「受講できる教室」で確かめてください。
 
-資格ごとの講座の探し方は、[FP2級を働きながら取る順番](/articles/fp2-hataraki-nagara-cbt.html)、[日商簿記、2027年4月から出題範囲が変わる](/articles/boki-2027-kaitei-hataraki-nagara.html)、[国家資格キャリアコンサルタントを働きながら取る順番](/articles/career-consultant-hataraki-nagara.html)でも触れています。会社を休んで学ぶ場合は「[教育訓練休暇給付金とは](/articles/kyouiku-kunren-kyuka-kyufukin.html)」も参考にしてください。
+資格ごとの講座の探し方は、[FP2級を働きながら取る順番](/articles/fp2-hataraki-nagara-cbt.html)、[日商簿記、2027年4月から出題範囲が変わる](/articles/boki-2027-kaitei-hataraki-nagara.html)、[国家資格キャリアコンサルタントを働きながら取る順番](/articles/career-consultant-hataraki-nagara.html)でも触れています。キャリアコンサルタントは養成講習が分かれているので、費用・曜日・開講日を並べた「[養成講習の比べ方](/articles/career-consultant-yousei-koushu-hikaku.html)」で候補を絞れます。会社を休んで学ぶ場合は「[教育訓練休暇給付金とは](/articles/kyouiku-kunren-kyuka-kyufukin.html)」も参考にしてください。
 
 この記事は制度と検索システムの一般的な説明です。給付の可否は、ハローワークが個別に判断します。
 
