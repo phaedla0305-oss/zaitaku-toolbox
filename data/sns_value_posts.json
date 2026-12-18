@@ -354,7 +354,8 @@
     {
       "text": "回線のない実家でテザリングが何日もつかは「（今月の残りデータ容量－スマホ自体で使う予備）÷1日の通信量」で出せます。1日の通信量は、出発前の在宅勤務日にテザリングで働き、始業前と終業後の使用量の差で測れます。会社が認めている場合の話です。",
       "source": "Claude 2026-12-11 / jikka-no-internet-telework-tethering",
-      "slug": "jikka-no-internet-telework-tethering"
+      "slug": "jikka-no-internet-telework-tethering",
+      "posted": "2026-12-18"
     },
     {
       "text": "Web会議の通信量は、公式の推奨帯域から概算できます。1時間あたりのGB＝上り＋下りの合計Mbps×0.45。Zoomのグループ通話・高画質ビデオ（上り1.0／下り0.6Mbps）なら約0.72GB。帯域を使い切った場合の、多めの見積もりです。",
