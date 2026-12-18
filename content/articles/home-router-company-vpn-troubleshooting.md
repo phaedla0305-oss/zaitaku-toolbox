@@ -3,7 +3,7 @@ title: "ホームルーターで会社のVPNがつながらない・切れる時
 description: "ホームルーターで会議中に会社のVPNが切れる・つながらない時の切り分け手順です。「VPNなし」と「VPNあり」の比べ方、帰省先や新居での確認点、IT担当への相談メモ、回線を見直す判断フローをまとめました。"
 slug: home-router-company-vpn-troubleshooting
 date: 2026-12-03
-updated: 2026-12-11
+updated: 2026-12-18
 program_id: gmo-hikari
 keyword: "ホームルーター 会社VPN つながらない 遅い"
 ---
@@ -95,7 +95,7 @@ Web会議に必要な速度の目安は、各ツールの公式ヘルプに載�
 
 ### 有線LANでつないでみる
 
-Wi-Fiが原因かどうかは、LANケーブルで直接つなぐと見分けやすくなります。たとえばSpeed Wi-Fi HOME 5G L13には、Ethernetケーブル（試供品）が同梱されています（出典：[Speed Wi-Fi HOME 5G L13 取扱説明書 詳細版（UQ WiMAX）](https://www.uqwimax.jp/wimax/files/terms/l13_torisetsu_shousai.pdf)、2026-12-08確認）。会社のパソコンにLANポートがない場合は、使ってよい変換アダプタがあるかIT担当に聞いてみてください。
+Wi-Fiが原因かどうかは、LANケーブルで直接つなぐと見分けやすくなります。たとえばSpeed Wi-Fi HOME 5G L13には、Ethernetケーブル（試供品）が同梱されています（出典：[Speed Wi-Fi HOME 5G L13 取扱説明書 詳細版（UQ WiMAX）](https://www.uqwimax.jp/wimax/files/terms/l13_torisetsu_shousai.pdf)、2026-12-08確認）。会社のパソコンにLANポートがない場合は、使ってよい変換アダプタがあるかIT担当に聞いてみてください。聞き方の例文と選ぶ条件は、[会社PCにLAN端子がないときの、USB有線LANアダプターを買う前の5項目](company-laptop-no-lan-port-usb-adapter.html)にまとめています。
 
 付属のケーブルがない場合は、ルーターからパソコンまで届く長さのものを用意します。[[aff:rakuten-lan]]／[[aff:amazon-lan]]
 
