@@ -33,6 +33,9 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
     if sb and str(sb.get("from", "")) <= day <= str(sb.get("to", "")):
         boost = set(sb.get("slugs", []))
         posts.sort(key=lambda x: x[1].get("slug") not in boost)  # 安定ソート：それ以外の順番は変えない
+    # first_from（YYYY-MM-DD、日本時間）の日が来た投稿は、ほかより先に使う。在庫が多いと、期限（expires）つきの投稿が
+    # 順番待ちのまま期限切れになるため（2026-12-18）
+    posts.sort(key=lambda x: not (x[1].get("first_from") and str(x[1]["first_from"]) <= day))
     for i, p in posts:
         text = p.get("text", "")
         if p.get("posted") or not text or "http" in text:
