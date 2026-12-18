@@ -94,6 +94,16 @@ _COPY_JS = ("<script>(function(){if(!navigator.clipboard)return;document.querySe
             "gtag('event','template_copy',{article:location.pathname.split('/').pop().replace('.html','')})});"
             "p.parentNode.insertBefore(b,p)})})();</script>")
 
+# 広告リンクが画面に1秒以上見えた回数を数える（1ページで同じ案件・位置は1回。2026-12-18、ChatGPTとの戦略会議）。
+# affiliate_click と同じ項目名で送り、「広告まで読まれていない」と「見えたが押されない」を分ける。リンクや見た目は変えない
+_AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))return;"
+               "var as=document.querySelectorAll('main a[data-aff]');if(!as.length)return;var t=new Map(),done={};"
+               "var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;clearTimeout(t.get(a));"
+               "if(!e.isIntersecting)return;t.set(a,setTimeout(function(){if(document.hidden)return;o.unobserve(a);var k=a.dataset.aff+'|'+a.dataset.pos;"
+               "if(done[k])return;done[k]=1;gtag('event','affiliate_view',{program_id:a.dataset.aff,"
+               "article:location.pathname.split('/').pop().replace('.html',''),cta_position:a.dataset.pos})},1000))})},{threshold:.5});"
+               "as.forEach(function(a){o.observe(a)})})();</script>")
+
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
           og_image: str = "") -> str:
@@ -129,7 +139,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
 <main>{_pr_label(cfg)}{body}</main>
-<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
 
 
 def _pr_label(cfg: dict) -> str:
@@ -222,7 +232,7 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
         # 配置位置（本文の前1/4＝top、後ろ1/4＝end、間＝middle）。位置ごとのクリック率を比べる（knowhow-design 4章の候補1、2026-12-10）
         r = m.start() / total
         pos = "top" if r < 0.25 else ("end" if r > 0.75 else "middle")
-        click = (f"onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',"
+        click = (f"data-aff=\"{pid}\" data-pos=\"{pos}\" onclick=\"gtag('event','affiliate_click',{{program_id:'{pid}',article:'{slug}',"
                  f"cta_position:'{pos}',transport_type:'beacon'}})\"")
         px = p.get("impression")  # A8 の広告コードに付く1×1の表示回数計測画像（外さないよう A8 が案内している）
         img = f'<img class="a8px" border="0" width="1" height="1" src="{html.escape(px)}" alt="">' if px else ""
