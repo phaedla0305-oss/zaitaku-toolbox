@@ -69,7 +69,7 @@ https://zaitaku-toolbox.com/articles/cafe-telework-vpn-screen-peeping.html?utm_s
 ## company-vpn-changed-home-not-connecting（案 v1）
 
 ```
-【PR】会社のVPNが変わってから、自宅でつながらない。会社PCの設定を触っていいのか迷いますよね。設定を変えずに確かめる手順と、情シスへの連絡例文を記事にまとめました。提携先の案内を含みます。
+【PR】会社のVPNが変わってから、自宅でつながらない。会社PCの設定を触っていいのか迷いますよね。設定を変えずに確かめる手順と、IT担当への連絡例文を記事にまとめました。提携先の案内を含みます。
 https://zaitaku-toolbox.com/articles/company-vpn-changed-home-not-connecting.html?utm_source=x&utm_medium=social&utm_campaign=company-vpn-changed-home-not-connecting&utm_content=v1
 ```
 
@@ -83,7 +83,7 @@ https://zaitaku-toolbox.com/articles/wimax-l14-telework-wifi7-company-pc.html?ut
 ## yasumiake-kaisha-vpn-tsunagaranai（案 v1）
 
 ```
-【PR】休み前はつながっていた会社のVPNに、仕事始めの朝は入れない。始業が迫ると焦りますね。自分で確かめてよい範囲と、情シスへの連絡例文を記事にまとめました。
+【PR】休み前はつながっていた会社のVPNに、仕事始めの朝は入れない。始業が迫ると焦りますね。自分で確かめてよい範囲と、IT担当への連絡例文を記事にまとめました。
 https://zaitaku-toolbox.com/articles/yasumiake-kaisha-vpn-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=yasumiake-kaisha-vpn-tsunagaranai&utm_content=v1
 ```
 
