@@ -360,7 +360,8 @@
     {
       "text": "Web会議の通信量は、公式の推奨帯域から概算できます。1時間あたりのGB＝上り＋下りの合計Mbps×0.45。Zoomのグループ通話・高画質ビデオ（上り1.0／下り0.6Mbps）なら約0.72GB。帯域を使い切った場合の、多めの見積もりです。",
       "source": "Claude 2026-12-11 / jikka-no-internet-telework-tethering",
-      "slug": "jikka-no-internet-telework-tethering"
+      "slug": "jikka-no-internet-telework-tethering",
+      "posted": "2026-12-19"
     },
     {
       "text": "帰省先でテザリングを使うなら、申込みが要るかを出発前に確認を。各社の公式ページでは、auとソフトバンクはテザリングオプションの申込みが必要、ドコモは追加の申込みなしで使えると案内しています（2026-12-10確認）。",
