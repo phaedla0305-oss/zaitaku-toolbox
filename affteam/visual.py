@@ -251,6 +251,8 @@ main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(
 .vi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
 .vi-card li{margin:0;padding:3px 10px;border-radius:999px;background:var(--box);border:1.5px solid var(--navy);font-size:14px;font-weight:700;line-height:1.5}
 .vi-card li.pink{border-color:#D6336C}
+/* スマホでは「この記事の流れ」を出さない：目次と同じ章名が2回並び、本文が遠くなるため（2026-12-19） */
+@media (max-width:640px){.vi-flow{display:none}}
 @media (prefers-color-scheme:dark){.vi-card li.pink{border-color:#ff7aa8}.vi-flow .vi-n{color:#121417}}
 .cmp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 -8px;font-size:13px}
 .cmp-hint{color:var(--muted)}
