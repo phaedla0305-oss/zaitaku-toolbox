@@ -31,6 +31,13 @@ https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?u
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v4
 ```
 
+## freelance-fixed-ip-vpn-keihi（案 v1）
+
+```
+【PR】取引先の指定で契約した固定IPのVPN代、経費にするときは科目の名前より先に「なぜ必要だったか」の記録です。IP登録を頼まれたメールと請求書を同じフォルダへ。分け方と残す書類を記事にまとめました。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/freelance-fixed-ip-vpn-keihi.html?utm_source=x&utm_medium=social&utm_campaign=freelance-fixed-ip-vpn-keihi&utm_content=v1
+```
+
 ## lan-cable-door-gap-chintai（案 v1）
 
 ```
