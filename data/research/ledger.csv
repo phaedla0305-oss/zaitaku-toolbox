@@ -196,3 +196,20 @@ date,field,url,topic,knowledge_id,status
 2026-12-19,⑤トレンド,https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html,2026年度 年末年始のセキュリティ対策（組織向け、窓口 12/29〜1/3 休止）,TRD-018,新規
 2026-12-19,⑤トレンド,https://www.seroundtable.com/google-search-login-30-results-42783.html,Google ログインなしの検索結果を3ページまでに制限,TRD-019,新規
 2026-12-19,⑦新サイト,https://www.moj.go.jp/content/001434189.pdf,検索用情報の申出の通達（代理人・完了の連絡・記録の更新、Q-074）,NEW-006,更新
+2026-12-20,②成功事例,https://library.libecity.com/articles/01M68P4SK8YWZJVCMW3AEMGTW5,初振込まで約2年7か月・165記事・1本頼みの反落（自己申告）,CAS-005,新規
+2026-12-20,②成功事例,https://library.libecity.com/articles/01M7RSR2A4GVPG0SFX7BVPFHZV,特化ブログ2本6か月で発生約10300円（自己申告）,CAS-006,新規
+2026-12-20,②成功事例,https://library.libecity.com/articles/01KY1WK6C6BSTC57ACX8BWHK0J,初月に発生3092円（自己申告）,CAS-007,新規
+2026-12-20,②成功事例,https://library.libecity.com/articles/01M4K6AXK5B2XRYV5BJKBMWFT6,半年で初収益・金額の記載なし（自己申告）,CAS-007,新規
+2026-12-20,②成功事例,https://library.libecity.com/articles/01M2ZX5EEKMM52P58GHE8A9SSA,2年以上0円の後に初成果（自己申告）,CAS-007,新規
+2026-12-20,②成功事例,https://danielstanica.com/posts/Great-Blogging-Collapse,英語ブログ100件の検索流入は4年で中央値85%減（推計）,CAS-008,新規
+2026-12-20,⑥商品,https://learn.microsoft.com/en-us/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide,M365 直接購入で7日を過ぎた削減は更新後の請求から,PRD-013,更新
+2026-12-20,⑥商品,https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/renew-your-subscription?view=o365-worldwide,自動更新をオフにすると予約済みの変更は取り消し,PRD-013,更新
+2026-12-20,⑥商品,https://knowledge.workspace.google.com/admin/billing/reduce-user-licenses?hl=ja,Workspace 年間プランは更新時までライセンス費が減らない,PRD-016,新規（新サイト向け）
+2026-12-20,⑥商品,https://knowledge.workspace.google.com/admin/billing/add-archived-user-licenses?hl=ja,アーカイブ ユーザー ライセンスの追加（価格の記載なし）,PRD-016,新規（新サイト向け）
+2026-12-20,⑥商品,https://selectra.jp/telecom/news/internet-cashback-survey-2026,ネット回線のキャッシュバック受け取り調査 n=187,PRD-017,新規（当サイト向け）
+2026-12-20,⑤トレンド,https://www.ntt-east.co.jp/release/detail/20261217_01.html,ブロードバンドユニバーサルサービス料 2027年は6.6円・3月分の1回,TRD-020,新規
+2026-12-20,⑤トレンド,https://www.tca.or.jp/broadband-universalservice/press/pdf/261216.pdf,2027年度の負担金 1回線6円・年1回の認可,TRD-020,新規
+2026-12-20,⑤トレンド,https://www.softbank.jp/corp/news/press/sbkk/2026/20260410_04-page_04/,ワイモバイル シンプル3 の特別割引が 12/31 で終了,TRD-021,新規
+2026-12-20,⑤トレンド,https://help.line.me/line/smartphone?contentId=200001456&lang=ja,Chrome版・Whale版LINE 2027-01-26 終了,TRD-022,新規
+2026-12-20,①SEO,https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=ja,サイト移転中の順位の変動と反映までの期間（ChatGPT案の確認）,SEO-017,新規
+2026-12-20,⑤トレンド,https://vegcale.com/2026/11/30/chrome-line-end-202701/,Chrome版LINE終了の会社PC向け解説＝競合度の確認,TRD-022,新規
