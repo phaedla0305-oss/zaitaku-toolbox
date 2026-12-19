@@ -17,6 +17,13 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v3
 ```
 
+## jikka-no-internet-telework-tethering（案 v4）
+
+```
+【PR】ネットがない実家で数日働くなら、スマホのテザリングで足りる？ 会社が認めている場合は、残りデータ容量と1日の通信量から、何日もつかを見積もれます。記事に計算方法と提携サービスの案内を掲載。
+https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v4
+```
+
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
