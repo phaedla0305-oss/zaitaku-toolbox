@@ -79,7 +79,7 @@ GMOとくとくBBの編集部は、仙台市内のマンション11階で2機種
 
 Microsoftは、Wi-Fi 7を使うには「Wi-Fi 7対応のルーター」「Wi-Fi 7対応のワイヤレスネットワークアダプター」「Windows 11 バージョン24H2以降」が必要だと説明しています。出典：[Microsoft サポート「Windows でのより高速で安全な Wi-Fi」](https://support.microsoft.com/ja-jp/windows/experience/connectivity-networking/faster-and-more-secure-wi-fi-in-windows)（2026年12月15日確認）
 
-以下は、どれも**表示を見るだけ**の方法です。会社PCの設定変更、ドライバーの更新、OSの更新はせず、必要になったら社内のIT担当（情シス）に相談してください。
+以下は、どれも**表示を見るだけ**の方法です。会社PCの設定変更、ドライバーの更新、OSの更新はせず、必要になったら社内のIT担当に相談してください。
 
 ### Windowsで見る手順
 
