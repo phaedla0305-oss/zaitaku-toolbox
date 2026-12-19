@@ -517,7 +517,10 @@ def run() -> int:
         progs = _resolve_programs(cfg)
         body = _campaign_boxes(body, progs, today())
         body_html = md.convert(_aff_links(body, a["slug"], progs))
-        toc = f'<details class="toc" open><summary>目次</summary>{md.toc}</details>' if md.toc_tokens else ""
+        # スマホでは目次を閉じて出す（2026-12-19）。開いた目次と図解で、最初の章まで約3画面分あった。JSが動かない端末では開いたまま
+        toc = (f'<details class="toc" open><summary>目次</summary>{md.toc}</details>'
+               "<script>if(window.matchMedia&&matchMedia('(max-width:640px)').matches)document.querySelector('details.toc').open=false</script>"
+               if md.toc_tokens else "")
         body_html = design.decorate(body_html)
         body_html = visual.apply(body_html)  # 図解・章ごとの要約図・蛍光線・比較表のチェック欄（2026-12-14）
         # 比較系の記事には実質月額の比較ツールを入れる（図解の直後。データは data/compare/、2026-12-14 運営者の指示）
