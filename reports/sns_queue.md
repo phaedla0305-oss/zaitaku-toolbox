@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-18）
+# SNS 投稿キュー（2026-12-19）
 
 手動投稿する場合はコピーして使ってください。
-
-## jikka-no-internet-telework-tethering（案 v3）
-
-```
-【PR】実家でネットにつながっても、会社のIP制限によって社内ツールに入れないことがあります。回線を選ぶ前に、接続元の制限や私物回線の利用可否を確認してください。記事では確認手順と提携サービスを紹介します。
-https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v3
-```
 
 ## year-end-overseas-remote-work-checklist（案 v3）
 
