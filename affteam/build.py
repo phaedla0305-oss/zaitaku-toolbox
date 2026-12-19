@@ -94,14 +94,21 @@ _COPY_JS = ("<script>(function(){if(!navigator.clipboard)return;document.querySe
             "gtag('event','template_copy',{article:location.pathname.split('/').pop().replace('.html','')})});"
             "p.parentNode.insertBefore(b,p)})})();</script>")
 
-# 広告リンクが画面に1秒以上見えた回数を数える（1ページで同じ案件・位置は1回。2026-12-18、ChatGPTとの戦略会議）。
-# affiliate_click と同じ項目名で送り、「広告まで読まれていない」と「見えたが押されない」を分ける。リンクや見た目は変えない
+# 広告リンクが見えた回数を数える（2026-12-18、ChatGPTとの戦略会議）。
+# 数え方：リンクの面積の50%以上が、前面のタブで連続1秒見えたら、案件と位置の組ごとに1ページ1回。
+# affiliate_click と同じ項目名で送り、「広告まで読まれていない」と「見えたが押されない」を分ける。リンクや見た目は変えない。
+# 2026-12-19 修正：別のタブへ移ると計時を止め、戻ったら最初から数える（前は裏にいた時間も1秒に含めたり、
+# 戻ったあとに数えなかったりした）。この修正の公開前後の件数は、数え方が違うため足したり比べたりしない
 _AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))return;"
-               "var as=document.querySelectorAll('main a[data-aff]');if(!as.length)return;var t=new Map(),done={};"
-               "var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;clearTimeout(t.get(a));"
-               "if(!e.isIntersecting)return;t.set(a,setTimeout(function(){if(document.hidden)return;o.unobserve(a);var k=a.dataset.aff+'|'+a.dataset.pos;"
+               "var as=document.querySelectorAll('main a[data-aff]');if(!as.length)return;var t=new Map(),on=new Set(),done={};"
+               "function stop(a){clearTimeout(t.get(a));t.delete(a)}"
+               "function start(a){stop(a);if(document.hidden)return;t.set(a,setTimeout(function(){"
+               "if(document.hidden||!on.has(a))return;on.delete(a);o.unobserve(a);var k=a.dataset.aff+'|'+a.dataset.pos;"
                "if(done[k])return;done[k]=1;gtag('event','affiliate_view',{program_id:a.dataset.aff,"
-               "article:location.pathname.split('/').pop().replace('.html',''),cta_position:a.dataset.pos})},1000))})},{threshold:.5});"
+               "article:location.pathname.split('/').pop().replace('.html',''),cta_position:a.dataset.pos})},1000))}"
+               "var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;"
+               "if(e.isIntersecting&&e.intersectionRatio>=.5){on.add(a);start(a)}else{on.delete(a);stop(a)}})},{threshold:.5});"
+               "document.addEventListener('visibilitychange',function(){on.forEach(document.hidden?stop:start)});"
                "as.forEach(function(a){o.observe(a)})})();</script>")
 
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
