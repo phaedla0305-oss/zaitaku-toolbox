@@ -459,7 +459,7 @@
       "slug": "home-router-yoru-osoi-telework"
     },
     {
-      "text": "会社PCにLAN端子がないとき、USBの変換アダプターを買う前に見るのは「会社が外付けのUSB機器を認めているか」です。規程を「USB」「周辺機器」で検索し、書かれていなければヘルプデスクに聞いてから選びます。",
+      "text": "会社PCにLAN端子がないとき、USBの変換アダプターを買う前に見るのは「会社が外付けのUSB機器を認めているか」です。規程を「USB」「周辺機器」で検索し、書かれていなければIT担当に聞いてから選びます。",
       "source": "Claude 2026-12-19 / company-laptop-no-lan-port-usb-adapter",
       "slug": "company-laptop-no-lan-port-usb-adapter"
     },
