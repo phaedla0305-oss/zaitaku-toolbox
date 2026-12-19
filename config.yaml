@@ -30,7 +30,7 @@ site:
       slugs: ["dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku"]
     - title: "会社のVPN・取引先のIP制限につながらない"
       note: "帰省先・海外からの接続・固定IPが必要かの判断"
-      slugs: ["kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "sekai-vpn-myip-difference"]
+      slugs: ["kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "freelance-fixed-ip-vpn-keihi", "sekai-vpn-myip-difference"]
     - title: "外で作業するときの通信が不安"
       note: "カフェ・ホテル・マンションの無料Wi-Fi"
       slugs: ["cafe-free-wifi-safety-vpn", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn"]
@@ -42,7 +42,8 @@ site:
   related:
     cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist", "hotel-wifi-company-vpn-shucchou"]
     kisei-telework-ip-seigen-checklist: ["year-end-overseas-remote-work-checklist", "sekai-vpn-myip-difference"]
-    freelance-kotei-ip-hitsuyou-mail-template: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist"]
+    freelance-kotei-ip-hitsuyou-mail-template: ["freelance-fixed-ip-vpn-keihi", "sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist"]
+    freelance-fixed-ip-vpn-keihi: ["freelance-kotei-ip-hitsuyou-mail-template", "sekai-vpn-myip-difference"]
     zaitaku-home-router-erabikata: ["moving-fiber-waiting-telework-internet", "home-router-company-vpn-troubleshooting"]
     moving-fiber-waiting-telework-internet: ["zaitaku-home-router-erabikata", "kisei-telework-ip-seigen-checklist"]
     sekai-vpn-myip-difference: ["freelance-kotei-ip-hitsuyou-mail-template", "cafe-free-wifi-safety-vpn"]
