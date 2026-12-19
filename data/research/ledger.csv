@@ -182,3 +182,17 @@ date,field,url,topic,knowledge_id,status
 2026-12-18,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_75305.html,専門実践 2026-10-01 指定（新規138・累計3485、次回申請10〜11月）,NEW-011,新規
 2026-12-18,⑤トレンド,https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp,Google 2027年1月コアアップデートの予告（鮮度を含む）,TRD-017,新規
 2026-12-18,⑤トレンド,https://status.search.google.com/incidents.json,12月コア 12/18 朝時点で未完了,TRD-007,更新
+2026-12-19,⑧AIビジネス,affteam/llm.py・reports/apicost_2026-12-14.json（自リポジトリ）,Batches に移せる処理の仕分けと削減額（Q-062。stream・fallbacks は不可）,AIB-010,新規
+2026-12-19,⑧AIビジネス,https://platform.claude.com/docs/en/about-claude/pricing,Claude API のモデル別単価（Opus 5.5・Sonnet 5.5・Haiku 5.5）,AIB-011,新規
+2026-12-19,⑧AIビジネス,https://seranking.com/blog/ai-content-experiment/,新ドメイン20・AI記事2000本の16か月の実験（3か月で上位100位内28→3%）,AIB-012,新規
+2026-12-19,⑧AIビジネス,https://originality.ai/blog/publisher-embraces-ai-case-study,AIで量産する出版社の検索流入の推計（15サイト中12が減少）,AIB-013,新規
+2026-12-19,⑧AIビジネス,https://www.au.com/information/notice_internet/service/20261016-01/,（TRD-005 と同じURL・別の観点）料金表のテキスト化で落ちるもの（結合セル・注の番号・列見出し、Q-066）,AIB-014,新規
+2026-12-19,③UI,_site/articles/（自サイト、28記事）,移動リンク・目次・最初の広告リンクの並び順（Q-060 の一部）,UI-008,新規
+2026-12-19,③UI,https://design-system.service.gov.uk/patterns/step-by-step-navigation/,GOV.UK 番号つき手順を使う場面・条件の書き方,UI-009,新規
+2026-12-19,③UI,https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,WCAG 2.4.11 固定ヘッダーとフォーカス,UI-010,新規
+2026-12-19,③UI,https://www.nngroup.com/articles/mobile-accordions/,スマホの折りたたみの利点と現在地の見失い,UI-011,新規
+2026-12-19,⑤トレンド,https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X,12月コア 2026-12-18 19:10 JST 完了,TRD-007,更新
+2026-12-19,⑤トレンド,https://www.softbank.jp/internet/info/service/20260803a/,SoftBank 値上げを理由とする解約の解除料免除（11/30 まで）の公式,TRD-006,更新
+2026-12-19,⑤トレンド,https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html,2026年度 年末年始のセキュリティ対策（組織向け、窓口 12/29〜1/3 休止）,TRD-018,新規
+2026-12-19,⑤トレンド,https://www.seroundtable.com/google-search-login-30-results-42783.html,Google ログインなしの検索結果を3ページまでに制限,TRD-019,新規
+2026-12-19,⑦新サイト,https://www.moj.go.jp/content/001434189.pdf,検索用情報の申出の通達（代理人・完了の連絡・記録の更新、Q-074）,NEW-006,更新
