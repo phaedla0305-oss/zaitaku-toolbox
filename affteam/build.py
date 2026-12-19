@@ -100,10 +100,13 @@ _COPY_JS = ("<script>(function(){if(!navigator.clipboard)return;document.querySe
 # 2026-12-19 修正：別のタブへ移ると計時を止め、戻ったら最初から数える。経過時間は、通知が届いた時刻ではなく
 # 見え始めた・見えなくなった時刻（entry.time）で測り、判定の前に未処理の通知（takeRecords）を読む（通知の遅れによる誤りを防ぐ）。
 # この修正の公開前後の件数は、数え方が違うため足したり比べたりしない
+# 同日の追加修正：上に固定されるヘッダーの裏は「見えていない」と数える。ヘッダーの高さを見える範囲から引き（rootMargin）、
+# 縮小・画面回転で高さが変わったら mk が監視を作り直す。見え始めた時刻（on）は引き継ぐので、見え続けている広告の計時は途切れない
 # on=見え始めた時刻、back=タブが前面になった時刻（裏にいる間は Infinity）、fin=1秒に足りていれば送り、足りなければ残りのミリ秒を返す
 _AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))return;"
                "var as=document.querySelectorAll('main a[data-aff]');if(!as.length)return;"
-               "var on=new Map(),done={},back=document.hidden?Infinity:0,tm;"
+               "var on=new Map(),done={},back=document.hidden?Infinity:0,tm,o,H=-1,"
+               "hd=document.querySelector('.site-header');"
                "function key(a){return a.dataset.aff+'|'+a.dataset.pos}"
                "function fin(a,to){var r=1000-(to-Math.max(on.get(a),back));if(r>0)return r;on.delete(a);o.unobserve(a);"
                "if(!done[key(a)]){done[key(a)]=1;gtag('event','affiliate_view',{program_id:a.dataset.aff,"
@@ -113,10 +116,12 @@ _AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))retur
                "else if(on.has(a)){fin(a,e.time);on.delete(a)}})}"
                "function tick(){clearTimeout(tm);read(o.takeRecords());var w=Infinity,n=performance.now();"
                "on.forEach(function(_,a){w=Math.min(w,fin(a,n))});if(w<Infinity)tm=setTimeout(tick,Math.ceil(w))}"
-               "var o=new IntersectionObserver(function(es){read(es);tick()},{threshold:.5});"
+               "function mk(){var h=hd?hd.getBoundingClientRect().height:0;if(h===H)return;H=h;if(o){read(o.takeRecords());o.disconnect()}"
+               "o=new IntersectionObserver(function(es){read(es);tick()},{threshold:.5,rootMargin:-h+'px 0px 0px 0px'});"
+               "as.forEach(function(a){if(!done[key(a)])o.observe(a)})}"
                "document.addEventListener('visibilitychange',function(){"
                "if(document.hidden){tick();back=Infinity;clearTimeout(tm)}else{read(o.takeRecords());back=performance.now();tick()}});"
-               "as.forEach(function(a){o.observe(a)})})();</script>")
+               "mk();if(hd&&window.ResizeObserver)new ResizeObserver(mk).observe(hd)})();</script>")
 
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
