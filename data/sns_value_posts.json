@@ -457,6 +457,41 @@
       "text": "ホームルーターが夜だけ遅いなら、買い替える前に「昼と夜」「ルーターの近くと仕事の机」で同じ測り方をして比べます。近くでも夜に遅ければ回線の混雑、近くなら速いなら家の中のWi-Fiの可能性が高く、直し方が変わります。",
       "source": "Claude 2026-12-16 / home-router-yoru-osoi-telework",
       "slug": "home-router-yoru-osoi-telework"
+    },
+    {
+      "text": "会社PCにLAN端子がないとき、USBの変換アダプターを買う前に見るのは「会社が外付けのUSB機器を認めているか」です。規程を「USB」「周辺機器」で検索し、書かれていなければヘルプデスクに聞いてから選びます。",
+      "source": "Claude 2026-12-19 / company-laptop-no-lan-port-usb-adapter",
+      "slug": "company-laptop-no-lan-port-usb-adapter"
+    },
+    {
+      "text": "在宅の会議が途切れるなら、次の会議だけPCをルーターと同じ部屋に持っていって参加してみてください。減れば部屋のWi-Fi、変わらなければ回線や会社側を疑います。LANの道具を買うのは、それからでも遅くありません。",
+      "source": "Claude 2026-12-19 / company-laptop-no-lan-port-usb-adapter",
+      "slug": "company-laptop-no-lan-port-usb-adapter"
+    },
+    {
+      "text": "会社のVPNが新しくなってから家でつながらないときは、家の回線を疑う前に、古いVPNアプリのアイコンから起動していないかを見ます。次に接続先、スマホの認証アプリの順に、新しい手順書と1つずつ照らし合わせます。",
+      "source": "Claude 2026-12-19 / company-vpn-changed-home-not-connecting",
+      "slug": "company-vpn-changed-home-not-connecting"
+    },
+    {
+      "text": "LANケーブルを通したらドアが閉まらないときは、買い直す前に隙間を4か所（下・蝶番側・ドアノブ側・上）で測ります。測るのはドアを閉めた状態で。紙を重ねて差し込み、入った束の厚みを測ると寸法がわかります。",
+      "source": "Claude 2026-12-19 / lan-cable-door-gap-chintai",
+      "slug": "lan-cable-door-gap-chintai"
+    },
+    {
+      "text": "マンションの回線がVDSLでも、すぐに在宅勤務は無理と決めなくて大丈夫です。仕事をする机で、会議の時間帯に「上り」の速度を測ります。会議アプリの推奨値を満たしていれば、今の回線のまま使えることもあります。",
+      "source": "Claude 2026-12-19 / vdsl-telework-muri-mansion",
+      "slug": "vdsl-telework-muri-mansion"
+    },
+    {
+      "text": "会社のVPNが守るのは通信の中身です。画面をのぞかれること、通話の声、席を立った間のPCは守れません。カフェで仕事をする日は、背中側が壁の席を選び、電話は外で折り返し、離席するときは画面をロックします。",
+      "source": "Claude 2026-12-19 / cafe-telework-vpn-screen-peeping",
+      "slug": "cafe-telework-vpn-screen-peeping"
+    },
+    {
+      "text": "Wi-Fi 7対応のルーターを買う前に、会社PCが対応しているかを見ておきます。対応していなければ、これまでの規格でつながるだけです。調べ方がわからなければ、IT担当に「802.11beに対応していますか」と聞くのが早いです。",
+      "source": "Claude 2026-12-19 / wimax-l14-telework-wifi7-company-pc",
+      "slug": "wimax-l14-telework-wifi7-company-pc"
     }
   ]
 }
