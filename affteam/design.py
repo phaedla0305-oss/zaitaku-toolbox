@@ -551,9 +551,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 """
 
 # 目次・「先に結論」から飛んだ見出しが、上に固定したヘッダーの下に隠れないようにする（2026-12-14、UI UX Pro Max 優先度9「Navigation」）
+# 2026-12-20（UI-010）：見出しごとの scroll-margin-top から、ページ全体の scroll-padding-top に替えた。idのないリンクへ Shift+Tab で戻るときもヘッダーに隠れない。両方を指定すると余白が足し算になるので、片方だけにする。
 # 動きを減らす設定の読者には、なめらかなスクロールを使わない（MotionSites craft「reduced motion respected」）。
 MODEL_CSS += """
-main [id]{scroll-margin-top:76px}
+html{scroll-padding-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
