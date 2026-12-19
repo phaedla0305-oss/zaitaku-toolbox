@@ -2,14 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## year-end-overseas-remote-work-checklist（案 v3）
-
-```
-【PR】国内で使えている会社のVPNは、海外でもそのまま使えると思っていませんか？
-会社の設定によっては、海外からは入れないことがあります。主な原因4つと、出発前の接続テストのやり方をまとめました。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v3
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v3）
 
 ```
