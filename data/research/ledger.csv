@@ -213,3 +213,17 @@ date,field,url,topic,knowledge_id,status
 2026-12-20,⑤トレンド,https://help.line.me/line/smartphone?contentId=200001456&lang=ja,Chrome版・Whale版LINE 2027-01-26 終了,TRD-022,新規
 2026-12-20,①SEO,https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=ja,サイト移転中の順位の変動と反映までの期間（ChatGPT案の確認）,SEO-017,新規
 2026-12-20,⑤トレンド,https://vegcale.com/2026/11/30/chrome-line-end-202701/,Chrome版LINE終了の会社PC向け解説＝競合度の確認,TRD-022,新規
+2026-12-21,①SEO,https://support.google.com/webmasters/answer/9370220?hl=ja,アドレス変更ツール（180日・ドメイン単位・サブドメインは移らない）,SEO-018,新規
+2026-12-21,①SEO,https://support.google.com/webmasters/answer/7042828?hl=ja,表示・クリックは正規URLに計上・リダイレクトでも計上先は変わらない,SEO-019,新規
+2026-12-21,①SEO,https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops?hl=ja,検索トラフィックの減少の調べ方（3か月・前年同期・16か月・表示とクリックが主）,SEO-020,新規
+2026-12-21,①SEO,https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms,Search Console API で生成AIの表示・クリック・CTR（2026-12-09）,SEO-021,新規
+2026-12-21,⑥商品,https://knowledge.workspace.google.com/admin/getting-started/editions/google-workspace-add-ons?hl=ja,Workspace アーカイブ ユーザー ライセンスの価格（ドル表記・期間の記載なし）,PRD-018,新規
+2026-12-21,⑥商品,https://knowledge.workspace.google.com/reseller/workspace/customers/manage-the-renewal-setting-for-a-subscription?hl=ja,販売パートナー経由の年間プランの更新設定（既定でフレキシブルへ・30日前と3日前の案内）,PRD-019,新規
+2026-12-21,⑥商品,https://knowledge.workspace.google.com/reseller/workspace/orders/google-workspace-archived-user-orders-and-cancellations?hl=ja,販売パートナー経由のアーカイブ ユーザーの注文と途中解約料,PRD-020,新規
+2026-12-21,⑥商品,https://povo.jp/topping-simulator/,povo2.0 データ使い放題（24時間）330円の販売中を確認・テザリングの記載なし,PRD-021,更新
+2026-12-21,⑥商品,https://povo.jp/hp-esim/24h/,HP eSIM 向けの使い放題24時間（速度制限・海外不可）,PRD-021,更新
+2026-12-21,⑤トレンド,https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html,本文は組織向けで社員向け・VPNの記述なし（Q-081 の答え）,TRD-018,更新
+2026-12-21,⑤トレンド,https://forest.watch.impress.co.jp/docs/news/2158922.html,Chrome版LINE終了と便乗の不審な連絡への注意,TRD-022,更新
+2026-12-21,⑤トレンド,検索結果（光コラボ 工事費 改定 2027年4月）,光コラボ各社の 2027-04 改定の発表なし（変化なし）,TRD-013,更新（変化なし）
+2026-12-21,⑦新サイト,https://aurant-technologies.com/blog/microsoft-365-offboarding/,退職者のM365の処理の順番の検索の競合度（中）,NEW-008,更新
+2026-12-21,①SEO,https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes,リダイレクトは一般に少なくとも1年（ChatGPT 12/21 の指摘の確認、SEO-018 を修正）,SEO-018,更新
