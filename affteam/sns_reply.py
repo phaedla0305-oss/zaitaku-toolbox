@@ -95,7 +95,12 @@ def run() -> int:
     t, v = hit
     meta, _ = parse_front_matter((ARTICLES_DIR / f"{v['slug']}.md").read_text(encoding="utf-8"))
     base = cfg["site"]["url"].rstrip("/")
-    text = reply_text(v["slug"], base, meta.get("title", v["slug"]))
+    from .sns import ready_text
+    text = ready_text(reply_text(v["slug"], base, meta.get("title", v["slug"])), cfg)
+    if not text or not text.startswith("【PR】"):
+        print(f"[リプライ] 記事 {v['slug']} の案内が280字相当を超える、または【PR】がないため送りません")
+        LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return 0
     r = client.create_tweet(text=text, in_reply_to_tweet_id=t["id"])
     print(f"[リプライ] {t['impressions']}表示の投稿 {t['id']} に記事 {v['slug']} を案内（id={r.data['id']}）")
     log.setdefault("replies", []).append({
