@@ -95,8 +95,10 @@ def build(snap: dict) -> dict:
         clicks = sum(e["affiliate_click"] for e in ev) if ga_ok else None
         click_users = sum(e["affiliate_click_users"] for e in ev) if ga_ok else None
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
-        imp = sc.get("impressions", 0) if sc_ok else None
-        sclicks = sc.get("clicks", 0) if sc_ok else None
+        # page 単位の合計が全プロパティでそろわない週・page の行がない URL は、0 にせず未取得
+        pg_ok = sc_ok and s.get("pages_status", "取得") == "取得" and sc.get("page_status", "取得") == "取得"
+        imp = sc.get("impressions", 0) if pg_ok else None
+        sclicks = sc.get("clicks", 0) if pg_ok else None
         rows.append({
             "slug": slug, "title": meta["title"], "program_id": meta["program_id"],
             "impressions": imp, "search_clicks": sclicks, "search_ctr": _rate(sclicks, imp),
@@ -108,8 +110,8 @@ def build(snap: dict) -> dict:
             "top_queries": sorted(sc.get("queries", []), key=lambda q: -q["impressions"])[:3] if sc_ok else [],
             "all_queries": sc.get("queries", []) if sc_ok else [],
             # 検索語の一覧に出ない表示（匿名化など）。検索語が取れていなければ None
-            "unlisted_impressions": sc.get("unlisted_impressions", 0 if not sc else None) if sc_ok else None,
-            "queries_status": sc.get("queries_status", "取得") if sc_ok else None,
+            "unlisted_impressions": sc.get("unlisted_impressions") if sc else None,
+            "queries_status": (sc.get("queries_status") or s.get("queries_status")) if sc_ok else None,
         })
     ok = a8.get("status") == "取得"
     revenue = a8.get("revenue") if ok else None
@@ -118,6 +120,7 @@ def build(snap: dict) -> dict:
     return {"period": snap["period"], "sources": {k: snap[k]["status"] for k in ("ga4", "search_console", "a8")},
             # 検索語の内訳の取得状況（page 単位の合計とは別）。取れていなければ観測中の検索語は 0 ではなく未取得
             "queries_status": (s.get("queries_status") or "取得") if sc_ok else None,
+            "pages_status": (s.get("pages_status") or "取得") if sc_ok else None,
             "rows": rows, "revenue": revenue, "conversions": conversions,
             "pending_conversions": pending[0], "pending_revenue": pending[1],
             # 記事以外のページの表示と、計測した場所（ホスト名）。計測の点検用（記事の評価には使わない）
