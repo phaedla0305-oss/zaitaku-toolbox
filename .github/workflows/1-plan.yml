@@ -1,6 +1,8 @@
 # ① 企画: 平日 9:17 (JST) に起動し、ChatGPT→Claude で企画を作り Issue に起票
 #    実行するかは config.yaml の schedule で判定（通常は月・木の週2回、2026-12-10〜12-25 の集中期間は月〜金）
 name: 1. 企画
+# 手動で as_schedule=true にした実行は「定時の前倒し」と名前を付ける（同じ日の重複の判定に使う、2026-12-22）
+run-name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.as_schedule == 'true' && '1. 企画（定時の前倒し）' || '1. 企画' }}
 on:
   schedule:
     - cron: "17 0 * * 1-5" # 月〜金 9:17 JST（実行するかは affteam/schedule.py が判定。集中期間外は月・木のみ）
@@ -11,6 +13,11 @@ on:
         type: choice
         options: ["true", "false"]
         default: "true"
+      as_schedule:
+        description: "定時の前倒しとして動かす（定時と同じ曜日の判定・予算の確認。同じ日に定時か前倒しがあれば動かない）"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
 permissions:
   contents: write
   issues: write
@@ -18,6 +25,8 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo   # 企画ファイル名（date.today()）とコミットの日付を日本時間にする（9時前の実行で前日の日付にならないよう、2026-12-22）
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +40,7 @@ jobs:
         env:
           ACTIONS_READ_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN || github.token }}
+          AFF_PLAN_EVENT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.as_schedule == 'true' && 'schedule' || github.event_name }}
       - name: マーケットリサーチ（Claude + Web検索）
         if: steps.decide.outputs.research == 'true'
         run: python -m affteam research

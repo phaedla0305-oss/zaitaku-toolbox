@@ -4,10 +4,13 @@
 - accelerate_from より前：月曜のみ実行
 - accelerate_from 以降：月曜と木曜に実行。調査（Web検索）は月曜のみ
 - boost_from〜boost_until：boost_weekdays の曜日に実行（2026-12 の集中期間、運営者決定 2026-12-02）
+- 「定時の前倒し」（手動実行で as_schedule=true、2026-12-22）：定時と同じ判定・同じ予算の確認をする。
+  同じ日（日本時間）に定時か前倒しの実行がすでにあれば、どちらも動かさない（二重の起票を防ぐ）
 """
 from __future__ import annotations
 
 import datetime as dt
+import json
 import os
 
 from .config import load_config
@@ -34,7 +37,7 @@ def budget_check(now: dt.datetime | None = None) -> dict:
     from . import apicost
     now = now or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
     b = load_config().get("budget", {})
-    cap, per_run = float(b.get("usd_per_month", 0) or 0), float(b.get("usd_per_plan_run", 0) or 0)
+    cap, per_run = cap_for(now.date().isoformat(), b), float(b.get("usd_per_plan_run", 0) or 0)
     if not cap:
         return {"ok": True, "reason": "予算上限なし"}
     month_start = now.date().replace(day=1).isoformat()
@@ -48,9 +51,65 @@ def budget_check(now: dt.datetime | None = None) -> dict:
             "reason": f"当月の推定 ${used:.2f} ＋ 今回の見込み ${per_run:.2f} {'≦' if ok else '＞'} 上限 ${cap:.2f}"}
 
 
+def cap_for(today: str, b: dict) -> float:
+    """その日（日本時間）の月の上限。usd_per_month_boost_until の日の終わりまでは boost、翌日0時から通常（2026-12-22）。"""
+    until = b.get("usd_per_month_boost_until")
+    if until and b.get("usd_per_month_boost") and today <= str(until):
+        return float(b["usd_per_month_boost"])
+    return float(b.get("usd_per_month", 0) or 0)
+
+
+def _gh_json(args: list[str]):
+    from .apicost import _gh
+    return json.loads(_gh(args) or "[]")
+
+
+def _jst_date(iso: str) -> str:
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return (t.astimezone(dt.timezone(dt.timedelta(hours=9)))).date().isoformat()
+
+
+def already_ran_today(now: dt.datetime | None = None) -> str | None:
+    """同じ日（日本時間）に、定時か「定時の前倒し」の実行がすでにあれば、その理由を返す（なければ None）。
+    - 実行中・待機中・成功した実行があれば止める
+    - 失敗した実行は、その日に企画の Issue（kikaku）がもう起票されていれば止める（途中まで起票した場合の二重起票を防ぐ）。
+      起票の前に失敗していれば止めない（定時の実行が代わりに動ける）
+    - 中止（cancelled）・スキップと、自分より後に作られた実行は数えない。GitHub に問い合わせられないときは安全側に倒して止める"""
+    now = now or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
+    today, me = now.date().isoformat(), os.getenv("GITHUB_RUN_ID", "")
+    try:
+        runs = _gh_json(["run", "list", "--workflow", "1-plan.yml", "--limit", "30",
+                         "--json", "databaseId,createdAt,event,displayTitle,status,conclusion"])
+        # 自分より前に作られた実行だけを数える（同時に動いたときに、両方が止まらず先の1つだけが動くように）
+        same = [r for r in runs if str(r.get("databaseId")) != me and _jst_date(r["createdAt"]) == today
+                and (not me.isdigit() or int(r.get("databaseId", 0)) < int(me))
+                and (r.get("event") == "schedule" or EARLY in (r.get("displayTitle") or ""))
+                and r.get("conclusion") not in ("cancelled", "skipped")]
+        if not same:
+            return None
+        if any(r.get("status") != "completed" or r.get("conclusion") == "success" for r in same):
+            return f"{today} の定時（または前倒し）の企画がすでに実行中か完了"
+        issues = _gh_json(["issue", "list", "--label", "kikaku", "--state", "all", "--limit", "30",
+                           "--json", "createdAt,title"])
+        if any(_jst_date(i["createdAt"]) == today for i in issues):
+            return f"{today} の企画は途中で失敗したが、企画の Issue はもう起票されている（二重起票を防ぐ）"
+        return None
+    except Exception as e:  # noqa: BLE001
+        return f"同じ日の実行を確かめられないため止める（{type(e).__name__}）"
+
+
+EARLY = "定時の前倒し"
+
+
 def run() -> dict:
-    d = decide(os.getenv("GITHUB_EVENT_NAME", "workflow_dispatch"))
-    if d["run"] and os.getenv("GITHUB_EVENT_NAME") == "schedule":
+    # 「定時の前倒し」は、定時と同じ判定・予算の確認をする（2026-12-22。ワークフローが AFF_PLAN_EVENT=schedule を渡す）
+    event = os.getenv("AFF_PLAN_EVENT") or os.getenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    d = decide(event)
+    if d["run"] and event == "schedule":
+        dup = already_ran_today()
+        if dup:
+            d.update(run=False, research=False, reason="重複のため止める：" + dup)
+    if d["run"] and event == "schedule":
         bc = budget_check()
         print(f"[予算] {bc['reason']}")
         if not bc["ok"]:
@@ -60,6 +119,9 @@ def run() -> dict:
             if title not in gh.open_issue_titles():
                 body = bc["reason"] + "\n\n続ける場合は config.yaml の budget を見直すか、手動で「1. 企画」を実行してください。"
                 gh.create_issue(title, body, ["budget"])
+    jst_today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
+    # 企画ファイル名に使う日付（date.today()、ワークフローの TZ に従う）と日本時間の日付。ずれていれば記録で分かるようにする
+    print(f"[予定] 日付：実行環境 {dt.date.today().isoformat()} ／ 日本時間 {jst_today}")
     print(f"[予定] 実行={d['run']} 調査={d['research']} ／ {d['reason']}")
     out = os.getenv("GITHUB_OUTPUT")
     if out:
