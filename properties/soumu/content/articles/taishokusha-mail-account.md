@@ -3,7 +3,7 @@ title: "退職者のメールアカウント削除前にやる順番（M365・Go
 description: "退職者のメールアカウントは、すぐに削除せず、サインインを止めてメールやファイルを引き継いでから削除します。削除後に戻せるのはMicrosoft 365で30日、Google Workspaceで20日です。IT担当のいない会社向けに公式の手順を順番に整理しました。"
 slug: taishokusha-mail-account
 date: 2026-12-13
-updated: 2026-12-20
+updated: 2026-12-21
 review_by: 2027-06-30   # 仕様：各社のヘルプは更新が多い。半年ごとに公式ページと照合
 program_id: xserver-business
 keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google Workspace"
@@ -86,7 +86,7 @@ Googleの管理者ヘルプ「組織からユーザーを削除する」をも�
 2. 「更新オプション」の「変更」から、**「ライセンス数を減らして契約を自動更新する」をオン**にして保存する
 3. **契約更新日より前に**、料金を払い続けないユーザーを削除するか、アーカイブ ユーザーなど別のライセンスへ切り替える（切り替え先のライセンスが足りているかも確かめます）
 
-更新日に登録されているユーザー数で次の契約が更新され、使われていないライセンスが外れます。販売パートナーから買った場合は、減らす時期と手続きをパートナーに確かめてください。
+更新日に登録されているユーザー数で次の契約が更新され、使われていないライセンスが外れます。**販売パートナー（販売店）から買った場合**は、上の手順が当てはまらないことがあります。まず管理コンソールの「お支払い」→「サブスクリプション」の「お支払いプラン」を見て、「販売パートナー向けの価格」と販売パートナーの名前が出ていれば、その契約は販売店経由です。サブスクリプションが複数あるときは、契約ごとに確かめます。ライセンスを減らす締め切り・減らせる数・費用は、その販売店に問い合わせます（[Google：Google Workspace 販売パートナーに問い合わせる](https://knowledge.workspace.google.com/admin/billing/contact-your-google-reseller?hl=ja)、2026年12月21日確認）。
 
 **更新日が近くても、引き継ぎより先に削除しないでください。** 削除から20日を過ぎると、アカウントを復元できません。Google Vaultを使っている会社では、削除すると保持の設定が外れ、20日以内に復元してもVaultのデータは戻らないことがあります。「残すデータを決める → 引き継ぐ → 削除かアーカイブにする → 次の契約のライセンス数を確かめる」の順に進めます。
 
@@ -170,6 +170,7 @@ A. 割り当てを外しただけでは、購入したライセンスの数は�
 - Microsoft「[Microsoft ビジネス サブスクリプションのライセンスを購入または削除する](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/licenses/buy-licenses)」（2026年12月20日確認）
 - Microsoft「[Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/renew-your-subscription?view=o365-worldwide)」（2026年12月20日確認）
 - Google「[ユーザー ライセンス数の削減](https://knowledge.workspace.google.com/admin/billing/reduce-user-licenses?hl=ja)」（2026年12月20日確認）
+- Google「[Google Workspace 販売パートナーに問い合わせる](https://knowledge.workspace.google.com/admin/billing/contact-your-google-reseller?hl=ja)」（2026年12月21日確認）
 - Google「[アーカイブ ユーザー ライセンスを追加する](https://knowledge.workspace.google.com/admin/billing/add-archived-user-licenses?hl=ja)」（2026年12月20日確認）
 - Google「[元従業員のアカウントをアーカイブする](https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja)」（2026年12月20日確認）
 - Microsoft「[ユーザー メールボックスを共有メールボックスに変換する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox)」（2026年12月20日確認）
