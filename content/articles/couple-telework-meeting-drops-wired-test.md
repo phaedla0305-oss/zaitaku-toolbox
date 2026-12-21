@@ -2,7 +2,7 @@
 title: "夫婦で同時に会議すると途切れる｜片方を有線にして原因を確かめる順番"
 description: "夫婦の会議が重なる時間だけ映像や音声が途切れるなら、回線を変える前に片方を有線LANにして比べると原因を絞れます。記録の付け方、Zoom・Teams公式資料での上り回線の見方、改善しないときの次の手を順番に解説します。"
 slug: couple-telework-meeting-drops-wired-test
-date: 2026-12-21
+date: 2026-12-22
 program_id: rakuten-lan
 keyword: "夫婦 在宅勤務 同時 オンライン会議 回線"
 ---
