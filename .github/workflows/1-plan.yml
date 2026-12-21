@@ -14,7 +14,7 @@ on:
         options: ["true", "false"]
         default: "true"
       as_schedule:
-        description: "定時の前倒しとして動かす（定時と同じ曜日の判定・予算の確認。同じ日に定時か前倒しがあれば動かない）"
+        description: "定時の前倒しとして動かす（定時と同じ曜日の判定。同じ日に定時か前倒しがあれば動かない。予算の確認はどの実行でも行う）"
         type: choice
         options: ["false", "true"]
         default: "false"

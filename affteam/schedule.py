@@ -6,6 +6,9 @@
 - boost_from〜boost_until：boost_weekdays の曜日に実行（2026-12 の集中期間、運営者決定 2026-12-02）
 - 「定時の前倒し」（手動実行で as_schedule=true、2026-12-22）：定時と同じ判定・同じ予算の確認をする。
   同じ日（日本時間）に定時か前倒しの実行がすでにあれば、どちらも動かさない（二重の起票を防ぐ）
+- 月の予算の確認は、定時・前倒し・ふつうの手動実行のすべてで行う（2026-12-22。手動でも予算を迂回しない）。
+  ふつうの手動実行の曜日・調査の条件（いつでも実行・調査あり）は変えない
+- 止めた理由は GITHUB_OUTPUT の stop（duplicate／unknown／budget）と、実行の要約・注記に残す
 """
 from __future__ import annotations
 
@@ -69,12 +72,13 @@ def _jst_date(iso: str) -> str:
     return (t.astimezone(dt.timezone(dt.timedelta(hours=9)))).date().isoformat()
 
 
-def already_ran_today(now: dt.datetime | None = None) -> str | None:
-    """同じ日（日本時間）に、定時か「定時の前倒し」の実行がすでにあれば、その理由を返す（なければ None）。
+def already_ran_today(now: dt.datetime | None = None) -> tuple[str, str] | None:
+    """同じ日（日本時間）に、定時か「定時の前倒し」の実行がすでにあれば (種類, 理由) を返す（なければ None）。
+    種類は duplicate（重複）か unknown（確かめられない）。
     - 実行中・待機中・成功した実行があれば止める
-    - 失敗した実行は、その日に企画の Issue（kikaku）がもう起票されていれば止める（途中まで起票した場合の二重起票を防ぐ）。
-      起票の前に失敗していれば止めない（定時の実行が代わりに動ける）
-    - 中止（cancelled）・スキップと、自分より後に作られた実行は数えない。GitHub に問い合わせられないときは安全側に倒して止める"""
+    - 失敗・中止（cancelled）した実行は、その日に企画の Issue（kikaku）がもう起票されていれば止める
+      （途中まで起票した場合の二重起票を防ぐ）。起票の前に終わっていれば止めない（定時や前倒しをもう一度動かせる）
+    - スキップと、自分より後に作られた実行は数えない。GitHub に問い合わせられないときは安全側に倒して止める"""
     now = now or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
     today, me = now.date().isoformat(), os.getenv("GITHUB_RUN_ID", "")
     try:
@@ -84,18 +88,18 @@ def already_ran_today(now: dt.datetime | None = None) -> str | None:
         same = [r for r in runs if str(r.get("databaseId")) != me and _jst_date(r["createdAt"]) == today
                 and (not me.isdigit() or int(r.get("databaseId", 0)) < int(me))
                 and (r.get("event") == "schedule" or EARLY in (r.get("displayTitle") or ""))
-                and r.get("conclusion") not in ("cancelled", "skipped")]
+                and r.get("conclusion") != "skipped"]
         if not same:
             return None
         if any(r.get("status") != "completed" or r.get("conclusion") == "success" for r in same):
-            return f"{today} の定時（または前倒し）の企画がすでに実行中か完了"
+            return "duplicate", f"{today} の定時（または前倒し）の企画がすでに実行中か完了"
         issues = _gh_json(["issue", "list", "--label", "kikaku", "--state", "all", "--limit", "30",
                            "--json", "createdAt,title"])
         if any(_jst_date(i["createdAt"]) == today for i in issues):
-            return f"{today} の企画は途中で失敗したが、企画の Issue はもう起票されている（二重起票を防ぐ）"
+            return "duplicate", f"{today} の企画は途中で失敗・中止したが、企画の Issue はもう起票されている（二重起票を防ぐ）"
         return None
     except Exception as e:  # noqa: BLE001
-        return f"同じ日の実行を確かめられないため止める（{type(e).__name__}）"
+        return "unknown", f"同じ日の実行を確かめられないため止める（{type(e).__name__}）"
 
 
 EARLY = "定時の前倒し"
@@ -105,24 +109,37 @@ def run() -> dict:
     # 「定時の前倒し」は、定時と同じ判定・予算の確認をする（2026-12-22。ワークフローが AFF_PLAN_EVENT=schedule を渡す）
     event = os.getenv("AFF_PLAN_EVENT") or os.getenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     d = decide(event)
+    stop = ""
     if d["run"] and event == "schedule":
         dup = already_ran_today()
         if dup:
-            d.update(run=False, research=False, reason="重複のため止める：" + dup)
-    if d["run"] and event == "schedule":
+            stop = dup[0]
+            label = "重複のため止める：" if stop == "duplicate" else "重複か確かめられないため止める："
+            d.update(run=False, research=False, reason=label + dup[1])
+    if d["run"]:  # 予算の確認は手動実行も含めてすべて（2026-12-22）
         bc = budget_check()
         print(f"[予算] {bc['reason']}")
         if not bc["ok"]:
+            stop = "budget"
             d.update(run=False, research=False, reason="月の予算上限のため停止：" + bc["reason"])
             from . import gh
             title = f"[予算] {dt.date.today():%Y-%m} の自動企画を停止しました"
             if title not in gh.open_issue_titles():
-                body = bc["reason"] + "\n\n続ける場合は config.yaml の budget を見直すか、手動で「1. 企画」を実行してください。"
+                body = (bc["reason"] + "\n\n続ける場合は、運営者が config.yaml の budget（上限）を見直してください。"
+                        "手動の「1. 企画」も同じ予算の確認を通るため、上限を超えている間は手動でも企画は作られません。")
                 gh.create_issue(title, body, ["budget"])
     jst_today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
     # 企画ファイル名に使う日付（date.today()、ワークフローの TZ に従う）と日本時間の日付。ずれていれば記録で分かるようにする
     print(f"[予定] 日付：実行環境 {dt.date.today().isoformat()} ／ 日本時間 {jst_today}")
     print(f"[予定] 実行={d['run']} 調査={d['research']} ／ {d['reason']}")
+    if stop:  # 止めた理由を、実行の一覧・要約から見分けられるようにする
+        level = "warning" if stop in ("unknown", "budget") else "notice"
+        print(f"::{level} title=1. 企画を止めた（{stop}）::{d['reason']}")
+        summary = os.getenv("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"### 1. 企画：止めた（{stop}）\n\n{d['reason']}\n")
+    d["stop"] = stop
     out = os.getenv("GITHUB_OUTPUT")
     if out:
         run_flag = "true" if d["run"] else "false"
@@ -130,4 +147,5 @@ def run() -> dict:
         with open(out, "a", encoding="utf-8") as f:
             f.write("run=" + run_flag + "\n")
             f.write("research=" + research_flag + "\n")
+            f.write("stop=" + stop + "\n")
     return d

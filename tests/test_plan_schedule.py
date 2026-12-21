@@ -46,9 +46,9 @@ def _budget(now, used):
 
 
 def test_budget_switch_keeps_month_total():
-    r, args = _budget(jst(2026, 12, 25, 23, 59), 34.55)
+    r, args = _budget(jst(2026, 12, 25, 23, 59), 40.00)
     assert r["ok"] and r["cap"] == 120 and args == ("2026-12-01", "2026-12-25")
-    r, args = _budget(jst(2026, 12, 26, 0, 0), 34.55)   # 累計はリセットしない（12/1 から数える）
+    r, args = _budget(jst(2026, 12, 26, 0, 0), 40.00)   # 累計はリセットしない（12/1 から数える）
     assert not r["ok"] and r["cap"] == 33 and args == ("2026-12-01", "2026-12-26")
     r, _ = _budget(jst(2026, 12, 22), 115.01)           # 120 の内側でも、今回の見込み5ドルで超えるなら止める
     assert not r["ok"]
@@ -84,9 +84,11 @@ EARLY = "1. 企画（定時の前倒し）"
 
 def test_dedup_blocks_schedule_after_early_run():
     early = R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY)  # 日本時間 12/22 7:30
-    assert _dup([early]) is not None
-    assert _dup([{**early, "status": "in_progress", "conclusion": None}]) is not None
-    assert _dup([{**early, "status": "queued", "conclusion": ""}]) is not None
+    assert _dup([early])[0] == "duplicate"
+    assert _dup([{**early, "status": "in_progress", "conclusion": None}])[0] == "duplicate"
+    assert _dup([{**early, "status": "queued", "conclusion": ""}])[0] == "duplicate"
+    # 逆向き：先に定時が動いていれば、あとの前倒しも止まる
+    assert _dup([R(150, "2026-12-22T00:17:00Z")])[0] == "duplicate"
 
 
 def test_dedup_jst_day_boundary():
@@ -97,50 +99,79 @@ def test_dedup_jst_day_boundary():
     assert _dup([R(150, "2026-12-21T05:43:29Z", conclusion="failure")]) is None
 
 
-def test_dedup_ignores_plain_manual_cancelled_later_and_self():
+def test_dedup_ignores_plain_manual_skipped_later_and_self():
     assert _dup([R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", "1. 企画")]) is None  # ふつうの手動実行は数えない
-    assert _dup([R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, conclusion="cancelled")]) is None
+    assert _dup([R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, conclusion="skipped")]) is None
     assert _dup([R(250, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, status="in_progress", conclusion=None)]) is None  # 自分より後
     assert _dup([R(200, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, status="in_progress", conclusion=None)]) is None  # 自分自身
 
 
-def test_dedup_failed_run_depends_on_issues():
+TODAY_ISSUE = [{"createdAt": "2026-12-21T22:40:00Z", "title": "[企画] 今日"}]   # 日本時間 12/22 7:40
+YESTERDAY_ISSUE = [{"createdAt": "2026-12-21T12:00:00Z", "title": "[企画] 前日"}]  # 日本時間 12/21 21:00
+
+
+def test_dedup_failed_or_cancelled_run_depends_on_issues():
+    for c in ("failure", "cancelled"):
+        ended = R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, conclusion=c)
+        assert _dup([ended], issues=[]) is None, c               # 起票の前に終わった → もう一度動かせる
+        assert _dup([ended], issues=YESTERDAY_ISSUE) is None, c  # 前日の起票は数えない
+        assert _dup([ended], issues=TODAY_ISSUE)[0] == "duplicate", c  # 今日の起票あり → 止める
+
+
+def test_rerun_after_failure():
+    # 前倒しが起票の前に失敗 → 9:17 の定時（自分より後の ID）は動ける。その定時が成功したら、3回目の前倒しは止まる
     failed = R(150, "2026-12-21T22:30:00Z", "workflow_dispatch", EARLY, conclusion="failure")
-    assert _dup([failed], issues=[]) is None  # 起票の前に失敗 → 定時が代わりに動ける
-    assert _dup([failed], issues=[{"createdAt": "2026-12-21T12:00:00Z", "title": "[企画] 前日"}]) is None  # 前日（日本時間 12/21 21:00）の起票
-    assert _dup([failed], issues=[{"createdAt": "2026-12-21T22:40:00Z", "title": "[企画] 今日"}]) is not None  # 今日の起票あり → 止める
+    assert _dup([failed], me="200") is None
+    sched_ok = R(200, "2026-12-22T00:40:00Z")
+    assert _dup([sched_ok, failed], me="300")[0] == "duplicate"
+    # 前倒しが途中まで起票して失敗 → 定時は止まる（二重起票を防ぐ）
+    assert _dup([failed], issues=TODAY_ISSUE, me="200")[0] == "duplicate"
 
 
 def test_dedup_fails_safe():
     with mock.patch.object(schedule, "_gh_json", side_effect=RuntimeError("gh")):
-        assert "確かめられない" in schedule.already_ran_today(jst(2026, 12, 22))
+        kind, reason = schedule.already_ran_today(jst(2026, 12, 22))
+        assert kind == "unknown" and "確かめられない" in reason
 
 
 def _run(env, dup=None, budget_ok=True):
     out = {}
     bc = {"ok": budget_ok, "reason": "予算の確認（テスト）"}
+    created = []
     with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(schedule, "load_config", return_value=CFG), \
             mock.patch.object(schedule, "already_ran_today", return_value=dup) as dupf, \
             mock.patch.object(schedule, "budget_check", return_value=bc) as bcf, \
-            mock.patch("affteam.gh.open_issue_titles", return_value={"x"}), mock.patch("affteam.gh.create_issue"), \
+            mock.patch("affteam.gh.open_issue_titles", return_value={"x"}), \
+            mock.patch("affteam.gh.create_issue", side_effect=lambda *a, **k: created.append(a)), \
             mock.patch.object(schedule.dt, "datetime", wraps=dt.datetime) as fdt:
         fdt.now.return_value = jst(2026, 12, 22, 7, 30).astimezone(dt.timezone.utc)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            schedule.run()
+            d = schedule.run()
         out["log"], out["dup_calls"], out["budget_calls"] = buf.getvalue(), dupf.call_count, bcf.call_count
+        out["stop"], out["issues"] = d["stop"], created
     return out
 
 
 def test_run_early_checks_dedup_and_budget():
     o = _run({"GITHUB_EVENT_NAME": "workflow_dispatch", "AFF_PLAN_EVENT": "schedule"})
-    assert o["dup_calls"] == 1 and o["budget_calls"] == 1 and "実行=True 調査=False" in o["log"]
+    assert o["dup_calls"] == 1 and o["budget_calls"] == 1 and "実行=True 調査=False" in o["log"] and o["stop"] == ""
     o = _run({"GITHUB_EVENT_NAME": "workflow_dispatch", "AFF_PLAN_EVENT": "schedule"}, budget_ok=False)
-    assert "実行=False" in o["log"]                      # 前倒しでも予算を超えれば止まる
-    o = _run({"GITHUB_EVENT_NAME": "schedule"}, dup="重複")
-    assert o["budget_calls"] == 0 and "実行=False" in o["log"] and "重複のため止める" in o["log"]
-    o = _run({"GITHUB_EVENT_NAME": "workflow_dispatch"})  # ふつうの手動実行：これまでどおり（重複・予算の確認なし）
-    assert o["dup_calls"] == 0 and o["budget_calls"] == 0 and "実行=True 調査=True" in o["log"]
+    assert "実行=False" in o["log"] and o["stop"] == "budget"   # 前倒しでも予算を超えれば止まる
+    o = _run({"GITHUB_EVENT_NAME": "schedule"}, dup=("duplicate", "重複"))
+    assert o["budget_calls"] == 0 and "実行=False" in o["log"] and "重複のため止める" in o["log"] and o["stop"] == "duplicate"
+    assert "::notice title=1. 企画を止めた（duplicate）" in o["log"]
+    o = _run({"GITHUB_EVENT_NAME": "schedule"}, dup=("unknown", "確かめられない"))
+    assert o["stop"] == "unknown" and "重複か確かめられないため止める" in o["log"] and "::warning title=1. 企画を止めた（unknown）" in o["log"]
+
+
+def test_plain_manual_keeps_conditions_but_checks_budget():
+    o = _run({"GITHUB_EVENT_NAME": "workflow_dispatch"})  # 曜日・調査の条件はこれまでどおり（いつでも実行・調査あり）、重複の確認はしない
+    assert o["dup_calls"] == 0 and o["budget_calls"] == 1 and "実行=True 調査=True" in o["log"] and o["stop"] == ""
+    o = _run({"GITHUB_EVENT_NAME": "workflow_dispatch"}, budget_ok=False)  # 上限を超えていれば手動でも止まる
+    assert "実行=False 調査=False" in o["log"] and o["stop"] == "budget"
+    body = o["issues"][0][1]
+    assert "手動の「1. 企画」も同じ予算の確認を通る" in body and "手動で「1. 企画」を実行してください" not in body
 
 
 if __name__ == "__main__":
