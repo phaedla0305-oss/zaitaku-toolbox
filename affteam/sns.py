@@ -149,21 +149,58 @@ _BARE = re.compile(r"(?<![\w@/.])(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?=/)", re.
 _NOTE_HOSTS = ("note.com",)
 
 
-def _hosts(text: str) -> list[str]:
+# マイIP（インターリンク）の名前。これを出す投稿は、自サイトの記事（/articles/）への案内だけにする（2026-12-21 広告主回答）
+_MYIP = ("マイIP", "myip", "ソフトイーサ", "セカイVPN", "インターリンク")
+
+
+def _links(text: str) -> list[tuple[str, str]]:
+    """投稿の中の URL を (ホスト, パス) で返す。スキームのない URL も拾う。読み取れない URL は ("", "")（送らない扱い）。"""
     import unicodedata
     from urllib.parse import urlsplit
     t = unicodedata.normalize("NFKC", text)
-    hosts = [urlsplit(u).hostname or "" for u in _URL.findall(t)]
-    return hosts + [h.lower() for h in _BARE.findall(_URL.sub(" ", t))]
+    urls = _URL.findall(t)
+    rest = _URL.sub(" ", t)
+    for m in _BARE.finditer(rest):
+        tail = re.match(r"[A-Za-z0-9\-._~:/?#@!$&'()*+,;=%]*", rest[m.end():]).group(0)
+        urls.append("//" + m.group(0) + tail)
+    out = []
+    for u in urls:
+        try:
+            s = urlsplit(u)
+            out.append(((s.hostname or "").lower(), s.path or "/"))
+        except ValueError:
+            out.append(("", ""))
+    return out
+
+
+def _hosts(text: str) -> list[str]:
+    return [h for h, _ in _links(text)]
 
 
 def url_ok(text: str, cfg: dict | None = None) -> bool:
-    """投稿の URL がすべて自サイトか note の記事か。ほかの行き先（広告URL・外部サイト）があれば False。"""
+    """投稿の URL がすべて自サイトか note の記事か。ほかの行き先（広告URL・外部サイト・中継ページ /go/・読み取れない URL）
+    があれば False。マイIPの名前を出す投稿は、自サイトの記事（/articles/）への案内だけを認める（note も不可）。"""
     from urllib.parse import urlsplit
     cfg = cfg if cfg is not None else load_config()
-    site = (urlsplit((cfg.get("site") or {}).get("url", "")).hostname or "").lower()
-    allowed = {h for h in (site, "www." + site) if h} | set(_NOTE_HOSTS)
-    return all(h.lower() in allowed for h in _hosts(text))
+    try:
+        site = (urlsplit((cfg.get("site") or {}).get("url", "")).hostname or "").lower()
+    except ValueError:
+        return False
+    sites = {h for h in (site, "www." + site) if h}
+    myip = any(_brand_key(w) in _brand_key(text) for w in _MYIP)
+    for host, path in _links(text):
+        if not host:
+            return False
+        if host in sites:
+            if path.startswith("/go/") or path.startswith("/go?") or path == "/go":
+                return False
+            if myip and not path.startswith("/articles/"):
+                return False
+        elif host in _NOTE_HOSTS and not myip:
+            continue
+        else:
+            return False
+    return True
 
 
 def _brand_key(s: str) -> str:
@@ -189,8 +226,8 @@ def ready_text(text: str, cfg: dict | None = None) -> str | None:
     t = text.strip()
     if not url_ok(t, cfg):
         return None
-    if needs_pr(t, cfg):
-        t = pr_first(t)
+    if needs_pr(t, cfg) or _LEAD_PR.match(t) or re.search(r"[#＃](?:PR|広告)(?![\w])", t, flags=re.I):
+        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の【PR】1つにそろえる
     if _x_len(t) > 280:
         return None
     return t

@@ -64,7 +64,7 @@ def test_pr_first_variants():
     assert sns.pr_first("【PR】本文") == "【PR】本文"
     assert sns.pr_first("PRESSの話") == "【PR】PRESSの話"  # 先頭の単語の一部は消さない
     # 連結：pr_first した文にURLを足して、もう一度確かめても【PR】は1つ
-    joined = sns.ready_text(sns.pr_first("マイIPの話 #PR") + "\nhttps://zaitaku-toolbox.com/a.html", CFG)
+    joined = sns.ready_text(sns.pr_first("マイIPの話 #PR") + "\nhttps://zaitaku-toolbox.com/articles/a.html", CFG)
     assert joined.count("【PR】") == 1 and joined.startswith("【PR】マイIPの話\n"), joined
 
 
@@ -91,6 +91,16 @@ def test_url_destinations():
               "【PR】ＨＴＴＰＳ：／／ｐｘ．ａ８．ｎｅｔ／ｘ", "【PR】https://zaitaku-toolbox.com.evil.example/a"]:
         assert not sns.url_ok(t, CFG), t
         assert sns.ready_text(t, CFG) is None, t
+    # マイIPの名前を出す投稿は、自サイトの記事への案内だけ（note・トップ・中継ページ /go/ は不可）
+    assert sns.url_ok("【PR】マイIPの比較\nhttps://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x", CFG)
+    for t in ["【PR】マイIP https://note.com/zaitaku_toolbox/n/abc", "【PR】マイIP https://zaitaku-toolbox.com/go/myip",
+              "【PR】ﾏｲIP https://zaitaku-toolbox.com/?utm_source=x", "【PR】記事 https://zaitaku-toolbox.com/go/myip.html",
+              "【PR】記事 https://[abc/x"]:
+        assert not sns.url_ok(t, CFG), t
+        assert sns.ready_text(t, CFG) is None, t
+    # 明示済みで URL・案件なしの文の末尾タグも整理する
+    assert sns.ready_text("【PR】本文 #広告", CFG) == "【PR】本文"
+    assert sns.ready_text("本文 #PR", CFG) == "【PR】本文"
     # スキームのない自サイトの URL も広告として扱い、無印で出さない
     bare = sns.ready_text("記事はこちら zaitaku-toolbox.com/articles/a.html", CFG)
     assert bare and bare.startswith("【PR】"), bare
@@ -106,7 +116,8 @@ def test_send_boundary_refuses_and_allows():
     """送信の入口を通す。広告で【PR】がないもの・長すぎるものは送られず、正しいものだけが（偽の）X に渡る。"""
     for bad in ["マイIPの話\nhttps://zaitaku-toolbox.com/articles/x.html", "本文\nHTTPS://zaitaku-toolbox.com/x.html",
                 "[PR] マイIPの話", "あ" * 141, "【PR】マイIP https://px.a8.net/x",
-                "記事 zaitaku-toolbox.com/articles/a.html"]:
+                "記事 zaitaku-toolbox.com/articles/a.html", "【PR】マイIP https://note.com/x/n/abc",
+                "【PR】マイIP https://zaitaku-toolbox.com/go/myip"]:
         assert _send(bad) is None, bad[:20]
     good = "【PR】マイIPの話\nhttps://zaitaku-toolbox.com/articles/x.html"
     assert _send(good) == [good]
