@@ -95,8 +95,10 @@ def build(snap: dict) -> dict:
         clicks = sum(e["affiliate_click"] for e in ev) if ga_ok else None
         click_users = sum(e["affiliate_click_users"] for e in ev) if ga_ok else None
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
-        imp = sc.get("impressions", 0) if sc_ok else None
-        sclicks = sc.get("clicks", 0) if sc_ok else None
+        # page 単位の合計が全プロパティでそろわない週・page の行がない URL は、0 にせず未取得
+        pg_ok = sc_ok and s.get("pages_status", "取得") == "取得" and sc.get("page_status", "取得") == "取得"
+        imp = sc.get("impressions", 0) if pg_ok else None
+        sclicks = sc.get("clicks", 0) if pg_ok else None
         rows.append({
             "slug": slug, "title": meta["title"], "program_id": meta["program_id"],
             "impressions": imp, "search_clicks": sclicks, "search_ctr": _rate(sclicks, imp),
@@ -107,12 +109,18 @@ def build(snap: dict) -> dict:
             "index": (s.get("index") or {}).get(slug) if sc_ok else None,
             "top_queries": sorted(sc.get("queries", []), key=lambda q: -q["impressions"])[:3] if sc_ok else [],
             "all_queries": sc.get("queries", []) if sc_ok else [],
+            # 検索語の一覧に出ない表示（匿名化など）。検索語が取れていなければ None
+            "unlisted_impressions": sc.get("unlisted_impressions") if sc else None,
+            "queries_status": (sc.get("queries_status") or s.get("queries_status")) if sc_ok else None,
         })
     ok = a8.get("status") == "取得"
     revenue = a8.get("revenue") if ok else None
     conversions = a8.get("conversions") if ok else None
     pending = (a8.get("pending_conversions"), a8.get("pending_revenue")) if ok else (None, None)
     return {"period": snap["period"], "sources": {k: snap[k]["status"] for k in ("ga4", "search_console", "a8")},
+            # 検索語の内訳の取得状況（page 単位の合計とは別）。取れていなければ観測中の検索語は 0 ではなく未取得
+            "queries_status": (s.get("queries_status") or "取得") if sc_ok else None,
+            "pages_status": (s.get("pages_status") or "取得") if sc_ok else None,
             "rows": rows, "revenue": revenue, "conversions": conversions,
             "pending_conversions": pending[0], "pending_revenue": pending[1],
             # 記事以外のページの表示と、計測した場所（ホスト名）。計測の点検用（記事の評価には使わない）
@@ -279,7 +287,7 @@ def markdown(f: dict, cands: list[dict]) -> str:
                 norm = lambda s: _u.normalize("NFKC", s).replace(" ", "").lower()  # 半角カナ・全角英数・空白の違いを吸収
                 hit = [q for r in f["rows"] if r["slug"] == w["article"] for q in r.get("all_queries", [])
                        if norm(q["query"]) == norm(w["query"])]
-                sc_ok = f["sources"]["search_console"] == "取得"
+                sc_ok = f["sources"]["search_console"] == "取得" and f.get("queries_status") == "取得"
                 imp = sum(q["impressions"] for q in hit) if sc_ok else None
                 clk = sum(q["clicks"] for q in hit) if sc_ok else None
                 pos = hit[0]["position"] if hit else "—"
@@ -297,9 +305,15 @@ def markdown(f: dict, cands: list[dict]) -> str:
         for rb, slug, title in sorted(timely):
             state = "**過ぎている：書き換えか削除**" if today_s >= rb else "期限前"
             lines.append(f"| {rb} | {title[:24]}（{slug}） | {state} |")
-    lines += ["", f"確定報酬（A8）：{_fmt(f['revenue'])}{'円' if f['revenue'] is not None else ''}（{_fmt(f['conversions'])}件）"
-              f" ／ 承認待ち（発生）：{_fmt(f.get('pending_revenue'))}{'円' if f.get('pending_revenue') is not None else ''}"
-              f"（{_fmt(f.get('pending_conversions'))}件） ※収益の評価は確定のみ。入金は別管理", "",
+    if f["revenue"] is None and f["sources"]["a8"] == "取得":
+        # クリックの行だけがあり、成果（報酬）の行がない週。報酬は 0 円ではなく未取得
+        a8_line = "確定報酬（A8）：未取得（成果のCSVがない。クリックは取得済み＝上の照合の表） ／ 承認待ち（発生）：未取得 ※収益の評価は確定のみ。入金は別管理"
+    else:
+        a8_line = (f"確定報酬（A8）：{_fmt(f['revenue'])}{'円' if f['revenue'] is not None else ''}（{_fmt(f['conversions'])}件）"
+                   f" ／ 承認待ち（発生）：{_fmt(f.get('pending_revenue'))}{'円' if f.get('pending_revenue') is not None else ''}"
+                   f"（{_fmt(f.get('pending_conversions'))}件） ※収益の評価は確定のみ。入金は別管理")
+    lines += ["", a8_line, "",
+              "- 検索表示・検索クリック＝Search Console の page 単位の合計（匿名化された検索語の分を含む）。検索語の内訳の合計とは一致しない",
               "- 広告クリック＝記事内ボタンの affiliate_click イベント。中継ページ到達（affiliate_redirect）は別集計で、合算しない",
               "- 利用者数は記事ごとの合計のため、複数記事を読んだ人は重複して数えられる", "",
               "## 改善候補（実績にもとづく・最大3件）", ""]
