@@ -271,3 +271,17 @@ date,field,url,topic,knowledge_id,status
 2026-12-21,②成功事例,https://ritrider.com/blog-beginner-3month/,Amazon：特化ブログへの転換と初成果,CASE-042,記録済み（隔週の事例調査 第2回）
 2026-12-21,②成功事例,https://affiliate.amazon.co.jp/help/node/topic/G7MJTPEP9NC3YKMG,Amazon：アカウントの審査と休止（180日以内に適格販売3つ、日本語ヘルプ）,CASE-015,更新（第2回・公式原文で条件を確認）
 2026-12-21,②成功事例,https://affiliate.rakuten.co.jp/guideline/rule/,楽天：料率アップ対象商品は1商品・同一ユーザー月間の上限の対象外,CASE-001,更新（第2回・公式原文で上限の範囲を確認）
+2026-12-22,④AIらしさ,https://developers.google.com/style/clause-order,文書の書き方：条件・目的を指示の前に（Google 開発者向けの手引き）,WRT-016,新規
+2026-12-22,④AIらしさ,https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions,WCAG 3.3.2 は入力欄・操作部品が対象で記事の構成は扱わない（ChatGPT案の根拠を確認）,WRT-016,確認（試す候補を外した）
+2026-12-22,④AIらしさ,https://developers.google.com/style/procedures,手順の書き方：導入文・任意の手順・場所→操作・見出しごとに場所を書き直す,WRT-017,新規
+2026-12-22,④AIらしさ,https://www.nngroup.com/articles/layer-cake-pattern-scanning/,見出しで流し読みする読み方と良い見出しの条件（NN/g 2019）,WRT-018,新規
+2026-12-22,④AIらしさ,https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/a02f877e/20250930_web_content_guidelines.pdf,デジタル庁 DS-680.2 9章：プレインランゲージ・色や位置だけに頼らない表現,WRT-019,新規
+2026-12-22,④AIらしさ,https://www.iso.org/standard/63500.html,ISO 9241-11:2018 使いやすさの定義（有効さ・効率・満足）と2023年の見直し,WRT-020,新規
+2026-12-22,④AIらしさ,https://preview.sist.si/sist-preview/63500/33c267a5a7564f298f02bbd65721a181/ISO-9241-11-2018.pdf,ISO 9241-11:2018 の原文（SIST の公式プレビュー。3.1.1 usability・3.1.12 effectiveness）,WRT-020,新規（定義の出典。arXiv 1502.06792 は1998年版の引用のため外した）
+2026-12-22,⑦新サイト,https://jsite.mhlw.go.jp/tokyo-hellowork/content/contents/002306785.pdf,専門実践の受給資格確認は受講開始日の2週間前まで・訓練前キャリコン（東京労働局のPDF。年度の記載なし）,NEW-007,更新
+2026-12-22,⑦新サイト,https://www.moj.go.jp/MINJI/minji05_00693.html,NEW-006 競合度の確かめ直し（施設入所×住所変更登記は公的ページが上位）,NEW-006,更新（確認日）
+2026-12-22,⑦新サイト,https://www.mlit.go.jp/jutakukentiku/house/content/001991121.pdf,国交省 共同住宅の生活音のハンドブック（チラシ）・NEW-002 競合度の見直し,NEW-002,新規
+2026-12-22,⑤トレンド,https://www.post.japanpost.jp/newsrelease/pressrelease/31700310498.html,日本郵便 2026-2027年末年始の配達（普通郵便は12/26・27・1/2休止）,TRD-023,新規
+2026-12-22,⑤トレンド,https://www.keio.ac.jp/ja/press-release/20261201-press-02/,慶應・NIRA 第5回就業者実態調査 テレワーク利用率 全国12%・東京圏20%（2026年8月第4週）,TRD-024,新規
+2026-12-22,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197058.html,専門実践Q&A 受講開始日（通学＝開講日・通信＝教材発送日・オンラインは通信制の一部）,TRD-012,更新
+2026-12-22,④AIらしさ,https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels,WCAG 2.4.6 見出しは主題・目的を説明する（ChatGPT案を原文で確認）,WRT-018,更新（補強）
