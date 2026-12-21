@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## nenmatsu-nenshi-telework-junbi-matome（案 v3）
-
-```
-PR｜帰省先では、自宅で使えていた社内ツールに入れないことがあります。会社のルールと、使う予定の回線での接続テストを休み前に。場面別の確認記事を紹介します。固定IPの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v3
-```
-
 ## jikka-no-internet-telework-tethering（案 v4）
 
 ```
