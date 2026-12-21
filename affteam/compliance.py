@@ -32,7 +32,9 @@ SOURCE_DOMAINS = (
 AFF_HOSTS = re.compile(r"(a8\.net|moshimo|valuecommerce|afb|accesstrade)")
 # 都道府県・政令市などで lg.jp でないもの（www.pref.ibaraki.jp、www.city.sapporo.jp）
 LOCAL_GOV = re.compile(r"(^|\.)(pref|city|town|vill)\.[a-z-]+\.jp$")
-PR_IN_SNS = re.compile(r"#PR(?![A-Za-z])|#広告|【PR】")
+# X 文面の広告表示（内部のタグ #PR・#広告、旧【PR】・(PR)、新しい先頭の「PR｜」。2026-12-21）
+PR_IN_SNS = re.compile(r"#PR(?![A-Za-z])|#広告|【PR】|^\s*PR｜|[(（]\s*(?:PR|広告)\s*[)）]")
+_LEAD_PR_DRAFT = re.compile(r"^\s*PR｜")
 
 
 def _domain_match(host: str, doms) -> bool:
@@ -147,7 +149,7 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
                     issues.append({"severity": "critical", "quote": post[:40], "where": f"X文面 v{i + 1}（未投稿）",
                                    "reason": f"広告のない記事（program_id: none）の投稿に「{m.group(0)}」がある。広告でない投稿に広告表示を付けない"})
         for post in ([] if no_ad else sns.get("x_posts", [])):
-            if not any(t in post for t in cfg["compliance"]["sns_tags"]):
+            if not any(t in post for t in cfg["compliance"]["sns_tags"]) and not _LEAD_PR_DRAFT.match(post):
                 issues.append({"severity": "critical", "quote": post[:40], "reason": "SNS投稿に #PR / #広告 がない（ステマ規制）", "where": "SNS"})
     # 記事と未投稿のX文面の照合（数・用語・体験風の言い回し）。warn のみで公開は止めない
     issues += sns_sync.review(slug)
