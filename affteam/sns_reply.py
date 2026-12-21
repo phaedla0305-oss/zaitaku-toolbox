@@ -1,7 +1,7 @@
 """伸びた「役立つ投稿」に、記事リンク付きのリプライを自動で付ける（2026-12-09 運営者決定の試行）。
 
 - 役立つ投稿（data/sns_value_posts.json、リンク・案件名なし）は広告ではない。表示が伸びたものにだけ、
-  関連する記事への案内をリプライで1回付ける。リプライは広告（記事に提携広告がある）なので、先頭に【PR】を付ける
+  関連する記事への案内をリプライで1回付ける。リプライは広告（記事に提携広告がある）なので、先頭に「PR｜」を付ける
   （消費者庁 ステマQ&A Q14 が問題にするのは「広告の本文に表記がなく、リプライにだけ書く」場合で、これには当たらない）
 - 1日（日本時間）1回だけ確認し、リプライは1日1件まで。同じ投稿には1回だけ
 - 費用（docs.x.com の料金表、2026-12-09確認）：自分の投稿の読み取り（GET /2/users/{id}/tweets）は1件 $0.001、
@@ -27,19 +27,31 @@ def _jst_now() -> _d.datetime:
 
 
 def _norm(text: str) -> str:
-    return re.sub(r"\s+", "", text or "")[:40]
+    """X の投稿と役立つ投稿の原稿を照合するキー。先頭の広告表示（旧【PR】・新 PR｜ など）は外して本文だけで比べる（2026-12-21）。"""
+    from .sns import strip_pr
+    return re.sub(r"\s+", "", strip_pr(text))[:40]
 
 
 def reply_text(slug: str, base: str, title: str) -> str:
     url = (f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social"
            f"&utm_campaign={slug}&utm_content=reply")
-    return f"【PR】詳しい確かめ方は、記事「{title}」にまとめています。\n{url}"
+    return f"PR｜詳しい確かめ方は、記事「{title}」にまとめています。\n{url}"
 
 
 def pick(tweets: list[dict], values: list[dict], replied: set[str], now: _d.datetime,
          min_impressions: int, days: int) -> tuple[dict, dict] | None:
     """リプライする投稿を1件選ぶ（表示回数が多い順）。tweets は {id, text, created_at(datetime), impressions}。"""
-    by_text = {_norm(v["text"]): v for v in values if v.get("slug") and v.get("text")}
+    by_text: dict[str, dict] = {}
+    clash: set[str] = set()
+    for v in values:
+        if not (v.get("slug") and v.get("text")):
+            continue
+        k = _norm(v["text"])
+        if k in by_text and by_text[k]["slug"] != v["slug"]:
+            clash.add(k)  # 本文の先頭が同じで別の記事に当たる原稿は、どちらか決められないので返信しない
+        by_text.setdefault(k, v)
+    for k in clash:
+        by_text.pop(k, None)
     cands = []
     for t in tweets:
         v = by_text.get(_norm(t["text"]))
@@ -95,10 +107,10 @@ def run() -> int:
     t, v = hit
     meta, _ = parse_front_matter((ARTICLES_DIR / f"{v['slug']}.md").read_text(encoding="utf-8"))
     base = cfg["site"]["url"].rstrip("/")
-    from .sns import ready_text
+    from .sns import PR_LABEL, ready_text
     text = ready_text(reply_text(v["slug"], base, meta.get("title", v["slug"])), cfg)
-    if not text or not text.startswith("【PR】"):
-        print(f"[リプライ] 記事 {v['slug']} の案内が280字相当を超える、または【PR】がないため送りません")
+    if not text or not text.startswith(PR_LABEL):
+        print(f"[リプライ] 記事 {v['slug']} の案内が280字相当を超える、または「{PR_LABEL}」がないため送りません")
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 0
     r = client.create_tweet(text=text, in_reply_to_tweet_id=t["id"])

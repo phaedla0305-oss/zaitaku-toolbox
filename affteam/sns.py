@@ -89,9 +89,9 @@ def _upload_video(path: Path) -> str:
 
 
 def _post_x(text: str, video: Path | None = None) -> str:
-    # 送る直前の保証：広告の表示が要る投稿は先頭が【PR】でなければ送らない。長すぎるものも送らない
-    if needs_pr(text) and not text.startswith("【PR】"):
-        raise ValueError("先頭に【PR】がない広告の投稿は送りません")
+    # 送る直前の保証：広告の表示が要る投稿は先頭が「PR｜」でなければ送らない。長すぎるものも送らない
+    if needs_pr(text) and not text.startswith(PR_LABEL):
+        raise ValueError(f"先頭に「{PR_LABEL}」がない広告の投稿は送りません")
     if not url_ok(text):
         raise ValueError("自サイト・note の記事以外の URL を含む投稿は送りません")
     if _x_len(text) > 280:
@@ -118,27 +118,64 @@ def _video_post() -> tuple[int, dict] | None:
     return None
 
 
-# 先頭にすでにある広告の表示（表記ゆれ）。【PR】にそろえる
-_LEAD_PR = re.compile(r"^\s*(?:【\s*(?:PR|ＰＲ|広告)\s*】|\[\s*(?:PR|ＰＲ|広告)\s*\]|(?:PR|ＰＲ|広告)\s*[:：|｜]|[#＃](?:PR|ＰＲ|広告)(?![\w]))\s*", re.I)
+# X の広告表示。先頭に半角大文字の PR と全角の縦線、空白なし（2026-12-21 運営者指示「おすすめ表記で統一」。旧【PR】）
+PR_LABEL = "PR｜"
+# 先頭にすでにある広告の表示（旧形式・表記ゆれ）。PR_LABEL にそろえる
+_LEAD_PR = re.compile(r"^\s*(?:【\s*(?:PR|ＰＲ|広告)\s*】|\[\s*(?:PR|ＰＲ|広告)\s*\]|[(（]\s*(?:PR|ＰＲ|広告)\s*[)）]|(?:PR|ＰＲ|広告)\s*[:：|｜]|[#＃](?:PR|ＰＲ|広告)(?![\w]))\s*", re.I)
+# 本文の末尾に単独で付いた旧形式の表示（【PR】・(PR)・（広告）など）。先頭の1つにまとめるために外す。
+# 文中の「Amazonのリンク（広告）を含みます」のような説明は本文なので残す（2026-12-21 レビュー）
+_TRAIL_PR = re.compile(r"[ \t　]*(?:【\s*(?:PR|ＰＲ|広告)\s*】|[(（]\s*(?:PR|ＰＲ|広告)\s*[)）])[ \t　]*$", re.I)
+# 末尾のタグ（#PR・#広告。全角の ＃・ＰＲ も）
+_TAG_PR = r"[ \t　]*[#＃](?:PR|ＰＲ|広告)(?![\w])"
+_URL_LINE = re.compile(r"^\s*(?:https?://|[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)\S*\s*$", re.I)
+
+
+def _split_body(text: str) -> tuple[list[str], list[str]]:
+    """本文の行と、末尾の URL だけの行に分ける（URL の前の改行を保つため）。"""
+    lines = text.split("\n")
+    k = len(lines)
+    while k > 0 and (_URL_LINE.match(lines[k - 1]) or not lines[k - 1].strip()):
+        k -= 1
+    return lines[:k], lines[k:]
+
+
+def _has_trail_pr(text: str) -> bool:
+    body, _ = _split_body(text.strip())
+    return bool(body) and bool(_TRAIL_PR.search(body[-1]))
+
+
+def strip_pr(text: str) -> str:
+    """先頭の広告表示（新旧どちらも・重ね付けも）を外した本文。返信先の照合で、表示の違いを無視して本文だけを比べるのに使う。"""
+    body = (text or "").strip()
+    while True:
+        stripped = _LEAD_PR.sub("", body, count=1)
+        if stripped == body:
+            return body
+        body = stripped
 # 案件・ブランドの名前（表記ゆれは _brand_key でそろえて比べる）。config の sns.value_pr_keywords に足して使う
 _BRANDS = ("マイIP", "myip", "マイIPソフトイーサ", "ソフトイーサ", "セカイVPN", "インターリンク")
 
 
 def pr_first(text: str, tags=("#PR", "#広告")) -> str:
-    """広告であることを最初に分かるようにする：文中・文末の #PR / #広告 を外し、先頭に【PR】を付ける。
+    """広告であることを最初に分かるようにする：文中・文末の #PR / #広告 を外し、先頭に「PR｜」を付ける。
     （ステマ規制への対応。表示位置を本文の最後から先頭へ移すだけで、本文は変えない）
-    先頭の「[PR]」「PR：」「【広告】」「#PR」などの表記ゆれも【PR】にそろえる（2026-12-21、マイIPの広告主回答「冒頭にPR」）。"""
-    body = text.strip()
-    # 先頭の表示（表記ゆれ・重ね付け）を外す。すでに【PR】で始まる文の末尾の #広告 なども外し、二重に出さない
-    while True:
-        stripped = _LEAD_PR.sub("", body, count=1)
-        if stripped == body:
-            break
-        body = stripped
-    for t in tags:
-        body = re.sub(r"\s*[#＃]" + re.escape(t.lstrip("#")) + r"(?![\w])", "", body, flags=re.I)
-    body = re.sub(r"\s*【\s*(?:PR|ＰＲ)\s*】\s*", " ", body, flags=re.I).strip()  # 文中に残った【PR】も1つにまとめる
-    return "【PR】" + body
+    先頭の「【PR】」「[PR]」「(PR)」「PR：」「【広告】」「#PR」などの旧形式・表記ゆれも「PR｜」1つにそろえる
+    （2026-12-21、マイIPの広告主回答「冒頭にPR」と運営者指示「PR｜」で統一）。"""
+    # 先頭の表示（旧形式・表記ゆれ・重ね付け）を外す。すでに PR 表示で始まる文の末尾の #広告 なども外し、二重に出さない
+    body = strip_pr(text)
+    for t in tags:  # 内部のタグ（#PR・#広告）は従来どおり外す（全角の ＃・ＰＲ も）
+        name = t.lstrip("#＃")
+        pat = "(?:PR|ＰＲ)" if name.upper() == "PR" else re.escape(name)
+        body = re.sub(r"[ \t　]*[#＃]" + pat + r"(?![\w])", "", body, flags=re.I)
+    # 本文の最後の行の末尾に単独で付いた【PR】・(PR) などを外す。文中の（広告）などの説明と、URL の前の改行は変えない
+    lines, urls = _split_body(body)
+    while lines and _TRAIL_PR.search(lines[-1]):
+        lines[-1] = _TRAIL_PR.sub("", lines[-1])
+        while lines and not lines[-1].strip():
+            lines.pop()
+    body = "\n".join([ln.rstrip(" \t　") for ln in lines] + urls).strip()
+    body = strip_pr(body)  # 外した結果、先頭にもう一つ表示が出てきた場合もまとめる
+    return PR_LABEL + body
 
 
 # URL の範囲は ASCII の文字だけ（「https://example.com。」の後に日本語が続いても、本文を URL に含めて少なく数えない）
@@ -220,14 +257,14 @@ def needs_pr(text: str, cfg: dict | None = None) -> bool:
 
 
 def ready_text(text: str, cfg: dict | None = None) -> str | None:
-    """送る直前の最終確認。自サイト・note 以外の URL があれば送らない（None）。広告の表示が要るなら先頭を【PR】にし、
+    """送る直前の最終確認。自サイト・note 以外の URL があれば送らない（None）。広告の表示が要るなら先頭を「PR｜」にし、
     280字相当を超えるものは送らない（None）。
-    長すぎるときに【PR】を外して送ることはしない。"""
+    長すぎるときに PR 表示を外して送ることはしない。"""
     t = text.strip()
     if not url_ok(t, cfg):
         return None
-    if needs_pr(t, cfg) or _LEAD_PR.match(t) or re.search(r"[#＃](?:PR|広告)(?![\w])", t, flags=re.I):
-        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の【PR】1つにそろえる
+    if needs_pr(t, cfg) or _LEAD_PR.match(t) or _has_trail_pr(t) or re.search(r"[#＃](?:PR|ＰＲ|広告)(?![\w])", t, flags=re.I):
+        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の「PR｜」1つにそろえる
     if _x_len(t) > 280:
         return None
     return t
@@ -325,16 +362,16 @@ def run(max_posts: int | None = None) -> int:
     if vp:
         i, text = vp
         # 役立つ投稿にサイトのトップのURL（UTM付き）を添える（2026-12-10 運営者提案）。自サイトへの誘導も広告として
-        # 扱う（A8の案内）ため、【PR】を先頭に付ける。sns.value_link: false で元のリンクなしに戻せる
+        # 扱う（A8の案内）ため、先頭に「PR｜」を付ける。sns.value_link: false で元のリンクなしに戻せる
         if cfg["sns"].get("value_link", True):
             linked = ready_text(pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}", cfg)
             if linked:
                 text = linked
-        # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので【PR】を付ける（2026-12-14）。
-        # 名前の表記ゆれ（全角・空白・大文字小文字）もそろえて判定し、リンクを付けられず長いときも【PR】を外さない（2026-12-21）
+        # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので「PR｜」を付ける（2026-12-14）。
+        # 名前の表記ゆれ（全角・空白・大文字小文字）もそろえて判定し、リンクを付けられず長いときもPR表示を外さない（2026-12-21）
         text = ready_text(text, cfg) or ""
     if vp and not text:
-        print(f"[販売] 役立つ投稿 #{i + 1} は【PR】を付けると280字相当を超えるため、送りません")
+        print(f"[販売] 役立つ投稿 #{i + 1} は「PR｜」を付けると280字相当を超えるため、送りません")
         vp = None
     if vp:
         pid = _post_x(text)
