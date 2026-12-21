@@ -16,6 +16,13 @@ PR｜二段階認証のコードがSMSで届く設定の場合、現地SIMに差
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v4
 ```
 
+## nenmatsu-nenshi-telework-junbi-matome（案 v4）
+
+```
+PR｜年末年始、海外から社内システムに入ってよい？ カフェのWi-Fiは使える？ 会社に聞いておきたいことを場面別にまとめた記事です。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v4
+```
+
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
 ```
