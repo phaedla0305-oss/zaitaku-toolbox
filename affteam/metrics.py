@@ -143,38 +143,76 @@ def gsc(start: str, end: str) -> dict:
         def _base(p: str) -> str:
             return f"https://searchconsole.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(p, safe='')}"
 
-        def _query(p: str):
-            return sess.post(f"{_base(p)}/searchAnalytics/query",
-                             json={"startDate": start, "endDate": end, "dimensions": ["page", "query"], "rowLimit": 1000})
+        QUERY_ROW_LIMIT = 25000
 
+        def _query(p: str, dims: list[str]):
+            return sess.post(f"{_base(p)}/searchAnalytics/query",
+                             json={"startDate": start, "endDate": end, "dimensions": dims, "rowLimit": QUERY_ROW_LIMIT})
+
+        # 記事の表示・クリックは「page」だけで取った値を使う。「page＋query」の行を足すと、
+        # 匿名化された検索語（プライバシーのため Search Console が出さない語）の分が抜けて少なくなる。
+        # 検索語の内訳は別に取り、合計と一致しなくてよい（匿名・行の上限の分は unlisted_* に残す。0 とはみなさない）
         base = _base(prop)
-        r = _query(prop)
+        r = _query(prop, ["page"])
         if r.status_code != 200:
             return {"status": f"未取得（Search Console API {r.status_code}: {r.text[:200]}）", "property": prop}
+        rq = _query(prop, ["page", "query"])
         pages: dict[str, dict] = {}
 
-        def _add(rows: list, origin: str) -> None:
+        def _add_pages(rows: list) -> None:
+            for row in rows:
+                s = _slug(row["keys"][0]) or row["keys"][0]
+                p = pages.setdefault(s, {"impressions": 0, "clicks": 0, "queries": [], "queries_status": "取得"})
+                p["impressions"] += int(row.get("impressions", 0))
+                p["clicks"] += int(row.get("clicks", 0))
+
+        def _add_queries(rows: list, origin: str) -> None:
             for row in rows:
                 page, query = row["keys"]
                 s = _slug(page) or page
-                p = pages.setdefault(s, {"impressions": 0, "clicks": 0, "queries": []})
-                p["impressions"] += int(row.get("impressions", 0))
-                p["clicks"] += int(row.get("clicks", 0))
+                p = pages.setdefault(s, {"impressions": 0, "clicks": 0, "queries": [], "queries_status": "取得"})
                 p["queries"].append({"query": query, "impressions": int(row.get("impressions", 0)),
                                      "clicks": int(row.get("clicks", 0)), "position": round(row.get("position", 0), 1),
                                      "property": origin})
 
-        _add(r.json().get("rows", []), prop)
+        def _mark_queries_missing(note: str) -> None:
+            for p in pages.values():
+                p["queries_status"] = note
+
+        _add_pages(r.json().get("rows", []))
+        query_notes = []
+        if rq.status_code == 200:
+            qrows = rq.json().get("rows", [])
+            _add_queries(qrows, prop)
+            if len(qrows) >= QUERY_ROW_LIMIT:
+                query_notes.append(f"{prop}：検索語の行が上限（{QUERY_ROW_LIMIT}行）に達した")
+        else:
+            _mark_queries_missing(f"未取得（検索語 {rq.status_code}）")
+            query_notes.append(f"{prop}：検索語は未取得（{rq.status_code}）")
         # 旧URLのプロパティ（移行前の公開URL）。検索結果に旧URLが残っている間の分も記事の数に入れる
         legacy_status = {}
         for lp in legacy:
-            lr = _query(lp)
+            lr = _query(lp, ["page"])
             if lr.status_code == 200:
                 rows = lr.json().get("rows", [])
-                _add(rows, lp)
-                legacy_status[lp] = f"取得（{len(rows)}行）"
+                _add_pages(rows)
+                lq = _query(lp, ["page", "query"])
+                if lq.status_code == 200:
+                    _add_queries(lq.json().get("rows", []), lp)
+                    legacy_status[lp] = f"取得（ページ {len(rows)}行）"
+                else:
+                    legacy_status[lp] = f"取得（ページ {len(rows)}行、検索語は未取得 {lq.status_code}）"
+                    query_notes.append(f"{lp}：検索語は未取得（{lq.status_code}）")
             else:
                 legacy_status[lp] = f"未取得（{lr.status_code}）"
+        for p in pages.values():
+            qi = sum(q["impressions"] for q in p["queries"])
+            qc = sum(q["clicks"] for q in p["queries"])
+            p["query_impressions"], p["query_clicks"] = qi, qc
+            # 検索語の一覧に出ない分（匿名化・行の上限）。検索語が未取得なら None（0 ではない）
+            ok = p.get("queries_status") == "取得"
+            p["unlisted_impressions"] = max(p["impressions"] - qi, 0) if ok else None
+            p["unlisted_clicks"] = max(p["clicks"] - qc, 0) if ok else None
         sm = sess.get(f"{base}/sitemaps")
         sitemaps = [{"path": s.get("path"), "lastDownloaded": s.get("lastDownloaded"), "errors": s.get("errors"),
                      "warnings": s.get("warnings"), "isPending": s.get("isPending")}
@@ -186,6 +224,10 @@ def gsc(start: str, end: str) -> dict:
             res = ir.json().get("inspectionResult", {}).get("indexStatusResult", {}) if ir.status_code == 200 else {}
             index[_slug(url) or url] = res.get("coverageState") or f"取得失敗 {ir.status_code}"
         return {"status": "取得", "property": prop, "legacy": legacy_status,
+                "aggregation": "記事の表示・クリック＝page 単位の合計（匿名の検索語を含む）。queries＝page＋query の内訳（合計と一致しない）",
+                "query_notes": query_notes,
+                # 検索語の内訳がすべてのプロパティで取れたか。1つでも欠けたら、検索語ごとの数は 0 ではなく未取得
+                "queries_status": "取得" if not any("未取得" in n for n in query_notes) else "一部未取得",
                 "pages": pages, "sitemaps": sitemaps, "index": index}
     except Exception as e:
         return {"status": f"未取得（{type(e).__name__}: {str(e)[:200]}）"}
