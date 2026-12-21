@@ -38,7 +38,7 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
     posts.sort(key=lambda x: not (x[1].get("first_from") and str(x[1]["first_from"]) <= day))
     for i, p in posts:
         text = p.get("text", "")
-        if p.get("posted") or not text or "http" in text:
+        if p.get("posted") or not text or "http" in text.lower():
             continue
         if p.get("expires") and today() >= p["expires"]:  # 時事の投稿は期限（YYYY-MM-DD）の日から使わない
             continue
@@ -51,7 +51,7 @@ def _value_post(cfg: dict) -> tuple[int, str] | None:
 
 def _x_len(text: str) -> int:
     """X の文字数（日本語などは2、URL は23として数える。投稿できる上限は280）。"""
-    text = re.sub(r"https?://\S+", "x" * 23, text)
+    text = _URL.sub("x" * 23, text)
     return sum(1 if ord(c) <= 0x10FF or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037
                else 2 for c in text)
 
@@ -89,6 +89,13 @@ def _upload_video(path: Path) -> str:
 
 
 def _post_x(text: str, video: Path | None = None) -> str:
+    # 送る直前の保証：広告の表示が要る投稿は先頭が【PR】でなければ送らない。長すぎるものも送らない
+    if needs_pr(text) and not text.startswith("【PR】"):
+        raise ValueError("先頭に【PR】がない広告の投稿は送りません")
+    if not url_ok(text):
+        raise ValueError("自サイト・note の記事以外の URL を含む投稿は送りません")
+    if _x_len(text) > 280:
+        raise ValueError("280字相当を超える投稿は送りません")
     import tweepy  # pip install tweepy（実投稿するときだけ必要）
 
     client = tweepy.Client(
@@ -111,17 +118,119 @@ def _video_post() -> tuple[int, dict] | None:
     return None
 
 
+# 先頭にすでにある広告の表示（表記ゆれ）。【PR】にそろえる
+_LEAD_PR = re.compile(r"^\s*(?:【\s*(?:PR|ＰＲ|広告)\s*】|\[\s*(?:PR|ＰＲ|広告)\s*\]|(?:PR|ＰＲ|広告)\s*[:：|｜]|[#＃](?:PR|ＰＲ|広告)(?![\w]))\s*", re.I)
+# 案件・ブランドの名前（表記ゆれは _brand_key でそろえて比べる）。config の sns.value_pr_keywords に足して使う
+_BRANDS = ("マイIP", "myip", "マイIPソフトイーサ", "ソフトイーサ", "セカイVPN", "インターリンク")
+
+
 def pr_first(text: str, tags=("#PR", "#広告")) -> str:
     """広告であることを最初に分かるようにする：文中・文末の #PR / #広告 を外し、先頭に【PR】を付ける。
-    （ステマ規制への対応。表示位置を本文の最後から先頭へ移すだけで、本文は変えない）"""
-    import re
-
+    （ステマ規制への対応。表示位置を本文の最後から先頭へ移すだけで、本文は変えない）
+    先頭の「[PR]」「PR：」「【広告】」「#PR」などの表記ゆれも【PR】にそろえる（2026-12-21、マイIPの広告主回答「冒頭にPR」）。"""
     body = text.strip()
-    if body.startswith("【PR】"):
-        return body
+    # 先頭の表示（表記ゆれ・重ね付け）を外す。すでに【PR】で始まる文の末尾の #広告 なども外し、二重に出さない
+    while True:
+        stripped = _LEAD_PR.sub("", body, count=1)
+        if stripped == body:
+            break
+        body = stripped
     for t in tags:
-        body = re.sub(r"\s*" + re.escape(t) + r"(?![\w])", "", body)
-    return "【PR】" + body.strip()
+        body = re.sub(r"\s*[#＃]" + re.escape(t.lstrip("#")) + r"(?![\w])", "", body, flags=re.I)
+    body = re.sub(r"\s*【\s*(?:PR|ＰＲ)\s*】\s*", " ", body, flags=re.I).strip()  # 文中に残った【PR】も1つにまとめる
+    return "【PR】" + body
+
+
+# URL の範囲は ASCII の文字だけ（「https://example.com。」の後に日本語が続いても、本文を URL に含めて少なく数えない）
+_URL = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+", re.I)
+# スキームのない URL（例：zaitaku-toolbox.com/articles/…、www.…）
+_BARE = re.compile(r"(?<![\w@/.])(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?=/)", re.I)
+# 投稿に載せてよい URL の行き先：自サイト（config の site.url）と、既存の note の記事だけ。A8 などの広告URLは載せない
+_NOTE_HOSTS = ("note.com",)
+
+
+# マイIP（インターリンク）の名前。これを出す投稿は、自サイトの記事（/articles/）への案内だけにする（2026-12-21 広告主回答）
+_MYIP = ("マイIP", "myip", "ソフトイーサ", "セカイVPN", "インターリンク")
+
+
+def _links(text: str) -> list[tuple[str, str]]:
+    """投稿の中の URL を (ホスト, パス) で返す。スキームのない URL も拾う。読み取れない URL は ("", "")（送らない扱い）。"""
+    import unicodedata
+    from urllib.parse import urlsplit
+    t = unicodedata.normalize("NFKC", text)
+    urls = _URL.findall(t)
+    rest = _URL.sub(" ", t)
+    for m in _BARE.finditer(rest):
+        tail = re.match(r"[A-Za-z0-9\-._~:/?#@!$&'()*+,;=%]*", rest[m.end():]).group(0)
+        urls.append("//" + m.group(0) + tail)
+    out = []
+    for u in urls:
+        try:
+            s = urlsplit(u)
+            out.append(((s.hostname or "").lower(), s.path or "/"))
+        except ValueError:
+            out.append(("", ""))
+    return out
+
+
+def _hosts(text: str) -> list[str]:
+    return [h for h, _ in _links(text)]
+
+
+def url_ok(text: str, cfg: dict | None = None) -> bool:
+    """投稿の URL がすべて自サイトか note の記事か。ほかの行き先（広告URL・外部サイト・中継ページ /go/・読み取れない URL）
+    があれば False。マイIPの名前を出す投稿は、自サイトの記事（/articles/）への案内だけを認める（note も不可）。"""
+    from urllib.parse import urlsplit
+    cfg = cfg if cfg is not None else load_config()
+    try:
+        site = (urlsplit((cfg.get("site") or {}).get("url", "")).hostname or "").lower()
+    except ValueError:
+        return False
+    sites = {h for h in (site, "www." + site) if h}
+    myip = any(_brand_key(w) in _brand_key(text) for w in _MYIP)
+    for host, path in _links(text):
+        if not host:
+            return False
+        if host in sites:
+            if path.startswith("/go/") or path.startswith("/go?") or path == "/go":
+                return False
+            if myip and not path.startswith("/articles/"):
+                return False
+        elif host in _NOTE_HOSTS and not myip:
+            continue
+        else:
+            return False
+    return True
+
+
+def _brand_key(s: str) -> str:
+    import unicodedata
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s)).lower()
+
+
+def needs_pr(text: str, cfg: dict | None = None) -> bool:
+    """広告の表示が要る投稿か：URL（自サイトの記事への誘導も広告として扱う）を含む、または案件・サービスの名前を出す。"""
+    import unicodedata
+    if re.search(r"https?://|www\.", unicodedata.normalize("NFKC", text), flags=re.I) or _hosts(text):
+        return True
+    cfg = cfg if cfg is not None else load_config()
+    words = list(_BRANDS) + list((cfg.get("sns") or {}).get("value_pr_keywords") or [])
+    key = _brand_key(text)
+    return any(_brand_key(w) in key for w in words if w)
+
+
+def ready_text(text: str, cfg: dict | None = None) -> str | None:
+    """送る直前の最終確認。自サイト・note 以外の URL があれば送らない（None）。広告の表示が要るなら先頭を【PR】にし、
+    280字相当を超えるものは送らない（None）。
+    長すぎるときに【PR】を外して送ることはしない。"""
+    t = text.strip()
+    if not url_ok(t, cfg):
+        return None
+    if needs_pr(t, cfg) or _LEAD_PR.match(t) or re.search(r"[#＃](?:PR|広告)(?![\w])", t, flags=re.I):
+        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の【PR】1つにそろえる
+    if _x_len(t) > 280:
+        return None
+    return t
 
 
 
@@ -196,9 +305,11 @@ def run(max_posts: int | None = None) -> int:
         nv = _video_post()
         if nv:
             i, p = nv
-            text = pr_first(p["text"]) + "\n" + (f"{base}/articles/{p['slug']}.html?utm_source=x&utm_medium=social"
-                                                 f"&utm_campaign={p['slug']}&utm_content=video{i + 1}")
+            text = ready_text(pr_first(p["text"]) + "\n" + (f"{base}/articles/{p['slug']}.html?utm_source=x&utm_medium=social"
+                                                            f"&utm_campaign={p['slug']}&utm_content=video{i + 1}"), cfg)
             try:
+                if text is None:
+                    raise ValueError("長すぎるため送りません")
                 pid = _post_x(text, ROOT / p["media"])
                 print(f"[販売] X に動画付きで投稿: {p['slug']} video{i + 1} (id={pid})")
                 data = json.loads(VIDEO.read_text(encoding="utf-8"))
@@ -216,12 +327,16 @@ def run(max_posts: int | None = None) -> int:
         # 役立つ投稿にサイトのトップのURL（UTM付き）を添える（2026-12-10 運営者提案）。自サイトへの誘導も広告として
         # 扱う（A8の案内）ため、【PR】を先頭に付ける。sns.value_link: false で元のリンクなしに戻せる
         if cfg["sns"].get("value_link", True):
-            linked = pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}"
-            if _x_len(linked) <= 280:
+            linked = ready_text(pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}", cfg)
+            if linked:
                 text = linked
-        elif any(k in text for k in (cfg["sns"].get("value_pr_keywords") or [])):
-            # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので【PR】を付ける（2026-12-14）
-            text = pr_first(text)
+        # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので【PR】を付ける（2026-12-14）。
+        # 名前の表記ゆれ（全角・空白・大文字小文字）もそろえて判定し、リンクを付けられず長いときも【PR】を外さない（2026-12-21）
+        text = ready_text(text, cfg) or ""
+    if vp and not text:
+        print(f"[販売] 役立つ投稿 #{i + 1} は【PR】を付けると280字相当を超えるため、送りません")
+        vp = None
+    if vp:
         pid = _post_x(text)
         print(f"[販売] X に投稿（役立つ投稿 #{i + 1}{'・トップのURL付き' if 'utm_campaign=value' in text else ''}）(id={pid})")
         data = json.loads(VALUE.read_text(encoding="utf-8"))
@@ -249,7 +364,10 @@ def run(max_posts: int | None = None) -> int:
         n, slug = it["n"], it["slug"]
         # サイトの記事はUTM付きのURL。note など外部の記事は JSON の "url" をそのまま使う（2026-12-10）
         url = it.get("url") or f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social&utm_campaign={slug}&utm_content=v{n + 1}"
-        text = pr_first(it["posts"][n]) + "\n" + url
+        text = ready_text(pr_first(it["posts"][n]) + "\n" + url, cfg)
+        if text is None:
+            print(f"::warning::{slug} v{n + 1} は280字相当を超えるか、載せられない URL を含むため送りません（文面を直す）")
+            continue
         if live and can_post():
             pid = _post_x(text)
             print(f"[販売] X に投稿: {slug} v{n + 1} (id={pid})")
