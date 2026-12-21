@@ -3,7 +3,7 @@
 - 役立つ投稿（data/sns_value_posts.json、リンク・案件名なし）は広告ではない。表示が伸びたものにだけ、
   関連する記事への案内をリプライで1回付ける。リプライは広告（記事に提携広告がある）なので、先頭に「PR｜」を付ける
   （消費者庁 ステマQ&A Q14 が問題にするのは「広告の本文に表記がなく、リプライにだけ書く」場合で、これには当たらない）
-- 1日（日本時間）1回だけ確認し、リプライは1日1件まで。同じ投稿には1回だけ
+- 1日（日本時間）1回だけ確認し、リプライは1日1件まで。同じ投稿には1回だけ。投稿しない時間帯（0〜7時）は確認しない
 - 費用（docs.x.com の料金表、2026-12-09確認）：自分の投稿の読み取り（GET /2/users/{id}/tweets）は1件 $0.001、
   URL付きの投稿は1件 $0.200。1日の上限は 読み取り20件＋リプライ1件 ≒ $0.22
 - 記録：data/x_self_replies.json（手作業で付けたものと同じ形）
@@ -78,8 +78,16 @@ def run() -> int:
         print("[リプライ] 実投稿モードでない（または X の API キーが未登録）ため、確認しません")
         return 0
 
+    now_jst = _jst_now()
+    # 投稿と同じ「投稿しない時間帯」（config の sns.quiet_hours_jst、既定 0〜7時）は、X の API を読まず、
+    # その日の1回（last_check）も使わない。定期実行が深夜・早朝にずれ込んでも、返信の確認は7時以降の実行に回る（2026-12-22）
+    q0, q1 = (int(x) for x in sns.get("quiet_hours_jst", [0, 7]))
+    if q0 <= now_jst.hour < q1:
+        print(f"[リプライ] 日本時間 {now_jst.hour} 時は投稿しない時間帯（{q0}〜{q1}時）のため、確認しません")
+        return 0
+
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {"replies": []}
-    today = _jst_now().date().isoformat()
+    today = now_jst.date().isoformat()
     if log.get("last_check") == today:
         print("[リプライ] 今日はもう確認済みです（1日1回）")
         return 0
