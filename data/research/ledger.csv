@@ -285,3 +285,21 @@ date,field,url,topic,knowledge_id,status
 2026-12-22,⑤トレンド,https://www.keio.ac.jp/ja/press-release/20261201-press-02/,慶應・NIRA 第5回就業者実態調査 テレワーク利用率 全国12%・東京圏20%（2026年8月第4週）,TRD-024,新規
 2026-12-22,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197058.html,専門実践Q&A 受講開始日（通学＝開講日・通信＝教材発送日・オンラインは通信制の一部）,TRD-012,更新
 2026-12-22,④AIらしさ,https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels,WCAG 2.4.6 見出しは主題・目的を説明する（ChatGPT案を原文で確認）,WRT-018,更新（補強）
+2026-12-23,⑧AIビジネス,https://platform.claude.com/docs/en/models/opus-5-6/overview,Claude Opus 5.6・Sonnet 5.6 の公開（12/21）と単価,AIB-015,新規
+2026-12-23,⑧AIビジネス,https://platform.claude.com/docs/en/models/opus-5-6/migration-guide,Opus 5.5 から 5.6 への移行で止まり得る変更,AIB-015,新規
+2026-12-23,⑧AIビジネス,https://developers.google.com/webmaster-tools/v1/searchanalytics/query,Search Console API の scope=generativeAi と必要な権限,AIB-016,新規（SEO-021 を補強）
+2026-12-23,⑧AIビジネス,https://ahrefs.com/blog/taught-agent-to-refresh-data-content/,データ記事14本の月次更新をAIに任せた社内事例（自己申告）,AIB-017,新規
+2026-12-23,⑧AIビジネス,https://prtimes.jp/main/html/rd/p/000000005.000167016.html,JIAA 2026年調査 生成AI広告の受容（3591人）,AIB-018,新規
+2026-12-23,⑧AIビジネス,https://openai.com/ja-JP/index/chatgpt-ads-expands-southeast-asia-taiwan/,ChatGPT 広告の提供国と表示対象,AIB-019,新規
+2026-12-23,③UI,https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,WCAG 2.5.8 操作する場所の大きさと例外,UI-012,新規
+2026-12-23,③UI,https://www.nngroup.com/articles/touch-target-size/,タッチの的は実寸1cm角以上（NN/g 2019）,UI-012,新規
+2026-12-23,③UI,（自サイトの実測：4サイト64記事・390px）,最初の章・広告・連絡文までの画面数,UI-013,新規（Q-060）
+2026-12-23,③UI,（自サイトの実測：広告枠の PR 札）,PR 札の大きさとコントラスト,UI-014,新規
+2026-12-23,⑦新サイト,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000197058.html,支給要件照会・受給資格の確認・支給申請の違い（Q6・7・10・12・13）,NEW-007,更新（同じURLの別の項目）
+2026-12-23,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの一部停止（不正アクセス 12/19〜）,TRD-025,新規
+2026-12-23,⑤トレンド,https://k-tai.watch.impress.co.jp/docs/news/2167039.html,マイナポータル停止の大臣会見（報道）,TRD-025,新規
+2026-12-23,⑤トレンド,https://www.docomo.ne.jp/info/news_release/2026/12/17_00.html,ドコモ 5G SA の3件の障害の報告書提出,TRD-026,新規
+2026-12-23,⑤トレンド,https://scan.netsecurity.ne.jp/article/2026/12/21/57102.html,5G SA 障害の影響人数・時間・対象外（報道）,TRD-026,新規
+2026-12-23,⑤トレンド,https://www.keio.ac.jp/ja/press-release/20260511-press-02/,慶應・NIRA 第4回 テレワーク利用率 全国12%・東京圏18%,TRD-024,更新
+2026-12-23,⑤トレンド,https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag?hl=ja,data-nosnippet：ページの一部をスニペットに出さない指定（ChatGPT案を原文で確認）,TRD-025,新規（補強）
+2026-12-23,⑧AIビジネス,https://platform.claude.com/docs/en/test-and-evaluate/develop-tests,評価の作り方：難しい例・迷う例を入れる（ChatGPT案を原文で確認）,AIB-015,新規（補強）
