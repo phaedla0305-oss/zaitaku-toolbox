@@ -30,6 +30,13 @@ https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm
 https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v5
 ```
 
+## usbc-charging-wired-lan-company-pc（案 v1）
+
+```
+【PR】会社PCのUSB-Cが充電とモニターでいっぱい。有線LANを足す前に、USB-Aの空き、会社の貸し出し、モニターのLAN端子を見ると、買わずに済むことがあります。買う場合の条件とAmazonでの探し方も記事にまとめました。
+https://zaitaku-toolbox.com/articles/usbc-charging-wired-lan-company-pc.html?utm_source=x&utm_medium=social&utm_campaign=usbc-charging-wired-lan-company-pc&utm_content=v1
+```
+
 ## rental-fiber-landlord-check（案 v1）
 
 ```
