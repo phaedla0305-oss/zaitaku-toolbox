@@ -2,7 +2,7 @@
 title: "充電しながら有線LAN｜会社PCのUSB-Cが足りない時の確認順"
 description: "会社PCのUSB-Cが充電とモニターでふさがり、有線LANを挿せない人向けの確認順です。会社の決まり、端子の対応の調べ方、充電器とアダプターの電力の照らし合わせ方、検索語の絞り方、買わなくてよいケースが分かります。"
 slug: usbc-charging-wired-lan-company-pc
-date: 2026-12-22
+date: 2026-12-23
 program_id: amazon-usbc-lan
 keyword: "ノートPC USB-C 充電しながら 有線LAN 在宅勤務"
 ---
