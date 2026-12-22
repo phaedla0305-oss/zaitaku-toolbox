@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from . import gh
 from .config import ARTICLES_DIR, REPORTS_DIR, load_config, parse_front_matter, render, today, write_json, write_text
@@ -31,6 +32,29 @@ def _articles() -> list[dict]:
     return out
 
 
+def _in_progress() -> list[dict]:
+    """まだ公開していない企画（開いている kikaku の Issue）。記事のPRがマージ待ちの間に、似た企画をまた出さないために使う（2026-12-23）。"""
+    done = {p.stem for p in ARTICLES_DIR.glob("*.md")}
+    out = []
+    for title, body in gh.open_issues("kikaku"):
+        m = re.search(r"```json\s*(.*?)```", body, re.S)
+        try:
+            plan = json.loads(m.group(1)) if m else {}
+        except (ValueError, RecursionError):  # 編集でJSONが壊れた場合も、Issueの題名を使う
+            plan = {}
+        if not isinstance(plan, dict):
+            plan = {}
+        slug = plan.get("slug")
+        if isinstance(slug, str) and slug.strip() in done:
+            continue
+        name, keyword = plan.get("title"), plan.get("keyword")
+        if not isinstance(name, str) or not name.strip():
+            name = title.removeprefix("[企画]").strip()
+        out.append({"title": name.strip(), "keyword": keyword.strip() if isinstance(keyword, str) else "",
+                    "status": "制作中・公開待ち"})
+    return out
+
+
 def latest() -> dict:
     return json.loads(LATEST.read_text(encoding="utf-8")) if LATEST.exists() else {}
 
@@ -43,7 +67,7 @@ def run() -> dict:
     result = extract_json(claude(
         render("system_claude"),
         render("research", site=cfg["site"]["name"], niche=cfg["niche"], target=cfg["target"],
-               programs=programs, articles=_articles(), insights=insights),
+               programs=programs, articles=_articles() + _in_progress(), insights=insights),
         effort="high",
         web_search=int(cfg.get("research", {}).get("max_searches", 8)),
         stub=STUB,

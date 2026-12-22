@@ -62,6 +62,20 @@ def open_issue_titles() -> set[str]:
     return {i["title"] for i in json.loads(out)} if out else set()
 
 
+def open_issues(label: str) -> list[tuple[str, str]]:
+    """開いている Issue の（題名, 本文）。取得に失敗しても呼び出し元の処理は止めない。"""
+    try:
+        out = _run(["issue", "list", "--state", "open", "--label", label, "--limit", "100", "--json", "title,body"])
+        issues = json.loads(out) if out else []
+    except (subprocess.CalledProcessError, OSError, ValueError, RecursionError) as exc:
+        print(f"[gh] Issue の一覧（{label}）を取得できませんでした（{type(exc).__name__}）")
+        return []
+    if not isinstance(issues, list):
+        return []
+    return [(i["title"], i["body"] if isinstance(i.get("body"), str) else "")
+            for i in issues if isinstance(i, dict) and isinstance(i.get("title"), str)]
+
+
 def a8_submit_notice(slug: str) -> None:
     """記事が公開されたら、A8.net の「広告掲載URL管理」への提出依頼を Issue にする（人の作業）。"""
     import re
