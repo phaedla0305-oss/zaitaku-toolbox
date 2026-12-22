@@ -362,13 +362,13 @@ ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:.85em;top:
 .faq h3.faq-q::before{content:"Q";top:.55em;left:.6em;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;color:#fff;background:var(--navy);font-size:.9em;border-radius:6px}
 .faq h3.faq-q+p{position:relative;padding-left:2.6em}
 .faq h3.faq-q+p::before{content:"A";position:absolute;left:.6em;top:.15em;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;color:#fff;background:var(--fill-orange);font-weight:800;font-size:.9em;border-radius:6px}
-.cta-box{position:relative;text-align:center;background:var(--cta-bg);border:2px solid var(--orange);border-radius:14px;padding:22px 16px 18px;margin:24px 0}
+.cta-box{position:relative;text-align:center;background:var(--cta-bg);border:2px solid var(--orange);border-radius:14px;padding:36px 16px 18px;margin:24px 0}
 .cta-box .cta-lead{display:block;margin:0 0 10px;color:var(--fg);font-weight:700;font-size:15px}
 .cta-box br{display:none}
 .cta-box .cta{display:block;max-width:420px;margin:0 auto;background:var(--fill-orange);color:#fff;font-size:1.05rem;padding:16px 20px;border-radius:999px;box-shadow:0 4px 0 var(--fill-orange-dark)}
 .cta-box .cta::after{content:" ›";font-weight:800}
 .cta-box .cta:hover{box-shadow:0 6px 0 var(--fill-orange-dark)}
-.cta-pr{position:absolute;top:8px;right:10px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.cta-pr{position:absolute;top:8px;right:10px;font-size:13px;line-height:1.4;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
 details.toc summary{cursor:pointer;font-weight:700;list-style:none}details.toc summary::-webkit-details-marker{display:none}
 details.toc summary::after{content:"（閉じる）";font-weight:400;font-size:13px;color:var(--muted)}details.toc:not([open]) summary::after{content:"（開く）"}
 details.toc ul{margin-top:6px}
