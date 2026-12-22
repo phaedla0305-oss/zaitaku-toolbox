@@ -1,0 +1,33 @@
+[
+  {
+    "severity": "critical",
+    "quote": "生の広告URL",
+    "reason": "広告リンクは [[aff:案件ID|文言]] 形式で書く（計測と rel=sponsored のため）",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "www.dlink-jp.com",
+    "where": "記事",
+    "reason": "未分類の外部リンク：www.dlink-jp.com。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  },
+  {
+    "severity": "warn",
+    "quote": "A8の楽天プログラム説明（https://support.a8.net/as/r",
+    "reason": "人による事実確認が必要",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "A8の楽天プログラム説明（https://support.a8.net/as/r",
+    "reason": "要確認に期限がない。末尾に【期限 YYYY-MM-DD／確かめ方：…】を付ける",
+    "where": "記事"
+  },
+  {
+    "severity": "warn",
+    "quote": "<!-- 要確認: A8の楽天プログラム説明（https://support.a8.net/as/rakuten/support.php）で、文中テキストリンクに必要な広告表記の最新の扱い -->",
+    "reason": "広告表記について確認待ちのメモが残ったままです。表記自体は、サイト共通のファーストビューPR表記と、リンク直前の「※ここからはPRです。」の2つがあり、ステマ規制上の問題は見当たりません。ただし、A8の楽天プログラムが文中テキストリンクに個別の表記ルールを定めているかが未確認です。また、HTMLコメントはページのソースから見えるため、確認待ちのメモを残したまま公開するのは避けるべきです。",
+    "suggestion": "公開前にA8の楽天プログラム説明で、文中テキストリンクの表記ルールを確認してください。現行の「※ここからはPRです。当サイトが提携しているサービスを紹介します。」で足りていればコメントを削除し、追加の表記が必要ならリンク直前に追記してからコメントを削除します。",
+    "where": "記事（AIレビュー）"
+  }
+]
