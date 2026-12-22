@@ -89,7 +89,7 @@ OneDriveなどのファイル同期とWindows Updateの通信量は、扱うフ�
 <label style="display:block;margin:6px 0">今月の残りデータ容量（GB）<input name="remain" type="number" min="0" step="0.5" value="20" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
 <label style="display:block;margin:6px 0">予備に残す分（GB）<input name="reserve" type="number" min="0" step="0.5" value="3" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
 <label style="display:block;margin:6px 0">1日のWeb会議の時間（時間）<input name="hours" type="number" min="0" step="0.5" value="3" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
-<label style="display:block;margin:6px 0">会議の種類<select name="rate" style="margin-left:6px"><option value="0.72">Zoom グループ・高画質（1時間 約0.72GB）</option><option value="1.98">Zoom グループ・720p HD（1時間 約1.98GB）</option><option value="2.9">Teams 会議ビデオ・推奨値（1時間 約2.9GB）</option></select></label>
+<label style="display:block;margin:6px 0">会議の種類<select name="rate" style="margin-left:6px;max-width:calc(100% - 6px)"><option value="0.72">Zoom グループ・高画質（1時間 約0.72GB）</option><option value="1.98">Zoom グループ・720p HD（1時間 約1.98GB）</option><option value="2.9">Teams 会議ビデオ・推奨値（1時間 約2.9GB）</option></select></label>
 <label style="display:block;margin:6px 0">会議以外の通信（同期など、1日のGB）<input name="other" type="number" min="0" step="0.5" value="1" inputmode="decimal" style="width:5.5em;margin-left:6px"></label>
 <label style="display:block;margin:6px 0">帰省先で在宅勤務する日数<input name="days" type="number" min="0" step="1" value="4" inputmode="numeric" style="width:5.5em;margin-left:6px"></label>
 <p data-out aria-live="polite" style="margin:8px 0 0">数字を変えると、ここに結果が出ます。</p>
