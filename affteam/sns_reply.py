@@ -1,7 +1,7 @@
 """伸びた「役立つ投稿」に、記事リンク付きのリプライを自動で付ける（2026-12-09 運営者決定の試行）。
 
 - 役立つ投稿（data/sns_value_posts.json、リンク・案件名なし）は広告ではない。表示が伸びたものにだけ、
-  関連する記事への案内をリプライで1回付ける。リプライは広告（記事に提携広告がある）なので、先頭に「PR｜」を付ける
+  関連する記事への案内をリプライで1回付ける。リプライは広告（記事に提携広告がある）なので、先頭に「【PR】」を付ける
   （消費者庁 ステマQ&A Q14 が問題にするのは「広告の本文に表記がなく、リプライにだけ書く」場合で、これには当たらない）
 - 1日（日本時間）1回だけ確認し、リプライは1日1件まで。同じ投稿には1回だけ。投稿しない時間帯（0〜7時）は確認しない
 - 費用（docs.x.com の料金表、2026-12-09確認）：自分の投稿の読み取り（GET /2/users/{id}/tweets）は1件 $0.001、
@@ -27,7 +27,7 @@ def _jst_now() -> _d.datetime:
 
 
 def _norm(text: str) -> str:
-    """X の投稿と役立つ投稿の原稿を照合するキー。先頭の広告表示（旧【PR】・新 PR｜ など）は外して本文だけで比べる（2026-12-21）。"""
+    """X の投稿と役立つ投稿の原稿を照合するキー。先頭の広告表示（【PR】・PR｜ など）は外して本文だけで比べる（2026-12-21）。"""
     from .sns import strip_pr
     return re.sub(r"\s+", "", strip_pr(text))[:40]
 
@@ -35,7 +35,8 @@ def _norm(text: str) -> str:
 def reply_text(slug: str, base: str, title: str) -> str:
     url = (f"{base}/articles/{slug}.html?utm_source=x&utm_medium=social"
            f"&utm_campaign={slug}&utm_content=reply")
-    return f"PR｜詳しい確かめ方は、記事「{title}」にまとめています。\n{url}"
+    from .sns import PR_LABEL
+    return f"{PR_LABEL}詳しい確かめ方は、記事「{title}」にまとめています。\n{url}"
 
 
 def pick(tweets: list[dict], values: list[dict], replied: set[str], now: _d.datetime,
