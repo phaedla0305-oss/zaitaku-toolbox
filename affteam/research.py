@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from . import gh
 from .config import ARTICLES_DIR, REPORTS_DIR, load_config, parse_front_matter, render, today, write_json, write_text
@@ -31,6 +32,23 @@ def _articles() -> list[dict]:
     return out
 
 
+def _in_progress() -> list[dict]:
+    """まだ公開していない企画（開いている kikaku の Issue）。記事のPRがマージ待ちの間に、似た企画をまた出さないために使う（2026-12-23）。"""
+    done = {p.stem for p in ARTICLES_DIR.glob("*.md")}
+    out = []
+    for title, body in gh.open_issues("kikaku"):
+        m = re.search(r"```json\s*(.*?)```", body, re.S)
+        try:
+            plan = json.loads(m.group(1)) if m else {}
+        except json.JSONDecodeError:  # 人が編集して壊れた場合も、題名だけで重複を防ぐ
+            plan = {}
+        if plan.get("slug") in done:
+            continue
+        out.append({"title": plan.get("title") or title.removeprefix("[企画] "), "keyword": plan.get("keyword", ""),
+                    "status": "制作中・公開待ち"})
+    return out
+
+
 def latest() -> dict:
     return json.loads(LATEST.read_text(encoding="utf-8")) if LATEST.exists() else {}
 
@@ -43,7 +61,7 @@ def run() -> dict:
     result = extract_json(claude(
         render("system_claude"),
         render("research", site=cfg["site"]["name"], niche=cfg["niche"], target=cfg["target"],
-               programs=programs, articles=_articles(), insights=insights),
+               programs=programs, articles=_articles() + _in_progress(), insights=insights),
         effort="high",
         web_search=int(cfg.get("research", {}).get("max_searches", 8)),
         stub=STUB,
