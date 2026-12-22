@@ -1,32 +1,8 @@
 [
   {
     "severity": "warn",
-    "quote": "lenovo.com",
+    "quote": "www.usb.org",
     "where": "記事",
-    "reason": "未分類の外部リンク：lenovo.com。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
-  },
-  {
-    "severity": "warn",
-    "quote": "emb.macnica.co.jp",
-    "where": "記事",
-    "reason": "未分類の外部リンク：emb.macnica.co.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
-  },
-  {
-    "severity": "warn",
-    "quote": "www.lenovo.com",
-    "where": "記事",
-    "reason": "未分類の外部リンク：www.lenovo.com。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
-  },
-  {
-    "severity": "warn",
-    "quote": "Lenovo（PSREF）・HP・パナソニックなど他社の仕様書で、USB-C端子",
-    "reason": "人による事実確認が必要",
-    "where": "記事"
-  },
-  {
-    "severity": "warn",
-    "quote": "USB-IF公式サイトのUSB PDの説明ページに出典を差し替える【期限 202",
-    "reason": "人による事実確認が必要",
-    "where": "記事"
+    "reason": "未分類の外部リンク：www.usb.org。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
   }
 ]
