@@ -89,7 +89,7 @@ def _upload_video(path: Path) -> str:
 
 
 def _post_x(text: str, video: Path | None = None) -> str:
-    # 送る直前の保証：広告の表示が要る投稿は先頭が「PR｜」でなければ送らない。長すぎるものも送らない
+    # 送る直前の保証：広告の表示が要る投稿は先頭が「【PR】」でなければ送らない。長すぎるものも送らない
     if needs_pr(text) and not text.startswith(PR_LABEL):
         raise ValueError(f"先頭に「{PR_LABEL}」がない広告の投稿は送りません")
     if not url_ok(text):
@@ -118,8 +118,8 @@ def _video_post() -> tuple[int, dict] | None:
     return None
 
 
-# X の広告表示。先頭に半角大文字の PR と全角の縦線、空白なし（2026-12-21 運営者指示「おすすめ表記で統一」。旧【PR】）
-PR_LABEL = "PR｜"
+# X の広告表示。先頭に【PR】を1つ。過去の表記も読み取る。
+PR_LABEL = "【PR】"
 # 先頭にすでにある広告の表示（旧形式・表記ゆれ）。PR_LABEL にそろえる
 _LEAD_PR = re.compile(r"^\s*(?:【\s*(?:PR|ＰＲ|広告)\s*】|\[\s*(?:PR|ＰＲ|広告)\s*\]|[(（]\s*(?:PR|ＰＲ|広告)\s*[)）]|(?:PR|ＰＲ|広告)\s*[:：|｜]|[#＃](?:PR|ＰＲ|広告)(?![\w]))\s*", re.I)
 # 本文の末尾に単独で付いた旧形式の表示（【PR】・(PR)・（広告）など）。先頭の1つにまとめるために外す。
@@ -157,10 +157,9 @@ _BRANDS = ("マイIP", "myip", "マイIPソフトイーサ", "ソフトイーサ
 
 
 def pr_first(text: str, tags=("#PR", "#広告")) -> str:
-    """広告であることを最初に分かるようにする：文中・文末の #PR / #広告 を外し、先頭に「PR｜」を付ける。
+    """広告であることを最初に分かるようにする：文中・文末の #PR / #広告 を外し、先頭に「【PR】」を付ける。
     （ステマ規制への対応。表示位置を本文の最後から先頭へ移すだけで、本文は変えない）
-    先頭の「【PR】」「[PR]」「(PR)」「PR：」「【広告】」「#PR」などの旧形式・表記ゆれも「PR｜」1つにそろえる
-    （2026-12-21、マイIPの広告主回答「冒頭にPR」と運営者指示「PR｜」で統一）。"""
+    先頭の「PR｜」「[PR]」「(PR)」「PR：」「【広告】」「#PR」などの旧形式・表記ゆれも「【PR】」1つにそろえる。"""
     # 先頭の表示（旧形式・表記ゆれ・重ね付け）を外す。すでに PR 表示で始まる文の末尾の #広告 なども外し、二重に出さない
     body = strip_pr(text)
     for t in tags:  # 内部のタグ（#PR・#広告）は従来どおり外す（全角の ＃・ＰＲ も）
@@ -257,14 +256,14 @@ def needs_pr(text: str, cfg: dict | None = None) -> bool:
 
 
 def ready_text(text: str, cfg: dict | None = None) -> str | None:
-    """送る直前の最終確認。自サイト・note 以外の URL があれば送らない（None）。広告の表示が要るなら先頭を「PR｜」にし、
+    """送る直前の最終確認。自サイト・note 以外の URL があれば送らない（None）。広告の表示が要るなら先頭を「【PR】」にし、
     280字相当を超えるものは送らない（None）。
     長すぎるときに PR 表示を外して送ることはしない。"""
     t = text.strip()
     if not url_ok(t, cfg):
         return None
     if needs_pr(t, cfg) or _LEAD_PR.match(t) or _has_trail_pr(t) or re.search(r"[#＃](?:PR|ＰＲ|広告)(?![\w])", t, flags=re.I):
-        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の「PR｜」1つにそろえる
+        t = pr_first(t)  # 広告の表示が要る投稿と、すでに PR の表示がある投稿は、先頭の「【PR】」1つにそろえる
     if _x_len(t) > 280:
         return None
     return t
@@ -362,16 +361,16 @@ def run(max_posts: int | None = None) -> int:
     if vp:
         i, text = vp
         # 役立つ投稿にサイトのトップのURL（UTM付き）を添える（2026-12-10 運営者提案）。自サイトへの誘導も広告として
-        # 扱う（A8の案内）ため、先頭に「PR｜」を付ける。sns.value_link: false で元のリンクなしに戻せる
+        # 扱う（A8の案内）ため、先頭に「【PR】」を付ける。sns.value_link: false で元のリンクなしに戻せる
         if cfg["sns"].get("value_link", True):
             linked = ready_text(pr_first(text) + "\n" + f"{base}/?utm_source=x&utm_medium=social&utm_campaign=value&utm_content=v{i + 1}", cfg)
             if linked:
                 text = linked
-        # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので「PR｜」を付ける（2026-12-14）。
+        # リンクなしでも、回線・サービスの名前を出す投稿（値上げ・乗り換えの話）は宣伝と受け取られうるので「【PR】」を付ける（2026-12-14）。
         # 名前の表記ゆれ（全角・空白・大文字小文字）もそろえて判定し、リンクを付けられず長いときもPR表示を外さない（2026-12-21）
         text = ready_text(text, cfg) or ""
     if vp and not text:
-        print(f"[販売] 役立つ投稿 #{i + 1} は「PR｜」を付けると280字相当を超えるため、送りません")
+        print(f"[販売] 役立つ投稿 #{i + 1} は「【PR】」を付けると280字相当を超えるため、送りません")
         vp = None
     if vp:
         pid = _post_x(text)
