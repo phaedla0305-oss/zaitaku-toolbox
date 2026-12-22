@@ -3,7 +3,7 @@ title: "会社メール比較｜Google・M365・レンタルサーバーの費�
 description: "会社のメールをGoogle Workspace・Microsoft 365・レンタルサーバーで比較しました。メールだけなら人数で費用が変わらないレンタルサーバー、共有ドライブや会議も使うならGoogleかMicrosoft。10人の会社の月額も計算しています。"
 slug: kaisha-mail-dokode-hikaku
 date: 2026-12-13
-updated: 2026-12-19
+updated: 2026-12-23
 review_by: 2027-06-30   # 料金：Google・Microsoftは改定が多い（Microsoftは2026年7月に改定）。半年ごとに公式の料金ページと照合
 program_id: xserver-business
 keyword: "会社 メール 比較 Google Workspace Microsoft 365 レンタルサーバー 費用"
@@ -105,7 +105,7 @@ XServerビジネスでは、迷惑メールのフィルタ（Cloudmark社の高�
 A. 変えられます。独自ドメインのメールなら、アドレスは変えずに移せます。移すときは、古いメールの移行とDNSの切り替えが必要です。
 
 **Q. 無料のGmailやOutlook.comで仕事のメールを使ってもよいですか？**
-A. 独自ドメインのアドレスは使えず、会社として管理者がアカウントを止めたりまとめて管理したりできません。取引先からの信頼や、退職時の引き継ぎを考えると、会社のドメインで持つ方が管理しやすくなります。無料のGmailに会社のアドレスを追加して送受信している場合は、2027年1月の機能の終了も関係します（[Gmailの差出人機能の終了に備える手順](/articles/gmail-sashidashinin-2027.html)）。
+A. 個人の無料アカウントを社員ごとに使う場合、会社が退職時にアカウントを一括管理することはできません。独自ドメインの会社メールをGmailの差出人にして送る機能は継続します。2027年1月に終了するのは、ウェブ版Gmailの外部メール取り込み（POP）とGmailifyです（[Googleの日本語版Gmailヘルプ](https://support.google.com/mail/answer/17101213?hl=ja)、2026年12月23日時点、公式サイトより）。いま使っている機能は[会社メールの送信と受信を見分ける手順](/articles/gmail-sashidashinin-2027.html)で確かめられます。
 
 **Q. Microsoft 365 の稼働率の保証は？**
 A. Microsoft はオンラインサービスのSLA（サービスレベル契約）を公開していますが、この記事では公式ページで数値を確かめられなかったため、表には書いていません。契約前に Microsoft の公式文書で確かめてください。
