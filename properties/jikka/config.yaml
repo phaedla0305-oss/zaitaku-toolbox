@@ -229,6 +229,41 @@ programs:
         - "侵入・非常・火災・ガス漏れ・救急情報・画像確認の機能を案内（一戸建て向けページ）"
         - "料金はお買い上げ・レンタル・ゼロスタートの3プラン（料金プランのページ）"
         - "WEBで資料請求すると紙のパンフレットを送ると案内（個人向けパンフレット一覧）"
+  - id: ohisapo
+    name: "身元保証・終活サポート おひさぽ（株式会社こころのカンパニー）"
+    asp: "A8.net"
+    # 2026-12-23 提携完了。A8「広告リンク作成」で掲載サイト＝離れた実家の手引きのテキスト素材（通常広告用）
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIRAJ+CEJ60Y+5GYA+BX3J6"
+    impression: "https://www14.a8.net/0.gif?a8mat=4BIRAJ+CEJ60Y+5GYA+BX3J6"
+    link_text: "【おひさぽ】"  # A8 素材の文言（改変禁止）
+    rules: >-
+      高齢者等終身サポート事業の資料請求。リスティング広告は出さない。No.1 などの文言は使わない。成果条件・否認条件はA8管理画面で確認する（会員限定の情報のため書かない）。
+    facts:
+      checked: "2026-12-24"
+      source: "https://kokorono.co.jp/ohisapo/price/"
+      items:
+        - "身元保証・事務支援：一生涯 99万円（税込）、都度払い 契約時16.5万円＋入院11万円／回・施設入居16.5万円／回（税込）。都度払いは見守り定期連絡の契約が必要（料金ページ）"
+        - "事務管理手数料 月1,980円（税込）。駆けつけ・訪問 1時間5,500円（税込、夜間・緊急時は加算）（料金ページ）"
+        - "預託金は状況により発生する場合がある。信託銀行等に信託して管理と案内（料金ページ）"
+        - "解約の方法と返金の条件は料金ページに記載が見当たらない"
+  - id: oyatoko
+    name: "家族信託のおやとこ（株式会社こころのカンパニー）"
+    asp: "A8.net"
+    # 2026-12-23 提携完了。A8「広告リンク作成」で掲載サイト＝離れた実家の手引きのテキスト素材（通常広告用）
+    url: "https://px.a8.net/svt/ejp?a8mat=4BIPPT+9R9T8I+5GYA+5YJRM"
+    impression: "https://www11.a8.net/0.gif?a8mat=4BIPPT+9R9T8I+5GYA+5YJRM"
+    link_text: "家族信託のおやとこ"  # A8 素材の文言（改変禁止）
+    rules: >-
+      家族信託の無料相談・問い合わせ。家族信託以外（投資信託・成年後見・相続一般）の相談先としては案内しない。リスティング広告は出さない。No.1 などの文言は使わない。成果条件・否認条件はA8管理画面で確認する（会員限定の情報のため書かない）。
+    facts:
+      checked: "2026-12-24"
+      source: "https://kokorono.co.jp/oyatoko/price/"
+      items:
+        - "初期費用 231,000円（税込）から。信託財産1億円までは1.1%（料金ページ）"
+        - "月額費用 2,728円（税込）から（料金ページ）"
+        - "不動産の信託は登記費用 66,000円（税込）からと登録免許税、公正証書化は5〜10万円程度が別（料金ページ）"
+        - "無料相談は全国対応、訪問・来社・オンライン（料金ページ）"
+        - "家族信託は親に意思能力があるうちに契約する必要がある（料金ページ）"
 compliance:
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15）。提携したら advertiser_domains へ移す
   source_domains: [japanpost.jp, zojirushi.co.jp, secom.co.jp]
@@ -238,7 +273,7 @@ compliance:
   - '#PR'
   - '#広告'
   pr_notice: ※ここからはPRです。当サイトが提携しているサービスを紹介します。
-  advertiser_domains: [sharing-tech.co.jp, amamorishuuri110ban.jp, akiya-kaitori.net, souzoku-no-madoguchi.net, alsok.co.jp, az-support.co.jp]  # 提携先。出典も文字で書く（2026-12-14 運営者決定）
+  advertiser_domains: [sharing-tech.co.jp, amamorishuuri110ban.jp, akiya-kaitori.net, souzoku-no-madoguchi.net, alsok.co.jp, az-support.co.jp, kokorono.co.jp]  # 提携先。出典も文字で書く（2026-12-14 運営者決定）
   advertiser_link_level: critical
   ng_patterns:
   - pattern: 絶対(に)?(痩せ|治|稼げ|儲か|効)
