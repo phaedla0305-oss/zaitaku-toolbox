@@ -30,6 +30,20 @@ https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm
 https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v5
 ```
 
+## kaigai-shucchou-kaisha-pc-plug-hencatsuki（案 v1）
+
+```
+【PR】初めての海外出張。会社PCを現地のコンセントで充電してよいのか、迷いますね。会社に聞くことや、変換プラグと変圧器の違いを記事にまとめました。提携先の案内も含みます。
+https://zaitaku-toolbox.com/articles/kaigai-shucchou-kaisha-pc-plug-hencatsuki.html?utm_source=x&utm_medium=social&utm_campaign=kaigai-shucchou-kaisha-pc-plug-hencatsuki&utm_content=v1
+```
+
+## hikari-norikae-router-tsukaeru（案 v1）
+
+```
+【PR】光回線を乗り換えたいけれど、ルーターも買い替えるとなると総額が気になりますね。今の機種を使えるか、契約前に確かめる手順を記事にまとめました。提携先のGMOとくとくBB光の案内も含みます。
+https://zaitaku-toolbox.com/articles/hikari-norikae-router-tsukaeru.html?utm_source=x&utm_medium=social&utm_campaign=hikari-norikae-router-tsukaeru&utm_content=v1
+```
+
 ## usbc-charging-wired-lan-company-pc（案 v1）
 
 ```
