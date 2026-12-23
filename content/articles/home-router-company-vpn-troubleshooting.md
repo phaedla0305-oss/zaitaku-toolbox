@@ -112,7 +112,7 @@ Wi-Fiが原因かどうかは、LANケーブルで直接つなぐと見分けや
 
 ### ソフトウェアを最新にする
 
-ルーターのソフトウェア（ファームウェア）が古いままになっていることもあります。L13の場合、自動アップデート機能を有効にしておくと、ルーターが新しいソフトウェアを自動で見つけ、深夜に更新します。手動で確かめるときは、「Speed Wi-Fi HOME設定ツール」にログインし、「詳細設定」→「アップデート」で更新があるかチェックできます（出典：[Speed Wi-Fi HOME 5G L13 ソフトウェア更新の操作手順（au）](https://www.au.com/content/dam/au-com/mobile/document/information/ztr02_update.pdf)、2026-12-08確認）。auのアップデート案内では、本体のUPDATEボタンで更新する方法も紹介されています（出典：[Speed Wi-Fi HOME 5G L13 ZTR02 アップデート情報（au）](https://www.au.com/information/notice_mobile/update/update-20240613-01/)、2026-12-08確認）。
+ルーターのソフトウェア（ファームウェア）が古いままになっていることもあります。L13の場合、自動アップデート機能を有効にしておくと、ルーターが新しいソフトウェアを自動で見つけ、深夜に更新します。手動で確かめるときは、「Speed Wi-Fi HOME設定ツール」にログインし、「詳細設定」→「アップデート」で更新があるかチェックできます（出典：[Speed Wi-Fi HOME 5G L13 ソフトウェア更新の操作手順（au）](https://www.au.com/content/dam/au-com/mobile/document/information/ztr02_update.pdf)、2026-12-08確認）。同じ手順書では、本体のUPDATEボタンで更新する方法も紹介されています（2026-12-23確認）。
 
 現在のバージョンは、設定ツールの［端末情報］→［ソフトウエアバージョン］で確認できます。UQ WiMAXからは、2026年4月に始まったL13のアップデートも案内されています（出典：[Speed Wi-Fi HOME 5G L13アップデート情報（UQ WiMAX）](https://www.uqwimax.jp/information/202604071.html)、2026-12-07確認）。ほかの機種は、取扱説明書や提供会社のお知らせで更新方法を確かめてください。
 

@@ -24,7 +24,7 @@ keyword: "FP2級 働きながら CBT 受験資格 協会 きんざい 違い 費
 | AFP認定研修を修了している | 日本FP協会が認定する研修の修了者（修了日が受検申請の受付最終日以前） | 講座で一気に進めたい人。3級を飛ばせる |
 | 金融渉外技能審査3級に合格している | 厚生労働省認定の審査の合格者（事前にきんざいへの電話照会が必要） | 銀行などで受けた人 |
 
-出典：[日本FP協会 試験概要](https://www.jafp.or.jp/exam/outline/3fp.shtml)、[きんざい 受検資格](https://products.kinzai.or.jp/exam-fp/eligibility/)（2026年12月13日確認）。
+出典：[日本FP協会 試験概要](https://www.jafp.or.jp/exam/outline/3fp.shtml)、[きんざい 受検資格](https://www.kinzai.or.jp/exam-fp/eligibility/)（2026年12月13日確認）。
 
 **3級を飛ばしたいなら、AFP認定研修**が近道です。研修を修了すれば2級を受けられ、2級に合格するとAFPの登録にも進めます。
 
@@ -59,7 +59,7 @@ keyword: "FP2級 働きながら CBT 受験資格 協会 きんざい 違い 費
 | 実技の合格率 | 56.73%（同上） | 合計57.40%（科目別は34.88%〜69.62%、同上） |
 | 受験料（非課税） | 学科5,700円・実技6,000円 | 同じ |
 
-出典：[日本FP協会 試験結果](https://www.jafp.or.jp/exam/syutoku/)、[きんざい 試験結果](https://products.kinzai.or.jp/exam-fp/test-results/)、[きんざい 2級の概要](https://products.kinzai.or.jp/exam-fp/2kyu/)（2026年12月13日確認）。
+出典：[日本FP協会 試験結果](https://www.jafp.or.jp/exam/syutoku/)、[きんざい 試験結果](https://www.kinzai.or.jp/exam-fp/test-results/)、[きんざい 2級の概要](https://www.kinzai.or.jp/exam-fp/2kyu/)（2026年12月13日確認）。
 
 **同じ学科でも、団体ごとに合格率が大きく違います。** 受ける人の顔ぶれや集計の期間が違うため、数字だけで「どちらが易しい」とは言えません。
 
@@ -73,7 +73,7 @@ keyword: "FP2級 働きながら CBT 受験資格 協会 きんざい 違い 費
 - 免除は**自動ではありません**。申し込むときに免除を申請します
 - 団体をまたぐときは、**実技に一部合格した団体に申し込みます**。日本FP協会の試験要綱では、協会で申し込むときに免除できる実技は資産設計提案業務だけで、きんざいの実技（個人資産相談業務など）の免除を使いたい人は、きんざいで学科を申し込んで免除の手続きをするよう案内されています。きんざいの両方免除申請の案内でも、日本FP協会で実技に一部合格した人は協会へ申請するよう書かれています。つまり、**協会で受かった実技（資産設計提案業務）を使うなら、学科も協会で申し込みます**
 
-出典：[日本FP協会 試験概要](https://www.jafp.or.jp/exam/outline/3fp.shtml)、[きんざい 一部合格の免除](https://products.kinzai.or.jp/exam-ginou/exemption/)（2026年12月13日確認）。
+出典：[日本FP協会 試験概要](https://www.jafp.or.jp/exam/outline/3fp.shtml)、[きんざい 一部合格の免除](https://www.kinzai.or.jp/exam-ginou/exemption/)（2026年12月13日確認）。
 
 働きながらなら、**学科と実技を別の月に分けて受ける**のも1つの方法です。CBTでは学科と実技を別々に予約できるので、片方に集中してから次に進めます。
 
@@ -117,5 +117,5 @@ A. 両団体とも、半年ほどの実施期間ごとにまとめて公表し�
 ## 出典
 
 - 日本FP協会「[2級・3級ファイナンシャル・プランニング技能検定（資産設計提案業務）試験要綱（2026.7.1）](https://www.jafp.or.jp/exam/app/howto/files/outline.pdf)」10「一部合格と試験の免除／免除の方法と自動免除」（2026年12月14日確認）
-- 金融財政事情研究会「[両方免除申請](https://products.kinzai.or.jp/exam-ginou/full-exemption/)」（2026年12月14日確認）
-- 金融財政事情研究会「[試験の免除](https://products.kinzai.or.jp/exam-ginou/exemption/)」（2026年12月14日確認）
+- 金融財政事情研究会「[両方免除申請](https://www.kinzai.or.jp/exam-ginou/full-exemption/)」（2026年12月14日確認）
+- 金融財政事情研究会「[試験の免除](https://www.kinzai.or.jp/exam-ginou/exemption/)」（2026年12月14日確認）

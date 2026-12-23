@@ -26,7 +26,7 @@ keyword: "独自ドメイン メール 無料 法人 メールだけ"
 | メールアプリ（Outlook・スマホ標準のメール） | 転送先のサービスしだい | IMAP・POP・ActiveSync は含まれない（Webとアプリで使う） |
 | 前提・条件 | ドメインのDNSを Cloudflare で管理していること。ほかのメールサービスのMXレコードが残っているとそのままでは始められない | 無料プランは米国・EU・インドのデータセンターだけで提供。データは申し込んだ Zoho のドメインに対応するデータセンターに保存されるため、日本のデータセンターでは無料プランを選べない |
 
-出典：[Cloudflare Email Routing](https://developers.cloudflare.com/email-routing/)・[制限](https://developers.cloudflare.com/email-routing/limits/)・[始め方](https://developers.cloudflare.com/email-routing/get-started/enable-email-routing/)、[Zoho Mail 料金（英語版）](https://www.zoho.com/mail/zohomail-pricing.html)・[Zoho Mail 料金（日本語版）](https://www.zoho.com/jp/mail/zohomail-pricing.html)（いずれも2026年12月14日確認）。
+出典：[Cloudflare Email Routing](https://developers.cloudflare.com/email-service/)・[制限](https://developers.cloudflare.com/email-service/platform/limits/)・[始め方](https://developers.cloudflare.com/email-service/get-started/route-emails/)、[Zoho Mail 料金（英語版）](https://www.zoho.com/mail/zohomail-pricing.html)・[Zoho Mail 料金（日本語版）](https://www.zoho.com/jp/mail/zohomail-pricing.html)（いずれも2026年12月14日確認）。
 
 **データの保存場所に注意**：Zoho Mail の無料プランを使うには、米国・EU・インドのいずれかのデータセンターで申し込むことになり、メールのデータも国外に保存されます。取引先との契約や社内の決まりで、データを国内に置く必要がないかを先に確かめます。
 
@@ -109,7 +109,7 @@ IT担当のいない会社で一番困るのは、**メールが届かない日�
 | お名前メール（2026年11月14日から新規申込みを停止中。12月22日時点で再開日の案内なし） | 年払いで約161円/月（エコノミー、税込）、176円/月（ベーシック、税込） | 4GB（エコノミー）／40GB（ベーシック） | 無制限 | 料金ページでは確かめていない |
 | XServerビジネス（レンタルサーバー） | 月3,762円から（税込、36か月契約を1か月あたりに換算）。12か月契約なら月4,180円 | プランの容量をWebと共用 | 無制限（一定数を超えると追加に制限がかかる場合があり、サポートに頼むと緩和できる） | DKIM・DMARCの設定機能あり |
 
-出典：[Zoho Mail 料金](https://www.zoho.com/jp/mail/zohomail-pricing.html)、[さくらのメールボックス](https://rs.sakura.ad.jp/mail/)・[仕様](https://rs.sakura.ad.jp/mail/spec/)、[お名前メール](https://www.onamae.com/service/mail/)、XServerビジネス 料金・エックスサーバーの機能一覧・エックスサーバーのDMARC設定機能の追加（2024年1月9日）。
+出典：[Zoho Mail 料金](https://www.zoho.com/jp/mail/zohomail-pricing.html)、[さくらのメールボックス](https://rs.sakura.ad.jp/plan/mail/)、[お名前メール](https://www.onamae.com/service/mail/)、XServerビジネス 料金・エックスサーバーの機能一覧・エックスサーバーのDMARC設定機能の追加（2024年1月9日）。
 
 <!-- 要確認: さくらのメールボックスで電話サポート（コールバック予約）を使えるか。料金の内訳（88円＝36か月一括の月額換算）は 2026-12-15 に料金プランページの料金データで確認済み（2026-12-14 公式で確認できず：https://rs.sakura.ad.jp/support/ 。サポートページは契約者向けにチャット・メール・電話（コールバック予約）を挙げるが、メールボックスが対象かの記載はない）（2026-12-15 確認：https://rs.sakura.ad.jp/support/ 、https://help.sakura.ad.jp/contact/ 。電話サポート（コールバック予約、対応は10:00〜18:00・土日祝と同社の休日を除く）の対象は「さくらのレンタルサーバ」と書かれ、メールボックスの名前が出るのは契約前のメール問い合わせの項だけ。メールボックスが対象かは明記なし）【期限 2027-01-04／確かめ方：さくらのサポートサイトでメールボックスの問い合わせ窓口を再確認。なければ運営者が契約前の問い合わせで聞く】-->
 <!-- 要確認: お名前メールの新規申込みの再開。公式のメンテナンス情報では 2026-11-14 18:00 開始・終了未定で、「お名前メールのお申込み」が停止の対象に明記されている（2026-12-14・12-15・12-19・12-22 確認：https://www.onamae.com/news/article/11654 、https://www.onamae.com/service/mail/ ）【期限 2027-01-11／確かめ方：上の2ページを再確認。未再開なら表から外す】-->
