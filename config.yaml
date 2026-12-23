@@ -354,7 +354,7 @@ compliance:
   pr_label: "本ページはプロモーション（アフィリエイト広告）を含みます。"
   sns_tags: ["#PR", "#広告"]
   # 出典として使っている、提携していない会社・団体の公式ページ（2026-12-15。2026-12-22 にエレコム・eo光・PC Watch・Fortinet を追加）。提携したら advertiser_domains へ移す
-  source_domains: [zoom.com, softbank.jp, docomo.ne.jp, au.com, uqwimax.jp, ntt-west.co.jp, ntt-east.co.jp, flets.com, nuro.jp, commufa.jp, network.mobile.rakuten.co.jp, cisco.com, buffalo.jp, tp-link.com, sanwa.co.jp, dell.com, plugable.com, shukujitsu.jp, news.yahoo.co.jp, elecom.co.jp, eonet.jp, impress.co.jp, fortinet.com, japanpost.jp, usb.org]
+  source_domains: [zoom.com, jp.ext.hp.com, owltech.co.jp, motteru.co.jp, elecom.co.jp, nissyo-ind.co.jp, support.kashimura.com, jal.co.jp, softbank.jp, docomo.ne.jp, au.com, uqwimax.jp, ntt-west.co.jp, ntt-east.co.jp, flets.com, nuro.jp, commufa.jp, network.mobile.rakuten.co.jp, cisco.com, buffalo.jp, tp-link.com, sanwa.co.jp, dell.com, plugable.com, shukujitsu.jp, news.yahoo.co.jp, elecom.co.jp, eonet.jp, impress.co.jp, fortinet.com, japanpost.jp, usb.org]
   # 広告リンクのない記事は front matter に program_id: none と書く（2026-12-15、在宅ワーク道具箱でも許可）。
   # その記事のX文面には #PR / #広告 を付けない（投稿時は sns.py の pr_first が先頭に「【PR】」を付ける）
   allow_no_program: true
