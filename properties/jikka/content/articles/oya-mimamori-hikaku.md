@@ -26,7 +26,7 @@ keyword: "親 見守り 比較 離れて暮らす 郵便局 象印 セコム ALS
 | セコム 親の見守りプラン（レンタル） | 救急ペンダントと、動きが止まると知らせるセンサー | 5,610円 | 54,890円＋保証金20,000円 | あり（24時間365日） | 要らない（家の電話・ネット回線を使わない） |
 | 自治体の緊急通報システム | ボタンで通報、駆けつけ員の派遣など | 区市町村で違う（例：文京区は月350円） | 区市町村で違う | 区市町村で違う | 区市町村で違う |
 
-出典：[郵便局のみまもりサービス](https://www.post.japanpost.jp/life/mimamori/)・[使い方](https://www.post.japanpost.jp/life/mimamori/howto.html)・[よくある質問](https://www.post.japanpost.jp/life/mimamori/faq.html)、[象印 みまもりほっとライン](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/product/)・[よくある質問](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/faq/)、ALSOK みまもりサポート、[セコム 親の見守りプラン](https://www.secom.co.jp/homesecurity/plan/seniorparents/)、[文京区 救急通報システム](https://www.city.bunkyo.lg.jp/hoken/koresha/service/hitorigurashimimamori/kinkyuusystem.html)（いずれも2026年12月13日確認）。
+出典：[郵便局のみまもりサービス](https://www.post.japanpost.jp/life/mimamori/)・[使い方](https://www.post.japanpost.jp/life/mimamori/howto.html)・[よくある質問](https://www.post.japanpost.jp/life/mimamori/faq.html)、[象印 みまもりほっとライン](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/product/)・[よくある質問](https://www.zojirushi.co.jp/syohin/pot_kettle/mimamori/faq/)、ALSOK みまもりサポート、[セコム 親の見守りプラン](https://www.secom.co.jp/homesecurity/plan/seniorparents/)、[文京区 救急通報システム](https://www.city.bunkyo.lg.jp/b017/p003178.html)（いずれも2026年12月13日確認）。
 
 **セコムの料金は一例です。** 置くセンサーの数で変わると公式に書かれています。**ALSOKの料金は**、緊急通報の機器1台だけの場合です。持ち歩けるペンダント型のボタンは、レンタルなら月198円が加わります。
 
@@ -102,7 +102,7 @@ keyword: "親 見守り 比較 離れて暮らす 郵便局 象印 セコム ALS
 | 負担 | 月350円（住民税非課税世帯は免除） | 設置時2,700円（開閉センサー付きは3,100円。住民税非課税・生活保護の人は負担なし） |
 | 回線 | 公式ページに記載なし | 固定電話がなくても、携帯電話があれば設置できる |
 
-出典：[文京区](https://www.city.bunkyo.lg.jp/hoken/koresha/service/hitorigurashimimamori/kinkyuusystem.html)、[新宿区](https://www.city.shinjuku.lg.jp/fukushi/file05_02_00018.html)（2026年12月13日確認）。
+出典：[文京区](https://www.city.bunkyo.lg.jp/b017/p003178.html)、[新宿区](https://www.city.shinjuku.lg.jp/fukushi/file05_02_00018.html)（2026年12月13日確認）。
 
 親が住む市区町村の名前と「緊急通報」で検索するか、**地域包括支援センター**に聞くと、対象かどうかが分かります。
 

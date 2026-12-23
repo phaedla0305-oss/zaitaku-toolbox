@@ -198,7 +198,7 @@ A. 相続人申告登記なら、自分が相続人だと分かる戸籍があ�
 
 - 堺市「[令和6年3月1日から戸籍届出などの手続きが便利になります](https://www.city.sakai.lg.jp/kurashi/todokede/oshirase/kosekikaisei2024.html)」（2026年12月14日確認）
 - 船橋市「[戸籍証明書の広域交付](https://www.city.funabashi.lg.jp/kurashi/koseki/004/p123623.html)」（2026年12月14日確認）
-- 札幌市「[札幌市以外の戸籍証明書がほしいとき（広域交付）](https://www.city.sapporo.jp/shimin/koseki/shomei/koseki_kouikikouhu.html)」（2026年12月14日確認）
+- 札幌市「[札幌市以外の戸籍証明書がほしいとき（広域交付）](https://www.city.sapporo.jp/s021/190816.html)」（2026年12月14日確認）
 - 川口市「[名寄帳の請求について](https://www.city.kawaguchi.lg.jp/soshiki/01050/090/1_1/47091.html)」（2026年12月14日確認）
 - 東広島市「[「所有するすべての土地家屋」の名寄帳(写し)の交付申請がしたい場合には、どのような手続きが必要ですか?](https://www.city.higashihiroshima.lg.jp/soshiki/zaimu/4/1/1865.html)」（2026年12月14日確認）
 - 西東京市「[名寄帳の写し](https://www.city.nishitokyo.lg.jp/kurasi/zeikin/syomei/koteishisan/nayose.html)」（2026年12月14日確認）
