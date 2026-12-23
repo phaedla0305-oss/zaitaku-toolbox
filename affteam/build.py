@@ -315,8 +315,9 @@ def _quick_jump(body_html: str, slug: str) -> str:
 # 係数は記事本文の表と同じ（公式の帯域 × 0.45 で出した1時間あたりGB）。入力は送信せず、ブラウザの中だけで計算する
 _TETHER_CALC_JS = ("<script>(function(){document.querySelectorAll('[data-calc=\"tether\"]').forEach(function(f){"
                    "var out=f.querySelector('[data-out]'),sent=false;function v(n){var x=parseFloat(f.querySelector('[name='+n+']').value);return isNaN(x)||x<0?0:x}"
-                   "function run(e){var day=v('hours')*v('rate')+v('other'),left=v('remain')-v('reserve'),days=v('days');"
-                   "if(day<=0||left<=0){out.textContent='残りデータ容量が予備より多くなるように入れてください。';return}"
+                   "function run(e){var rt=f.querySelector('[data-rate]');if(rt)rt.textContent='1時間の目安：約'+f.querySelector('[name=rate]').value+'GB';var day=v('hours')*v('rate')+v('other'),left=v('remain')-v('reserve'),days=v('days');"
+                   "if(left<=0){out.textContent='残りデータ容量が予備より多くなるように入れてください。';return}"
+                   "if(day<=0){out.textContent='1日のWeb会議の時間か、会議以外の通信量を入れてください。';return}"
                    "var can=Math.floor(left/day*10)/10,ok=can>=days;"
                    "out.innerHTML='1日の通信量：約<strong>'+day.toFixed(1)+'GB</strong>／もつ日数：約<strong>'+can.toFixed(1)+'日</strong><br>'+"
                    "(ok?'在宅勤務'+days+'日なら、計算上はテザリングで収まります（余裕 約'+(can-days).toFixed(1)+'日分）。出発前に接続テストを。'"
