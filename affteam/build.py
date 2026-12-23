@@ -18,7 +18,7 @@ import markdown
 from markdown.extensions.toc import slugify_unicode  # 日本語の見出しをそのままIDにする
 INDEXNOW_KEY = "de96a02fb066e9435f27d1faa52e7243"  # IndexNow の公開鍵（秘密ではない。変えるときは scripts/indexnow.py も同じ値に）
 
-from . import design, tools, visual
+from . import design, textzoom, tools, visual
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
 
 CSS = """
@@ -88,7 +88,7 @@ _MOTION_JS = ("<script>(function(){var h=document.querySelector('.site-header');
 # クリップボードが使えない環境では何もしない。コピーの回数は GA4 の template_copy で数える
 _COPY_JS = ("<script>(function(){if(!navigator.clipboard)return;document.querySelectorAll('main pre>code').forEach(function(c){"
             "var p=c.parentNode,b=document.createElement('button');b.type='button';b.textContent='例文をコピー';"
-            "b.style.cssText='display:block;margin:12px 0 -4px auto;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--fg);cursor:pointer';"
+            "b.style.cssText='display:block;margin:12px 0 -4px auto;font-size:.8125rem;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--fg);cursor:pointer';"
             "b.addEventListener('click',function(){navigator.clipboard.writeText(c.innerText).then(function(){b.textContent='コピーしました';"
             "setTimeout(function(){b.textContent='例文をコピー'},2000)});"
             "gtag('event','template_copy',{article:location.pathname.split('/').pop().replace('.html','')})});"
@@ -158,7 +158,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
 <main>{_pr_label(cfg)}{body}</main>
-<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{_MOTION_JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
+<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{textzoom.JS}{_MOTION_JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
 
 
 def _pr_label(cfg: dict) -> str:
@@ -315,7 +315,7 @@ def _quick_jump(body_html: str, slug: str) -> str:
 # 係数は記事本文の表と同じ（公式の帯域 × 0.45 で出した1時間あたりGB）。入力は送信せず、ブラウザの中だけで計算する
 _TETHER_CALC_JS = ("<script>(function(){document.querySelectorAll('[data-calc=\"tether\"]').forEach(function(f){"
                    "var out=f.querySelector('[data-out]'),sent=false;function v(n){var x=parseFloat(f.querySelector('[name='+n+']').value);return isNaN(x)||x<0?0:x}"
-                   "function run(e){var rt=f.querySelector('[data-rate]');if(rt)rt.textContent='1時間の目安：約'+f.querySelector('[name=rate]').value+'GB';var day=v('hours')*v('rate')+v('other'),left=v('remain')-v('reserve'),days=v('days');"
+                   "function run(e){var rt=f.querySelector('[data-rate]');if(rt){var rs=f.querySelector('[name=rate]');rt.textContent='選択中：'+rs.options[rs.selectedIndex].text+'（1時間の目安 約'+rs.value+'GB）'};var day=v('hours')*v('rate')+v('other'),left=v('remain')-v('reserve'),days=v('days');"
                    "if(left<=0){out.textContent='残りデータ容量が予備より多くなるように入れてください。';return}"
                    "if(day<=0){out.textContent='1日のWeb会議の時間か、会議以外の通信量を入れてください。';return}"
                    "var can=Math.floor(left/day*10)/10,ok=can>=days;"
@@ -495,7 +495,7 @@ def run() -> int:
     design.configure(s)
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", CSS + design.CSS + design.theme_css() + design.MODEL_CSS + visual.CSS + tools.CSS)
+    write_text(SITE_DIR / "style.css", textzoom.rem(CSS + design.CSS + design.theme_css() + design.MODEL_CSS + visual.CSS + tools.CSS + textzoom.CSS))
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
