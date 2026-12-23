@@ -3,7 +3,7 @@ title: "退職者のメールアカウント削除前にやる順番（M365・Go
 description: "退職者のメールアカウントは、すぐに削除せず、サインインを止めてメールやファイルを引き継いでから削除します。削除後に戻せるのはMicrosoft 365で30日、Google Workspaceで20日です。IT担当のいない会社向けに公式の手順を順番に整理しました。"
 slug: taishokusha-mail-account
 date: 2026-12-13
-updated: 2026-12-21
+updated: 2026-12-24
 review_by: 2027-06-30   # 仕様：各社のヘルプは更新が多い。半年ごとに公式ページと照合
 program_id: xserver-business
 keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google Workspace"
@@ -80,6 +80,8 @@ Googleの管理者ヘルプ「組織からユーザーを削除する」をも�
 | 停止しただけ | 使っているアカウントと同じ料金がかかる | 使っているアカウントと同じ料金がかかる |
 | アーカイブ ユーザーにした | アーカイブ ユーザーの料金が翌月の請求に加わる | アーカイブ ユーザーのライセンスが**足りなければ追加で買い**、その分だけ毎月の料金が増える。**通常のライセンスの支払いも、更新日まで変わらない** |
 
+**Googleと直接契約している年間／定期プランは、何もしないと更新日に全部のライセンスが1年間の期間で自動更新されます。** 更新日の30日前と3日前に通知が届くと案内されています（[Google：年間/定期プラン契約を更新する](https://knowledge.workspace.google.com/admin/billing/renew-your-annual-fixed-term-plan-contract?hl=ja)、2026年12月24日確認）。通知を待たず、退職者が出た時点で更新日を控えておくと、使わないライセンスまで更新するのを防げます。販売店から買った契約は、更新の扱いを販売店に確かめます。
+
 年間／定期プランで、次の更新からライセンス数を減らす手順は次のとおりです。
 
 1. 管理コンソールの「お支払い」→「サブスクリプション」で、対象のサブスクリプションと**契約更新日**を確かめる（お支払いの管理者権限が要ります）
@@ -144,6 +146,7 @@ IT担当がいない会社では、メールアドレスの作成や移転をサ
 - [ ] OneDriveのファイルは、ライセンスを外す前・アカウントを削除する前に別の社員へアクセス権を与えた・移した
 - [ ] 引き継ぎが終わってから、ライセンスの割り当てを外した
 - [ ] 費用を減らす場合は、管理センターの「課金」で購入したライセンスの数も減らした（割り当てを外すだけでは請求は変わらない）
+- [ ] Google Workspaceが直接契約か販売店経由かと、契約更新日を確かめた
 - [ ] Google Workspaceの年間／定期プランなら、契約更新日より前に「ライセンス数を減らして契約を自動更新する」をオンにし、不要なユーザーの削除かライセンスの切り替えも済ませた
 - [ ] 共有メールボックス・転送を使わないことを確かめてから、アカウントを削除した
 
@@ -170,6 +173,7 @@ A. 割り当てを外しただけでは、購入したライセンスの数は�
 - Microsoft「[Microsoft ビジネス サブスクリプションのライセンスを購入または削除する](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/licenses/buy-licenses)」（2026年12月20日確認）
 - Microsoft「[Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/renew-your-subscription?view=o365-worldwide)」（2026年12月20日確認）
 - Google「[ユーザー ライセンス数の削減](https://knowledge.workspace.google.com/admin/billing/reduce-user-licenses?hl=ja)」（2026年12月20日確認）
+- Google「[年間/定期プラン契約を更新する](https://knowledge.workspace.google.com/admin/billing/renew-your-annual-fixed-term-plan-contract?hl=ja)」（2026年12月24日確認）
 - Google「[Google Workspace 販売パートナーに問い合わせる](https://knowledge.workspace.google.com/admin/billing/contact-your-google-reseller?hl=ja)」（2026年12月21日確認）
 - Google「[アーカイブ ユーザー ライセンスを追加する](https://knowledge.workspace.google.com/admin/billing/add-archived-user-licenses?hl=ja)」（2026年12月20日確認）
 - Google「[元従業員のアカウントをアーカイブする](https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja)」（2026年12月20日確認）
