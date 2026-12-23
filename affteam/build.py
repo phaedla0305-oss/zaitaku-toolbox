@@ -535,7 +535,7 @@ def run() -> int:
         # 記事末尾の「## 出典」は本文と分け、小さく控えめな文字で最後に出す（目次にも入れない。2026-12-14 運営者方針）
         body, sources_html = _split_sources(body)
         progs = _resolve_programs(cfg)
-        body = _campaign_boxes(body, progs, today())
+        body = _campaign_boxes(body, progs, _today_jst())  # 日本時間で判定（Actions は UTC のため、朝9時前の生成で期限が1日ずれる）
         body_html = md.convert(_aff_links(body, a["slug"], progs))
         # スマホでは目次を閉じて出す（2026-12-19）。開いた目次と図解で、最初の章まで約3画面分あった。JSが動かない端末では開いたまま
         toc = (f'<details class="toc" open><summary>目次</summary>{md.toc}</details>'

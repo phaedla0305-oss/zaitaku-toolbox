@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths: ["content/**", "affteam/**", "config.yaml", "data/roadmap.yaml", "properties/*/content/articles/**", "properties/*/config.yaml"]  # 後ろ3つは作業場ページ（ロードマップ・4サイトの状況）のため
+  schedule:
+    # 毎日1回作り直す（2026-12-24）。特典の表示（config の campaign.expires）や時期限定の表示（pin_until）は、
+    # サイトを作り直したときにだけ切り替わる。main の更新がない日（12/20 など）は、期限を過ぎた金額が残るため
+    - cron: "17 15 * * *" # 00:17 JST（GitHub の定時実行は数時間遅れることがある。遅れても日本時間のその日の日付で作る）
   workflow_dispatch:
 permissions:
   contents: read
