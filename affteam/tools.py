@@ -174,7 +174,7 @@ CSS = """
 .tool-wrap .num{text-align:right;white-space:nowrap;font-weight:700}
 .tool-eff{background:var(--th-bg)}.tool-eff strong{font-size:1.2rem;color:var(--navy);background:none}
 .tool-eff-h{background:var(--th-bg)}
-.tool-q{margin-left:4px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--box);color:var(--muted);font-size:12px;cursor:pointer}
+.tool-q{margin-left:4px;min-width:24px;min-height:24px;padding:0 .35em;line-height:1.5;border-radius:999px;border:1px solid var(--line);background:var(--box);color:var(--muted);font-size:12px;cursor:pointer}
 .tool-tip{display:block;margin-top:4px;font-size:12px;font-weight:400;text-align:left;white-space:normal;color:var(--muted)}
 .tool-go{min-width:11em;text-align:center}
 .tool-go .cta{display:block;padding:9px 10px;border-radius:999px;background:var(--cta);color:#fff;font-size:13.5px;text-decoration:none;box-shadow:0 2px 2px rgba(0,0,0,.1),0 6px 12px -4px rgba(0,0,0,.28)}
@@ -188,6 +188,7 @@ CSS = """
 .tool-wrap.stack tbody td.num{display:block;text-align:center;padding:8px 4px;white-space:normal;border-right:1px dashed var(--line)}
 .tool-wrap.stack tbody td.tool-eff{border-right:0;background:var(--th-bg)}
 .tool-wrap.stack tbody td.num::before{display:block}
+.tool-wrap.stack tbody td.tool-eff:has(.tool-tip){grid-column:1/-1}
 .tool-wrap.stack tbody td.tool-go{grid-column:1/-1;display:block;min-width:0}
 .tool-wrap.stack tbody td.tool-go::before{content:none}
 }

@@ -58,8 +58,8 @@ svg{width:100%;height:auto;display:block}
 .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
 @media (max-width:860px){.main{grid-template-columns:1fr}}
 /* 作業場の絵 */
-.st-label{font-family:var(--display);font-weight:900;font-size:15px;fill:var(--ink)}
-.st-name{font-family:var(--display);font-weight:700;font-size:11px;fill:var(--muted)}
+.st-label{font-family:var(--display);font-weight:900;font-size:0.9375rem;fill:var(--ink)}
+.st-name{font-family:var(--display);font-weight:700;font-size:0.6875rem;fill:var(--muted)}
 .desk{fill:var(--card);stroke:var(--line);stroke-width:2}
 .bot .body{transition:transform .2s}
 .bot.busy .head{animation:bob .45s ease-in-out infinite alternate}
@@ -80,13 +80,13 @@ svg{width:100%;height:auto;display:block}
 .cardx line{stroke:#c9bda6;stroke-width:2;stroke-linecap:round}
 .cardx.real line{stroke:#9a7400}
 .bubble rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.bubble text{font-family:var(--display);font-size:12px;font-weight:700;fill:var(--ink)}
+.bubble text{font-family:var(--display);font-size:0.75rem;font-weight:700;fill:var(--ink)}
 .bubble{animation:pop .3s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .bubble{transform-box:fill-box;transform-origin:center bottom}
 .spark{fill:var(--yellow);animation:spark .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
 @keyframes spark{to{transform:scale(2.6);opacity:0}}
-.stack-count{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--muted)}
+.stack-count{font-family:var(--mono);font-size:0.75rem;font-weight:600;fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.76rem;color:var(--muted);margin-top:10px;font-weight:700}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
 /* 予定表 */
@@ -135,6 +135,11 @@ table.rm-log td.st.ok{color:var(--green,#1a7f4b)}
 table.rm-log td.st.wait{color:var(--purple)}
 footer{font-size:.75rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 文字だけを大きくしたとき（スマホの文字サイズの設定）に、縦折れ・はみ出しをしない（2026-12-23） */
+@media (max-width:700px){.sites{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr))}.site .dom,.stat b{white-space:normal;overflow-wrap:anywhere}
+.site dl{grid-template-columns:repeat(auto-fit,minmax(4.2em,max-content))}
+ol.sched li{display:flex;flex-wrap:wrap}ol.sched .what{flex:1 1 9em}ol.sched .left{margin-left:auto}
+.lane{grid-template-columns:repeat(auto-fit,minmax(4.6em,1fr))}.logo{width:auto;min-width:46px;height:auto;min-height:46px;padding:8px}.logo span{width:auto;height:auto;min-width:30px;min-height:30px}}
 </style>
 </head>
 <body>
