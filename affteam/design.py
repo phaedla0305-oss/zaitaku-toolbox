@@ -544,10 +544,12 @@ details.toc li::before{content:counter(tc);position:absolute;left:0;top:.35em;wi
 """
 
 # キーボードで移動したとき、いまどこにいるかを見せる枠（2026-12-14、UI UX Pro Max 優先度1「Keyboard nav」・MotionSites review「Hover/focus states」）
+# 記事の計算機の入力欄は高さ32px・16px（16px未満だと iPhone の Safari が入力時に画面を拡大する。2026-12-23）
 # :focus-visible なので、マウス・タップでは出ない。色はサイトの主色（--navy、ダークモードでは明るい色）。
 MODEL_CSS += """
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .cta-box .cta:focus-visible{outline-offset:4px}
+main input[type=number],main form.calc select{font-size:16px;min-height:32px;box-sizing:border-box}
 """
 
 # 目次・「先に結論」から飛んだ見出しが、上に固定したヘッダーの下に隠れないようにする（2026-12-14、UI UX Pro Max 優先度9「Navigation」）
