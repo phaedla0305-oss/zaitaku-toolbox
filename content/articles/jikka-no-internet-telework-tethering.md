@@ -108,7 +108,7 @@ OneDriveなどのファイル同期とWindows Updateの通信量は、扱うフ�
 | ドコモ | 追加の申込みなしで使える（例外は公式ページの注記を参照） | 公式ページの注記を参照 | [ドコモ公式「テザリング」](https://www.docomo.ne.jp/service/tethering/) |
 | au | テザリングオプションの申込みが必要 | 無料。一部の料金プランは月額550円 | [au公式「テザリングオプション」](https://www.au.com/mobile/service/tethering/) |
 | ソフトバンク | テザリングオプションへの加入が必要 | 月額550円（税込）。対象のデータプランでは無料 | [ソフトバンク「テザリングオプション」提供条件書](https://www.softbank.jp/mobile/set/common/pdf/legal/spguide/service/tethering2.pdf) |
-| povo2.0 | 公式ページで条件を確かめる | テザリングの別料金はかからない。使った分のデータ容量は減るので、残りの容量と有効期限を先に見る | [povo2.0公式FAQ「テザリング利用の別途料金」](https://faq.povo.jp/faq/show/906?site_domain=default) |
+| povo2.0 | 不要 | 追加料金なし。使った分のデータ容量は減るので、残りの容量と有効期限を先に見る | [povo2.0公式FAQ「テザリング機能は利用できますか？」](https://faq.povo.jp/faq/show/303?category_id=24&site_domain=default) |
 
 auとソフトバンクは申込みが必要なので、帰省してから気づくと手続きに時間を取られます。上の表にない会社のSIMを使っている人は、契約先の公式ページで申込みの有無を見ておいてください。
 
