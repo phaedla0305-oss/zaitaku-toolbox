@@ -271,6 +271,14 @@ def _aff_links(body_md: str, slug: str, programs: dict | None = None) -> str:
     return re.sub(r"\[\[aff:([a-zA-Z0-9_-]+)(?:\|([^\]]+))?\]\]", repl, body_md)
 
 
+# 期限を過ぎた特典の枠を、読む人のブラウザでも消す（2026-12-24）。生成のときの判定だけだと、作り直しが遅れた時間帯や、
+# 保存された古いページ（キャッシュ・「戻る」・開いたままのタブ）に期限後の金額が残るため。日付は端末の地域設定によらず日本時間で数える。
+# 消すのは特典の枠だけで、広告リンク・表示回数の計測・ほかの文章には触れない。期限前は何もしない。JSが動かない端末は毎日の作り直しで消える
+_CAMPAIGN_JS = ("<script>(function(){function f(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);"
+                "document.querySelectorAll('.campaign[data-expires]').forEach(function(e){if(d>=e.dataset.expires)e.remove()})}"
+                "f();addEventListener('pageshow',f);document.addEventListener('visibilitychange',f);setInterval(f,6e4)})();</script>")
+
+
 def _campaign_boxes(body_md: str, programs: dict, today: str) -> str:
     """案件の特典（config の programs[].campaign）を、その案件の最初の広告リンクの直前に枠で出す。
     確認日を添え（公式URLは config に記録。枠からは直接リンクしない＝A8を通らない申込みで成果が付かないのを防ぐ）、expires の日から自動で出さない（古い金額が残って有利誤認にならないように。2026-12-09 試行）。"""
@@ -282,7 +290,7 @@ def _campaign_boxes(body_md: str, programs: dict, today: str) -> str:
         if not m:
             continue
         y, mo, d = str(c["checked"]).split("-")
-        box = (f'<div class="campaign"><p><strong>特典</strong>（{int(y)}年{int(mo)}月{int(d)}日時点、'
+        box = (f'<div class="campaign" data-expires="{html.escape(str(c["expires"]))}"><p><strong>特典</strong>（{int(y)}年{int(mo)}月{int(d)}日時点、'
                f'公式サイトより）：{html.escape(c["headline"])}</p>'
                f'<p class="small">条件：{html.escape(c["conditions"])}。特典は予告なく終了・変更されることがあります。</p></div>\n\n')
         body_md = body_md[:m.start()] + box + body_md[m.start():]
@@ -535,7 +543,7 @@ def run() -> int:
         # 記事末尾の「## 出典」は本文と分け、小さく控えめな文字で最後に出す（目次にも入れない。2026-12-14 運営者方針）
         body, sources_html = _split_sources(body)
         progs = _resolve_programs(cfg)
-        body = _campaign_boxes(body, progs, today())
+        body = _campaign_boxes(body, progs, _today_jst())  # 日本時間で判定（Actions は UTC のため、朝9時前の生成で期限が1日ずれる）
         body_html = md.convert(_aff_links(body, a["slug"], progs))
         # スマホでは目次を閉じて出す（2026-12-19）。開いた目次と図解で、最初の章まで約3画面分あった。JSが動かない端末では開いたまま
         toc = (f'<details class="toc" open><summary>目次</summary>{md.toc}</details>'
@@ -552,6 +560,8 @@ def run() -> int:
         if "cmp-ui" in body_html:
             body_html += visual.COMPARE_JS
         body_html += sources_html
+        if 'class="campaign" data-expires=' in body_html:  # 特典の枠がある記事だけ
+            body_html += _CAMPAIGN_JS
         body_html = _quick_jump(body_html, a["slug"])
         if 'data-calc="tether"' in body_html:  # テザリングの通信量計算機（記事に置いた枠だけを動かす）
             body_html += _TETHER_CALC_JS

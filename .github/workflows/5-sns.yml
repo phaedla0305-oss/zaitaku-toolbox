@@ -24,7 +24,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sns:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # 「4. 公開」の毎日の定時実行（特典の期限切れなどを消すための作り直し）のあとは動かさない（2026-12-24）。
+    # 定時は遅れて朝〜昼に動くことがあり、投稿できる時間帯の実行が1回増えてしまうため。マージ・手動の公開のあとは従来どおり
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'schedule')
     runs-on: ubuntu-latest
     steps:
       # 実行を始める時点の最新の main を読む（2026-12-22）。何もしないと、イベントが起きた時点のコミットを読むため、
