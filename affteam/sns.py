@@ -285,6 +285,18 @@ def _hours_since(iso: str | None) -> float:
         return 1e9
 
 
+def _expired(slug: str, text: str, cfg: dict, day: str) -> bool:
+    """時期が過ぎて、いま出すと誤りや場違いになる告知文か（day は日本時間の YYYY-MM-DD）。
+    - season_boost.stale_words（「年末」など）：stale_after の翌日から
+    - expire_rules：words のどれかを含む文は from の日から。slug があれば、その記事の文だけ
+    案の番号ではなく言葉で判定する（文面の補充で番号と中身がずれても効くように。2026-12-25）"""
+    sb = cfg["sns"].get("season_boost") or {}
+    if sb.get("stale_after") and day > str(sb["stale_after"]) and any(w in text for w in sb.get("stale_words", [])):
+        return True
+    return any(day >= str(r["from"]) and r.get("slug", slug) == slug and any(w in text for w in r["words"])
+               for r in cfg["sns"].get("expire_rules") or [])
+
+
 def run(max_posts: int | None = None) -> int:
     """1日（日本時間）に最大 max_posts 件（既定は config の sns.posts_per_day）投稿する。
     1回の実行で投稿するのは1件まで。前の投稿から sns.min_hours_between 時間たっていなければ投稿しない
@@ -383,19 +395,15 @@ def run(max_posts: int | None = None) -> int:
         state["last_post_date"] = day
         state["last_post_at"] = _d.datetime.now(_d.timezone.utc).isoformat(timespec="seconds")
         posted += 1
-    # 季節が過ぎた投稿文（「年末年始」など）は出さずに飛ばす。stale_after（日本時間）を過ぎたら、
-    # stale_words を含む投稿文を投稿済みと同じ扱いで先へ進め、飛ばした分は state["skipped"] に残す（2026-12-10）
-    stale_after = str(sb.get("stale_after", "")) if sb else ""
-    stale_re = re.compile("|".join(map(re.escape, sb.get("stale_words", [])))) if stale_after and sb.get("stale_words") else None
-    if stale_re and day > stale_after:
-        for it in items:
-            while it["n"] < len(it["posts"]) and stale_re.search(it["posts"][it["n"]]):
-                if live:
-                    state.setdefault("skipped", []).append([it["slug"], it["n"], day])
-                    state["posts"][it["slug"]] = it["n"] + 1
-                print(f"[販売] 季節が過ぎたため飛ばす: {it['slug']} v{it['n'] + 1}")
-                it["n"] += 1
-        items = [it for it in items if it["n"] < len(it["posts"])]
+    # 時期が過ぎた投稿文は出さずに飛ばす。投稿済みと同じ扱いで先へ進め、飛ばした分は state["skipped"] に残す（2026-12-10）
+    for it in items:
+        while it["n"] < len(it["posts"]) and _expired(it["slug"], it["posts"][it["n"]], cfg, day):
+            if live:
+                state.setdefault("skipped", []).append([it["slug"], it["n"], day])
+                state["posts"][it["slug"]] = it["n"] + 1
+            print(f"[販売] 時期が過ぎたため飛ばす: {it['slug']} v{it['n'] + 1}")
+            it["n"] += 1
+    items = [it for it in items if it["n"] < len(it["posts"])]
     for it in items:
         n, slug = it["n"], it["slug"]
         # サイトの記事はUTM付きのURL。note など外部の記事は JSON の "url" をそのまま使う（2026-12-10）
