@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-23）
+# SNS 投稿キュー（2026-12-24）
 
 手動投稿する場合はコピーして使ってください。
-
-## year-end-overseas-remote-work-checklist（案 v4）
-
-```
-【PR】二段階認証のコードがSMSで届く設定の場合、現地SIMに差し替えると日本の番号宛てのSMSが届かなくなります。受け取るための前提と、SMS以外の方法の備え方を記事で確認できます。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v4
-```
 
 ## nenmatsu-nenshi-telework-junbi-matome（案 v4）
 
