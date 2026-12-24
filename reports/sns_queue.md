@@ -23,6 +23,16 @@ https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm
 https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v5
 ```
 
+## year-end-overseas-remote-work-checklist（案 v5）
+
+```
+【PR】海外滞在中に会社PCを使う人向けの記事です。
+・社内システムに入れない主な原因
+・IT担当への問い合わせ例文
+・個人向け固定IPを候補にできる3つの条件（広告を含みます）
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v5
+```
+
 ## kaigai-shucchou-kaisha-pc-plug-hencatsuki（案 v1）
 
 ```
