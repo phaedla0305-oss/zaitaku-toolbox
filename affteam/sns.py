@@ -107,13 +107,15 @@ def _post_x(text: str, video: Path | None = None) -> str:
     return str(client.create_tweet(text=text).data["id"])
 
 
-def _video_post() -> tuple[int, dict] | None:
-    """date（日本時間）を過ぎた未投稿の動画付き告知を1件返す。"""
+def _video_post(cfg: dict) -> tuple[int, dict] | None:
+    """date（日本時間）を過ぎた未投稿の動画付き告知を1件返す。
+    時期が過ぎたもの（_expired。文字だけの告知と同じ規則）は出さずに次を見る（2026-12-25）"""
     if not VIDEO.exists():
         return None
     day = _jst_today()
     for i, p in enumerate(json.loads(VIDEO.read_text(encoding="utf-8")).get("posts", [])):
-        if not p.get("posted") and str(p.get("date", "")) <= day and (ROOT / p["media"]).exists():
+        if (not p.get("posted") and str(p.get("date", "")) <= day and not _expired(p["slug"], p["text"], cfg, day)
+                and (ROOT / p["media"]).exists()):
             return i, p
     return None
 
@@ -347,10 +349,11 @@ def run(max_posts: int | None = None) -> int:
     queue = []
     # value_every 投稿に1回は、案件名を出さない役立つ投稿にする（宣伝ばかりにならないように。リンクはサイトのトップだけ）
     every = max(1, int(cfg["sns"].get("value_every", VALUE_EVERY)))
-    total = sum(state["posts"].values()) + state.get("value_posted", 0)
+    # 期限切れで飛ばした文（state["skipped"]）は posts の番号を進めるだけで投稿していないため、実際の投稿数から除く（2026-12-25）
+    total = sum(state["posts"].values()) - len(state.get("skipped", [])) + state.get("value_posted", 0)
     # 予定日の来た動画付きの告知を、他の投稿より先に1件出す（失敗したら文字だけの投稿に戻る。2026-12-10）
     if live and can_post():
-        nv = _video_post()
+        nv = _video_post(cfg)
         if nv:
             i, p = nv
             text = ready_text(pr_first(p["text"]) + "\n" + (f"{base}/articles/{p['slug']}.html?utm_source=x&utm_medium=social"
