@@ -1,0 +1,8 @@
+[
+  {
+    "severity": "warn",
+    "quote": "dynabook.com",
+    "where": "記事",
+    "reason": "未分類の外部リンク：dynabook.com。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
+  }
+]
