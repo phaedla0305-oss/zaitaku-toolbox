@@ -3,6 +3,7 @@ title: "会社のVPNが変わって自宅でつながらない｜確かめる順
 description: "会社のVPNアプリや接続方式が変わってから自宅でつながらない人向けに、新しい手順書、回線の種類、マンション共用Wi-Fiの制限、有線LANでの切り分けの順番と、IT担当への連絡例文、何も買わなくてよいケースをまとめました。"
 slug: company-vpn-changed-home-not-connecting
 date: 2026-12-15
+updated: 2026-12-25
 program_id: amazon-lan
 keyword: "会社のVPN 変わった 自宅 つながらない"
 ---
@@ -31,6 +32,7 @@ keyword: "会社のVPN 変わった 自宅 つながらない"
 
 - 大阪府警察は警察庁の資料をもとに、VPN機器やリモートデスクトップからのランサムウェア感染が多いと注意を呼びかけています（出典：[大阪府警察「ランサムウェア被害は高水準で推移!」](https://www.police.pref.osaka.lg.jp/seikatsu/saiba/cyber_shiryou/cybersecurity_tsushin/6/22525.html)、2026-12-15確認）
 - JPCERT/CCは、2019年以降、SSL-VPN製品の脆弱性について多数の注意喚起を出してきたと説明しています（出典：[JPCERT/CC Eyes「なぜ、SSL-VPN製品の脆弱性は放置されるのか」](https://blogs.jpcert.or.jp/ja/2022/07/ssl-vpn.html)、2026-12-15確認）
+- 2026年12月17日にも、JPCERT/CCはCiscoのVPN機器などで使われるソフト（ASA・FTD）の脆弱性について注意を呼びかけました。メーカーは悪用を確認していて、修正版への更新が対策です（出典：[JPCERT/CC「Cisco Secure Firewall ASAおよびSecure FTDの脆弱性に関する注意喚起」](https://www.jpcert.or.jp/at/2026/at260040.html)、2026-12-25確認）。更新するのは機器を管理している会社側です。自宅のルーターや会社PCの設定を、このために自分で変える必要はありません
 
 機器のメーカー側でも方式を変える動きがあります。たとえばFortinetは、FortiOS 7.6.3からSSL VPNのトンネルモードの設定が使えなくなるため、管理者はIPsec VPNへ移行するよう案内しています（出典：[Fortinet公式ドキュメント「SSL VPN tunnel mode to IPsec VPN migration」](https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/155142/ssl-vpn-tunnel-mode-to-ipsec-vpn-migration-new)、2026-12-15確認）。これは一例で、自分の会社がどの製品・方式を使っているかは、社内の案内を見て判断します。
 
