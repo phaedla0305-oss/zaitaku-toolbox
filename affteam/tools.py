@@ -25,9 +25,11 @@ RULES = {"hikari": r"光回線|ひかり|光の値上げ|開通待ち|単身赴�
 
 
 HINT_AREA = "一部の地域だけのサービスも含みます。地域を選ぶと、提供地域が合うものに絞れます"
+UNEVEN = "比べる条件がそろっていません。「途中解約の費用に未算入あり」の行は、途中でやめると実際の負担がこの額より高くなることがあります。順番は目安として見て、申し込む前に公式サイトで確かめてください"
 HINT_ONLY = "選んだものが、今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
 HINT_NONE_ROUTER = "この表に、条件に合うものはありません。回線を「すべて」に戻してください"
 HINT_NONE = "この表に、条件に合うものはありません。速度や回線を「すべて」に戻すか、地域を変えてください"
+UNCOUNTED = '<small class="tool-un">途中解約の費用に未算入あり</small>'
 COMPARE_WORDS = r"比べ|比較|乗り換え|選び|つなぎ|値上げ|判断|単身赴任|4択|どっち|総額"
 
 
@@ -93,7 +95,7 @@ def render(kind: str, slug: str, aff_link) -> str:
         trs.append(
             f'<tr data-row="{_attr(r)}"><td class="cmp-col"><label class="cmp-l"><input type="checkbox" class="cmp-ck" aria-label="{name}を比べる"></label></td>'
             f'<td class="tool-svc st-h"><span class="tool-best" hidden>この表で実質月額が最安</span><span class="tool-ini" aria-hidden="true">{html.escape(r["service"][:1])}</span>'
-            f'<b>{name}</b><small>{html.escape(sub)}</small></td>'
+            f'<b>{name}</b><small>{html.escape(sub)}</small>{UNCOUNTED if r.get("uncounted") else ""}</td>'
             f'<td class="num" data-label="月額">{_yen(r["monthly"])}</td><td class="num tool-init" data-label="初期費用">{_yen(init)}</td>'
             f'<td class="num tool-eff" data-label="実質月額"><strong>{_yen(total(r, 24) / 24)}</strong>'
             f'<button type="button" class="tool-q" aria-label="計算の内訳" data-note="{notes}">?</button></td>'
@@ -118,13 +120,16 @@ def render(kind: str, slug: str, aff_link) -> str:
     f_html.append('<div class="tool-f"><span>並べ方</span><label><input type="radio" name="o" value="eff" checked>実質月額が安い順</label>'
                   '<label><input type="radio" name="o" value="mon">月額が安い順</label></div>')
     calc = d.get("calc_note", "")
+    # 計算の条件がそろわない行が1つでもあれば「最安」と言えないので、札を出さず、表の前で断る（2026-12-26、UI-019）
+    uneven = any(r.get("uncounted") for r in rows)
     # 地域を選ぶ前は、一部の府県だけのサービスも並ぶ。申し込めない人にも「最安」と見えないよう、札は地域を選んでから付ける（2026-12-26、UI-018）
     hint = HINT_AREA if kind == "hikari" else ""
-    return (f'<section class="tool" data-tool="{kind}" aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
+    return (f'<section class="tool" data-tool="{kind}"{" data-uneven" if uneven else ""} aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
             f'<p class="tool-upd">料金の確認日：{html.escape(str(d.get("checked", "")))}（各社の公式サイト）</p></div>'
             f'<p class="tool-lead">条件を選ぶと、使う期間の<strong>実質月額</strong>（かかるお金の合計÷月数）が安い順に並びます。気になるものにチェックを入れると、それだけを並べて比べられます。</p>'
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><p class="tool-msg" role="status"><span class="tool-count">{len(rows)}件</span> <span class="tool-hint">{hint}</span></p><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'
+            f'{f"<p class={chr(34)}tool-uneven{chr(34)}>{UNEVEN}</p>" if uneven else ""}'
             f'<div class="table-wrap tool-wrap stack"><table><thead><tr><th class="cmp-col">比較</th><th>サービス</th><th>月額</th><th>初期費用</th>'
             f'<th class="tool-eff-h">実質月額<br><small>（<span class="tool-y">2</span>年）</small></th><th>申し込み・確認</th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>'
@@ -147,7 +152,7 @@ JS = ("<script>(function(){function tot(r,m,ph){var t=r.monthly*m+(r.admin_fee||
       "if(pf&&r.area.indexOf('全国')<0&&r.area.indexOf(pf)<0)ok=false;if(c&&r.carrier!==c)ok=false;if(only&&!tr.querySelector('.cmp-ck').checked)ok=false;"
       "var e=tot(r,m,ph)/m;tr._e=e;tr._m=r.monthly;tr.querySelector('.tool-eff strong').textContent=yen(e);tr.hidden=!ok;tr.querySelector('.tool-best').hidden=true;if(ok)shown.push(tr)});"
       "shown.sort(function(a,b){return o==='mon'?a._m-b._m:a._e-b._e});shown.forEach(function(tr){tb.appendChild(tr)});rows.forEach(function(tr){if(tr.hidden)tb.appendChild(tr)});"
-      "if(pf||!area){var es=shown.map(function(tr){return Math.round(tr._e)}),lo=Math.min.apply(null,es);if(Math.max.apply(null,es)>lo)shown.forEach(function(tr){tr.querySelector('.tool-best').hidden=Math.round(tr._e)!==lo})}"
+      "if(!s.hasAttribute('data-uneven')&&(pf||!area)){var es=shown.map(function(tr){return Math.round(tr._e)}),lo=Math.min.apply(null,es);if(Math.max.apply(null,es)>lo)shown.forEach(function(tr){tr.querySelector('.tool-best').hidden=Math.round(tr._e)!==lo})}"
       "function put(e,x){if(e.textContent!==x)e.textContent=x}put(cnt,shown.length+'件');put(hint,!shown.length?(only?'" + HINT_ONLY + "':area?'" + HINT_NONE + "':'" + HINT_NONE_ROUTER + "'):(area&&!pf?'" + HINT_AREA + "':''))}"
       "f.addEventListener('change',run);tb.addEventListener('change',function(){var n=s.querySelectorAll('.cmp-ck:checked').length;go.disabled=!n;go.textContent=n?('選んだ'+n+'件だけ比べる'):'選んだものだけ比べる'});"
       "go.onclick=function(){only=true;rs.hidden=false;run()};rs.onclick=function(){only=false;rs.hidden=true;run()};"
@@ -169,6 +174,8 @@ CSS = """
 .tool-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 16px 8px;font-size:13px}
 .tool-count{font-weight:800;color:var(--navy)}
 .tool-msg{flex:1 1 16em;margin:0;font-size:13px;line-height:1.6}.tool-hint{color:var(--muted)}
+.tool-uneven{margin:0 16px 10px;padding:8px 12px;border:1px solid var(--line);background:var(--stripe);font-size:13px;line-height:1.7}
+.tool-svc small.tool-un{margin-top:2px;color:var(--fg);font-weight:700}
 .tool-bar button{font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;border:1.5px solid var(--navy);background:var(--box);color:var(--navy);cursor:pointer}
 .tool-bar .cmp-go:not(:disabled){background:var(--navy);color:#fff}.tool-bar button:disabled{opacity:.5}
 .tool-wrap{margin:0 16px;border-radius:0}

@@ -27,7 +27,7 @@ def test_area_hint_only_for_hikari_and_count_is_announced():
 
 
 def test_js_waits_for_area_and_guides_when_empty():
-    assert "if(pf||!area){" in tools.JS
+    assert "(pf||!area)" in tools.JS
     assert tools.HINT_NONE in tools.JS and tools.HINT_AREA in tools.JS
 
 
@@ -40,7 +40,7 @@ const rows=[...html.matchAll(/<tr data-row="([^"]*)"/g)].map(m=>{const p={'.tool
 const st={m:'24',b:'戸建て',s:'0',l:'',pref:'',phone:'',o:'eff',c:''},has=n=>html.includes('name="'+n+'"');let ch;
 const form={addEventListener:(e,f)=>ch=f,querySelector:q=>{const n=q.match(/name=(\w+)/)[1];return has(n)?{value:st[n]}:null}};
 const parts={'form':form,'tbody':{rows,addEventListener(){},appendChild(){}},'.cmp-go':el(),'.cmp-reset':el(),'.tool-count':el(),'.tool-hint':el(),'.tool-y':el()};
-const sec={querySelector:q=>parts[q],querySelectorAll:()=>rows.map(r=>r.p['.cmp-ck']).filter(x=>x.checked),addEventListener(){}};
+const sec={hasAttribute:n=>html.includes(' '+n+' '),querySelector:q=>parts[q],querySelectorAll:()=>rows.map(r=>r.p['.cmp-ck']).filter(x=>x.checked),addEventListener(){}};
 global.document={querySelectorAll:()=>[sec]};eval(js);
 const snap=()=>({n:rows.filter(r=>!r.hidden).length,count:parts['.tool-count'].textContent,hint:parts['.tool-hint'].textContent,best:rows.filter(r=>!r.hidden&&!r.p['.tool-best'].hidden).length,stray:rows.filter(r=>r.hidden&&!r.p['.tool-best'].hidden).length});
 const out={init:snap(),grid:[]};
@@ -69,11 +69,12 @@ def test_behaviour_hikari():
         elif not g["pref"]:
             assert g["best"] == 0 and g["hint"] == tools.HINT_AREA
         else:
-            assert g["hint"] == "" and (g["best"] >= 1 if g["n"] > 1 else g["best"] == 0)
+            assert g["hint"] == ""
+        assert g["best"] == 0  # 計算の条件がそろうまで、光回線には「最安」を出さない
     assert any(not g["n"] for g in o["grid"])
     assert (o["one"]["n"], o["one"]["best"]) == (1, 0)
     assert o["none"]["n"] == 0 and o["none"]["hint"] == tools.HINT_ONLY
-    assert o["back"]["n"] > 1 and o["back"]["best"] >= 1
+    assert o["back"]["n"] > 1 and o["back"]["best"] == 0
 
 
 @pytest.mark.skipif(not NODE, reason="node がない")
@@ -86,3 +87,24 @@ def test_behaviour_router_keeps_badge():
 
 def test_speed_label_matches_filter():
     assert 'value="1">1〜2.5ギガ<' in _html("hikari") and "sp===1&&r.speed>2.5" in tools.JS
+
+
+def test_uncounted_rows_are_marked_and_explained():
+    rows = tools.load("hikari")["plans"]
+    n = sum(1 for r in rows if r.get("uncounted"))
+    h, r = _html("hikari"), _html("router")
+    assert n and h.count(tools.UNCOUNTED) == n and h.count(tools.UNEVEN) == 1 and " data-uneven " in h
+    assert tools.UNEVEN not in r and "data-uneven" not in r
+    for x in rows:  # 注記に「含めていない」と書いた解約時の費用がある行は、必ず印が付く
+        if re.search(r"(支払う|途中解約の残り|その分|解約料の額|解約金|解約精算金|宅内工事費の精算)[^。]*含めていない", x.get("note", "")):
+            assert x.get("uncounted"), x["service"]
+    assert "その分も含めて計算" not in tools.load("hikari")["calc_note"]
+
+
+def test_order_and_amounts_unchanged():
+    rows = sorted(tools.load("hikari")["plans"], key=lambda x: tools.total(x, 24))
+    h = _html("hikari")
+    pos = [m.start() for m in re.finditer(r"<tr data-row=", h)]
+    assert len(pos) == len(rows)
+    for a, x in zip(pos, rows):
+        assert tools._yen(tools.total(x, 24) / 24) in h[a:a + 6000]
