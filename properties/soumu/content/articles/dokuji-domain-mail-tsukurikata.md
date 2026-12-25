@@ -86,7 +86,7 @@ MXレコードは、「このドメインあてのメールは、どのサーバ
 | Microsoft 365 | 管理センターの「DNS レコードの追加」に表示される値をそのまま貼る。優先度は使える一番高い値（通常は 0） |
 | レンタルサーバー | 各社の手順書で案内される値。DNSをそのサーバー会社に任せている場合は、設定が要らないこともある |
 
-出典：[Google Workspace の MX レコードを設定する](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace?hl=ja)、[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider)（いずれも2026年12月14日確認）。
+出典：[Google Workspace の MX レコードを設定する](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace?hl=ja)、[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider)（いずれも2026年12月14日確認）。
 
 気をつける点：
 - **前のサービスのMXレコードが残っていると、メールが新しいサーバーに届かない**ことがあります。Microsoft 365 の手順でも、前のMXレコードを消すか、優先度を下げるよう案内されています（MXは数字が小さいほど優先）
@@ -136,7 +136,7 @@ MXレコードは、「このドメインあてのメールは、どのサーバ
 2. **DKIM**：メールに電子署名を付けます。メールサーバーの管理画面で有効にし、案内される値をDNSに書きます。XServerビジネスでは、サーバーパネルの「DKIM設定」でONにし、他社のネームサーバーを使っている場合は「DKIM設定一覧」の［表示］で出るレコードを他社側のDNSに追加します（XServerビジネス：DKIM設定）
 3. **DMARC**：SPF・DKIMに失敗したメールを受け取った側がどう扱うかと、結果のレポートの送り先を、`_dmarc.ドメイン名` のTXTレコードで宣言します。Google は、**DMARCを有効にする48時間以上前から SPF と DKIM で認証されている**状態にし、最初は **p=none（何もしない）**から始めて、様子を見て強めるよう案内しています（[Google Workspace：DMARC を設定する](https://knowledge.workspace.google.com/admin/security/set-up-dmarc?hl=ja)）
 
-出典：[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider)、XServerビジネス：SPF設定・エックスサーバーのDMARC設定（いずれも2026年12月14日確認）。
+出典：[Microsoft 365：DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/domains/create-dns-records-at-any-dns-hosting-provider)、XServerビジネス：SPF設定・エックスサーバーのDMARC設定（いずれも2026年12月14日確認）。
 
 XServerビジネスの DMARC 設定では、ポリシーを「何もしない」「迷惑メールとして配送する」「メールを配送しない」から選び、レポートの通知先アドレスを指定します。手順書では「何もしない」から始めてレポートを受け取る方法がすすめられています。また、**レポートの通知先アドレスはDNSに書かれるので外から見える**と注意書きがあります。レポート用には、個人のアドレスではなく専用のアドレスを作っておくと安心です。
 

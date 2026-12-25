@@ -18,7 +18,7 @@ keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google 
 
 ## Microsoft 365で退職者のアカウントを削除するまでの順番
 
-Microsoftの公式ドキュメント「元従業員をMicrosoft 365から削除する」は、次の順番を示しています（[Microsoft Learn：Remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee)、2026年11月19日更新、2026年12月13日確認）。
+Microsoftの公式ドキュメント「元従業員をMicrosoft 365から削除する」は、次の順番を示しています（[Microsoft Learn：Remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/identity/remove-former-employee)、2026年11月19日更新、2026年12月13日確認）。
 
 1. **サインインをブロックする**：退職日に、本人がサインインできないようにします
 2. **メールボックスの内容を保存する**
@@ -170,8 +170,8 @@ A. 割り当てを外しただけでは、購入したライセンスの数は�
 ## 出典
 
 - Microsoft「[Microsoft 365 管理センター内のユーザーのライセンスの割り当てまたは割り当て解除](https://learn.microsoft.com/ja-jp/microsoft-365/admin/manage/assign-licenses-to-users)」（2026年12月15日確認）
-- Microsoft「[Microsoft ビジネス サブスクリプションのライセンスを購入または削除する](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/licenses/buy-licenses)」（2026年12月20日確認）
-- Microsoft「[Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/renew-your-subscription?view=o365-worldwide)」（2026年12月20日確認）
+- Microsoft「[Microsoft ビジネス サブスクリプションのライセンスを購入または削除する](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/buy-licenses)」（2026年12月20日確認）
+- Microsoft「[Manage recurring billing in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/commerce/renew-your-subscription?view=o365-worldwide)」（2026年12月20日確認）
 - Google「[ユーザー ライセンス数の削減](https://knowledge.workspace.google.com/admin/billing/reduce-user-licenses?hl=ja)」（2026年12月20日確認）
 - Google「[年間/定期プラン契約を更新する](https://knowledge.workspace.google.com/admin/billing/renew-your-annual-fixed-term-plan-contract?hl=ja)」（2026年12月24日確認）
 - Google「[Google Workspace 販売パートナーに問い合わせる](https://knowledge.workspace.google.com/admin/billing/contact-your-google-reseller?hl=ja)」（2026年12月21日確認）
@@ -181,4 +181,4 @@ A. 割り当てを外しただけでは、購入したライセンスの数は�
 - Microsoft「[About shared mailboxes](https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide)」（2026年12月20日確認）
 - Microsoft「[Manage unlicensed OneDrive user accounts](https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts)」（2026年12月20日確認）
 - Microsoft「[OneDrive の保持と削除](https://learn.microsoft.com/ja-jp/sharepoint/retention-and-deletion)」（2026年12月15日確認）
-- Microsoft「[ユーザーを復元する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/add-users/restore-user)」（2026年12月15日確認）
+- Microsoft「[ユーザーを復元する](https://learn.microsoft.com/ja-jp/microsoft-365/identity/restore-user)」（2026年12月15日確認）

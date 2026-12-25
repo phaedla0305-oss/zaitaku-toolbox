@@ -69,7 +69,7 @@ DNSの情報は、世界中のサーバーに**TTL（キャッシュに保持し
 | 方法 | 向いている場合 | 公式の手順 |
 |---|---|---|
 | Outlook（クラシック）で、古いアカウントのメールを .pst ファイルに書き出し、新しいアカウントに取り込む | 人数が少なく、各自のパソコンのOutlookで移せる | [Microsoft：.pst ファイルへのエクスポート](https://support.microsoft.com/ja-jp/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file)・[.pst ファイルからのインポート](https://support.microsoft.com/ja-jp/outlook/import-email-contacts-and-calendar-from-an-outlook-pst-file) |
-| Google Workspace の「データ移行サービス」で、IMAPサーバーからまとめて移す | 移行先が Google Workspace。管理者がまとめて移せる。移行後に届いた分を取り込むこともできる | [Google：IMAP アカウントからメールを移行する](https://knowledge.workspace.google.com/admin/migrate/migrate-email-from-an-imap-account?hl=ja) |
+| Google Workspace の「データ移行サービス」で、IMAPサーバーからまとめて移す | 移行先が Google Workspace。管理者がまとめて移せる。移行後に届いた分を取り込むこともできる | [Google：IMAP アカウントからメールをインポートする](https://knowledge.workspace.google.com/admin/migrate/import-email-from-an-imap-account?hl=ja) |
 | 新しいサービスの移行手順書に沿う | 移行先のサービスに手順書や作業代行がある | 例：カゴヤ・ジャパンの「他社からメールサーバーを移行する」マニュアル |
 
 .pst で移す場合は、書き出す前に、古いアカウントの**全期間のメールがパソコンに同期されているか**を確かめます。
