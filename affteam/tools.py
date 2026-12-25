@@ -26,6 +26,7 @@ RULES = {"hikari": r"光回線|ひかり|光の値上げ|開通待ち|単身赴�
 
 HINT_AREA = "一部の地域だけのサービスも含みます。地域を選ぶと、提供地域が合うものに絞れます"
 HINT_ONLY = "選んだものが、今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
+HINT_NONE_ROUTER = "この表に、条件に合うものはありません。回線を「すべて」に戻してください"
 HINT_NONE = "この表に、条件に合うものはありません。速度や回線を「すべて」に戻すか、地域を変えてください"
 COMPARE_WORDS = r"比べ|比較|乗り換え|選び|つなぎ|値上げ|判断|単身赴任|4択|どっち|総額"
 
@@ -147,7 +148,7 @@ JS = ("<script>(function(){function tot(r,m,ph){var t=r.monthly*m+(r.admin_fee||
       "var e=tot(r,m,ph)/m;tr._e=e;tr._m=r.monthly;tr.querySelector('.tool-eff strong').textContent=yen(e);tr.hidden=!ok;tr.querySelector('.tool-best').hidden=true;if(ok)shown.push(tr)});"
       "shown.sort(function(a,b){return o==='mon'?a._m-b._m:a._e-b._e});shown.forEach(function(tr){tb.appendChild(tr)});rows.forEach(function(tr){if(tr.hidden)tb.appendChild(tr)});"
       "if(pf||!area){var es=shown.map(function(tr){return Math.round(tr._e)}),lo=Math.min.apply(null,es);if(Math.max.apply(null,es)>lo)shown.forEach(function(tr){tr.querySelector('.tool-best').hidden=Math.round(tr._e)!==lo})}"
-      "function put(e,x){if(e.textContent!==x)e.textContent=x}put(cnt,shown.length+'件');put(hint,!shown.length?(only?'" + HINT_ONLY + "':'" + HINT_NONE + "'):(area&&!pf?'" + HINT_AREA + "':''))}"
+      "function put(e,x){if(e.textContent!==x)e.textContent=x}put(cnt,shown.length+'件');put(hint,!shown.length?(only?'" + HINT_ONLY + "':area?'" + HINT_NONE + "':'" + HINT_NONE_ROUTER + "'):(area&&!pf?'" + HINT_AREA + "':''))}"
       "f.addEventListener('change',run);tb.addEventListener('change',function(){var n=s.querySelectorAll('.cmp-ck:checked').length;go.disabled=!n;go.textContent=n?('選んだ'+n+'件だけ比べる'):'選んだものだけ比べる'});"
       "go.onclick=function(){only=true;rs.hidden=false;run()};rs.onclick=function(){only=false;rs.hidden=true;run()};"
       "s.addEventListener('click',function(e){var q=e.target.closest('.tool-q');if(!q)return;var t=q.nextElementSibling;if(t&&t.classList.contains('tool-tip')){t.remove();return}"

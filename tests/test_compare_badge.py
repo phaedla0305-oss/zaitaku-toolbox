@@ -47,6 +47,7 @@ const out={init:snap(),grid:[]};
 for(const b of ['戸建て','マンション'])for(const s of ['0','1','10'])for(const l of ['','コラボ光','独自回線'])for(const pref of ['','東京都','京都府']){Object.assign(st,{b,s,l,pref});ch();out.grid.push({b,s,l,pref,...snap()})}
 Object.assign(st,{b:'戸建て',s:'0',l:'',pref:'東京都'});ch();rows.find(r=>!r.hidden).p['.cmp-ck'].checked=true;parts['.cmp-go'].onclick();out.one=snap();
 rows.forEach(r=>r.p['.cmp-ck'].checked=false);ch();out.none=snap();parts['.cmp-reset'].onclick();out.back=snap();
+Object.assign(st,{c:'存在しない回線',b:'',s:'99',l:'存在しない回線'});ch();out.empty=snap();
 console.log(JSON.stringify(out));
 """
 
@@ -79,6 +80,8 @@ def test_behaviour_hikari():
 def test_behaviour_router_keeps_badge():
     o = _sim("router")
     assert o["init"]["best"] >= 1 and o["init"]["hint"] == ""
+    assert o["empty"]["n"] == 0 and o["empty"]["hint"] == tools.HINT_NONE_ROUTER
+    assert "速度" not in tools.HINT_NONE_ROUTER and "地域" not in tools.HINT_NONE_ROUTER
 
 
 def test_speed_label_matches_filter():
