@@ -26,6 +26,27 @@ https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?u
 https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v5
 ```
 
+## nenmatsu-nenshi-telework-junbi-matome（案 v5）
+
+```
+【PR】年末年始に新居や帰省先で働くなら、まず会社のルールを確認。次に、利用が認められた回線で接続テスト。IT担当が休みに入る前の準備を記事で紹介します。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v5
+```
+
+## rental-hikari-kyoka-sarenai-telework（案 v1）
+
+```
+【PR】賃貸で光回線の工事を断られ、テザリングで在宅勤務を続けるのは不安ですね。今すぐ契約しない選択肢も含め、回線を決める順番を記事にまとめました。提携先のホームルーターも紹介しています。
+https://zaitaku-toolbox.com/articles/rental-hikari-kyoka-sarenai-telework.html?utm_source=x&utm_medium=social&utm_campaign=rental-hikari-kyoka-sarenai-telework&utm_content=v1
+```
+
+## tethering-company-pc-data-usage（案 v1）
+
+```
+【PR】月の半ばで、スマホのデータ容量が残りわずか。会社PCをテザリングでつないでいると、次のWeb会議が心配ですね。通信量の確かめ方と、IT担当への相談文例を記事にまとめました。提携先の回線案内も含みます。
+https://zaitaku-toolbox.com/articles/tethering-company-pc-data-usage.html?utm_source=x&utm_medium=social&utm_campaign=tethering-company-pc-data-usage&utm_content=v1
+```
+
 ## kaigai-shucchou-kaisha-pc-plug-hencatsuki（案 v1）
 
 ```
@@ -137,7 +158,7 @@ https://zaitaku-toolbox.com/articles/flets-hikari-koujihi-neage-moushikomi.html?
 ## auhikari-price-up-telework-switch（案 v1）
 
 ```
-【PR】auひかりを2022年6月以前に申し込んだ人の契約解除料が、2027年1月1日から一斉に下がります（au one net・プラン変更なしの場合）。3年契約のホームは16,500円→4,730円。提携先の案内を含む記事です。
+【PR】auひかりを2022年6月以前に申し込んだ人の契約解除料は、2027年1月1日が一斉引き下げの日です（au one net・プラン変更なしの場合）。3年契約のホームは16,500円→4,730円。提携先の案内を含む記事です。
 https://zaitaku-toolbox.com/articles/auhikari-price-up-telework-switch.html?utm_source=x&utm_medium=social&utm_campaign=auhikari-price-up-telework-switch&utm_content=v1
 ```
 
