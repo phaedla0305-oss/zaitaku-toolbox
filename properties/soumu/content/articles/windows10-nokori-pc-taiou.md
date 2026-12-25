@@ -29,7 +29,7 @@ Microsoftの案内では、2025年10月14日以降、Windows 10には次のも�
 
 出典：[Microsoft：Windows 10 のサポート終了](https://www.microsoft.com/ja-jp/windows/end-of-support)、[Microsoft Learn：Extended Security Updates (ESU) program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates)（2026年11月12日更新）、いずれも2026年12月13日確認。
 
-**「動くから大丈夫」ではありません。** 新しく見つかった弱点（脆弱性）が直らないまま使い続けることになります。IPAの「5分でできる!情報セキュリティ自社診断」も、対策の1番目に「サポートが有効なOS、ソフトウェア、ネットワーク機器を利用する」を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/5minutes.html)、自社診断 解説編 2026年9月版、2026年12月13日確認）。この自社診断は、補助金で求められるSECURITY ACTIONの二つ星の宣言にも使います（[SECURITY ACTIONの宣言の順番](security-action-sengen)）。
+**「動くから大丈夫」ではありません。** 新しく見つかった弱点（脆弱性）が直らないまま使い続けることになります。IPAの「5分でできる!情報セキュリティ自社診断」も、対策の1番目に「サポートが有効なOS、ソフトウェア、ネットワーク機器を利用する」を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/about.html)、自社診断 解説編 2026年9月版、2026年12月13日確認）。この自社診断は、補助金で求められるSECURITY ACTIONの二つ星の宣言にも使います（[SECURITY ACTIONの宣言の順番](security-action-sengen)）。
 
 ## 法人向けの拡張セキュリティ更新プログラム（ESU）
 
@@ -194,7 +194,7 @@ Windows 11に上げても、会計・給与・販売管理などの業務ソフ�
 
 ### データは「削除」や「ごみ箱」では消えない
 
-IPAは、重要な情報が入った媒体を捨てるときは「復元できないように消去する」ことを求め、具体例として次を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/5minutes.html)、自社診断 解説編 2026年9月版の14番目の項目、2026年12月13日確認）。
+IPAは、重要な情報が入った媒体を捨てるときは「復元できないように消去する」ことを求め、具体例として次を挙げています（[IPA：中小企業の情報セキュリティ対策ガイドライン](https://www.ipa.go.jp/security/guide/sme/about.html)、自社診断 解説編 2026年9月版の14番目の項目、2026年12月13日確認）。
 
 - 消去ソフトを使ってデータを消してから捨てる
 - データを上書きして、元のデータが見えないようにしてから捨てる
