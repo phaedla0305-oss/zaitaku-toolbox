@@ -28,10 +28,12 @@ plans:
      note: "新規工事費は実質無料（途中解約の残りは含めていない）", official_url: "https://join.biglobe.ne.jp/ftth/hikari/", sources: ["https://join.biglobe.ne.jp/ftth/hikari/price/"]}
   - {service: ビッグローブ光 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6270, contract_years: 2, penalty: 4620, admin_fee: 1100, construction_fee: 0, area: [全国],
      note: "新規工事費は実質無料（途中解約の残りは含めていない）。提供は一部エリア", official_url: "https://join.biglobe.ne.jp/ftth/hikari/", sources: ["https://join.biglobe.ne.jp/ftth/hikari/price/"]}
-  - {service: GMOとくとくBB光 1ギガ, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5390, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 26400, discounts: [{monthly: 733, months: 36}], area: [全国], program_id: gmo-hikari,
-     note: "契約期間の縛りなし・解約違約金0円。工事費（派遣工事26,400円）は36回分割分を月額から割引。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
-  - {service: GMOとくとくBB光 1ギガ, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4290, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 25300, discounts: [{monthly: 703, months: 36}], area: [全国], program_id: gmo-hikari,
-     note: "派遣工事25,300円（派遣なしは3,300円）を36回分割分で割引。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
+  # 工事費の分割割引：派遣工事ありの公式の表は、戸建て 初回990円・2〜36回目726円、集合住宅 初回1,045円・2〜36回目693円（2026-12-25、https://gmobb.jp/lp/gmohikari/ ）。
+  # once は初回と2回目以降の差。派遣工事なしは公式の回数・合計が食い違うため、試算に使わない
+  - {service: GMOとくとくBB光 1ギガ（派遣工事あり）, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5390, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 26400, discounts: [{once: 264}, {monthly: 726, months: 36}], area: [全国], program_id: gmo-hikari,
+     note: "派遣工事ありの場合の試算（2026-12-25確認）。工事費26,400円は36回分割で、同じ額を月額から割引（初回990円、以降726円）。途中でやめたときの工事費の残りも含めて計算。派遣工事なしの分割と途中解約の扱いは申込み時に確認。契約期間の縛りなし・解約違約金0円。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
+  - {service: GMOとくとくBB光 1ギガ（派遣工事あり）, line: コラボ光, building: マンション, speed_gbps: 1, monthly: 4290, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 25300, discounts: [{once: 352}, {monthly: 693, months: 36}], area: [全国], program_id: gmo-hikari,
+     note: "派遣工事ありの場合の試算（2026-12-25確認）。工事費25,300円は36回分割で、同じ額を月額から割引（初回1,045円、以降693円）。途中でやめたときの工事費の残りも含めて計算。派遣工事なしの分割と途中解約の扱いは申込み時に確認。契約期間の縛りなし・解約違約金0円。キャッシュバックは含めていない", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/price/"]}
   - {service: GMOとくとくBB光 10ギガ, line: コラボ光, building: 戸建て, speed_gbps: 10, monthly: 6330, contract_years: 0, penalty: 0, admin_fee: 3300, construction_fee: 0, area: [全国], program_id: gmo-hikari,
      note: "月額5,940円＋10ギガ対応ルーター390円。工事費は実質0円（10ギガの工事費の額は未確認、途中解約の残りは含めていない）。提供は一部エリア", official_url: "https://gmobb.jp/service/gmohikari/", sources: ["https://gmobb.jp/service/gmohikari/"]}
   - {service: 楽天ひかり, line: コラボ光, building: 戸建て, speed_gbps: 1, monthly: 5280, contract_years: 2, penalty: 5280, admin_fee: 880, construction_fee: 22000, area: [全国],
