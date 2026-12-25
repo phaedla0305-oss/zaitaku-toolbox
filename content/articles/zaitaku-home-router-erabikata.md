@@ -3,7 +3,7 @@ title: "オンライン会議にホームルーターは使える？光回線・
 description: "オンライン会議の安定は、ルーターの最大速度より上り（送信）速度と時間帯ごとの安定で決まります。今のルーターで足りるかの確かめ方、Zoom公式の推奨帯域、光回線・ホームルーター・テザリングの選び方を整理しました。"
 slug: zaitaku-home-router-erabikata
 date: 2026-11-08
-updated: 2026-12-07
+updated: 2026-12-25
 program_id: gmo-homewifi
 keyword: "在宅ワーク ホームルーター"
 ---

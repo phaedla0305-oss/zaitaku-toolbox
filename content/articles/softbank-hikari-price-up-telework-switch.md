@@ -3,7 +3,7 @@ title: "ソフトバンク光の値上げ、自分は対象？据え置きと乗
 description: "ソフトバンク光（SoftBank 光＋）の月330円の値上げが、自分の契約にいつから関係するかを整理。PayPayカード払いで差額を埋められるか、乗り換えとの36か月総額の比べ方、切替日の決め方もまとめました。"
 slug: softbank-hikari-price-up-telework-switch
 date: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-25
 review_by: 2027-01-31   # 時事：12月利用分からの値上げ（2027年1月請求分）。初回請求の後に、料金・特典・解除料の記述を最新に直す
 program_id: gmo-hikari
 keyword: "ソフトバンク光 値上げ 乗り換え 在宅ワーク"

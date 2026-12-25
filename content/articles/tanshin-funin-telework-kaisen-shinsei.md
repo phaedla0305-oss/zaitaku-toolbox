@@ -3,6 +3,7 @@ title: "単身赴任先で在宅勤務するには？回線と会社への申請
 description: "単身赴任先の部屋から会社のVPNを使うなら、内示の段階で会社への申請と住まいの回線を確かめ、着任日と赴任期間で回線を決めます。開通までのつなぎ、赴任終了時の解約・工事費や端末代の残りまで日程順に整理しました。"
 slug: tanshin-funin-telework-kaisen-shinsei
 date: 2026-12-10
+updated: 2026-12-25
 program_id: gmo-homewifi
 keyword: "単身赴任 在宅勤務 回線 会社 申請 VPN"
 ---

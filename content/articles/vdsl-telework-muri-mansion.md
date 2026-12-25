@@ -3,7 +3,7 @@ title: "VDSLでテレワークは無理？マンションで先に確かめる�
 description: "マンションの回線がVDSL方式でも、テレワークが無理とは限りません。まず方式と速度を確かめ、足りなければ光配線にできるかを管理会社とNTTに確認します。プロバイダを変えても建物内の配線は変わらない点と、光配線にできないときの選択肢もまとめました。"
 slug: vdsl-telework-muri-mansion
 date: 2026-12-14
-updated: 2026-12-19
+updated: 2026-12-25
 program_id: gmo-hikari
 keyword: "VDSL テレワーク 無理"
 ---
