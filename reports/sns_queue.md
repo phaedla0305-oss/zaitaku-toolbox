@@ -1,13 +1,6 @@
-# SNS 投稿キュー（2026-12-24）
+# SNS 投稿キュー（2026-12-25）
 
 手動投稿する場合はコピーして使ってください。
-
-## nenmatsu-nenshi-telework-junbi-matome（案 v4）
-
-```
-【PR】年末年始、海外から社内システムに入ってよい？ カフェのWi-Fiは使える？ 会社に聞いておきたいことを場面別にまとめた記事です。固定IPが必要な方向けの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v4
-```
 
 ## kisei-telework-ip-seigen-checklist（案 v4）
 
