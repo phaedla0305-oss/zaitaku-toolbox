@@ -15,5 +15,8 @@
     "値上げの対象か5分で確認"
   ],
   "slug": "auhikari-price-up-telework-switch",
-  "created": "2026-12-13"
+  "created": "2026-12-13",
+  "first_from": "2027-01-09",
+  "first_to": "2027-01-31",
+  "first_count": 3
 }
