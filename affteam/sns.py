@@ -299,6 +299,13 @@ def _expired(slug: str, text: str, cfg: dict, day: str) -> bool:
                for r in cfg["sns"].get("expire_rules") or [])
 
 
+def _first(sns: dict, n: int, day: str) -> bool:
+    """期間を決めて先に出す告知か（content/sns/<slug>.json の first_from〜first_to。日本時間、両端を含む）。
+    first_count があれば、投稿済みがその本数に届くまで。残りはふだんの順番に戻る（同じ記事ばかり続けない。2026-12-26）"""
+    a, b = sns.get("first_from"), sns.get("first_to")
+    return bool(a and b) and str(a) <= day <= str(b) and n < int(sns.get("first_count", len(sns.get("x_posts", []))))
+
+
 def run(max_posts: int | None = None) -> int:
     """1日（日本時間）に最大 max_posts 件（既定は config の sns.posts_per_day）投稿する。
     1回の実行で投稿するのは1件まで。前の投稿から sns.min_hours_between 時間たっていなければ投稿しない
@@ -338,13 +345,15 @@ def run(max_posts: int | None = None) -> int:
         slug, posts = sns["slug"], sns.get("x_posts", [])
         n = state["posts"].get(slug, 0)
         if n < len(posts):
-            items.append({"n": n, "created": str(sns.get("created", "")), "slug": slug, "posts": posts, "url": sns.get("url")})
+            items.append({"n": n, "created": str(sns.get("created", "")), "slug": slug, "posts": posts, "url": sns.get("url"),
+                          "first": _first(sns, n, day)})
     items.sort(key=lambda x: x["created"], reverse=True)  # 新しい記事を先に
     items.sort(key=lambda x: x["n"])                      # 投稿回数が少ない記事を優先（安定ソート）
     sb = cfg["sns"].get("season_boost") or {}
     if sb and str(sb.get("from", "")) <= day <= str(sb.get("to", "")):  # 季節の記事を期間中だけ先に出す（2026-12-09 試行）
         boost = set(sb.get("slugs", []))
         items.sort(key=lambda x: x["slug"] not in boost)
+    items.sort(key=lambda x: not x["first"])  # 仕事始め・申し出の期限など、時期が決まっている告知はその期間だけ最優先（2026-12-26）
 
     queue = []
     # value_every 投稿に1回は、案件名を出さない役立つ投稿にする（宣伝ばかりにならないように。リンクはサイトのトップだけ）
