@@ -60,7 +60,7 @@ keyword: "空き家 害獣 遠方 屋根裏 物音 ハクビシン アライグ�
 
 出典：[環境省：鳥獣保護管理法の概要](https://www.env.go.jp/nature/choju/law/law1-1.html)、[環境省：外来生物法 何が禁止されているの？](https://www.env.go.jp/nature/intro/1law/regulation.html)、[横浜市：アライグマ・ハクビシン・クリハラリス（タイワンリス）による生活被害について](https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kankyohozen/katudo/yasei/yaseidoubutuhigai.html)、[大阪市東成区：イタチでお困りの方へ](https://www.city.osaka.lg.jp/higashinari/page/0000640074.html)、[八千代市：ハトやコウモリが家に巣を作り困っています](https://www.city.yachiyo.lg.jp/soshiki/40/21283.html)、[船橋市：野生動物との接し方](https://www.city.funabashi.lg.jp/machi/kankyou/010/p119625.html)（いずれも2026年12月13日確認）。
 
-アライグマのような特定外来生物は、**飼うこと・保管すること・運ぶこと・野外に放すこと**が原則として禁止されています。野外で捕まえて持ち帰ることは運搬にあたります（[環境省：外来生物法 何が禁止されているの？](https://www.env.go.jp/nature/intro/1law/regulation.html)、2026年12月13日確認）。捕まえたあとの扱いまで含めて、自治体か許可を受けた業者に任せるのが基本です。
+アライグマのような特定外来生物は、**飼うこと・保管すること・運ぶこと・野外に放すこと**が原則として禁止されています。野外で捕まえて持ち帰ることは運搬にあたります（[環境省：外来生物法 何が禁止されているの？](https://www.env.go.jp/nature/intro/1law/regulation.html)、2026年12月13日確認）。捕まえたあとの扱いまで含めて、自治体か、許可を受けた業者に任せるのが基本です。
 
 <!-- 編集メモ（据え置き・2026-12-14）：姿を見ていない段階での、音・ふんによる動物の見分け方は、自治体ごとに案内が違う。種類の判断は自治体や業者の現地確認に任せ、本文では言い切らない（2026-12-14 公式で確認できず：https://www.city.setagaya.lg.jp/01101/730.html 、https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kankyohozen/katudo/yasei/yaseidoubutuhigai.html 、https://www.city.osaka.lg.jp/higashinari/page/0000640074.html 。いずれも足音・ふんを被害や習性（ハクビシンのため糞）として書くだけで、姿を見ずに種類を見分ける方法は書いていない。世田谷区のQ&A PDF https://www.city.setagaya.lg.jp/documents/730/haharaqanda.pdf は404で読めなかった）【自治体ごとに違うため本文で言い切らない】-->
 
