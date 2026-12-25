@@ -49,7 +49,7 @@ VPNかんたん選択ガイドの「日本の固定IPアドレスを使う」場
 - **IP制限とは関係なく、フリーWi-Fiが不安なだけ**
   この場合は、まず固定IPが必要かどうかを考えるところから始めると選びやすくなります。「[フリーWi-Fiで仕事は危険？カフェ・帰省先の対策とVPN](cafe-free-wifi-safety-vpn.html)」で整理しています。
 
-固定IPが必要かどうかの判断のしかたと、取引先に送るIP登録依頼のメール例文は、「[フリーランスに固定IPは必要？取引先のIP登録とメール例文](freelance-kotei-ip-hitsuyou-mail-template.html)」にまとめています。
+固定IPが必要かどうかの判断のしかたと、取引先に送るIP登録依頼のメール例文は、「[フリーランスに固定IPは必要？取引先のIP登録とメール例文](freelance-kotei-ip-hitsuyou-mail-template.html)」にまとめています。個人事業主が仕事用に契約したときの費用の扱いは、「[フリーランスの固定IP・VPN代は経費？勘定科目と残す書類](freelance-fixed-ip-vpn-keihi.html)」で確かめられます。
 
 ## マイIPとセカイVPNの比較表
 
