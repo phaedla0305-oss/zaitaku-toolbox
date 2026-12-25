@@ -21,23 +21,26 @@ site:
   entry_points:
     - title: "自宅のネット回線を決めたい"
       note: "光回線・ホームルーター・引っ越し時のつなぎ回線・値上げをきっかけにした見直し"
-      slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost", "auhikari-price-up-telework-switch"]
+      slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost", "auhikari-price-up-telework-switch", "flets-hikari-koujihi-neage-moushikomi", "hikari-norikae-router-tsukaeru"]
     - title: "ホームルーターにしたら会社につながらない"
-      note: "VPNがつながらない・遅い、社内システムのIP制限で入れない"
-      slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied"]
+      note: "VPNがつながらない・遅い、社内システムのIP制限で入れない、夜だけ遅い"
+      slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied", "home-router-yoru-osoi-telework"]
+    - title: "賃貸で光回線の工事ができるか知りたい"
+      note: "管理会社への聞き方、断られたときの順番、マンションのVDSL"
+      slugs: ["rental-fiber-landlord-check", "rental-hikari-kyoka-sarenai-telework", "vdsl-telework-muri-mansion"]
     - title: "家の中で有線LANにしたい・有線が切れる"
-      note: "ドック経由の有線がスリープ後に切れる、別の部屋までLANケーブルを延ばしたい"
-      slugs: ["dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku"]
+      note: "会社PCにLAN端子がない、ドック経由の有線がスリープ後に切れる、別の部屋までLANケーブルを延ばしたい"
+      slugs: ["company-laptop-no-lan-port-usb-adapter", "usbc-charging-wired-lan-company-pc", "dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku", "lan-cable-door-gap-chintai"]
     - title: "会社のVPN・取引先のIP制限につながらない"
-      note: "帰省先・海外からの接続・固定IPが必要かの判断"
-      slugs: ["kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "freelance-fixed-ip-vpn-keihi", "sekai-vpn-myip-difference"]
+      note: "休み明けや方式の変更後の接続、帰省先・海外からの接続、固定IPが必要かの判断"
+      slugs: ["yasumiake-kaisha-vpn-tsunagaranai", "company-vpn-changed-home-not-connecting", "kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "freelance-fixed-ip-vpn-keihi", "sekai-vpn-myip-difference"]
     - title: "外で作業するときの通信が不安"
-      note: "カフェ・ホテル・マンションの無料Wi-Fi"
-      slugs: ["cafe-free-wifi-safety-vpn", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn"]
+      note: "カフェ・ホテル・マンションの無料Wi-Fi、のぞき見、テザリングの通信量"
+      slugs: ["cafe-free-wifi-safety-vpn", "cafe-telework-vpn-screen-peeping", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn", "tethering-company-pc-data-usage"]
     - title: "引っ越し・単身赴任・年末年始の準備"
       note: "住まいが変わる前、休みに入る前に確かめること"
       pin_until: "2027-01-04"  # 年末年始の準備が検索される時期だけトップの先頭に出す。過ぎると上の順（6番目）に戻る
-      slugs: ["nenmatsu-nenshi-telework-junbi-matome", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
+      slugs: ["nenmatsu-nenshi-telework-junbi-matome", "yasumiake-kaisha-vpn-tsunagaranai", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は build が同じ分類で被リンクの少ない記事を選ぶ）
   related:
     cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist", "hotel-wifi-company-vpn-shucchou"]
