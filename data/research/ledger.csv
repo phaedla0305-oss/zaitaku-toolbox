@@ -325,3 +325,26 @@ date,field,url,topic,knowledge_id,status
 2026-12-24,⑤トレンド,https://www.moj.go.jp/MINJI/minji05_00599.html,相続登記の義務の3年の数え始め（ChatGPT案を確認）,TRD-027,新規（補強）
 2026-12-24,⑤トレンド,https://houmukyoku.moj.go.jp/homu/page7_000017.html,相続登記の登録免許税の免税（今の制度）,TRD-027,新規（補強）
 2026-12-24,⑦新サイト,https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000030.html,被相続人居住用家屋等確認書の交付のQ&A,NEW-006,新規（補強）
+2026-12-25,④AIらしさ,https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf,公用文の係り受け・読点（Ⅲ-3 ク・サ・シ・ス。12/15 とは別の項）,WRT-021,新規（Q-093）
+2026-12-25,④AIらしさ,content/articles・properties/*/content/articles（自サイトの検証）,69記事の見出し980個の点検,WRT-022,新規（検証・Q-090）
+2026-12-25,④AIらしさ,https://support.google.com/analytics/answer/12195621?hl=ja,GA4 のエンゲージメント セッションの定義,WRT-023,新規（ChatGPT案を確認）
+2026-12-25,④AIらしさ,https://support.google.com/analytics/answer/9216061?hl=ja,GA4 の離脱クリックは別ドメインへのリンクで記録,WRT-023,新規（ChatGPT案を確認）
+2026-12-25,④AIらしさ,https://acris.aalto.fi/ws/portalfiles/portal/9920876/JBTC_submission.pdf,約款を図解にすると正答と速さが上がった実験（72人）,WRT-024,新規
+2026-12-25,④AIらしさ,https://digital.gov/guides/plain-language/design,米政府の手引き：込み入った関係は表に,WRT-024,新規（補強）
+2026-12-25,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止は継続・スマホのカードの年末年始の停止,TRD-025,更新
+2026-12-25,⑤トレンド,https://www.jpcert.or.jp/at/2026/at260040.html,Cisco ASA・FTD のVPNの脆弱性（CVE-2026-131524）,TRD-029,新規
+2026-12-25,⑤トレンド,https://www.ipa.go.jp/security/security-alert/2026/alert20261218_2.html,同上（IPA）,TRD-029,新規
+2026-12-25,⑤トレンド,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00052.html,1/4 から支給要件照会の結果をマイナポータルで確認,TRD-030,新規
+2026-12-25,⑤トレンド,https://www.mhlw.go.jp/content/001773999.pdf,同上のリーフレット（前提の3つ）,TRD-030,新規
+2026-12-25,⑦新サイト,https://www.city.niigata.lg.jp/kurashi/jyutaku/akiya/yokusei/akiyatokurei3000.files/akiya3000_tebiki1-1.pdf,空き家の特別控除の確認書：新潟市の手引き（1-1・1-2）,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/022/074/sinseir5.pdf,同：葛飾区の様式,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.city.kitakyushu.lg.jp/files/001136147.pdf,同：北九州市のチェックリスト（コピー不可の記載）,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.mlit.go.jp/jutakukentiku/house/content/001632832.pdf,同：国交省の通知（2024-01-01 改正）,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.cao.go.jp/bunken-suishin/teianbosyu/doc/r07/tb_r7fu_15mlit_328.pdf,同：添付書類の写しを認める事務連絡（2026-03-27）,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.city.kashiwa.lg.jp/jutaku/living_environment/jutaku/1577.html,同：柏市の郵送申請と日数,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.city.nerima.tokyo.jp/kurashi/sumai/akiya/30million.html,同：練馬区の郵送申請と日数,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.city.sapporo.jp/toshi/k-shido/akiya/hisouzokuninnkyojyuuyoukaoku.html,同：札幌市の郵送申請,NEW-006,新規（Q-103）
+2026-12-25,⑦新サイト,https://www.oflight.co.jp/ja/columns/employee-onboarding-it-checklist-2026,入社時のIT準備の逆算表（競合の中身）,NEW-008,更新（競合度）
+2026-12-25,⑦新サイト,（検索1回：賃貸 足音 管理会社 在宅勤務）,NEW-002 の競合度の確かめ直し,NEW-002,更新（変化なし）
+2026-12-25,④AIらしさ,https://www.w3.org/WAI/tutorials/tables/,表の見出しセルの示し方（ChatGPT案を確認）,WRT-024,新規（補強）
+2026-12-25,⑦新サイト,https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm,空き家の特別控除の入口の要件（ChatGPT案を確認）,NEW-006,更新（再確認）
