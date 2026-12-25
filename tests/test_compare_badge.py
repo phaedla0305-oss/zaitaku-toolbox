@@ -108,3 +108,17 @@ def test_order_and_amounts_unchanged():
     assert len(pos) == len(rows)
     for a, x in zip(pos, rows):
         assert tools._yen(tools.total(x, 24) / 24) in h[a:a + 6000]
+
+
+def test_construction_fee_remainder_is_included():
+    """工事費の分割割引は合計が工事費と同じで、途中解約の残りが総額に入る（Q-111、公式の額）"""
+    rows = {(r["service"], r["building"]): r for r in tools.load("hikari")["plans"]}
+    rest = {("ビッグローブ光 1ギガ", "戸建て"): 9504, ("ビッグローブ光 1ギガ", "マンション"): 9504,
+            ("ビッグローブ光 10ギガ", "戸建て"): 0, ("GMOとくとくBB光 10ギガ", "戸建て"): 8712}
+    for k, left in rest.items():
+        r = rows[k]
+        off = sum(d.get("once", 0) + d.get("monthly", 0) * d.get("months", 0) for d in r["discounts"])
+        assert off == r["construction_fee"] and not r.get("uncounted")
+        base = {**r, "construction_fee": 0, "discounts": []}
+        assert tools.total(r, 24) - tools.total(base, 24) == left
+        assert tools.total(r, 36) == tools.total(base, 36)
