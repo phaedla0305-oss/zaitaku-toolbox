@@ -1,0 +1,25 @@
+# 15. テスト: プログラム・設定・比較データを変えたら tests/ を動かす（2026-12-27）
+# 「3. 法令チェック」は記事と設定のPRでだけ動き、tests/ は動かさない。計算や投稿の決まりを直したPRが無検査にならないようにする
+# 投稿・有料APIの呼び出しはしない（秘密の値を渡していない）
+name: 15. テスト
+on:
+  pull_request:
+    paths: ["affteam/**", "tests/**", "content/**", "data/compare/**", "data/sns_value_posts.json", "config.yaml", "properties/**", "requirements.txt", ".github/workflows/**"]
+  push: # 1本ずつは合格でも、まとめてマージした後の組み合わせで崩れることがあるため
+    branches: [main]
+    paths: ["affteam/**", "tests/**", "content/**", "data/compare/**", "data/sns_value_posts.json", "config.yaml", "properties/**", "requirements.txt", ".github/workflows/**"] # 上と同じ
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt pytest
+      - run: node --version # ないと画面側の計算の試験が黙って飛ばされるので、ここで止める
+      - run: python -m pytest -q tests
