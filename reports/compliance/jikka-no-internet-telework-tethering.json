@@ -1,14 +1,1 @@
-[
-  {
-    "severity": "warn",
-    "quote": "100%",
-    "reason": "100%表現は根拠が必要",
-    "where": "記事"
-  },
-  {
-    "severity": "warn",
-    "quote": "faq.povo.jp",
-    "where": "記事",
-    "reason": "未分類の外部リンク：faq.povo.jp。提携先なら advertiser_domains、公共・中立の出典なら compliance.source_domains に入れる"
-  }
-]
+[]
