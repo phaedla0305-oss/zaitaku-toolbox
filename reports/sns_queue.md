@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## jikka-no-internet-telework-tethering（案 v5）
-
-```
-【PR】実家で仕事をする機会が増えそうなら、まず会社のルール、次に仕事の通信量とスマホの残り容量を確認。長期・繰り返し滞在する場合のホームルーターの検討条件も、提携サービスの案内とあわせて記事で紹介します。
-https://zaitaku-toolbox.com/articles/jikka-no-internet-telework-tethering.html?utm_source=x&utm_medium=social&utm_campaign=jikka-no-internet-telework-tethering&utm_content=v5
-```
-
 ## year-end-overseas-remote-work-checklist（案 v5）
 
 ```
