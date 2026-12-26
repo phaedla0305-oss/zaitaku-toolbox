@@ -368,3 +368,23 @@ date,field,url,topic,knowledge_id,status
 2026-12-26,⑧AIビジネス,https://developers.google.com/search/docs/crawling-indexing/http-network-errors?hl=ja,200でも中身がエラーのページ（ソフト404。ChatGPT案を確認）,AIB-024,新規（補強）
 2026-12-26,③UI,https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_37.pdf,比較広告の3つの要件（ChatGPT案を確認）,UI-019,新規
 2026-12-26,③UI,（自サイト：光回線の比較ツール27件の計算条件）,途中解約の工事費の残りを含む行と含まない行,UI-019,新規（自サイトの検証）
+2026-12-27,②成功事例,https://library.libecity.com/articles/01M29HD8P77J0PJ5P1M0HRXF5G,2年・87記事・603円で閉鎖した報告,CAS-009,新規
+2026-12-27,②成功事例,https://library.libecity.com/articles/01M8PEH3M94VX9N93SRE5N2RV7,17日・32記事で初収益108円,CAS-010,新規
+2026-12-27,②成功事例,https://teppei19980914.github.io/HomePage/en/blog/20260514-seo-one-month-report/,個人ブログの最初の約2か月の検索の数字,CAS-011,新規
+2026-12-27,②成功事例,https://dev.to/metsander/from-0-to-27k-search-impressions-on-a-developer-portfolio-in-90-days-j0i,3か月で表示27188・クリック46（1記事に約85%）,CAS-012,新規
+2026-12-27,⑤トレンド,https://flets.com/2035denwa/,加入電話の終了：NTT東日本の案内,TRD-033,新規
+2026-12-27,⑤トレンド,https://www.soumu.go.jp/main_content/001097461.pdf,同：先行実施の対象と移行の状況（NTT東西の資料）,TRD-033,新規
+2026-12-27,⑤トレンド,https://www.ntt-west.co.jp/denwa/2035denwa/pre_area.html,同：NTT西日本の先行地域の調べ方,TRD-033,新規
+2026-12-27,⑤トレンド,https://www.kokusen.go.jp/news/data/n-20220426_1.html,以前のIP網への切り替えは手続き不要（ChatGPT案を確認）,TRD-033,新規（補強）
+2026-12-27,⑤トレンド,https://netshop.impress.co.jp/n/2026/10/05/16820,佐川急便の運賃改定（2027-01-01）,TRD-034,新規
+2026-12-27,⑤トレンド,https://www.itmedia.co.jp/mobile/articles/2612/24/news090.html,ドコモの通信障害への行政指導,TRD-026,更新（新しい日付）
+2026-12-27,⑥商品,https://www.post.japanpost.jp/assets/docs/service/yu-pack/goriyou_annai.pdf,ゆうパックの不在の荷物の保管,PRD-025,新規（Q-095 の一部）
+2026-12-27,⑥商品,https://www.sagawa-exp.co.jp/terms/ouketori.html,佐川の営業所受取サービスの保管,PRD-025,新規（Q-095 の一部）
+2026-12-27,⑥商品,https://knowledge.workspace.google.com/admin/gmail/advanced/redirect-or-forward-gmail-messages-to-another-user,Google Workspace のリダイレクトと転送,PRD-026,新規（Q-089 の一部）
+2026-12-27,⑥商品,https://learn.microsoft.com/ja-jp/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide,共有メールボックスの上限と制限,PRD-026,新規（Q-089 の一部）
+2026-12-27,⑦新サイト,https://flets.com/support/hikaridenwa/cancel/,ひかり電話だけの解約とルーター,NEW-006,更新（Q-109）
+2026-12-27,⑦新サイト,https://flets.com/support/flets-hikari/cancel/,フレッツ光の解約とひかり電話,NEW-006,更新（Q-109）
+2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/denwa/tetsuduki/stop/gaiyou.html,加入電話の解約・休止・中断の違い,NEW-006,更新（Q-109）
+2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/denwa/2035denwa/information.html,移る先の電話と緊急通報装置,NEW-006,更新（Q-109）
+2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/share/inquire.html,NTT西日本の代理の申込みと委任状,NEW-006,更新（Q-113）
+2026-12-27,⑦新サイト,（検索2回：実家 固定電話 サービス終了 書面 家族）,記事候補の競合度,NEW-006,更新（競合度）
