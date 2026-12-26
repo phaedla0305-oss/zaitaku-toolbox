@@ -89,16 +89,15 @@ def test_speed_label_matches_filter():
     assert 'value="1">1〜2.5ギガ<' in _html("hikari") and "sp===1&&r.speed>2.5" in tools.JS
 
 
-def test_uncounted_rows_are_marked_and_explained():
+def test_unsure_rows_are_marked_and_explained():
     rows = tools.load("hikari")["plans"]
-    n = sum(1 for r in rows if r.get("uncounted"))
+    n = sum(1 for r in rows if r.get("unsure"))
     h, r = _html("hikari"), _html("router")
-    assert n and h.count(tools.UNCOUNTED) == n and h.count(tools.UNEVEN) == 1 and " data-uneven " in h
+    assert n and h.count(tools.UNSURE) == n and h.count(tools.UNEVEN) == 1 and " data-uneven " in h
     assert tools.UNEVEN not in r and "data-uneven" not in r
-    for x in rows:  # 注記に「含めていない」と書いた解約時の費用がある行は、必ず印が付く
-        if re.search(r"(支払う|途中解約の残り|その分|解約料の額|解約金|解約精算金|宅内工事費の精算)[^。]*含めていない", x.get("note", "")):
-            assert x.get("uncounted"), x["service"]
-    assert "その分も含めて計算" not in tools.load("hikari")["calc_note"]
+    for x in rows:  # 未確認の条件がある行は印が付き、何が未確認かを書く。解約時の費用を外した行は残さない
+        assert bool(x.get("unsure")) == ("未確認：" in x.get("note", "")), x["service"]
+        assert not re.search(r"(途中解約の残り|解約料の額|解約金|解約精算金|宅内工事費の精算)[^。]*含めていない", x.get("note", "")), x["service"]
 
 
 def test_order_and_amounts_unchanged():
@@ -118,7 +117,59 @@ def test_construction_fee_remainder_is_included():
     for k, left in rest.items():
         r = rows[k]
         off = sum(d.get("once", 0) + d.get("monthly", 0) * d.get("months", 0) for d in r["discounts"])
-        assert off == r["construction_fee"] and not r.get("uncounted")
+        assert off == r["construction_fee"] and not r.get("unsure")
         base = {**r, "construction_fee": 0, "discounts": []}
         assert tools.total(r, 24) - tools.total(base, 24) == left
         assert tools.total(r, 36) == tools.total(base, 36)
+
+
+TERMS = (12, 24, 36, 48, 60)
+
+
+def test_end_fee_totals_match_official_amounts():
+    """使う期間の最後の月に解約したときの総額（Q-111、2026-12-27 に公式で確認した額）"""
+    rows = {(r["service"], r["building"]): r for r in tools.load("hikari")["plans"]}
+    # 月ごとの支払いを足し上げた額と一致すること
+    def paid(m, fee, first=0):
+        return first + sum(fee(i) for i in range(1, m + 1))
+    y = lambda a, b, c: lambda i: 0 if i == 1 else a if i <= 24 else b if i <= 48 else c
+    bbiq = lambda base, low: lambda i: 0 if i == 1 else low if i <= 12 else base
+    eo = lambda i: 3280 if i <= 12 else 5500
+    simple = lambda i: 0 if i <= 6 else 500 if i <= 12 else 5500
+    eo_left = lambda m: 29700 - sum(1249 if i == 2 else 1237 for i in range(2, min(m - 1, 25) + 1))
+    bb_left = lambda m: max(43560 - 1210 * (m - 1), 0)
+    for m in TERMS:
+        renew, bb_free = m % 24 == 0, m == 36
+        want = {
+            ("ピカラ光ねっと 1G ホーム", "戸建て"): paid(m, y(4950, 4840, 4730)) + (0 if renew else y(4950, 4840, 4730)(m)) + (12540 if m == 12 else 0),
+            ("ピカラ光ねっと 1G マンション", "マンション"): paid(m, y(3740, 3740, 3608)) + (0 if renew else y(3740, 3740, 3608)(m)) + (12540 if m == 12 else 0),
+            ("ピカラ光ねっと 10G ホーム", "戸建て"): paid(m, y(6600, 6490, 6380)) + (0 if renew else y(6600, 6490, 6380)(m)) + (12540 if m == 12 else 0),
+            ("BBIQ 1ギガ ホーム", "戸建て"): paid(m, bbiq(5830, 3300), 880) + bb_left(m) + (0 if bb_free else 5830),
+            ("BBIQ 10ギガ ホーム", "戸建て"): paid(m, bbiq(6820, 4290), 880) + bb_left(m) + (0 if bb_free else 6820),
+            ("eo光ネット 1ギガ", "戸建て"): paid(m, eo, 3300) + eo_left(m) + (5000 if m <= 24 else 0),
+            ("eo光 シンプルプラン 10ギガ", "戸建て"): paid(m, simple, 3300) + eo_left(m),
+        }
+        for k, v in want.items():
+            assert tools.total(rows[k], m) == v, (k, m)
+    assert tools.total(rows[("BBIQ 1ギガ ホーム", "戸建て")], 24) == 128700
+    assert tools.total(rows[("BBIQ 10ギガ ホーム", "戸建て")], 24) == 152460
+
+
+def test_half_yen_rounds_up_like_js():
+    assert [tools._yen(x) for x in (0.5, 1.5, 2.5, 5362.5, 5363.5)] == ["1円", "2円", "3円", "5,363円", "5,364円"]
+
+
+@pytest.mark.skipif(not NODE, reason="node がない")
+@pytest.mark.parametrize("kind", ["hikari", "router"])
+def test_js_total_and_rounding_match_python(kind):
+    """ブラウザの計算と、最初に出す計算が、期間・スマホの全部の組で同じ円になる"""
+    rows = tools.load(kind)["plans"]
+    phones = [""] + sorted({k for r in rows for k in (r.get("smartphone_set") or {})})
+    body = tools.JS.replace("<script>(function(){", "", 1)
+    src = body[:body.index("document.querySelectorAll")] + (
+        "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+        "console.log(JSON.stringify(d.rows.map(r=>d.terms.map(m=>d.phones.map(p=>yen(tot(r,m,p)/m))))))")
+    got = subprocess.run([NODE, "-e", src], input=json.dumps({"rows": rows, "terms": TERMS, "phones": phones}, ensure_ascii=False),
+                         capture_output=True, text=True, encoding="utf-8")
+    assert got.returncode == 0, got.stderr
+    assert json.loads(got.stdout) == [[[tools._yen(tools.total(r, m, p) / m) for p in phones] for m in TERMS] for r in rows]

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -25,11 +26,11 @@ RULES = {"hikari": r"光回線|ひかり|光の値上げ|開通待ち|単身赴�
 
 
 HINT_AREA = "一部の地域だけのサービスも含みます。地域を選ぶと、提供地域が合うものに絞れます"
-UNEVEN = "比べる条件がそろっていません。「途中解約の費用に未算入あり」の行は、途中でやめると実際の負担がこの額より高くなることがあります。順番は目安として見て、申し込む前に公式サイトで確かめてください"
+UNEVEN = "「計算の条件に一部未確認あり」の行は、公式の説明だけでは決めきれない点が残っていて、実際の負担がこの額と違うことがあります（内容は「?」に表示）。順番は目安として見て、申し込む前に公式サイトで確かめてください"
 HINT_ONLY = "選んだものが、今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
 HINT_NONE_ROUTER = "この表に、条件に合うものはありません。回線を「すべて」に戻してください"
 HINT_NONE = "この表に、条件に合うものはありません。速度や回線を「すべて」に戻すか、地域を変えてください"
-UNCOUNTED = '<small class="tool-un">途中解約の費用に未算入あり</small>'
+UNSURE = '<small class="tool-un">計算の条件に一部未確認あり</small>'
 COMPARE_WORDS = r"比べ|比較|乗り換え|選び|つなぎ|値上げ|判断|単身赴任|4択|どっち|総額"
 
 
@@ -51,9 +52,11 @@ def total(row: dict, months: int, phone: str = "") -> int:
     """使う期間の総額（税込）。月額×月数＋事務手数料＋工事費・端末代−公式の割引＋期間の途中でやめたときの解約金−スマホのセット割"""
     t = row["monthly"] * months + (row.get("admin_fee") or 0) + (row.get("construction_fee") or 0) + (row.get("device_price") or 0)
     for d in row.get("discounts") or []:
-        t -= d.get("once", 0) + d.get("monthly", 0) * min(months, d.get("months", months))
+        t -= d.get("once", 0) + d.get("monthly", 0) * min(max(months - d.get("from", 1) + 1, 0), d.get("months", months))
     cy = row.get("contract_years") or 0
-    if cy and months % (12 * cy):
+    if row.get("end_fee"):  # その月に解約したときの額（工事費の残り＋解約金）を公式から1つずつ決めた行
+        t += row["end_fee"][months]
+    elif cy and months % (12 * cy):
         t += row.get("penalty") or 0
     if phone:
         t -= (row.get("smartphone_set") or {}).get(phone, 0) * months
@@ -61,14 +64,14 @@ def total(row: dict, months: int, phone: str = "") -> int:
 
 
 def _attr(row: dict) -> str:
-    keep = {k: row.get(k) for k in ("monthly", "admin_fee", "construction_fee", "device_price", "discounts", "contract_years", "penalty", "smartphone_set")}
+    keep = {k: row.get(k) for k in ("monthly", "admin_fee", "construction_fee", "device_price", "discounts", "contract_years", "penalty", "end_fee", "smartphone_set")}
     filt = {"building": row.get("building", ""), "speed": row.get("speed_gbps") or 0, "line": row.get("line", ""),
             "area": row.get("area") or ["全国"], "carrier": row.get("carrier_line", "")}
     return html.escape(json.dumps({**keep, **filt}, ensure_ascii=False), quote=True)
 
 
 def _yen(n: int | float | None) -> str:
-    return "—" if n is None else f"{int(round(n)):,}円"
+    return "—" if n is None else f"{math.floor(n + 0.5):,}円"  # 0.5円は切り上げ（JS の Math.round と同じ。round は偶数へ丸める）
 
 
 def render(kind: str, slug: str, aff_link) -> str:
@@ -95,7 +98,7 @@ def render(kind: str, slug: str, aff_link) -> str:
         trs.append(
             f'<tr data-row="{_attr(r)}"><td class="cmp-col"><label class="cmp-l"><input type="checkbox" class="cmp-ck" aria-label="{name}を比べる"></label></td>'
             f'<td class="tool-svc st-h"><span class="tool-best" hidden>この表で実質月額が最安</span><span class="tool-ini" aria-hidden="true">{html.escape(r["service"][:1])}</span>'
-            f'<b>{name}</b><small>{html.escape(sub)}</small>{UNCOUNTED if r.get("uncounted") else ""}</td>'
+            f'<b>{name}</b><small>{html.escape(sub)}</small>{UNSURE if r.get("unsure") else ""}</td>'
             f'<td class="num" data-label="月額">{_yen(r["monthly"])}</td><td class="num tool-init" data-label="初期費用">{_yen(init)}</td>'
             f'<td class="num tool-eff" data-label="実質月額"><strong>{_yen(total(r, 24) / 24)}</strong>'
             f'<button type="button" class="tool-q" aria-label="計算の内訳" data-note="{notes}">?</button></td>'
@@ -121,7 +124,7 @@ def render(kind: str, slug: str, aff_link) -> str:
                   '<label><input type="radio" name="o" value="mon">月額が安い順</label></div>')
     calc = d.get("calc_note", "")
     # 計算の条件がそろわない行が1つでもあれば「最安」と言えないので、札を出さず、表の前で断る（2026-12-26、UI-019）
-    uneven = any(r.get("uncounted") for r in rows)
+    uneven = any(r.get("unsure") for r in rows)
     # 地域を選ぶ前は、一部の府県だけのサービスも並ぶ。申し込めない人にも「最安」と見えないよう、札は地域を選んでから付ける（2026-12-26、UI-018）
     hint = HINT_AREA if kind == "hikari" else ""
     return (f'<section class="tool" data-tool="{kind}"{" data-uneven" if uneven else ""} aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
@@ -140,7 +143,7 @@ def render(kind: str, slug: str, aff_link) -> str:
 
 
 JS = ("<script>(function(){function tot(r,m,ph){var t=r.monthly*m+(r.admin_fee||0)+(r.construction_fee||0)+(r.device_price||0);"
-      "(r.discounts||[]).forEach(function(d){t-=(d.once||0)+(d.monthly||0)*Math.min(m,d.months||m)});var cy=r.contract_years||0;if(cy&&m%(12*cy))t+=r.penalty||0;"
+      "(r.discounts||[]).forEach(function(d){t-=(d.once||0)+(d.monthly||0)*Math.min(Math.max(m-(d.from||1)+1,0),d.months||m)});var cy=r.contract_years||0;if(r.end_fee)t+=r.end_fee[m];else if(cy&&m%(12*cy))t+=r.penalty||0;"
       "if(ph&&r.smartphone_set&&r.smartphone_set[ph])t-=r.smartphone_set[ph]*m;return t}"
       "function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}"
       "document.querySelectorAll('section.tool').forEach(function(s){var f=s.querySelector('form'),tb=s.querySelector('tbody'),rows=Array.prototype.slice.call(tb.rows),only=false;"
