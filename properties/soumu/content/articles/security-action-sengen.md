@@ -3,7 +3,7 @@ title: "SECURITY ACTIONとは。補助金で求められる宣言の順番"
 description: "SECURITY ACTIONは、中小企業が情報セキュリティ対策への取り組みを自ら宣言するIPAの制度で、デジタル化・AI導入補助金（旧IT導入補助金）では一つ星か二つ星の宣言が必須です。宣言の方法と順番、6か条、自社診断と基本方針の作り方を整理しました。"
 slug: security-action-sengen
 date: 2026-12-13
-updated: "2026-12-14"
+updated: 2026-12-27
 review_by: 2027-04-30   # 仕様：SECURITY ACTIONの申込方法は2026年4月に変わったばかり。補助金の年度替わり（2027年度の公募要領）に合わせてIPA・各補助金の公式と照合
 program_id: none
 keyword: "SECURITY ACTION 宣言 方法 一つ星 二つ星 IT導入補助金 デジタル化・AI導入補助金 自己宣言ID"
@@ -26,13 +26,12 @@ IPAの説明をまとめます（[IPA：SECURITY ACTIONとは？](https://www.ip
 | どんな制度か | 中小企業が、情報セキュリティ対策に取り組むことを自ら宣言する制度 |
 | 認定か | 認定ではない。「認定を受けました」「取得しました」ではなく「宣言しました」と書くよう注意されている |
 | 有効期間 | 自己宣言に有効期間はない（ただし、申込みに使うGビズIDには有効期間があり、更新が要る） |
+| 費用 | 実施に費用はかからない（[経済産業省](https://www.meti.go.jp/policy/netsecurity/security_action.html)、2026年12月27日確認） |
 | ロゴマーク | 宣言した段階のロゴマークを無料で使える（使うかどうかは任意） |
 | 公表 | 宣言事業者は、事業者名などがIPAのサイトで公表される |
 | 個人事業主 | 申し込める（GビズIDプライムが要る） |
 
 出典：[IPA：SECURITY ACTIONとは？](https://www.ipa.go.jp/security/security-action/sa/)、[IPA：よくある質問](https://www.ipa.go.jp/security/security-action/faq/)、[IPA：自己宣言の申込方法](https://www.ipa.go.jp/security/security-action/entry/)、いずれも2026年12月13日確認。
-
-<!-- 要確認: 自己宣言そのものの申込料の有無。IPAのページで「ロゴマークは無料」との記載は確認できたが、申込料について明記した箇所は見つけられなかった。FAQ・問い合わせページで確かめて追記する（2026-12-14 公式で確認できず：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/sa/ 。いずれも申込料の記載はなく、無料と明記されているのはロゴマークの使用だけ）（2026-12-15 確認：https://www.ipa.go.jp/security/security-action/faq/ 、https://www.ipa.go.jp/security/security-action/entry/ 、https://www.ipa.go.jp/security/security-action/ 、https://www.ipa.go.jp/security/security-action/news/sa-notice-202602.html 、https://sme-security.ipa.go.jp/ 。いずれも申込料・手数料の記載はなく、費用の記載はFAQの「ロゴマークは無料でご使用いただけます。」だけ）【期限 2026-12-28／確かめ方：IPA SECURITY ACTIONのFAQ・申込みページを再確認。なければ運営者がIPAに問い合わせ】-->
 
 ### 一つ星と二つ星の違い
 
@@ -207,6 +206,9 @@ IPAの「自己宣言の申込方法」に沿って並べます（[IPA：自己�
 **Q. 対策がまだ何もできていなくても宣言できますか？**
 A. 一つ星は、IPAの案内で「対策実施前でもお申込みいただけます」とされています。宣言したあとに6か条に取り組みます。二つ星は、自社診断の実施と基本方針の外部公開を済ませてから申し込みます。
 
+**Q. 自己宣言の申込みに費用はかかりますか？**
+A. かかりません。経済産業省は、SECURITY ACTIONを実施するために費用はかからないと案内しています。ロゴマークもIPAのFAQで無料とされています。宣言した対策を進めるためにウイルス対策ソフトなどを新しく買う場合は、その代金は別です。
+
 **Q. デジタル化・AI導入補助金は、一つ星と二つ星のどちらが必要ですか？**
 A. IPAの案内では、一つ星か二つ星のどちらかの宣言が必須です。どちらでも申請の要件は満たせます。
 
@@ -224,6 +226,7 @@ A. 申込みはGビズIDでのログインが前提です。持続化補助金�
 
 ## 出典
 
+- 経済産業省「[ここから始めるセキュリティ！ SECURITY ACTION自己宣言](https://www.meti.go.jp/policy/netsecurity/security_action.html)」（2026年12月27日確認）
 - GビズID「[よくある質問](https://gbiz-id.go.jp/top/faq/faq.html)」（2026年12月14日確認）
 - GビズID「[GビズID トップページ](https://gbiz-id.go.jp/top/)」（2026年12月14日確認）
 - IPA「[SECURITY ACTION よくある質問](https://www.ipa.go.jp/security/security-action/faq/)」（2026年12月14日確認）
