@@ -739,6 +739,7 @@ def run() -> int:
                                               og_image=f"{base}/images/og/site.png" if (ARTICLES_DIR.parent / "images" / "og" / "site.png").exists() else ""))
 
     # 404ページ（GitHub Pages はルートの 404.html を使う。どの階層のURLでも崩れないよう絶対パスで組む。noindex）
+    # Cloudflare Workers の2サイト（shikaku・soumu）は、wrangler.jsonc の not_found_handling: 404-page でこのファイルを返す（2026-12-28）
     popular = [by_slug[sl] for ep in s.get("entry_points", []) for sl in ep.get("slugs", []) if sl in by_slug]
     seen, picks = set(), []
     for a in popular + sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True):

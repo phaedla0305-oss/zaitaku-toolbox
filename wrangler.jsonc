@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers で配信する2サイト（shikaku・soumu）の共通設定（2026-12-28）。
+  // 名前と公開フォルダは、これまでどおり Cloudflare の公開コマンド（--name・--assets）で渡す。ここには書かない。
+  // 見つからないURLに 404.html を返す（ステータスは404のまま）。書かないと本文が空の404になる。
+  // jikka（Cloudflare Pages）は pages_build_output_dir のないこのファイルを使わない。
+  "compatibility_date": "2026-12-01",
+  "assets": { "not_found_handling": "404-page" }
+}
