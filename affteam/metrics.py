@@ -16,10 +16,17 @@ import os
 import re
 import urllib.parse
 
-from .config import REPORTS_DIR, load_config, write_json, write_text
+from .config import PRIVATE_DIR, load_config, write_json
 
 SLUG_RE = re.compile(r"/articles/([a-z0-9-]+)\.html")
 GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
+
+
+def public_status(v: dict) -> str:
+    """公開のログ・レポートに出す取得状況。エラーの文にはプロパティやアカウントの情報が入りうるので、種類だけにする。"""
+    if v.get("status") != "取得":
+        return "未取得"
+    return "取得" if v.get("pages_status", "取得") == "取得" else "一部未取得"
 
 
 def _slug(path: str) -> str | None:
@@ -28,7 +35,8 @@ def _slug(path: str) -> str | None:
 
 
 def _period(days: int, include_today: bool = False) -> tuple[str, str]:
-    end = dt.date.today() - dt.timedelta(days=0 if include_today else 1)
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()  # 実行環境の時計によらず日本時間
+    end = today - dt.timedelta(days=0 if include_today else 1)
     return (end - dt.timedelta(days=days - 1)).isoformat(), end.isoformat()
 
 
@@ -163,6 +171,9 @@ def gsc(start: str, end: str) -> dict:
         prows, err = _fetch(prop, ["page"])
         if prows is None:
             return {"status": f"未取得（Search Console API page {err}）", "property": prop}
+        # Search Console は確定した日だけを返す。最後の日付が期間の終わりより前なら、残りの日は 0 ではなく未取得
+        drows, _ = _fetch(prop, ["date"])
+        data_through = max((r["keys"][0] for r in drows), default=None) if drows is not None else None
         pages: dict[str, dict] = {}
         page_notes, query_notes = [], []
 
@@ -234,7 +245,7 @@ def gsc(start: str, end: str) -> dict:
                            json={"inspectionUrl": url, "siteUrl": prop})
             res = ir.json().get("inspectionResult", {}).get("indexStatusResult", {}) if ir.status_code == 200 else {}
             index[_slug(url) or url] = res.get("coverageState") or f"取得失敗 {ir.status_code}"
-        return {"status": "取得", "property": prop, "legacy": legacy_status,
+        return {"status": "取得", "property": prop, "legacy": legacy_status, "data_through": data_through,
                 "aggregation": "記事の表示・クリック＝page 単位の合計（匿名の検索語を含む）。queries＝page＋query の内訳（合計と一致しない）",
                 # page 単位の合計がすべてのプロパティで取れたか。欠けたら記事の表示・クリックは未取得として扱う
                 "pages_status": "取得" if pages_ok else "一部未取得",
@@ -289,8 +300,7 @@ def snapshot(days: int = 28, include_today: bool = False) -> dict:
 
 def run(days: int = 28, include_today: bool = False) -> dict:
     snap = snapshot(days, include_today)
-    write_json(REPORTS_DIR / "metrics_snapshot.json", snap)
-    print(json.dumps({k: (v if k == "period" else {"status": v.get("status")}) for k, v in snap.items()},
+    write_json(PRIVATE_DIR / "metrics_snapshot.json", snap)  # 数字の詳細はコミットしない（.gitignore の .private/）
+    print(json.dumps({k: (v if k == "period" else {"status": public_status(v)}) for k, v in snap.items()},
                      ensure_ascii=False))
-    print(json.dumps(snap, ensure_ascii=False)[:6000])
     return snap

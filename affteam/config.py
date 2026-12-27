@@ -28,6 +28,7 @@ ARTICLES_DIR = SITE_ROOT / "content" / "articles"
 SNS_DIR = SITE_ROOT / "content" / "sns"
 REPORTS_DIR = SITE_ROOT / "reports"
 METRICS_DIR = DATA_DIR / "metrics"
+PRIVATE_DIR = SITE_ROOT / ".private"  # コミットしない（.gitignore）。計測の数字の詳細
 SITE_DIR = SITE_ROOT / "_site"
 
 
@@ -41,7 +42,8 @@ def is_dry_run() -> bool:
 
 
 def today() -> str:
-    return _dt.date.today().isoformat()
+    """日本時間の今日。実行環境（GitHub Actions は UTC）の時計にはよらない（2026-12-28）。"""
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date().isoformat()
 
 
 def render(name: str, **values) -> str:

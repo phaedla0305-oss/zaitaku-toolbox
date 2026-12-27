@@ -533,7 +533,7 @@ function renderRoadmap(){
 renderRoadmap();setInterval(renderRoadmap,60*60*1000);
 
 /* ---------- 成果・売上（チームのリポジトリの計測データ。30分おき） ----------
-   週の数字：reports/metrics_snapshot.json（毎週月曜の週次で更新。GA4・Search Console・A8 のクリック）
+   週の数字：reports/metrics_snapshot.json（2026-12-28 から更新を止めている。数字の詳細は公開しない。残っている期間の値を期間つきで出す）
    今月の成果と売上：data/metrics/asp/*.csv（A8 の管理画面から追記。確定・発生＝承認待ち。否認は数えない） */
 const RAW="https://raw.githubusercontent.com/"+REPO+"/main/";
 const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
@@ -571,7 +571,7 @@ async function metrics(){
     barLabel.textContent=`今月 ${yen(total)} ／ 目標 月¥200,000（${(ratio*100).toFixed(ratio<.1?1:0)}%）  確定 ${yen(fixedY)}・承認待ち ${yen(pendY)}`;
     document.getElementById("s-yen").textContent=yen(total);
     rmA8=byM;rmA8err="";renderRoadmap();
-    boardNote.textContent=`計測：毎週月曜に更新（${md(per.end)}まで）・今月の成果はA8の記録から`;
+    boardNote.textContent=`計測：${md(per.end)}までの記録（以後の数字は公開していません）・今月の成果はA8の記録から`;
   }catch(err){boardNote.textContent="計測データを読めませんでした（"+err.message+"）。30分後に再試行";if(!rmA8){rmA8err=err.message;renderRoadmap()}}
 }
 metrics();setInterval(metrics,30*60*1000);

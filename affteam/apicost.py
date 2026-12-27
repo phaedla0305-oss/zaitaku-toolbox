@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -15,12 +16,13 @@ PRICE = {"in": 4 / 1e6, "out": 20 / 1e6, "search": 0.01}
 STEPS = {  # ワークフロー → 工程名
     "1-plan.yml": "調査・企画", "2-produce.yml": "制作・点検", "6-measure.yml": "効果測定",
     "7-recheck.yml": "再チェック", "9-sns-draft.yml": "SNS案",
+    "11-rewrite.yml": "改稿", "12-sns-refill.yml": "投稿文の補充",  # Claude を使うのに集計から漏れていた（2026-12-28）
 }
+RUN_LIMIT = 500
 TOK = re.compile(r"\[API\] Claude 使用トークン: 入力 (\d+) / 出力 (\d+) / キャッシュ読込 \d+ / Web検索 (\d+)回")
 
 
 def _gh(args: list[str]) -> str:
-    import os
     env = dict(os.environ)
     if os.getenv("ACTIONS_READ_TOKEN"):  # 実行ログの読み取りは、読み取り専用のトークンで行う
         env["GH_TOKEN"] = os.environ["ACTIONS_READ_TOKEN"]
@@ -28,20 +30,27 @@ def _gh(args: list[str]) -> str:
 
 
 def collect(start: str, end: str) -> dict:
+    """start〜end は日本時間の日付（両端を含む）。1件でも実行ログを読めなければ、少なく数えずに「未取得」を返す。"""
     if not shutil.which("gh"):
         return {"status": "未取得（gh がない）"}
     rows = {}
     try:
         for wf, step in STEPS.items():
-            runs = json.loads(_gh(["run", "list", "--workflow", wf, "--created", f"{start}..{end}",
-                                   "--limit", "100", "--json", "databaseId"]) or "[]")
+            runs = json.loads(_gh(["run", "list", "--workflow", wf, "--created",
+                                   f"{start}T00:00:00+09:00..{end}T23:59:59+09:00",
+                                   "--limit", str(RUN_LIMIT), "--json", "databaseId,conclusion"]) or "[]")
+            if len(runs) >= RUN_LIMIT:
+                return {"status": f"未取得（{step}の実行が多く、すべてを数えられない）"}
             r = rows.setdefault(step, {"runs": len(runs), "claude_calls": 0, "chatgpt_calls": 0,
                                        "input": 0, "output": 0, "search": 0})
             for run in runs:
+                # 自分自身（まだ Claude を呼んでいない）と、動かなかった実行は数えない
+                if str(run["databaseId"]) == os.getenv("GITHUB_RUN_ID") or run.get("conclusion") == "skipped":
+                    continue
                 try:
                     log = _gh(["run", "view", str(run["databaseId"]), "--log"])
                 except subprocess.CalledProcessError:
-                    continue
+                    return {"status": f"未取得（{step}の実行ログを読めない）"}
                 r["chatgpt_calls"] += log.count("[API] ChatGPT 呼び出し")
                 for m in TOK.finditer(log):
                     r["claude_calls"] += 1
@@ -53,7 +62,7 @@ def collect(start: str, end: str) -> dict:
         total = round(sum(r["usd_estimate"] for r in rows.values()), 2)
         return {"status": "取得", "steps": rows, "usd_estimate_total": total}
     except Exception as e:
-        return {"status": f"未取得（{type(e).__name__}: {str(e)[:150]}）"}
+        return {"status": f"未取得（{type(e).__name__}）"}
 
 
 def markdown(c: dict, period: dict) -> str:

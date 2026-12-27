@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "0 22 * * 0"   # 月曜 7:00 JST（企画の2時間前 → 学びが企画に反映される）
   workflow_dispatch:
+concurrency: { group: measure, cancel-in-progress: false }   # 定時と手動が重なったら順番に動かし、あとの方は重複として止まる
 permissions:
   contents: write
   issues: write
@@ -12,6 +13,8 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo   # 月曜7:00（UTCでは日曜22:00）に動くため。指定がないと集計期間とファイル名が1日前にずれる（2026-12-28）
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +32,7 @@ jobs:
         env:
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # データが十分なときだけ Claude を1回呼ぶ（それ以上は止める）
+          # データが十分で、月の予算（config.yaml の budget）の内側のときだけ Claude を1回呼ぶ
           AFF_MAX_API_CALLS: "1"
           ACTIONS_READ_TOKEN: ${{ github.token }}
           # Copilot への割り当てはユーザー権限が必要なため、Copilot 契約者の PAT（AUTOMATION_TOKEN）を使う
@@ -37,4 +40,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports data/metrics && git commit -m "週次レポート $(date +%F)" && { for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"
+          # 数字の詳細（.private/）は公開リポジトリに入れない。公開用の2ファイルだけを名前で足す
+          for f in "reports/weekly_$(date +%F).md" reports/latest_insights.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git commit -m "週次レポート $(date +%F)" && { for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"

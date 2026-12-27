@@ -15,7 +15,7 @@ import datetime as dt
 import json
 import statistics
 
-from .config import ARTICLES_DIR, DATA_DIR, PLANS_DIR, load_config, parse_front_matter
+from .config import ARTICLES_DIR, DATA_DIR, PLANS_DIR, load_config, parse_front_matter, today
 
 # 判断に必要な最低サンプル（これ未満は結論を保留）
 MIN_IMPRESSIONS = 100
@@ -97,6 +97,9 @@ def build(snap: dict) -> dict:
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
         # page 単位の合計が全プロパティでそろわない週・page の行がない URL は、0 にせず未取得
         pg_ok = sc_ok and s.get("pages_status", "取得") == "取得" and sc.get("page_status", "取得") == "取得"
+        # 期間の途中までしか確定していない週は、行のない記事を 0 と言い切れないので未取得
+        if pg_ok and not sc and (s.get("data_through") or "") < snap["period"]["end"]:
+            pg_ok = False
         imp = sc.get("impressions", 0) if pg_ok else None
         sclicks = sc.get("clicks", 0) if pg_ok else None
         rows.append({
@@ -166,6 +169,7 @@ def candidates(f: dict) -> list[dict]:
             q = "、".join(x["query"] for x in r["top_queries"]) or "（検索語なし）"
             out.append({"priority": r["impressions"], "slug": r["slug"],
                         "title": f"[改善] 表示されるがクリックされない: {r['title'][:30]}",
+                        "todo": "検索結果には出ているが、開かれにくい。検索語に合わせてタイトル・説明文を見直す。",
                         "body": f"期間 {f['period']['start']}〜{f['period']['end']}：表示 {r['impressions']}回、検索クリック {r['search_clicks']}回"
                                 f"（検索CTR {r['search_ctr']:.1%}）。主な検索語：{q}。\n検索語に合わせてタイトル・説明文を見直す。"
                                 + ("\nChatGPT のタイトル案（検索語と照らして検証してから使う）：" + " ／ ".join(_title_ideas(r["slug"]))
@@ -173,12 +177,14 @@ def candidates(f: dict) -> list[dict]:
         if r["pageviews"] is not None and r["pageviews"] >= MIN_PAGEVIEWS and (r["ad_click_rate"] or 0) < 0.01:
             out.append({"priority": r["pageviews"], "slug": r["slug"],
                         "title": f"[改善] 読まれるが広告がクリックされない: {r['title'][:30]}",
+                        "todo": "読者の疑問に合った位置に、確認できる内容を具体的に書いた広告ボタンがあるかを見直す（報酬の高さで案件を変えない）。",
                         "body": f"期間 {f['period']['start']}〜{f['period']['end']}：記事の表示 {r['pageviews']}回、広告クリック {r['ad_clicks']}回"
                                 f"（表示あたり {(r['ad_click_rate'] or 0):.1%}・利用者ベース {(r['user_click_rate'] or 0):.1%}）。\n"
                                 "読者の疑問に合った位置に、確認できる内容を具体的に書いた広告ボタンがあるかを見直す（報酬の高さで案件を変えない）。"})
         if (r["ad_clicks"] or 0) >= MIN_AD_CLICKS and f["conversions"] == 0:
             out.append({"priority": r["ad_clicks"], "slug": r["slug"],
                         "title": f"[改善] 広告はクリックされるが成果がない: {r['title'][:30]}",
+                        "todo": "案件と読者の悩みのずれ、記事で伝えている条件と公式ページの差を確認する。",
                         "body": f"広告クリック {r['ad_clicks']}回、A8の成果 0件（同期間）。案件と読者の悩みのずれ、記事で伝えている条件と公式ページの差を確認する。"})
     out.sort(key=lambda c: -c["priority"])
     return out[:3]
@@ -188,6 +194,22 @@ def _fmt(v, pct=False):
     if v is None:
         return "未取得"
     return f"{v:.1%}" if pct else f"{v:,}"
+
+
+def timely_section() -> list[str]:
+    """時事の記事（front matter の review_by）。見直し日が近い・過ぎた記事を毎週見えるようにする"""
+    timely, lines = [], []
+    for p in sorted(ARTICLES_DIR.glob("*.md")):
+        meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
+        if meta.get("review_by"):
+            timely.append((str(meta["review_by"]), meta.get("slug", p.stem), str(meta.get("title", ""))))
+    if timely:
+        today_s = today()
+        lines = ["", "### 時事の記事の見直し日（review_by）", "", "| 見直し日 | 記事 | 状態 |", "|---|---|---|"]
+        for rb, slug, title in sorted(timely):
+            state = "**過ぎている：書き換えか削除**" if today_s >= rb else "期限前"
+            lines.append(f"| {rb} | {title[:24]}（{slug}） | {state} |")
+    return lines
 
 
 def markdown(f: dict, cands: list[dict]) -> str:
@@ -292,19 +314,7 @@ def markdown(f: dict, cands: list[dict]) -> str:
                 clk = sum(q["clicks"] for q in hit) if sc_ok else None
                 pos = hit[0]["position"] if hit else "—"
                 lines.append(f"| {w['query']} | {w['article'][:20]} | {w['first_seen']} | {_fmt(imp)} | {_fmt(clk)} | {pos} |")
-    # 時事の記事（front matter の review_by）。見直し日が近い・過ぎた記事を毎週見えるようにする
-    import datetime as _dt
-    timely = []
-    for p in sorted(ARTICLES_DIR.glob("*.md")):
-        meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
-        if meta.get("review_by"):
-            timely.append((str(meta["review_by"]), meta.get("slug", p.stem), str(meta.get("title", ""))))
-    if timely:
-        today_s = _dt.date.today().isoformat()
-        lines += ["", "### 時事の記事の見直し日（review_by）", "", "| 見直し日 | 記事 | 状態 |", "|---|---|---|"]
-        for rb, slug, title in sorted(timely):
-            state = "**過ぎている：書き換えか削除**" if today_s >= rb else "期限前"
-            lines.append(f"| {rb} | {title[:24]}（{slug}） | {state} |")
+    lines += timely_section()
     if f["revenue"] is None and f["sources"]["a8"] == "取得":
         # クリックの行だけがあり、成果（報酬）の行がない週。報酬は 0 円ではなく未取得
         a8_line = "確定報酬（A8）：未取得（成果のCSVがない。クリックは取得済み＝上の照合の表） ／ 承認待ち（発生）：未取得 ※収益の評価は確定のみ。入金は別管理"
