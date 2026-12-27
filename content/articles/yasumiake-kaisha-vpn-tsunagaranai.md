@@ -3,6 +3,7 @@ title: "年末年始明け、会社のVPNにつながらない｜確かめる順
 description: "年末年始の休み明けに会社のVPNにつながらない時は、会社のお知らせ、PCの更新、パスワードや認証の期限、自宅回線の順に確かめます。自分で触ってよい範囲、IT担当への連絡例文、自宅回線が怪しい時の次の手順も紹介します。"
 slug: yasumiake-kaisha-vpn-tsunagaranai
 date: 2026-12-14
+updated: 2026-12-28
 program_id: none
 keyword: "年末年始 休み明け VPN つながらない"
 ---
