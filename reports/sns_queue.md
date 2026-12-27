@@ -15,7 +15,7 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 ## nenmatsu-nenshi-telework-junbi-matome（案 v5）
 
 ```
-【PR】年末年始に新居や帰省先で働くなら、まず会社のルールを確認。次に、利用が認められた回線で接続テスト。IT担当が休みに入る前の準備を記事で紹介します。固定IPが必要な方向けの提携先案内も掲載。
+【PR】年末年始、会社のVPNにつながらないときはどこまで試せる？ 自分で進められることと、IT担当に相談することを表で分けました。固定IPが必要な方向けの提携先案内も掲載。
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v5
 ```
 
