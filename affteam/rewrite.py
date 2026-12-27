@@ -5,10 +5,11 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 
-from .config import ARTICLES_DIR, REPORTS_DIR, load_config, parse_front_matter, render, today, write_text
+from .config import ARTICLES_DIR, PRIVATE_DIR, REPORTS_DIR, load_config, parse_front_matter, render, today, write_text
 from .llm import claude
 
 MEMO_MARK = "===改稿メモ==="
@@ -16,16 +17,22 @@ DEFAULT_NOTE = "検索語句と読者の状況に合わせて冒頭・見出し�
 KEEP_KEYS = ("slug", "date", "program_id", "keyword", "review_by")
 
 
+QUERY_MAX_AGE_DAYS = 28
+
+
 def _queries(slug: str) -> list:
-    p = REPORTS_DIR / "metrics_snapshot.json"
-    if not p.exists():
-        return []
+    """手元の非公開の計測（.private/、`python -m affteam metrics` が書く）の検索語。
+    公開の reports/metrics_snapshot.json は更新を止めたので読まない。ファイルがない・期間が古いときは空（2026-12-28）。"""
+    p = PRIVATE_DIR / "metrics_snapshot.json"
     try:
-        sc = json.loads(p.read_text(encoding="utf-8")).get("search_console", {})
-        pages = sc.get("pages") or {}
+        snap = json.loads(p.read_text(encoding="utf-8"))
+        age = (dt.date.fromisoformat(today()) - dt.date.fromisoformat(snap["period"]["end"])).days
+        if not 0 <= age <= QUERY_MAX_AGE_DAYS:
+            return []
+        pages = snap.get("search_console", {}).get("pages") or {}
         return [{k: q.get(k) for k in ("query", "impressions", "clicks", "position")}
                 for q in (pages.get(slug) or {}).get("queries", [])]
-    except (ValueError, AttributeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return []
 
 
