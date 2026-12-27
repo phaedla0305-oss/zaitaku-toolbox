@@ -14,32 +14,36 @@ HOST = "zaitaku-toolbox.com"
 
 def fake_ga(monkeypatch, tmp_path, fail=None):
     """GA4 の応答の偽物。1人が記事Aで3つの案件を見た例（案件ごとの人数を足すと3人になってしまう）"""
-    def rows(dims, event):
+    def rows(dims, event, hosts):
         if fail and event == fail:
             raise RuntimeError("ひみつの理由")
         by_pid = {"affiliate_view": [(HOST, A, "amazon-lan", 1, 1), (HOST, A, "rakuten-lan", 1, 1), (HOST, A, "amazon-usb-lan", 1, 1),
                                      ("localhost", A, "amazon-lan", 50, 5)],
-                  "affiliate_click": [(HOST, A, "amazon-lan", 2, 1), ("localhost", A, "amazon-lan", 7, 3)]}
+                  "affiliate_click": [(HOST, A, "amazon-lan", 1, 1), (HOST, A, "rakuten-lan", 1, 1), ("localhost", A, "amazon-lan", 7, 3)]}
         if dims == ["hostName", "customEvent:article", "customEvent:program_id"]:
             return [((h, a, p), (c, u)) for h, a, p, c, u in by_pid.get(event, [])]
-        if dims == ["hostName", "customEvent:article"]:
-            return [((HOST, A), (1,)), (("localhost", A), (5,))]
+        if dims == ["customEvent:article"]:  # ホストで絞っていなければ、確認用サーバーの分が混ざった数を返す
+            ok = hosts and HOST in hosts and "localhost" not in hosts
+            return [((A,), (1 if ok else 6,))]
         return []
 
     class Client:
         def run_report(self, r):
-            ev = r.dimension_filter.filter.string_filter.value if getattr(r, "dimension_filter", None) else None
+            f = getattr(r, "dimension_filter", None)
+            parts = [x.filter for x in (f.and_group.expressions if hasattr(f, "and_group") else [f])] if f else []
+            ev = next((x.string_filter.value for x in parts if x.field_name == "eventName"), None)
+            hosts = next((x.in_list_filter.values for x in parts if x.field_name == "hostName"), None)
             one = [m.name for m in r.metrics] == ["eventCount"]
             V = lambda x: types.SimpleNamespace(value=str(x))  # noqa: E731
             return types.SimpleNamespace(rows=[types.SimpleNamespace(
                 dimension_values=[V(x) for x in d], metric_values=[V(x) for x in (m[:1] if one else m)])
-                for d, m in rows([x.name for x in r.dimensions], ev)])
+                for d, m in rows([x.name for x in r.dimensions], ev, hosts)])
     NS = lambda **k: types.SimpleNamespace(**k)  # noqa: E731
-    F = type("Filter", (), {"__init__": lambda s, **k: s.__dict__.update(k), "StringFilter": staticmethod(NS)})
+    F = type("Filter", (), {"__init__": lambda s, **k: s.__dict__.update(k), "StringFilter": staticmethod(NS), "InListFilter": staticmethod(NS)})
     beta = types.ModuleType("google.analytics.data_v1beta")
     beta.BetaAnalyticsDataClient = Client
     ty = types.ModuleType("google.analytics.data_v1beta.types")
-    for n in ("DateRange", "Dimension", "FilterExpression", "Metric", "RunReportRequest"):
+    for n in ("DateRange", "Dimension", "FilterExpression", "FilterExpressionList", "Metric", "RunReportRequest"):
         setattr(ty, n, NS)
     ty.Filter = F
     for n, m in (("google", types.ModuleType("google")), ("google.analytics", types.ModuleType("google.analytics")),
@@ -66,6 +70,7 @@ def test_people_are_not_added_across_programs(monkeypatch, tmp_path):
     assert row(f, B)["ad_views"] == 0  # 取得できた週の0回は0
     md = funnel.markdown(f, [])
     assert "| 3 | 1 | 2 | 1 | 0 |" in md and "実人数にはならない" in md
+    assert "%" not in md.split("## 改善候補")[0].split("### 広告の表示")[0]  # 対象の違う率は出さない
 
 
 def test_before_tracking_started_is_unknown(monkeypatch, tmp_path):

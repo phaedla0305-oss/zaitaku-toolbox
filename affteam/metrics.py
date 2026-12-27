@@ -62,16 +62,23 @@ def ga4(start: str, end: str) -> dict:
     try:
         from google.analytics.data_v1beta import BetaAnalyticsDataClient
         from google.analytics.data_v1beta.types import (DateRange, Dimension, Filter, FilterExpression,
-                                                        Metric, RunReportRequest)
+                                                        FilterExpressionList, Metric, RunReportRequest)
         client = BetaAnalyticsDataClient()
 
-        def run(dims, metrics, event=None):
+        def run(dims, metrics, event=None, hosts=None):
             req = RunReportRequest(property=f"properties/{prop}", dimensions=[Dimension(name=d) for d in dims],
                                    metrics=[Metric(name=m) for m in metrics],
                                    date_ranges=[DateRange(start_date=start, end_date=end)], limit=10000)
+            exps = []
             if event:
-                req.dimension_filter = FilterExpression(filter=Filter(
-                    field_name="eventName", string_filter=Filter.StringFilter(value=event)))
+                exps.append(FilterExpression(filter=Filter(
+                    field_name="eventName", string_filter=Filter.StringFilter(value=event))))
+            if hosts:
+                exps.append(FilterExpression(filter=Filter(
+                    field_name="hostName", in_list_filter=Filter.InListFilter(values=hosts))))
+            if exps:
+                req.dimension_filter = exps[0] if len(exps) == 1 else FilterExpression(
+                    and_group=FilterExpressionList(expressions=exps))
             return [([v.value for v in r.dimension_values], [float(v.value or 0) for v in r.metric_values])
                     for r in client.run_report(req).rows]
 
@@ -108,20 +115,18 @@ def ga4(start: str, end: str) -> dict:
                 src[ch] = src.get(ch, 0) + int(pv)
         clicks, other_host_events = {}, {}
         for event in ("affiliate_click", "affiliate_redirect"):
-            for (host, article, pid), (cnt, users) in run(["hostName", "customEvent:article", "customEvent:program_id"],
-                                                          ["eventCount", "totalUsers"], event=event):
+            for (host, article, pid), (cnt,) in run(["hostName", "customEvent:article", "customEvent:program_id"],
+                                                    ["eventCount"], event=event):
                 if host not in {h for h, _ in bases}:  # 本番（新旧）以外のホストのイベントは別枠
                     k = f"{host}|{event}"
                     other_host_events[k] = other_host_events.get(k, 0) + int(cnt)
                     continue
                 c = clicks.setdefault(f"{article}|{pid}", {"article": article, "program_id": pid,
-                                                             "affiliate_click": 0, "affiliate_click_users": 0,
-                                                             "affiliate_redirect": 0})
+                                                             "affiliate_click": 0, "affiliate_redirect": 0})
                 c[event] += int(cnt)
-                if event == "affiliate_click":
-                    c["affiliate_click_users"] += int(users)
         # 広告が見えた回数。クリックと同じ本番ホストだけを数える。取れないときは None（未取得）にし、ほかの集計は残す。
-        # 人数は記事ごとに取り直す：1人が同じ記事で複数の案件を見るので、案件ごとの人数を足すと増えてしまう
+        # 人数は「記事」だけを項目にして取り直す。案件やホスト（旧URLと新URL）ごとの人数を足すと、同じ人が重なって増えるため、
+        # ホストは項目に入れず絞り込みに使う
         views, article_users = None, None
         try:
             if start >= AD_VIEW_FROM:
@@ -134,10 +139,9 @@ def ga4(start: str, end: str) -> dict:
                 views = v
             u: dict[str, dict] = {}
             for event in ("affiliate_view", "affiliate_click"):
-                for (host, article), (users,) in run(["hostName", "customEvent:article"], ["totalUsers"], event=event):
-                    if host in {h for h, _ in bases}:
-                        d = u.setdefault(article, {"affiliate_view": 0, "affiliate_click": 0})
-                        d[event] += int(users)
+                for (article,), (users,) in run(["customEvent:article"], ["totalUsers"], event=event,
+                                                hosts=sorted({h for h, _ in bases})):
+                    u.setdefault(article, {"affiliate_view": 0, "affiliate_click": 0})[event] = int(users)
             article_users = u
         except Exception as e:  # noqa: BLE001  表示の集計だけの失敗で、週次全体を未取得にしない
             views = article_users = None

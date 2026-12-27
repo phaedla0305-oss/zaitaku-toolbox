@@ -5,8 +5,8 @@
 - 取れなかった値は None（表では「未取得」）。0 と区別する
 - 比率の定義を分ける
     検索CTR        = 検索クリック ÷ 表示回数（Search Console）
-    広告クリック率   = affiliate_click イベント数 ÷ 記事の表示回数（GA4・回数ベース）
-    利用者クリック率 = 広告をクリックした利用者 ÷ 記事の利用者（GA4・人数ベース）
+- 広告クリックの率は出さない（2026-12-28）。記事の表示・利用者は自動アクセスの疑いを除いた数、広告のイベントは除いていない数で、
+  対象が違うため。押した人は記事ごとに取り直した人数を使い、案件ごとの人数は足さない
 - 改善候補は、サンプルが基準を満たしたものだけ。最大3件。満たさなければ「保留」
 """
 from __future__ import annotations
@@ -93,7 +93,6 @@ def build(snap: dict) -> dict:
         pv = p.get("pageviews", 0) if ga_ok else None
         users = p.get("users", 0) if ga_ok else None
         clicks = sum(e["affiliate_click"] for e in ev) if ga_ok else None
-        click_users = sum(e["affiliate_click_users"] for e in ev) if ga_ok else None
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
         # 広告の表示と、記事ごとに取り直した人数。古いスナップショットや取得の失敗では None（未取得）。0 にしない
         av = g.get("ad_views") if ga_ok else None
@@ -109,8 +108,7 @@ def build(snap: dict) -> dict:
             "slug": slug, "title": meta["title"], "program_id": meta["program_id"],
             "impressions": imp, "search_clicks": sclicks, "search_ctr": _rate(sclicks, imp),
             "pageviews": pv, "users": users, "sources": p.get("sources", {}) if ga_ok else None,
-            "ad_clicks": clicks, "ad_click_rate": _rate(clicks, pv),
-            "ad_click_users": click_users, "user_click_rate": _rate(click_users, users),
+            "ad_clicks": clicks,
             "redirects": redirects,
             "ad_views": sum(av.get(slug, {}).values()) if av is not None else None,
             "ad_view_people": au.get(slug, {}).get("affiliate_view", 0) if av is not None and au is not None else None,
@@ -175,7 +173,7 @@ def _ad_section(f: dict) -> list[str]:
         lines.append("- 表にない記事は、取得できた項目がすべて0回")
     lines += ["- 集計するのは本番のホストだけ。表示・クリック・転送とも同じ条件で、自動アクセスの除外はしていない",
               "- 表示は、案件と位置の区分ごとに、ページを開くたび最初の1回だけ数える。クリックは押すたびに数える。ボタン1つずつの数ではなく、割り算してクリック率にはしない",
-              "- 人数は記事の中では重複しないが、複数の記事を読んだ人はそれぞれに入る。縦に足しても全体の実人数にはならない"]
+              "- 人数は GA4 が数えた利用者で、案件・ホストごとの足し算はしていない。端末やブラウザを替えた人、旧URLと新URLで別の人と数えられた人は重なりうる。複数の記事を読んだ人はそれぞれの行に入るので、縦に足しても全体の実人数にはならない"]
     return lines
 
 
@@ -201,12 +199,11 @@ def candidates(f: dict) -> list[dict]:
                                 f"（検索CTR {r['search_ctr']:.1%}）。主な検索語：{q}。\n検索語に合わせてタイトル・説明文を見直す。"
                                 + ("\nChatGPT のタイトル案（検索語と照らして検証してから使う）：" + " ／ ".join(_title_ideas(r["slug"]))
                                    if _title_ideas(r["slug"]) else "")})
-        if r["pageviews"] is not None and r["pageviews"] >= MIN_PAGEVIEWS and (r["ad_click_rate"] or 0) < 0.01:
+        if r["pageviews"] is not None and r["pageviews"] >= MIN_PAGEVIEWS and (r["ad_clicks"] or 0) < r["pageviews"] * 0.01:
             out.append({"priority": r["pageviews"], "slug": r["slug"],
                         "title": f"[改善] 読まれるが広告がクリックされない: {r['title'][:30]}",
                         "todo": "読者の疑問に合った位置に、確認できる内容を具体的に書いた広告ボタンがあるかを見直す（報酬の高さで案件を変えない）。",
-                        "body": f"期間 {f['period']['start']}〜{f['period']['end']}：記事の表示 {r['pageviews']}回、広告クリック {r['ad_clicks']}回"
-                                f"（表示あたり {(r['ad_click_rate'] or 0):.1%}・利用者ベース {(r['user_click_rate'] or 0):.1%}）。\n"
+                        "body": f"期間 {f['period']['start']}〜{f['period']['end']}：記事の表示 {r['pageviews']}回、広告クリック {_fmt(r['ad_clicks'])}回、押した人 {_fmt(r['ad_click_people'])}人。\n"
                                 "読者の疑問に合った位置に、確認できる内容を具体的に書いた広告ボタンがあるかを見直す（報酬の高さで案件を変えない）。"})
         if (r["ad_clicks"] or 0) >= MIN_AD_CLICKS and f["conversions"] == 0:
             out.append({"priority": r["ad_clicks"], "slug": r["slug"],
@@ -243,12 +240,12 @@ def markdown(f: dict, cands: list[dict]) -> str:
     p = f["period"]
     lines = [f"## ファネル（{p['start']}〜{p['end']}、全ソース同一期間）", "",
              "取得状況：" + " ／ ".join(f"{k}：{v}" for k, v in f["sources"].items()), "",
-             "| 記事 | 検索表示 | 検索クリック | 検索CTR | 記事表示 | 利用者 | 広告クリック | 表示あたり | 利用者ベース | インデックス |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| 記事 | 検索表示 | 検索クリック | 検索CTR | 記事表示 | 利用者 | 広告クリック | 押した人 | インデックス |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for r in f["rows"]:
         lines.append(f"| {r['title'][:24]} | {_fmt(r['impressions'])} | {_fmt(r['search_clicks'])} | {_fmt(r['search_ctr'], True)} | "
-                     f"{_fmt(r['pageviews'])} | {_fmt(r['users'])} | {_fmt(r['ad_clicks'])} | {_fmt(r['ad_click_rate'], True)} | "
-                     f"{_fmt(r['user_click_rate'], True)} | {r['index'] or '未取得'} |")
+                     f"{_fmt(r['pageviews'])} | {_fmt(r['users'])} | {_fmt(r['ad_clicks'])} | {_fmt(r['ad_click_people'])} | "
+                     f"{r['index'] or '未取得'} |")
     # 案件ごとの記事PV（総PVではなく、その案件の広告を載せた記事のPVだけを合計）
     progs: dict[str, dict] = {}
     for r in f["rows"]:
@@ -258,10 +255,9 @@ def markdown(f: dict, cands: list[dict]) -> str:
             if r[k] is not None:
                 g[k] = (g[k] or 0) + r[k]
     lines += ["", "### 案件ごと（その案件の広告を載せた記事だけを集計）", "",
-              "| 案件 | 記事数 | 記事表示 | 広告クリック | 表示あたり |", "|---|---|---|---|---|"]
+              "| 案件 | 記事数 | 記事表示 | 広告クリック |", "|---|---|---|---|"]
     for pid, g in progs.items():
-        lines.append(f"| {pid} | {g['articles']} | {_fmt(g['pageviews'])} | {_fmt(g['ad_clicks'])} | "
-                     f"{_fmt(_rate(g['ad_clicks'], g['pageviews']), True)} |")
+        lines.append(f"| {pid} | {g['articles']} | {_fmt(g['pageviews'])} | {_fmt(g['ad_clicks'])} |")
     srcs: dict[str, int] = {}
     for r in f["rows"]:
         for ch, v in (r.get("sources") or {}).items():
