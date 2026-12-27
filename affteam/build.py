@@ -746,7 +746,10 @@ def run() -> int:
             seen.add(a["slug"]); picks.append(a)
     links404 = "".join(f'<li><a href="/articles/{a["slug"]}.html">{html.escape(a["title"])}</a></li>' for a in picks[:6])
     body404 = (f"<h1>ページが見つかりませんでした</h1><p>URLが変わったか、削除された可能性があります。"
-               f"<a href=\"/\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>")
+               f"<a href=\"/\">トップページ</a>から探すか、次の記事をご覧ください。</p><ul>{links404}</ul>"
+               # メールの「（https://…/）の記事で」は、閉じかっこから後ろまでURLとして読まれることがある。その形だけトップへ送る（2026-12-28）
+               "<script>(function(){var p=location.pathname;try{p=decodeURIComponent(p)}catch(e){}"
+               "if(/^\\/[）)」』】、。]/.test(p))location.replace('/'+location.search)})()</script>")
     write_text(SITE_DIR / "404.html", _page(cfg, f"ページが見つかりません｜{s['name']}", "", body404, "/", path="404.html", noindex=True))
 
     # トップの更新日＝いちばん新しい記事の更新日（トップの新着一覧はその日に変わるため。2026-12-10）
