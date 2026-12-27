@@ -171,7 +171,8 @@ def gsc(start: str, end: str) -> dict:
         prows, err = _fetch(prop, ["page"])
         if prows is None:
             return {"status": f"未取得（Search Console API page {err}）", "property": prop}
-        # Search Console は確定した日だけを返す。最後の日付が期間の終わりより前なら、残りの日は 0 ではなく未取得
+        # データがない日は返らず、日付は米国太平洋時間（公式の Search Analytics: query）。最後の行が期間の終わりより前なら、
+        # まだ集計されていないのか本当に表示がないのかを区別できないので、残りの日を 0 とみなさない
         drows, _ = _fetch(prop, ["date"])
         data_through = max((r["keys"][0] for r in drows), default=None) if drows is not None else None
         pages: dict[str, dict] = {}

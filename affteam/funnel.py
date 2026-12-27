@@ -97,7 +97,7 @@ def build(snap: dict) -> dict:
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
         # page 単位の合計が全プロパティでそろわない週・page の行がない URL は、0 にせず未取得
         pg_ok = sc_ok and s.get("pages_status", "取得") == "取得" and sc.get("page_status", "取得") == "取得"
-        # 期間の途中までしか確定していない週は、行のない記事を 0 と言い切れないので未取得
+        # 末日までのデータを確認できない週は、行のない記事を 0 と言い切れないので未取得
         if pg_ok and not sc and (s.get("data_through") or "") < snap["period"]["end"]:
             pg_ok = False
         imp = sc.get("impressions", 0) if pg_ok else None
