@@ -388,7 +388,7 @@ date,field,url,topic,knowledge_id,status
 2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/denwa/2035denwa/information.html,移る先の電話と緊急通報装置,NEW-006,更新（Q-109）
 2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/share/inquire.html,NTT西日本の代理の申込みと委任状,NEW-006,更新（Q-113）
 2026-12-27,⑦新サイト,（検索2回：実家 固定電話 サービス終了 書面 家族）,記事候補の競合度,NEW-006,更新（競合度）
-2026-12-28,①SEO,https://support.google.com/webmasters/answer/7042828?hl=ja,平均掲載順位は表示された検索語すべての平均（ChatGPT案の確認）,SEO-027,新規（SEO-019 と同じページの別の記載）
+2026-12-28,①SEO,https://support.google.com/webmasters/answer/7042828?hl=ja,平均掲載順位は、すべての表示での最上位の順位の平均（ChatGPT案の確認）,SEO-027,新規（SEO-019 と同じページの別の記載）
 2026-12-28,①SEO,https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=ja,似たページをまとめるときの合図の強さと避けること,SEO-028,新規
 2026-12-28,①SEO,https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap,サイトマップの lastmod は大きな更新の日、正確なときだけ使われる,SEO-029,新規
 2026-12-28,①SEO,（自サイトの点検：4サイト71記事の更新日と git の履歴）,本文を直した後も更新日が古い記事が21,SEO-029,新規（検証）
