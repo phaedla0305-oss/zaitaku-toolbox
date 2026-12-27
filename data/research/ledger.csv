@@ -388,3 +388,21 @@ date,field,url,topic,knowledge_id,status
 2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/denwa/2035denwa/information.html,移る先の電話と緊急通報装置,NEW-006,更新（Q-109）
 2026-12-27,⑦新サイト,https://www.ntt-west.co.jp/share/inquire.html,NTT西日本の代理の申込みと委任状,NEW-006,更新（Q-113）
 2026-12-27,⑦新サイト,（検索2回：実家 固定電話 サービス終了 書面 家族）,記事候補の競合度,NEW-006,更新（競合度）
+2026-12-28,①SEO,https://support.google.com/webmasters/answer/7042828?hl=ja,平均掲載順位は、すべての表示での最上位の順位の平均（ChatGPT案の確認）,SEO-027,新規（SEO-019 と同じページの別の記載）
+2026-12-28,①SEO,https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=ja,似たページをまとめるときの合図の強さと避けること,SEO-028,新規
+2026-12-28,①SEO,https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap,サイトマップの lastmod は大きな更新の日、正確なときだけ使われる,SEO-029,新規
+2026-12-28,①SEO,（自サイトの点検：4サイト71記事の更新日と git の履歴）,本文を直した後も更新日が古い記事が21,SEO-029,新規（検証）
+2026-12-28,①SEO,（自サイトの点検：4サイト71記事の本文の重なり）,統合の候補はなし、説明の重なりが2組,SEO-030,新規（Q-102）
+2026-12-28,⑤トレンド,https://flets.com/2035denwa/consumer_protection.html,移行を理由に電話をかけさせる SMS は送らない,TRD-033,更新（Q-116）
+2026-12-28,⑤トレンド,https://flets.com/2035denwa/pre_area.html,NTT東日本の先行地域の調べ方と窓口,TRD-033,更新（Q-114 の一部）
+2026-12-28,⑤トレンド,https://flets.com/2035denwa/faq.html,申込みが間に合わないとき・終了日の後,TRD-033,更新（Q-114 の一部）
+2026-12-28,⑤トレンド,https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news032.html,テレワークと人事評価の公平性の調査,TRD-035,新規
+2026-12-28,⑤トレンド,https://www.itmedia.co.jp/mobile/articles/2612/26/news011.html,2026年の携帯料金とスマホ本体の値上げの総括,TRD-036,新規
+2026-12-28,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/28、件数に数えない）,TRD-017,変化なし
+2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja,アーカイブ中は新着メールが届かない・代理人と通知,PRD-027,新規（Q-089）
+2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/add-or-delete-an-alternate-email-address-email-alias?hl=ja,削除した退職者のアドレスを後任の予備アドレスに,PRD-027,新規（Q-089）
+2026-12-28,⑥商品,https://www.sagawa-exp.co.jp/uketori/,佐川の受取先変更の保管は納品日を含む8日間,PRD-025,更新（Q-115 の一部）
+2026-12-28,⑦新サイト,（検索1回：教育訓練給付金 4月開講 受給資格確認 準備）,NEW-007 の競合度,NEW-007,更新（競合度）
+2026-12-28,⑦新サイト,（検索1回：退職者 Workspace アーカイブ 取引先のメール）,NEW-008 の競合度,NEW-008,更新（競合度）
+2026-12-28,①SEO,https://developers.google.com/search/docs/appearance/publication-dates,見える日付と構造化データの日付を一致させる（ChatGPT案を確認）,SEO-029,新規（補強）
+2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/impact-on-google-apps-when-changing-a-users-email-address?hl=ja,名前を変えると元のアドレスがエイリアスで残り、外せば再利用できる,PRD-027,更新（訂正）
