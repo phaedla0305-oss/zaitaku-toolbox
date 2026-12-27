@@ -61,8 +61,8 @@ def latest() -> dict:
 
 def run() -> dict:
     cfg = load_config()
-    insights_path = REPORTS_DIR / "latest_insights.json"
-    insights = insights_path.read_text(encoding="utf-8") if insights_path.exists() else "（まだなし）"
+    from .measure import latest_text
+    insights = latest_text()  # 公開の週次レポートの定型の改善候補だけ（古ければ空。2026-12-28）
     programs = [{k: p[k] for k in ("id", "name", "reward", "rules")} for p in cfg["programs"]]
     result = extract_json(claude(
         render("system_claude"),

@@ -5,7 +5,7 @@ import json
 import os
 
 from . import gh
-from .config import PLANS_DIR, REPORTS_DIR, is_dry_run, load_config, render, slugify, today, write_json
+from .config import PLANS_DIR, is_dry_run, load_config, render, slugify, today, write_json
 from .llm import chatgpt, claude, extract_json
 
 STUB_IDEAS = json.dumps([
@@ -32,8 +32,8 @@ STUB_PLANS = json.dumps([{
 
 def run() -> list[dict]:
     cfg = load_config()
-    insights_path = REPORTS_DIR / "latest_insights.json"
-    insights = insights_path.read_text(encoding="utf-8") if insights_path.exists() else "（まだ効果測定データなし）"
+    from .measure import latest_text
+    insights = latest_text()  # 公開の週次レポートの定型の改善候補だけ（古ければ空。2026-12-28）
     programs = [{k: p[k] for k in ("id", "name", "reward", "rules")} for p in cfg["programs"]]
     from .research import _articles, _in_progress, latest
     existing = _articles() + _in_progress()  # 公開済み＋制作中・公開待ち（重複企画を防ぐ）

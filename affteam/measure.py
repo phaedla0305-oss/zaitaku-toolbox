@@ -10,6 +10,7 @@ A8 の成果は data/metrics/asp/*.csv（date,program_id,slug,clicks,conversions
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import os
 
 from . import gh
@@ -44,8 +45,30 @@ def public_report(d: str, f: dict, cands: list[dict], status: dict) -> str:
              "- 実行日と対象日は日本時間で決める。GA4 の日付はプロパティの設定（日本時間）、Search Console の日付は米国太平洋時間", ""]
     lines += funnel.timely_section()
     lines += ["", "## 改善候補（実績にもとづく・最大3件）", ""]
-    lines += [f"- {c['title']}" for c in cands] or ["判断の基準に届く記事がないため、結論を保留して観測を続けます。"]
+    lines += [f"- {c['title']}（{c['slug']}）— {c['todo']}" for c in cands] or ["判断の基準に届く記事がないため、結論を保留して観測を続けます。"]
     return "\n".join(lines) + "\n"
+
+
+def latest_candidates(max_age_days: int = 10) -> dict:
+    """企画・調査に渡す学び：いちばん新しい公開の週次レポートにある、定型の改善候補だけ（数字・検索語は含まない）。
+    古いレポートしかなければ、最新のように扱わず空で返す。2026-12-21 までの旧形式（数字入り）は行の形が違うので拾わない。"""
+    limit = (dt.date.fromisoformat(today()) - dt.timedelta(days=max_age_days)).isoformat()
+    for p in sorted(REPORTS_DIR.glob("weekly_????-??-??.md"), reverse=True):
+        d = p.stem[len("weekly_"):]
+        if d > today():
+            continue
+        if d < limit:
+            break
+        found = [x[2:] for x in p.read_text(encoding="utf-8").splitlines() if x.startswith("- [改善] ")]
+        return {"date": d, "candidates": found}
+    return {"date": None, "candidates": []}
+
+
+def latest_text() -> str:
+    c = latest_candidates()
+    if not c["candidates"]:
+        return "（新しい改善候補なし）"
+    return f"{c['date']} の週次レポートの改善候補：\n" + "\n".join(f"- {x}" for x in c["candidates"])
 
 
 def run() -> dict:
