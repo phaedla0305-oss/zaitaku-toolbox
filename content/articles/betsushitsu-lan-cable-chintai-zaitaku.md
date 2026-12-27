@@ -3,6 +3,7 @@ title: "LANケーブルを別の部屋へ延ばす前に｜賃貸の在宅勤務
 description: "ルーターのない部屋で在宅勤務をしていて、Wi-Fiだと会議が途切れる人向けに、LANケーブルを別の部屋まで延ばす前に確かめる順をまとめました。有線で直るかの試し方、通り道と長さ、ケーブルの形、賃貸で穴を開けない固定、会社PCの確認です。"
 slug: betsushitsu-lan-cable-chintai-zaitaku
 date: 2026-12-10
+updated: 2026-12-16
 program_id: amazon-lan
 keyword: "LANケーブル 別の部屋 賃貸 在宅勤務"
 ---
