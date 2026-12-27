@@ -3,7 +3,7 @@ title: "Windows 10サポート終了後、会社に残るPCの対応順"
 description: "Windows 10のサポートは2025年10月14日に終了し、セキュリティ更新は届きません。会社に残るPCは台帳を作り、Windows 11に上げる・買い替える・有料のESUでつなぐを1台ずつ決めます。業務ソフトの確認や廃棄時のデータ消去まで順番に整理しました。"
 slug: windows10-nokori-pc-taiou
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 review_by: 2027-06-30   # 仕様：ESUの料金・年次の区切りは変わることがある。半年ごとにMicrosoft Learnと照合
 program_id: none
 keyword: "Windows 10 サポート終了 会社 対応 ESU 法人 Windows 11 買い替え"

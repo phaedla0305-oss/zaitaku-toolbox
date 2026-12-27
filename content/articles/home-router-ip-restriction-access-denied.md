@@ -3,7 +3,7 @@ title: "ホームルーターで社内システムに入れない？IP制限の�
 description: "ホームルーターに替えたら、テレワークで社内システムや業務クラウドに入れなくなった人向けの記事です。接続元IPの制限が原因かを確かめる方法、IT担当への問い合わせ例文、固定IPが必要かどうかの分け方をまとめました。"
 slug: home-router-ip-restriction-access-denied
 date: 2026-12-03
-updated: 2026-12-11
+updated: 2026-12-15
 program_id: myip
 keyword: "ホームルーター IP制限 テレワーク 入れない"
 ---
