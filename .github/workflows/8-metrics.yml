@@ -1,4 +1,5 @@
-# 計測データの取得だけを行う（Claude API は使わない・費用なし）
+# 計測データを取得できるかを確かめる（Claude API は使わない・費用なし）
+# 数字は公開リポジトリとログに残さない（2026-12-28〜）。取得状況だけを表示する
 name: 8. 計測データ取得
 on:
   workflow_dispatch:
@@ -16,6 +17,8 @@ permissions:
 jobs:
   metrics:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +36,3 @@ jobs:
         run: |
           FLAG=""; [ "${{ github.event.inputs.include_today }}" = "true" ] && FLAG="--include-today"
           python -m affteam metrics --days "${{ github.event.inputs.days }}" $FLAG
-      - run: |
-          git config user.name "affiliate-team-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/metrics_snapshot.json && git commit -m "計測データ取得 $(date +%F)" && { for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done; } || echo "変更なし（または送信失敗）"

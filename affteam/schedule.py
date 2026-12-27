@@ -36,7 +36,8 @@ def decide(event: str, now: dt.datetime | None = None) -> dict:
 
 
 def budget_check(now: dt.datetime | None = None) -> dict:
-    """当月の推定 API 費用（実行ログから集計）＋次の実行の見込み額が、月の予算を超えないか。"""
+    """当月の推定 API 費用（実行ログから集計）＋次の実行の見込み額が、月の予算を超えないか。
+    reason は公開のログ・Issue に出るので、金額を書かない（2026-12-28）。"""
     from . import apicost
     now = now or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
     b = load_config().get("budget", {})
@@ -51,7 +52,8 @@ def budget_check(now: dt.datetime | None = None) -> dict:
     used = c["usd_estimate_total"]
     ok = used + per_run <= cap
     return {"ok": ok, "used": used, "cap": cap,
-            "reason": f"当月の推定 ${used:.2f} ＋ 今回の見込み ${per_run:.2f} {'≦' if ok else '＞'} 上限 ${cap:.2f}"}
+            "reason": "当月の推定額に今回の見込みを足しても、月の上限の内側" if ok
+            else "当月の推定額に今回の見込みを足すと、月の上限を超える"}
 
 
 def cap_for(today: str, b: dict) -> float:
@@ -103,6 +105,23 @@ def already_ran_today(now: dt.datetime | None = None) -> tuple[str, str] | None:
 
 
 EARLY = "定時の前倒し"
+
+
+def measured_today(now: dt.datetime | None = None) -> tuple[str, str]:
+    """同じ日（日本時間）に「6. 効果測定」がすでに動いたかを（種類, 理由）で返す（定時・手動とも。種類は duplicate／unknown／空＝動いてよい）。
+    失敗・中止・スキップした実行と、自分より後の実行は数えない。確かめられないとき（unknown）は、呼び出し側が失敗として止める。"""
+    now = now or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
+    today, me = now.date().isoformat(), os.getenv("GITHUB_RUN_ID", "")
+    try:
+        for r in _gh_json(["run", "list", "--workflow", "6-measure.yml", "--limit", "30",
+                           "--json", "databaseId,createdAt,status,conclusion"]):
+            if str(r["databaseId"]) == me or (me.isdigit() and int(r["databaseId"]) > int(me)):
+                continue
+            if _jst_date(r["createdAt"]) == today and (r.get("status") != "completed" or r.get("conclusion") == "success"):
+                return "duplicate", f"{today} の効果測定がすでに実行中か完了"
+        return "", ""
+    except Exception as e:  # noqa: BLE001
+        return "unknown", f"同じ日の実行を確かめられない（{type(e).__name__}）"
 
 
 def run() -> dict:
