@@ -101,7 +101,7 @@ def render(kind: str, slug: str, aff_link) -> str:
             f'<b>{name}</b><small>{html.escape(sub)}</small>{UNSURE if r.get("unsure") else ""}</td>'
             f'<td class="num" data-label="月額">{_yen(r["monthly"])}</td><td class="num tool-init" data-label="初期費用">{_yen(init)}</td>'
             f'<td class="num tool-eff" data-label="実質月額"><strong>{_yen(total(r, 24) / 24)}</strong>'
-            f'<button type="button" class="tool-q" aria-label="計算の内訳" data-note="{notes}">?</button></td>'
+            f'<button type="button" class="tool-q" aria-label="{name}：計算の内訳" data-note="{notes}">?</button></td>'
             f'<td class="tool-go">{btn}</td></tr>')
     f_html = []
     if kind == "hikari":
@@ -133,12 +133,12 @@ def render(kind: str, slug: str, aff_link) -> str:
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><p class="tool-msg" role="status"><span class="tool-count">{len(rows)}件</span> <span class="tool-hint">{hint}</span></p><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'
             f'{f"<p class={chr(34)}tool-uneven{chr(34)}>{UNEVEN}</p>" if uneven else ""}'
-            f'<div class="table-wrap tool-wrap stack"><table><thead><tr><th class="cmp-col">比較</th><th>サービス</th><th>月額</th><th>初期費用</th>'
-            f'<th class="tool-eff-h">実質月額<br><small>（<span class="tool-y">2</span>年）</small></th><th>申し込み・確認</th></tr></thead>'
+            f'<div class="table-wrap tool-wrap stack"><table><thead><tr><th scope="col" class="cmp-col">比較</th><th scope="col">サービス</th><th scope="col">月額</th><th scope="col">初期費用</th>'
+            f'<th scope="col" class="tool-eff-h">実質月額<br><small>（<span class="tool-y">2</span>年）</small></th><th scope="col">申し込み・確認</th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>'
             f'<p class="tool-calc">{html.escape(calc)}</p>'
             f'<details class="tool-src"><summary>出典（各社の公式ページ）</summary><ul>'
-            + "".join(f'<li>{html.escape(r["service"])}：' + "、".join(f'<a href="{html.escape(u)}" target="_blank" rel="nofollow noopener">公式</a>' for u in r.get("sources", [])) + "</li>" for r in rows)
+            + "".join(f'<li>{html.escape(r["service"])}：' + "、".join(f'<a href="{html.escape(u)}" target="_blank" rel="nofollow noopener" aria-label="{html.escape(r["service"])}の公式ページ{n}">公式</a>' for n, u in enumerate(r.get("sources", []), 1)) + "</li>" for r in rows)
             + "</ul></details></section>")
 
 
