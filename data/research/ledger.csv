@@ -405,3 +405,4 @@ date,field,url,topic,knowledge_id,status
 2026-12-28,⑦新サイト,（検索1回：教育訓練給付金 4月開講 受給資格確認 準備）,NEW-007 の競合度,NEW-007,更新（競合度）
 2026-12-28,⑦新サイト,（検索1回：退職者 Workspace アーカイブ 取引先のメール）,NEW-008 の競合度,NEW-008,更新（競合度）
 2026-12-28,①SEO,https://developers.google.com/search/docs/appearance/publication-dates,見える日付と構造化データの日付を一致させる（ChatGPT案を確認）,SEO-029,新規（補強）
+2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/impact-on-google-apps-when-changing-a-users-email-address?hl=ja,名前を変えると元のアドレスがエイリアスで残り、外せば再利用できる,PRD-027,更新（訂正）
