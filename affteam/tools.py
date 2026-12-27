@@ -70,6 +70,11 @@ def _attr(row: dict) -> str:
     return html.escape(json.dumps({**keep, **filt}, ensure_ascii=False), quote=True)
 
 
+def row_name(row: dict) -> str:
+    """読み上げ用の行の名前。同じサービスが戸建てとマンションで2行あるので、住居区分を添えて区別する（2026-12-28）"""
+    return html.escape(row["service"] + (f'（{row["building"]}）' if row.get("building") else ""))
+
+
 def _yen(n: int | float | None) -> str:
     return "—" if n is None else f"{math.floor(n + 0.5):,}円"  # 0.5円は切り上げ（JS の Math.round と同じ。round は偶数へ丸める）
 
@@ -96,12 +101,12 @@ def render(kind: str, slug: str, aff_link) -> str:
         notes = html.escape(r.get("note") or "")
         init = (r.get("admin_fee") or 0) + (r.get("construction_fee") or 0) + (r.get("device_price") or 0)
         trs.append(
-            f'<tr data-row="{_attr(r)}"><td class="cmp-col"><label class="cmp-l"><input type="checkbox" class="cmp-ck" aria-label="{name}を比べる"></label></td>'
+            f'<tr data-row="{_attr(r)}"><td class="cmp-col"><label class="cmp-l"><input type="checkbox" class="cmp-ck" aria-label="{row_name(r)}を比べる"></label></td>'
             f'<td class="tool-svc st-h"><span class="tool-best" hidden>この表で実質月額が最安</span><span class="tool-ini" aria-hidden="true">{html.escape(r["service"][:1])}</span>'
             f'<b>{name}</b><small>{html.escape(sub)}</small>{UNSURE if r.get("unsure") else ""}</td>'
             f'<td class="num" data-label="月額">{_yen(r["monthly"])}</td><td class="num tool-init" data-label="初期費用">{_yen(init)}</td>'
             f'<td class="num tool-eff" data-label="実質月額"><strong>{_yen(total(r, 24) / 24)}</strong>'
-            f'<button type="button" class="tool-q" aria-label="{name}：計算の内訳" data-note="{notes}">?</button></td>'
+            f'<button type="button" class="tool-q" aria-label="{row_name(r)}：計算の内訳" data-note="{notes}">?</button></td>'
             f'<td class="tool-go">{btn}</td></tr>')
     f_html = []
     if kind == "hikari":
@@ -138,7 +143,7 @@ def render(kind: str, slug: str, aff_link) -> str:
             f'<tbody>{"".join(trs)}</tbody></table></div>'
             f'<p class="tool-calc">{html.escape(calc)}</p>'
             f'<details class="tool-src"><summary>出典（各社の公式ページ）</summary><ul>'
-            + "".join(f'<li>{html.escape(r["service"])}：' + "、".join(f'<a href="{html.escape(u)}" target="_blank" rel="nofollow noopener" aria-label="{html.escape(r["service"])}の公式ページ{n}">公式</a>' for n, u in enumerate(r.get("sources", []), 1)) + "</li>" for r in rows)
+            + "".join(f'<li>{row_name(r)}：' + "、".join(f'<a href="{html.escape(u)}" target="_blank" rel="nofollow noopener" aria-label="{row_name(r)}の公式ページ{n}">公式</a>' for n, u in enumerate(r.get("sources", []), 1)) + "</li>" for r in rows)
             + "</ul></details></section>")
 
 
