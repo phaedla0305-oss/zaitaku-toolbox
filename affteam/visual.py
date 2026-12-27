@@ -145,7 +145,12 @@ def apply(body: str) -> str:
             body = (body[:i] + fig + body[i:]) if i >= 0 else fig + body
     body = mark_compare_tables(body)
     body = stack_tables(body)
-    return body
+    return scope_heads(body)
+
+
+def scope_heads(body: str) -> str:
+    """表の見出しセルに scope="col" を付け、読み上げソフトに「この列の見出し」と伝える（2026-12-28、WCAG 1.3.1）。見た目は変わらない。"""
+    return re.sub(r"<thead>.*?</thead>", lambda m: re.sub(r"<th(?=[\s>])(?![^>]*\bscope=)", '<th scope="col"', m.group(0)), body, flags=re.S)
 
 
 # --- 比較表：選択肢の表にチェック欄・並べ替え・「選んだものだけ比べる」 ---------------------
@@ -208,7 +213,7 @@ COMPARE_JS = ("<script>(function(){document.querySelectorAll('.cmp-ui').forEach(
     "function upd(){var n=boxes().filter(function(b){return b.checked}).length;go.disabled=n<1;go.textContent=n?('選んだ'+n+'件だけ比べる'):'選んだものだけ比べる'}"
     "function ck(lbl){var l=document.createElement('label');l.className='cmp-l';var i=document.createElement('input');i.type='checkbox';i.className='cmp-ck';"
     "i.setAttribute('aria-label',lbl+'を比べる');i.addEventListener('change',upd);l.appendChild(i);return l}"
-    "if(mode==='rows'){var hr=t.querySelector('thead tr');var th=document.createElement('th');th.textContent='比較';th.className='cmp-col';hr.insertBefore(th,hr.firstChild);"
+    "if(mode==='rows'){var hr=t.querySelector('thead tr');var th=document.createElement('th');th.scope='col';th.textContent='比較';th.className='cmp-col';hr.insertBefore(th,hr.firstChild);"
     "t.querySelectorAll('tbody tr').forEach(function(r){var td=document.createElement('td');td.className='cmp-col';td.appendChild(ck(r.cells[0].textContent.trim()));r.insertBefore(td,r.firstChild)});"
     "go.onclick=function(){t.querySelectorAll('tbody tr').forEach(function(r){r.hidden=!r.querySelector('input.cmp-ck').checked});rs.hidden=false};"
     "rs.onclick=function(){t.querySelectorAll('tbody tr').forEach(function(r){r.hidden=false});rs.hidden=true};"
