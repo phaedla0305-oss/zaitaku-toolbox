@@ -10,3 +10,8 @@ __pycache__/
 
 # 公開リポジトリに載せない個人情報メモ
 .private/
+
+# 実際の件数・費用のメモ（公開しない、2026-12-28）
+output/a8-*
+output/*private*
+output/ad-budget-*
