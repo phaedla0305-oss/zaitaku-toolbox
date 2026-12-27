@@ -95,6 +95,9 @@ def build(snap: dict) -> dict:
         clicks = sum(e["affiliate_click"] for e in ev) if ga_ok else None
         click_users = sum(e["affiliate_click_users"] for e in ev) if ga_ok else None
         redirects = sum(e["affiliate_redirect"] for e in ev) if ga_ok else None
+        # 広告の表示と、記事ごとに取り直した人数。古いスナップショットや取得の失敗では None（未取得）。0 にしない
+        av = g.get("ad_views") if ga_ok else None
+        au = g.get("ad_article_users") if ga_ok else None
         # page 単位の合計が全プロパティでそろわない週・page の行がない URL は、0 にせず未取得
         pg_ok = sc_ok and s.get("pages_status", "取得") == "取得" and sc.get("page_status", "取得") == "取得"
         # 末日までのデータを確認できない週は、行のない記事を 0 と言い切れないので未取得
@@ -109,6 +112,9 @@ def build(snap: dict) -> dict:
             "ad_clicks": clicks, "ad_click_rate": _rate(clicks, pv),
             "ad_click_users": click_users, "user_click_rate": _rate(click_users, users),
             "redirects": redirects,
+            "ad_views": sum(av.get(slug, {}).values()) if av is not None else None,
+            "ad_view_people": au.get(slug, {}).get("affiliate_view", 0) if av is not None and au is not None else None,
+            "ad_click_people": au.get(slug, {}).get("affiliate_click", 0) if au is not None else None,
             "index": (s.get("index") or {}).get(slug) if sc_ok else None,
             "top_queries": sorted(sc.get("queries", []), key=lambda q: -q["impressions"])[:3] if sc_ok else [],
             "all_queries": sc.get("queries", []) if sc_ok else [],
@@ -150,6 +156,27 @@ def _click_check(g: dict | None, a8_clicks: dict | None) -> list[dict]:
         out.append({"program_id": pid, "a8": a, "ga_click": gc, "ga_redirect": gr,
                     "gap": a - gc - gr if None not in (a, gc, gr) else None})
     return out
+
+
+def _ad_section(f: dict) -> list[str]:
+    """広告の表示・クリック・転送を記事ごとに並べる。人数の合計は出さない（同じ人が複数の記事にいるため）"""
+    keys = ("ad_views", "ad_view_people", "ad_clicks", "ad_click_people", "redirects")
+    rows = [r for r in f["rows"] if any(r.get(k) for k in keys)]
+    lines = ["", "### 広告の表示・クリック・転送（記事ごと）", ""]
+    unknown = [n for k, n in (("ad_views", "表示"), ("ad_clicks", "クリック"), ("redirects", "転送"))
+               if f["rows"] and all(r.get(k) is None for r in f["rows"])]
+    if unknown:
+        lines += [f"未取得：{'・'.join(unknown)}（0回という意味ではない）", ""]
+    if rows:
+        lines += ["| 記事 | 表示（回） | 見た人 | クリック（回） | 押した人 | 転送（回） |", "|---|---|---|---|---|---|"]
+        lines += [f"| {r['title'][:24]} | " + " | ".join(_fmt(r.get(k)) for k in keys) + " |" for r in rows]
+        lines.append("")
+    if len(unknown) < 3:
+        lines.append("- 表にない記事は、取得できた項目がすべて0回")
+    lines += ["- 集計するのは本番のホストだけ。表示・クリック・転送とも同じ条件で、自動アクセスの除外はしていない",
+              "- 表示は、案件と位置の区分ごとに、ページを開くたび最初の1回だけ数える。クリックは押すたびに数える。ボタン1つずつの数ではなく、割り算してクリック率にはしない",
+              "- 人数は記事の中では重複しないが、複数の記事を読んだ人はそれぞれに入る。縦に足しても全体の実人数にはならない"]
+    return lines
 
 
 def _title_ideas(slug: str) -> list[str]:
@@ -284,6 +311,7 @@ def markdown(f: dict, cands: list[dict]) -> str:
             lines.append("")
             lines.append("本番以外のホストの広告イベント（記事の数に入れない）：" +
                          "、".join(f"{k.replace('|', ' ')} {v}件" for k, v in ohe.items()))
+    lines += _ad_section(f)
     # 広告クリックの照合（A8とGA4）。一致しないのが前提で、差の推移と、差が急に増えた週を見る
     cc = f.get("click_check") or []
     lines += ["", "### 広告クリックの照合（A8とGA4）", ""]

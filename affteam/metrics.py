@@ -18,6 +18,10 @@ import urllib.parse
 
 from .config import PRIVATE_DIR, load_config, write_json
 
+# 広告が見えた回数（affiliate_view）を1日分そろって数えられる最初の日。計測の最終修正が12/19の途中に入ったため、
+# これより前を含む期間は、0 ではなく未取得として扱う（docs/decision-strategy_2026-12-18.md）
+AD_VIEW_FROM = "2026-12-20"
+
 SLUG_RE = re.compile(r"/articles/([a-z0-9-]+)\.html")
 GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 
@@ -116,6 +120,28 @@ def ga4(start: str, end: str) -> dict:
                 c[event] += int(cnt)
                 if event == "affiliate_click":
                     c["affiliate_click_users"] += int(users)
+        # 広告が見えた回数。クリックと同じ本番ホストだけを数える。取れないときは None（未取得）にし、ほかの集計は残す。
+        # 人数は記事ごとに取り直す：1人が同じ記事で複数の案件を見るので、案件ごとの人数を足すと増えてしまう
+        views, article_users = None, None
+        try:
+            if start >= AD_VIEW_FROM:
+                v: dict[str, dict] = {}
+                for (host, article, pid), (cnt,) in run(["hostName", "customEvent:article", "customEvent:program_id"],
+                                                        ["eventCount"], event="affiliate_view"):
+                    if host in {h for h, _ in bases}:
+                        d = v.setdefault(article, {})
+                        d[pid] = d.get(pid, 0) + int(cnt)
+                views = v
+            u: dict[str, dict] = {}
+            for event in ("affiliate_view", "affiliate_click"):
+                for (host, article), (users,) in run(["hostName", "customEvent:article"], ["totalUsers"], event=event):
+                    if host in {h for h, _ in bases}:
+                        d = u.setdefault(article, {"affiliate_view": 0, "affiliate_click": 0})
+                        d[event] += int(users)
+            article_users = u
+        except Exception as e:  # noqa: BLE001  表示の集計だけの失敗で、週次全体を未取得にしない
+            views = article_users = None
+            print(f"[計測] 広告の表示は未取得（{type(e).__name__}）")
         # 訪問（セッション）を、自動アクセスの疑いを除いた数と除いた数に分ける
         sess = {"all": 0, "suspected_bot": 0, "readers": 0, "bot_pageviews": bot_pv, "readers_by_channel": {}, "bot_by_country": {}}
         for (country, res, ch), (n, eng) in run(["country", "screenResolution", "sessionDefaultChannelGroup"],
@@ -128,7 +154,8 @@ def ga4(start: str, end: str) -> dict:
                 sess["readers"] += int(n)
                 sess["readers_by_channel"][ch] = sess["readers_by_channel"].get(ch, 0) + int(n)
         return {"status": "取得", "pages": pages, "other_paths": other_paths, "hosts": hosts, "prod_host": prod, "sessions": sess,
-                "other_host_events": other_host_events, "ad_events": list(clicks.values())}
+                "other_host_events": other_host_events, "ad_events": list(clicks.values()),
+                "ad_views": views, "ad_article_users": article_users}
     except Exception as e:  # 権限・API無効などはそのまま理由を返す
         return {"status": f"未取得（{type(e).__name__}: {str(e)[:200]}）"}
 
