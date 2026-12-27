@@ -16,6 +16,13 @@ https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?
 https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v5
 ```
 
+## year-end-overseas-remote-work-checklist（案 v6）
+
+```
+【PR】海外から帰ったら、仕事始めの前日までに設定を戻しておきます。スマホは日本の回線に、端末の時刻は自動設定に、会社PCはふだんの接続方法に。戻す順番を記事にまとめました。個人向け固定IPの案内（広告）を含みます。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v6
+```
+
 ## rental-hikari-kyoka-sarenai-telework（案 v1）
 
 ```
