@@ -159,14 +159,14 @@ https://zaitaku-toolbox.com/articles/auhikari-price-up-telework-switch.html?utm_
 
 ```
 【PR】賃貸で在宅勤務の配線をするとき、くぎやネジで壁に穴を開ける前に。国交省のガイドラインでは、画鋲の穴と、重い物をかけるくぎ穴・ネジ穴の扱いが分かれています。noteにまとめました。 Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n4ea2ddddaec5
+https://note.com/ripe_serval3577/n/n4ea2ddddaec5?utm_source=x&utm_medium=social
 ```
 
 ## note-dock-lan-kounyu-mae（案 v1）
 
 ```
 【PR】ドックやLANアダプターを自分で買う前に。会社から借りられるか、会社のPCにUSB機器を挿してよいか、精算できるかを先に確かめる順番をnoteにまとめました。Amazonのリンク（広告）を含みます。
-https://note.com/ripe_serval3577/n/n590740e465f4
+https://note.com/ripe_serval3577/n/n590740e465f4?utm_source=x&utm_medium=social
 ```
 
 ## softbank-air-price-up-switch-total-cost（案 v1）
