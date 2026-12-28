@@ -242,7 +242,7 @@ main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(
 .cmp-ui[data-cmp=rows] tbody td:nth-child(2){min-width:6.5em;font-weight:700}
 .cmp-l{display:inline-flex;align-items:center;margin-right:6px;vertical-align:-3px}
 .cmp-ck{width:20px;height:20px;accent-color:var(--navy);cursor:pointer}
-.cmp-sort{font:inherit;font-weight:700;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline dotted}
+.cmp-sort{font:inherit;font-weight:700;min-height:28px;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline dotted}
 .cmp-sort::after{content:" \\2195";font-size:.9em;color:var(--muted)}
 .cmp-sort[data-dir=asc]::after{content:" \\25B2"}.cmp-sort[data-dir=desc]::after{content:" \\25BC"}
 @media (prefers-color-scheme:dark){.cmp-bar .cmp-go:not(:disabled){color:#121417}}

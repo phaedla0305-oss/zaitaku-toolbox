@@ -203,7 +203,7 @@ CSS = """
 .tool-go .cta{display:block;padding:9px 10px;border-radius:999px;background:var(--cta);color:#fff;font-size:13.5px;text-decoration:none;box-shadow:0 2px 2px rgba(0,0,0,.1),0 6px 12px -4px rgba(0,0,0,.28)}
 .tool-off{display:block;padding:8px 10px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none}
 .tool-calc{margin:10px 16px 4px;font-size:12.5px;color:var(--muted);line-height:1.7}
-.tool-src{margin:0 16px 12px;font-size:12.5px}.tool-src summary{cursor:pointer;color:var(--muted)}
+.tool-src{margin:0 16px 12px;font-size:12.5px}.tool-src summary{cursor:pointer;padding:5px 0;color:var(--muted)}
 @media (max-width:640px){
 .tool-wrap table{min-width:0}
 .tool-wrap.stack tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
