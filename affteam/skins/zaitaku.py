@@ -148,9 +148,14 @@ def footer(name: str, prefix: str, disc: str) -> str:
             f'<p>© {esc(name)}</p><p class="disc">{disc}</p></div></footer>')
 
 
+def after_pin(e: dict, today: str) -> dict:
+    """pin_until を過ぎた入口は、after_pin の題・説明・記事に替える（書いていなければそのまま）"""
+    return {**e, **e["after_pin"]} if e.get("after_pin") and str(e.get("pin_until", "")) < today else e
+
+
 def home(c: dict) -> str:
     by, s = c["by_slug"], c["s"]
-    eps = [{**e, "arts": [by[x] for x in e.get("slugs", []) if x in by]} for e in s.get("entry_points", [])]
+    eps = [{**e, "arts": [by[x] for x in e.get("slugs", []) if x in by]} for e in (after_pin(x, c["today"]) for x in s.get("entry_points", []))]
     pinned = [e for e in eps if str(e.get("pin_until", "")) >= c["today"]]
     compare = [e for e in eps if e.get("kind") == "compare"]
     rest = [e for e in eps if e not in pinned and e not in compare]

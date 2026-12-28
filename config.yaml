@@ -51,6 +51,10 @@ site:
       note: "帰省、引っ越し、単身赴任の前に確かめること"
       pin_until: "2027-01-04"  # この日まではトップの表紙のすぐ下に出す。過ぎると「困っていること」の最後に並ぶ
       slugs: ["nenmatsu-nenshi-telework-junbi-matome", "yasumiake-kaisha-vpn-tsunagaranai", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
+      after_pin:  # pin_until を過ぎたら、題・説明・記事をこちらに替える（2026-12-29。1月に年末年始の題を残さない）
+        title: "引っ越しや単身赴任で、住まいが変わる前に"
+        note: "開通待ち、会社への届け出、工事費の改定、回線のない実家での仕事"
+        slugs: ["moving-fiber-waiting-telework-internet", "tanshin-funin-telework-kaisen-shinsei", "flets-hikari-koujihi-neage-moushikomi", "jikka-no-internet-telework-tethering"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は build が同じ分類で被リンクの少ない記事を選ぶ）
   related:
     cafe-free-wifi-safety-vpn: ["sekai-vpn-myip-difference", "kisei-telework-ip-seigen-checklist", "hotel-wifi-company-vpn-shucchou"]
