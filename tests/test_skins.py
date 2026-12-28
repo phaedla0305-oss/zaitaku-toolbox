@@ -60,3 +60,13 @@ def test_soumu_search_examples_have_an_answer():
 def test_unknown_skin_stops():
     with pytest.raises(SystemExit):
         skins.load("nai")
+
+
+@pytest.mark.parametrize("prefix", ["", "../", "/"])
+def test_css_url_has_version(prefix, monkeypatch):
+    """CSSの中身が変わるとURLも変わる。トップ・下の階層・404（絶対パス）のどこでも同じ版を指す"""
+    cfg = _cfg("jikka")
+    monkeypatch.setattr(build, "_SKIN", skins.load("jikka")[0])
+    monkeypatch.setattr(build, "_CSS_VER", "?v=" + build._css_hash("a"))
+    assert f'<link rel="stylesheet" href="{prefix}style.css?v={build._css_hash("a")}">' in build._page(cfg, "t", "d", "x", prefix)
+    assert build._css_hash("a") == build._css_hash("a") != build._css_hash("b")
