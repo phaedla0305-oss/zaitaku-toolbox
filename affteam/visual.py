@@ -229,37 +229,11 @@ COMPARE_JS = ("<script>(function(){document.querySelectorAll('.cmp-ui').forEach(
 
 
 CSS = """
-.lead-h{font-weight:800;margin:1.4em 0 .5em;padding-left:.6em;border-left:4px solid var(--navy);line-height:1.5}
 mark,strong.mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
 main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(--marker-pink) 62%)}
-:root{--marker-pink:#FFD3E2}
-@media (prefers-color-scheme:dark){:root{--marker-pink:rgba(255,120,170,.3)}}
-.vi-ic{width:28px;height:28px;flex:0 0 28px;color:var(--navy)}
-.vi-flow{margin:28px 0;padding:16px 16px 12px;border:1.5px solid var(--line);background:var(--box)}
-.vi-flow figcaption{font-weight:700;font-size:15px;margin:0 0 10px;color:var(--fg)}
-.vi-flow figcaption::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;background:var(--navy);vertical-align:.05em}
-.vi-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;counter-reset:none}
-.vi-flow li{position:relative;margin:0}
-.vi-flow li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:10px;height:10px;border-top:3px solid var(--line);border-right:3px solid var(--line);transform:translateY(-50%) rotate(45deg)}
-.vi-flow a{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:12px 8px 10px;border-radius:10px;background:var(--stripe);color:var(--fg);text-decoration:none;text-align:center;border:1px solid var(--line)}
-.vi-flow a:hover{border-color:var(--navy)}
-.vi-flow .vi-n{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px}
-.vi-flow .vi-ic{width:34px;height:34px;flex-basis:34px}
-.vi-flow .vi-t{font-size:13.5px;font-weight:700;line-height:1.5}
-@media (max-width:560px){.vi-flow ol{grid-template-columns:1fr 1fr;gap:10px 14px}.vi-flow li:not(:last-child)::after{right:-11px;width:7px;height:7px}}
-.vi-card{display:flex;gap:16px;align-items:center;margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--stripe);border:1px solid var(--line)}
-.vi-card-ic{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--navy)}
-.vi-card-ic .vi-ic-lg{width:52px;height:52px;padding:10px;border-radius:50%;background:var(--box);border:2px solid var(--navy)}
-.vi-card-ic span{font-size:12px;font-weight:800;color:var(--muted)}
-.vi-card-b{flex:1;min-width:0}
-.vi-card figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
-.vi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
-.vi-card li{margin:0;padding:3px 10px;border-radius:999px;background:var(--box);border:1.5px solid var(--navy);font-size:14px;font-weight:700;line-height:1.5}
-.vi-card li.pink{border-color:#D6336C}
 /* スマホでは「この記事の流れ」を出さない：目次と同じ章名が2回並び、本文が遠くなるため（2026-12-19） */
 @media (max-width:640px){.vi-flow{display:none}}
-@media (prefers-color-scheme:dark){.vi-card li.pink{border-color:#ff7aa8}.vi-flow .vi-n{color:#121417}}
-.cmp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 -8px;font-size:13px}
+.cmp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px;font-size:13px}
 .cmp-hint{color:var(--muted)}
 .cmp-bar button{font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;border:1.5px solid var(--navy);background:var(--box);color:var(--navy);cursor:pointer}
 .cmp-bar .cmp-go:not(:disabled){background:var(--navy);color:#fff}
