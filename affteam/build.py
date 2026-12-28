@@ -18,28 +18,9 @@ import markdown
 from markdown.extensions.toc import slugify_unicode  # 日本語の見出しをそのままIDにする
 INDEXNOW_KEY = "de96a02fb066e9435f27d1faa52e7243"  # IndexNow の公開鍵（秘密ではない。変えるときは scripts/indexnow.py も同じ値に）
 
-from . import design, textzoom, tools, visual
+from . import design, skins, textzoom, tools, visual
+from .skins import core
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
-
-CSS = """
-:root{--bg:#FAF6EE;--fg:#1d1d1f;--muted:#5f6670;--accent:#1F3A5F;--navy:#1F3A5F;--orange:#F28C28;--pr:#fdebd6;--line:#e6dfd2;--box:#fff;--glass:rgba(250,246,238,.72);--dot1:rgba(31,58,95,.30);--dot2:rgba(242,140,40,.28)}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#f2f2f7;--muted:#a1a6ad;--accent:#8fb3e0;--navy:#8fb3e0;--pr:#3a2a12;--line:#2c3038;--box:#1b1e23;--glass:rgba(18,20,23,.72);--dot1:rgba(143,179,224,.30);--dot2:rgba(242,140,40,.30)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
-main,footer{max-width:760px;margin:0 auto;padding:0 16px}.site-header{position:sticky;top:0;z-index:10;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}.site-header>div{max-width:760px;margin:0 auto;padding:18px 16px;transition:padding .25s ease}.site-header a{color:var(--navy);text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:.02em;transition:font-size .25s ease}.site-header a::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.45em;border-radius:2px;background:var(--orange);vertical-align:.08em}.site-header.is-small{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(31,58,95,.08)}.site-header.is-small>div{padding:8px 16px}.site-header.is-small a{font-size:1rem}
-.pr{background:var(--pr);border-radius:8px;padding:8px 12px;font-size:1rem;font-weight:700;margin:16px 0}
-h1{font-size:1.6rem;line-height:1.4;color:var(--navy)}h2{margin-top:2.2em;padding:.1em 0 .3em .6em;border-left:4px solid var(--orange);border-bottom:1px solid var(--line)}
-a{color:var(--accent)}.cta{display:inline-block;background:#1F3A5F;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px 0;box-shadow:0 2px 0 var(--orange);transition:transform .15s ease,box-shadow .15s ease}.cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--orange)}
-.meta{color:var(--muted);font-size:14px}ul.list{padding:0;list-style:none}ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.pr-tag{display:inline-block;font-size:.75em;line-height:1.4;padding:0 5px;border:1px solid var(--muted);border-radius:3px;color:var(--fg);margin-right:4px;vertical-align:1px}.campaign{border:2px solid #F28C28;border-radius:10px;padding:10px 14px;margin:16px 0;background:#FFF7EE;color:#1d1d1f}.campaign a{color:#1F3A5F}.campaign p{margin:4px 0}.campaign .small{font-size:.88em;color:#444}.quick-jump{background:var(--box);border-left:4px solid #F28C28;border-radius:6px;padding:8px 12px;font-size:.95em}.toc,.related{background:var(--box);border-radius:10px;padding:12px 18px;margin:24px 0}.toc ul{margin:0;padding-left:1.2em}.toc>p,.related>p{margin:0 0 4px;font-weight:700}
-pre{background:var(--box);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}img{max-width:100%;height:auto}main p img{display:block;width:min(100%,300px);margin:16px auto 6px;border:1px solid var(--line);border-radius:14px}main p img.a8px{display:inline;width:1px;height:1px;margin:0;border:0;border-radius:0}.cta-lead{display:inline-block;font-size:14px;color:var(--muted);margin-top:8px}.shot{text-align:center;font-size:13px;color:var(--muted);margin-top:0}
-.hero{position:relative;margin:8px -16px;padding:28px 16px 18px;border-radius:14px;overflow:hidden;background-color:var(--box);background-image:radial-gradient(circle at center,var(--dot1) 1.4px,transparent 1.7px),radial-gradient(circle at center,var(--dot2) 2.4px,transparent 2.8px);background-size:12px 12px,36px 36px;background-position:0 0,6px 6px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--box) 35%,transparent 85%);pointer-events:none}.hero>*{position:relative;z-index:1}.hero h1{margin:.2em 0 .3em}.card{position:relative;display:block;background:var(--box);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;text-decoration:none;color:var(--fg);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}a.card strong{color:var(--navy)}.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(242,140,40,.22),rgba(143,179,224,.18) 35%,transparent 60%)}.card:hover{box-shadow:0 8px 24px rgba(31,58,95,.12)}.card:hover::after{opacity:1}ul.list.cards li{border:0;padding:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.card{transform:none!important}}
-.next{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:20px 0}
-footer{color:var(--muted);font-size:13px;padding:40px 16px}footer .disc{font-size:11px;line-height:1.5;margin:8px 0 0;color:var(--muted)}.sources{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--muted)}.sources .sources-h{margin:0 0 4px;font-weight:700}.sources ul{margin:0;padding-left:1.2em}.sources li{margin:0}.sources p{margin:0 0 4px}.sources a{color:var(--muted)}
-.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:0 .4em;padding:0;margin:14px 0 6px;font-size:12px;line-height:1.6;color:var(--muted)}.crumbs li:not(:last-child)::after{content:"＞";margin-left:.4em}.crumbs a{color:var(--muted)}.crumbs [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22em}a.cat{text-decoration:none}
-"""
-
-
 
 # 運営者の情報（4サイト共通）。2026-12-13 運営者決定：名前は出さない。資格は2級FP技能士。窓口はGoogleフォーム。
 OPERATOR_CREDENTIAL = "2級ファイナンシャル・プランニング技能士"
@@ -71,17 +52,6 @@ def _cf_beacon(token: str, site_url: str) -> str:
     return ("<script>if(location.hostname==='" + host + "'&&!window.ztNoTrack){var c=document.createElement('script');"
             "c.defer=1;c.src='https://static.cloudflareinsights.com/beacon.min.js';"
             "c.setAttribute('data-cf-beacon'," + json.dumps(beacon) + ");document.head.appendChild(c)}</script>")
-
-
-# サイトの演出（縮むヘッダー、ホログラムカード）。動きを減らす設定やタッチ端末では傾きを付けない
-_MOTION_JS = ("<script>(function(){var h=document.querySelector('.site-header');"
-              "function f(){if(h)h.classList.toggle('is-small',window.scrollY>40)}window.addEventListener('scroll',f,{passive:true});f();"
-              "var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;"
-              "if(rm||!fine)return;document.querySelectorAll('.card').forEach(function(c){"
-              "c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;"
-              "c.style.setProperty('--ry',((x-.5)*6).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');"
-              "c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});"
-              "c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})})();</script>")
 
 
 # 例文・メモの枠（コードブロック）にコピーボタンを付ける（2026-12-12、ChatGPT（GPT-6.3 Astra）の提案⑧）。
@@ -123,9 +93,13 @@ _AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))retur
                "if(document.hidden){tick();back=Infinity;clearTimeout(tm)}else{read(o.takeRecords());back=performance.now();tick()}});"
                "mk();if(hd&&window.ResizeObserver)new ResizeObserver(mk).observe(hd)})();</script>")
 
+_SKIN = _ART = None  # サイトの見た目と挿絵（run で config の site.design.skin から読む）
+
+
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
-          og_image: str = "") -> str:
+          og_image: str = "", framed: bool = False) -> str:
+    """framed=True は skin が自分で幅を組んだ本文（トップ・記事・分類）。それ以外は読みやすい1段の幅に入れる"""
     s = cfg["site"]
     base = s["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -155,17 +129,21 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         head.append(f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     head.append(_ga(s.get("ga4_id", ""), s.get("url", "")))
     head.append(_cf_beacon(s.get("cf_beacon_token", ""), s.get("url", "")))
+    if not framed:
+        body = f'<div class="wrap art plain">{body}</div>'
+    # トップの中の場所へのメニューは、ほかのページからも行けるように「トップ＋#場所」にする
+    menu = core.nav([(t, u if u[0] != "#" or (framed and not prefix) else f"{'' if prefix else './'}{u}") for t, u in _SKIN.NAV], prefix)
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
-<header class="site-header"><div><a href="{prefix or './'}">{html.escape(s['name'])}</a></div></header>
-<main>{_pr_label(cfg)}{body}</main>
-<footer>© {html.escape(s['name'])} ／ <a href="{prefix}about.html">運営者情報・編集方針</a> ／ <a href="{prefix}privacy.html">プライバシーポリシー</a><p class="disc">{_footer_disclosure(cfg)}</p></footer>{textzoom.JS}{_MOTION_JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
+<a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap"><a class="logo" href="{prefix or './'}">{_SKIN.logo(s['name'])}</a>{menu}</div></header>
+<main id="main">{_pr_label(cfg)}{body}</main>
+{_SKIN.footer(s['name'], prefix, _footer_disclosure(cfg))}{textzoom.JS}{core.JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
 
 
 def _pr_label(cfg: dict) -> str:
     """ページ冒頭のPR表記。広告（ASPの案件・Amazon）がまだ1つもないサイトでは出さない（2026-12-13、新サイトの立ち上げ）。"""
     if not _has_ads(cfg):
         return ""
-    return f'<p class="pr">{html.escape(cfg["compliance"]["pr_label"])}</p>'
+    return f'<div class="prbar"><div class="wrap"><p class="pr">{html.escape(cfg["compliance"]["pr_label"])}</p></div></div>'
 
 
 def _has_ads(cfg: dict) -> bool:
@@ -496,14 +474,36 @@ def _split_sources(body: str) -> tuple[str, str]:
     return head.rstrip() + "\n", f'<section class="sources" aria-label="出典"><p class="sources-h">出典</p>{src_html}</section>'
 
 
+def _context(cfg: dict, articles: list[dict]) -> dict:
+    """トップ・一覧・記事の骨格（skins）に渡す材料"""
+    s = cfg["site"]
+    recent = sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True)
+    kinds = [(c[0], c[1]) for c in design.categories()]
+    shelves = [(k, lb, [a for a in recent if design.category(a)[0] == k]) for k, lb in kinds]
+    other = [a for a in recent if design.category(a)[0] not in {k for k, _ in kinds}]
+    shelves = [x for x in shelves if x[2]]  # 記事のない分類は出さない
+    has_topics = bool((s.get("design") or {}).get("topics"))
+    for a in articles:  # 用件の検索に使う章の見出し（出典・よくある質問などの共通の章は除く）
+        body = re.sub(r"<!--.*?-->|```.*?```", "", a["body"], flags=re.S)
+        md = markdown.Markdown(extensions=["toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
+        md.convert(re.sub(r"\[\[aff:[^\]]+\]\]", "", _split_sources(body)[0]))
+        a["heads"] = [[t["id"], html.unescape(t["name"])] for t in md.toc_tokens if not re.search(r"よくある質問|まとめ|チェックリスト", t["name"])]
+    return {"cfg": cfg, "s": s, "by_slug": {a["slug"]: a for a in articles}, "recent": recent, "today": _today_jst(),
+            "shelves": shelves if has_topics else [], "topics": [(k, lb, len(m)) for k, lb, m in shelves] if has_topics else [],
+            "groups": [(lb, m) for _, lb, m in shelves] + ([(design.default_label(), other)] if other else []),
+            "short": (s.get("home") or {}).get("short") or {}, "badges": lambda a: _badges(a, s, False)}
+
+
 def run() -> int:
     cfg = load_config()
     s = cfg["site"]
     base = s["url"].rstrip("/")
     design.configure(s)
+    global _SKIN, _ART
+    _SKIN, _ART = skins.load((s.get("design") or {}).get("skin", ""))
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", textzoom.rem(CSS + design.CSS + design.theme_css() + design.MODEL_CSS + visual.CSS + tools.CSS + textzoom.CSS))
+    write_text(SITE_DIR / "style.css", textzoom.rem(core.CSS + visual.CSS + tools.CSS + textzoom.CSS + _SKIN.CSS))
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
@@ -531,10 +531,14 @@ def run() -> int:
         for k in ("date", "updated"):
             if a[k] and a[k] > _today_jst():
                 a[k] = _today_jst()
-    for a in articles:  # 記事ごとのイラストのアイキャッチ（自作SVG）
-        write_text(SITE_DIR / "images" / "eyecatch" / f"{a['slug']}.svg", design.eyecatch_svg(a, s["name"]))
-    write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", design.eyecatch_svg({"title": ""}, s["name"]))
+    for a in articles:  # 記事の絵：サイトの大きな1枚から、分類に合う場所を切り出す（自作SVG）
+        write_text(SITE_DIR / "images" / "eyecatch" / f"{a['slug']}.svg", _ART.crop(design.category(a)[0], f"{design.category(a)[1]}のイラスト"))
+    write_text(SITE_DIR / "images" / "eyecatch" / "site.svg", _ART.hero())
+    write_text(SITE_DIR / "images" / "scene.svg", _ART.hero())  # トップの大きな絵
+    for key, svg in getattr(_ART, "extra", dict)().items():  # トップの場面・分類の絵
+        write_text(SITE_DIR / "images" / f"{key}.svg", svg)
 
+    ctx = _context(cfg, articles)
     for a in articles:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
@@ -569,9 +573,8 @@ def run() -> int:
         url = f"{base}/articles/{a['slug']}.html"
         # 分類ページ（topics/<key>.html）があるときだけ分類を入れる。どの分類にも当たらない記事（既定の分類）には分類ページがない
         has_topics = bool((s.get("design") or {}).get("topics")) and cat[0] in {c[0] for c in design.categories()}
-        cat_style = f'style="--chip-bg:{cat[3]};--chip-fg:{cat[4]}"'
-        cat_chip = (f'<a class="cat" {cat_style} href="../topics/{cat[0]}.html">{html.escape(cat[1])}</a>' if has_topics
-                    else f'<span class="cat" {cat_style}>{html.escape(cat[1])}</span>')
+        cat_chip = '<p class="cat-p">' + (f'<a class="cat" href="../topics/{cat[0]}.html">{html.escape(cat[1])}</a>' if has_topics
+                    else f'<span class="cat">{html.escape(cat[1])}</span>') + "</p>"
         crumbs = ('<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../">トップ</a></li>'
                   + (f'<li><a href="../topics/{cat[0]}.html">{html.escape(cat[1])}</a></li>' if has_topics else "")
                   + f'<li aria-current="page">{html.escape(a["title"])}</li></ol></nav>')
@@ -595,15 +598,16 @@ def run() -> int:
         # スマホでは画像と9項目の目次で最初の画面が埋まり、X広告から来た人が答えを見る前に離れていた
         cut = [i for i in (body_html.find('<figure class="vi-flow"'), body_html.find("<h2")) if i > 0]
         lead, body_html = (body_html[:min(cut)], body_html[min(cut):]) if cut else ("", body_html)
-        page = (f"{crumbs}<p>{cat_chip}</p>"
-                f"<h1>{html.escape(a['title'])}</h1>{_badges(a, s)}"
-                f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>"
-                f"{lead}"
-                f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">"
-                f"{toc}{body_html}{design.author_card(s['name'], s.get('author', ''), credential=OPERATOR_CREDENTIAL)}{_related(a, articles, curated=s.get('related'))}")
+        page = _SKIN.article(ctx, a, {
+            "crumbs": crumbs, "chip": cat_chip, "badges": _badges(a, s), "lead": lead, "body": body_html,
+            "meta": f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>",
+            "pic": f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">",
+            "toc": f'<div class="toc-rail">{toc}</div>' if toc else "",
+            "author": design.author_card(s["name"], s.get("author", ""), credential=OPERATOR_CREDENTIAL, icon=_SKIN.LOGO),
+            "related": _related(a, articles, curated=s.get("related"))})
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
-                         path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld, og_image=og))
+                         path=f"articles/{a['slug']}.html", og_type="article", jsonld=jsonld, og_image=og, framed=True))
 
     # 広告リンクの中継ページ（クリック計測 → 広告URLへ移動）。検索結果には出さない
     # 素材の文言（link_text）がある案件は記事から広告URLへ直接つなぐので、中継ページを作らない。
@@ -686,13 +690,6 @@ def run() -> int:
 <p class="meta">制定：{s.get("about_established", "2026年12月13日")}</p>"""
     write_text(SITE_DIR / "about.html", _page(cfg, f"運営者情報・編集方針｜{s['name']}", f"{s['name']}の運営者情報・編集方針・広告と生成AIの扱い", about, "", path="about.html"))
 
-    def _card(a: dict, pre: str = "") -> str:  # 記事一覧のカード（イラスト・分類・タイトル・日付）
-        c = design.category(a)
-        return (f'<li><a class="card post" href="{pre}articles/{a["slug"]}.html">'
-                f'<img src="{pre}images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
-                f'<div class="post-body"><span class="cat" style="--chip-bg:{c[3]};--chip-fg:{c[4]}">{html.escape(c[1])}</span>'
-                f'<strong>{html.escape(a["title"])}</strong>{_badges(a, s, False)}<div class="meta">{a["updated"] or a["date"]} 更新</div></div></a></li>')
-    items = "".join(_card(a) for a in sorted(articles, key=lambda a: a["updated"] or a["date"], reverse=True))
     # トップの構造化データ：運営元（Organization）と、それを publisher にした WebSite（2026-12-13）。
     # ロゴはサイトのアイコンがあるときだけ、sameAs は config の sns.handle（X）があるときだけ
     org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{base}/#organization", "name": s["name"], "url": f"{base}/"}
@@ -703,39 +700,13 @@ def run() -> int:
         org["sameAs"] = [f"https://x.com/{x_handle}"]
     site_ld = [org, {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{base}/#website", "name": s["name"], "url": f"{base}/",
                      "inLanguage": "ja", "publisher": {"@id": f"{base}/#organization"}}]
-    intro = f"<p>{html.escape(cfg['niche'])}を、公式情報と仕様をもとに比較・解説します。</p>"
-    by_slug = {a["slug"]: a for a in articles}
-    entries = ""
-    # 季節の入口は pin_until（YYYY-MM-DD、日本時間）までは先頭に出す。過ぎたら config の順に戻る（2026-12-10）
-    today_jst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
-    eps = s.get("entry_points", [])
-    eps = [e for e in eps if str(e.get("pin_until", "")) >= today_jst] + [e for e in eps if not str(e.get("pin_until", "")) >= today_jst]
-    for ep in eps:  # 目的から探す（読者が自分に合う記事を選べるように）
-        links = "".join(f'<li><a href="articles/{sl}.html">{html.escape(by_slug[sl]["title"])}</a></li>'
-                        for sl in ep.get("slugs", []) if sl in by_slug)
-        if links:
-            entries += (f'<div class="related card"><p>{html.escape(ep["title"])}</p>'
-                        f'<div class="meta">{html.escape(ep.get("note", ""))}</div><ul>{links}</ul></div>')
-    entry_html = f"<h2>目的から探す</h2>{entries}" if entries else ""
-    tp = (s.get("design") or {}).get("topics")
-    if tp:  # 作業・目的から探す（分類ごとの入口）。記事が少ない分類ページは noindex（中身の薄いページを検索に出さない）
-        cards = ""
-        for c in design.categories():
-            mine = [a for a in articles if design.category(a)[0] == c[0]]
-            style = f' style="--chip-bg:{c[3]};--chip-fg:{c[4]}"'
-            inner = f'{design.topic_icon(c[0], c[4])}<span><b>{html.escape(c[1])}</b><small>{f"{len(mine)}本" if mine else "記事を準備中"}</small></span>'
-            if mine:
-                cards += f'<li><a href="topics/{c[0]}.html"{style}>{inner}</a></li>'
-                body_t = (f'<h1>{html.escape(c[1])}</h1><p>{html.escape(tp.get("title", "分類"))}：{html.escape(c[1])}の記事です。</p>'
-                          f'<ul class="grid">{"".join(_card(a, "../") for a in sorted(mine, key=lambda a: a["updated"] or a["date"], reverse=True))}</ul>')
-                write_text(SITE_DIR / "topics" / f"{c[0]}.html", _page(cfg, f"{c[1]}｜{s['name']}", f"{s['name']}の「{c[1]}」の記事一覧です。",
-                                                                       body_t, "../", path=f"topics/{c[0]}.html", noindex=len(mine) < 3))
-            else:
-                cards += f'<li><span class="soon"{style}>{inner}</span></li>'
-        note = f'<p class="meta">{html.escape(tp["note"])}</p>' if tp.get("note") else ""
-        entry_html = f'<h2>{html.escape(tp.get("title", "分類から探す"))}</h2>{note}<ul class="topics">{cards}</ul>' + entry_html
+    by_slug = ctx["by_slug"]
+    for key, label, mine in ctx["shelves"]:  # 分類ごとの一覧。記事が少ない分類は noindex（中身の薄いページを検索に出さない）
+        crumbs = f'<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../">トップ</a></li><li aria-current="page">{html.escape(label)}</li></ol></nav>'
+        write_text(SITE_DIR / "topics" / f"{key}.html", _page(cfg, f"{label}｜{s['name']}", f"{s['name']}の「{label}」の記事一覧です。",
+                                                              _SKIN.topic({**ctx, "crumbs": crumbs}, key, label, mine), "../", path=f"topics/{key}.html", noindex=len(mine) < 3, framed=True))
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", cfg.get("top_description") or f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
-                                              f"<div class=\"hero\"><h1>{name}</h1>{intro}<img class=\"hero-illust\" src=\"images/eyecatch/site.svg\" alt=\"\" width=\"1200\" height=\"630\"></div>{entry_html}<h2>新着・更新記事</h2><ul class=\"grid\">{items}</ul>", "", jsonld=site_ld,
+                                              _SKIN.home(ctx), "", jsonld=site_ld, framed=True,
                                               og_image=f"{base}/images/og/site.png" if (ARTICLES_DIR.parent / "images" / "og" / "site.png").exists() else ""))
 
     # 404ページ（GitHub Pages はルートの 404.html を使う。どの階層のURLでも崩れないよう絶対パスで組む。noindex）

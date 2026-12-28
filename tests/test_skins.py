@@ -1,0 +1,62 @@
+"""4サイトの見た目（affteam/skins/）の決まりを守っているか（2026-12-28 の全面刷新）"""
+import re
+import unicodedata
+from pathlib import Path
+
+import pytest
+import yaml
+
+from affteam import build, skins
+
+ROOT = Path(__file__).resolve().parents[1]
+SITES = {"zaitaku": ROOT, **{s: ROOT / "properties" / s for s in ("jikka", "shikaku", "soumu")}}
+
+
+def _cfg(site):
+    return yaml.safe_load((SITES[site] / "config.yaml").read_text(encoding="utf-8"))
+
+
+def _slugs(site):
+    return {p.stem for p in (SITES[site] / "content" / "articles").glob("*.md")}
+
+
+@pytest.mark.parametrize("site", SITES)
+def test_menu_goes_back_to_home_from_other_pages(site, monkeypatch):
+    """トップの中の場所（#…）へのメニューは、運営者情報など同じ階層のページからもトップへ戻る"""
+    cfg = _cfg(site)
+    monkeypatch.setattr(build, "_SKIN", skins.load(cfg["site"]["design"]["skin"])[0])
+    head = lambda h: re.findall(r'href="([^"]*#[^"]+)"', h.split('<header class="site-header">')[1].split("</header>")[0])
+    about = head(build._page(cfg, "t", "d", "<p>x</p>", "", path="about.html"))
+    assert about and all(u.startswith("./#") for u in about)
+    assert all(u.startswith("../#") for u in head(build._page(cfg, "t", "d", "x", "../", path="articles/a.html", framed=True)))
+    assert all(u.startswith("#") for u in head(build._page(cfg, "t", "d", "x", "", framed=True)))
+
+
+@pytest.mark.parametrize("site", SITES)
+def test_home_slugs_exist(site):
+    """トップに並べる記事はすべて実在し、メニューの #場所 もトップにある"""
+    cfg, slugs = _cfg(site)["site"], _slugs(site)
+    used = {x for e in cfg.get("entry_points", []) for x in e.get("slugs", [])}
+    text = yaml.safe_dump(cfg.get("home") or {}, allow_unicode=True)
+    used |= set(re.findall(r"slug: (\S+)", text)) | {x for k in ("stages", "certs") for e in (cfg.get("home") or {}).get(k, []) for x in e["slugs"]}
+    if site == "soumu":
+        used |= set(cfg["home"]["short"]) | set(cfg["home"]["words"])
+    assert used and used <= slugs, used - slugs
+    mod = skins.load(site)[0]
+    used = {s[3] for s in getattr(mod, "SPOTS", [])}
+    assert used <= slugs, used - slugs
+
+
+def test_soumu_search_examples_have_an_answer():
+    """検索の例は、題・キーワード・言い換え・章の見出しのどれかに言葉がある記事が必ずある"""
+    n = lambda s: re.sub(r"\s", "", unicodedata.normalize("NFKC", s).lower())
+    home = _cfg("soumu")["site"]["home"]
+    docs = {p.stem: n(p.read_text(encoding="utf-8")) + n("".join(home["words"].get(p.stem, []))) for p in (SITES["soumu"] / "content" / "articles").glob("*.md")}
+    for x in home["examples"]:
+        assert any(n(x) in d for d in docs.values()), x
+    assert "ドメインの更新" in home["words"]["kaisha-domain-kigen-meigi"]
+
+
+def test_unknown_skin_stops():
+    with pytest.raises(SystemExit):
+        skins.load("nai")

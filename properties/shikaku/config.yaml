@@ -28,21 +28,39 @@ site:
     kyufukin-heijitsu-yasumenai: ["kyouiku-kunren-before-start", "kunren-mae-career-consulting", "kyufukin-taishou-kouza-sagashikata"]
     kyufukin-taishou-kouza-sagashikata: ["kyouiku-kunren-before-start", "sharoushi-hataraki-nagara", "boki-2027-kaitei-hataraki-nagara"]
     sharoushi-hataraki-nagara: ["kyufukin-taishou-kouza-sagashikata", "fp2-hataraki-nagara-cbt", "career-consultant-hataraki-nagara"]
+  home:   # トップの中身（affteam/skins/shikaku.py）。手続きの内容は kyouiku-kunren-before-start などの記事で公式に確かめた範囲だけを書く
+    tabs:
+    - {title: 講座を探す, note: 給付金の対象か, slug: kyufukin-taishou-kouza-sagashikata}
+    - {title: 受講前の手続きを知る, note: 原則2週間前まで, slug: kyouiku-kunren-before-start}
+    - {title: 平日に休めない, note: 電子申請・郵送・代理, slug: kyufukin-heijitsu-yasumenai}
+    route:
+      title: 受講が始まるまでの順番
+      note: 面談が要るのは、専門実践と特定一般の給付金を使う人だけです。講座の種類を先に確かめると、自分の道が決まります。
+      common:
+      - {title: 受けたい講座が対象か調べる, note: 検索システムで、指定番号と指定期間を見ます, slug: kyufukin-taishou-kouza-sagashikata}
+      - {title: 給付金の種類を確かめる, note: 専門実践・特定一般・一般の3つがあります, slug: kyouiku-kunren-before-start}
+      lanes:
+      - title: 専門実践・特定一般なら
+        note: 受講の前に、面談と受給資格の確認が要ります。
+        steps:
+        - {title: 訓練前キャリアコンサルティング, note: 予約制の面談。ジョブ・カードを用意します, slug: kunren-mae-career-consulting}
+        - {title: ハローワークで受給資格の確認, note: 受講開始日の原則2週間前まで, slug: kyouiku-kunren-before-start}
+        - {title: 受講を始める, note: 支給の申請は、種類ごとの時期に行います}
+      - title: 一般なら
+        note: 面談も、受講前の受給資格の確認もありません。
+        steps:
+        - {title: 受講を始める, note: 開講日か、教材が発送された日が開始日の原則です}
+        - {title: 修了してから申請する, note: 修了日の翌日から1か月以内, slug: kyufukin-heijitsu-yasumenai}
+    certs:
+    - {title: キャリアコンサルタント, slugs: [career-consultant-hataraki-nagara, career-consultant-yousei-koushu-hikaku]}
+    - {title: FP2級, slugs: [fp2-hataraki-nagara-cbt]}
+    - {title: 日商簿記, slugs: [boki-2027-kaitei-hataraki-nagara]}
+    - {title: 社会保険労務士, slugs: [sharoushi-hataraki-nagara]}
   design:
     badges: {field: benefit, label: '扱う給付金の種類', note: '対象の講座と指定の期間は講座ごとに決まっています。申し込む前に', note_url: 'https://www.kyufu.mhlw.go.jp/kensaku/', note_link: '厚生労働省の教育訓練講座検索システムで確かめてください'}  # 記事の札（2026-12-13）
     topics: {title: 知りたいことから探す, note: 給付金の手続き・試験・講座選びのうち、知りたいものから選べます。}  # トップの分類別の入口（2026-12-13）
-    tagline:
-    - 働きながら取る
-    - 資格と給付金
     author_note: 教育訓練給付金と資格の手続きを、厚生労働省・試験の実施団体などの公式情報をもとに確かめて整理しています。
-    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
-      style: shikaku
-      motif: book
-      accent: '#E0A400'
-      pattern: stripes
-      default_icon: cert
-      vars: {bg: '#F4F8F7', fg: '#1C2421', muted: '#5B6763', accent: '#0B6E5F', navy: '#0B6E5F', orange: '#E0A400', h2-bg: '#E3F2EE', pr: '#FFF3CC', line: '#D8E5E1', box: '#FFFFFF', glass: 'rgba(244,248,247,.82)', dot1: 'rgba(11,110,95,.12)', dot2: 'rgba(224,164,0,.2)', fill-orange: '#8A5A00', fill-orange-dark: '#5C3C00', stripe: '#F4F8F7', cta-bg: '#FFFAEB'}
-      dark: {bg: '#111816', fg: '#EAF2EF', muted: '#9DB0AA', accent: '#6FD1BD', navy: '#6FD1BD', orange: '#F2C14E', h2-bg: '#17302A', pr: '#3a3014', line: '#23332E', box: '#17201D', glass: 'rgba(17,24,22,.82)', dot1: 'rgba(111,209,189,.14)', fill-orange: '#F2C14E', stripe: '#141C19', cta-bg: '#242010'}
+    skin: shikaku   # 骨格・色・書体・挿絵は affteam/skins/shikaku.py（2026-12-28 の全面刷新）
     categories:
     - key: kyufu
       label: 教育訓練給付金
@@ -52,7 +70,6 @@ site:
       - キャリアコンサルティング
       bg: '#E1F3EF'
       ink: '#0B6E5F'
-      icon: yen
     - key: shiken
       label: 試験・受験資格
       words:
@@ -61,7 +78,6 @@ site:
       - 合格
       bg: '#FFF2C7'
       ink: '#7A5300'
-      icon: calendar
     - key: koza
       label: 講座の選び方
       words:
@@ -70,13 +86,11 @@ site:
       - 通信
       bg: '#E6EEFA'
       ink: '#2B4C8C'
-      icon: book
     default:
       key: shikaku
       label: 資格と給付金
       bg: '#E8F2EF'
       ink: '#1F5B50'
-      icon: cert
 goal:
   monthly_revenue: 50000
 research:

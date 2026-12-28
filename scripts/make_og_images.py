@@ -2,8 +2,7 @@
 ブランドの型（クリーム背景・左上に小さなマーク・紺の游ゴシックBold・オレンジの短い下線）。文字は描画で入れる。
 ローカル（Windows）では游ゴシックで作ってコミットする。画像のない記事は、公開（Actions「4. 公開」）のときに Noto Sans CJK で自動で作る（2026-12-10）。
 使い方：python scripts/make_og_images.py [slug ...]（省略時は画像がない記事だけ作る。--all で全部作り直す）
-他のサイトは AFF_SITE=<id> を付ける（properties/<id>/content/images/og/ に出力。色は config.yaml の site.design.theme.vars の
-bg・navy・orange、マークは道具箱専用なので付けずに色の小さな四角にする。2026-12-13）。--top でトップページ用 site.png も作る
+他のサイトは AFF_SITE=<id> を付ける（properties/<id>/content/images/og/ に出力。色は affteam/skins/<id>.py の OG、マークは道具箱専用なので付けずに色の小さな四角にする。2026-12-13）。--top でトップページ用 site.png も作る
 """
 import re
 import sys
@@ -15,13 +14,14 @@ from make_brand_headers import mark, NAVY, ORANGE, CREAM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from affteam import skins  # noqa: E402
 from affteam.config import ARTICLES_DIR, SITE_ID, DEFAULT_SITE, load_config  # noqa: E402
 
 ART = ARTICLES_DIR
 OUT = ARTICLES_DIR.parent / "images/og"
 GRAY = "#5B6573"
 _CFG = load_config()
-_V = ((((_CFG.get("site") or {}).get("design") or {}).get("theme") or {}).get("vars")) or {}
+_V = getattr(skins.load((((_CFG.get("site") or {}).get("design")) or {}).get("skin", ""))[0], "OG", {})
 if SITE_ID != DEFAULT_SITE:  # サイトごとの配色（道具箱は従来どおり make_brand_headers の色）
     NAVY, ORANGE, CREAM = _V.get("navy", NAVY), _V.get("orange", ORANGE), _V.get("bg", CREAM)
     GRAY = _V.get("muted", GRAY)
