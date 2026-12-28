@@ -98,6 +98,40 @@ _CSS_VER = ""  # style.css の版（?v=内容のハッシュ）。run で決め�
 _SKIN = _ART = None  # サイトの見た目と挿絵（run で config の site.design.skin から読む）
 
 
+def _image_size(path) -> tuple[int, int] | None:
+    """PNG・JPEG の幅と高さ（ファイルの先頭だけを読む）。読めない形式は None"""
+    b = path.read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+    i = 2
+    while b[:2] == b"\xff\xd8" and i + 9 < len(b) and b[i] == 0xFF:
+        if 0xC0 <= b[i + 1] <= 0xCF and b[i + 1] not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    return None
+
+
+def _size_images(body_html: str, images_dir) -> str:
+    """本文の写真に幅と高さを付ける。読み込みの途中で下の文章が動くのを防ぐ（2026-12-29）"""
+    def add(m: re.Match) -> str:
+        path = images_dir / m.group(1)
+        size = _image_size(path) if " width=" not in m.group(0) and path.is_file() else None
+        return m.group(0).replace("<img ", f'<img width="{size[0]}" height="{size[1]}" ', 1) if size else m.group(0)
+    return re.sub(r'<img [^>]*?src="\.\./images/([^"]+)"[^>]*>', add, body_html)
+
+
+def _topic_desc(site_name: str, label: str, titles: list[str]) -> str:
+    """分類ページの説明文。載っている記事の題を、120字に収まる分だけ並べる（2026-12-29）"""
+    head, tail = f"{site_name}の「{label}」の記事一覧です。", "を、公式の情報をもとにまとめています。"
+    picked: list[str] = []
+    for t in titles:
+        t = f"「{re.split('[｜|]', t)[0].strip()}」"
+        if len(head + "".join(picked) + t + tail) > 120:
+            break
+        picked.append(t)
+    return head + "".join(picked) + tail if picked else head
+
+
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
           og_image: str = "", framed: bool = False) -> str:
@@ -563,7 +597,7 @@ def run() -> int:
         toc = (f'<details class="toc" open><summary>目次</summary>{md.toc}</details>'
                "<script>if(window.matchMedia&&matchMedia('(max-width:640px)').matches)document.querySelector('details.toc').open=false</script>"
                if md.toc_tokens else "")
-        body_html = design.decorate(body_html)
+        body_html = _size_images(design.decorate(body_html), ARTICLES_DIR.parent / "images")
         body_html = visual.apply(body_html)  # 図解・章ごとの要約図・蛍光線・比較表のチェック欄（2026-12-14）
         # 比較系の記事には実質月額の比較ツールを入れる（図解の直後。データは data/compare/、2026-12-14 運営者の指示）
         tool_html = "".join(tools.render(k, a["slug"], lambda pid: _aff_links(f"[[aff:{pid}]]", a["slug"], progs)) for k in tools.kinds_for(a))
@@ -713,7 +747,7 @@ def run() -> int:
     by_slug = ctx["by_slug"]
     for key, label, mine in ctx["shelves"]:  # 分類ごとの一覧。記事が少ない分類は noindex（中身の薄いページを検索に出さない）
         crumbs = f'<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../">トップ</a></li><li aria-current="page">{html.escape(label)}</li></ol></nav>'
-        write_text(SITE_DIR / "topics" / f"{key}.html", _page(cfg, f"{label}｜{s['name']}", f"{s['name']}の「{label}」の記事一覧です。",
+        write_text(SITE_DIR / "topics" / f"{key}.html", _page(cfg, f"{label}｜{s['name']}", _topic_desc(s["name"], label, [a["title"] for a in mine]),
                                                               _SKIN.topic({**ctx, "crumbs": crumbs}, key, label, mine), "../", path=f"topics/{key}.html", noindex=len(mine) < 3, framed=True))
     write_text(SITE_DIR / "index.html", _page(cfg, f"{s['name']}｜{cfg['niche']}", cfg.get("top_description") or f"{cfg['niche']}を、公式情報と仕様をもとに解説するサイトです。",
                                               _SKIN.home(ctx), "", jsonld=site_ld, framed=True,
