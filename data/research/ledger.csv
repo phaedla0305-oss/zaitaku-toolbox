@@ -406,3 +406,20 @@ date,field,url,topic,knowledge_id,status
 2026-12-28,⑦新サイト,（検索1回：退職者 Workspace アーカイブ 取引先のメール）,NEW-008 の競合度,NEW-008,更新（競合度）
 2026-12-28,①SEO,https://developers.google.com/search/docs/appearance/publication-dates,見える日付と構造化データの日付を一致させる（ChatGPT案を確認）,SEO-029,新規（補強）
 2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/impact-on-google-apps-when-changing-a-users-email-address?hl=ja,名前を変えると元のアドレスがエイリアスで残り、外せば再利用できる,PRD-027,更新（訂正）
+2026-12-29,④AIらしさ,https://gamebiz.jp/news/431288,"AI生成と分かったときの行動の調査（レイクルー、1,360人）",WRT-025,新規
+2026-12-29,④AIらしさ,https://arxiv.org/html/2605.19936v1,AIで直した論文の文と原文の読み比べ（20人、信頼は有意差なし）,WRT-026,新規（Q-076 の周辺）
+2026-12-29,④AIらしさ,（自サイトの点検：切り分けの表がある8記事）,行き先が決まらない人がいる記事は2本,WRT-027,新規（Q-107）
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/main_content/001107816.pdf,データ通信SIMの本人確認の省令案の概要,TRD-037,新規
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/tokushusagi/id-check/,総務省の一般向け案内：2027年4月からの本人確認・法人の担当者の権限の確認,TRD-037,新規（NEW-008 でも参照）
+2026-12-29,⑤トレンド,https://www.itmedia.co.jp/mobile/articles/2612/23/news080.html,データSIMの本人確認の省令案（報道）,TRD-037,新規（補強）
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/main_content/001101700.pdf,乗り換え特典の分割の改正案（審議会資料）,TRD-038,新規
+2026-12-29,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/29 朝）,TRD-025,更新
+2026-12-29,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/29、件数に数えない）,TRD-017,変化なし
+2026-12-29,⑦新サイト,https://www.mhlw.go.jp/content/001310623.pdf,専門実践の学校向け手引き：通信制は申込み・入金の確認しだい教材を発送し受講開始日に,NEW-007,更新（Q-119）
+2026-12-29,⑦新サイト,https://www.mhlw.go.jp/content/001684259.pdf,業務取扱要領：受給資格の確認は14日前まで・対象の費用,NEW-007,更新（Q-119）
+2026-12-29,⑦新サイト,https://jsite.mhlw.go.jp/tokyo-hellowork/content/contents/002306786.pdf,特定一般の受給資格の確認も2週間前まで,NEW-007,更新（補強）
+2026-12-29,⑦新サイト,https://flets.com/meigi/,NTT東日本の固定電話の名義変更・承継は無料,NEW-006,更新（Q-113 の一部）
+2026-12-29,⑦新サイト,https://flets.com/meigi/confirmation.html,承継の必要書類・未払いも引き継ぐ,NEW-006,更新（Q-113 の一部）
+2026-12-29,⑦新サイト,（検索1回：法人 携帯 SIM 契約 担当者 権限確認）,NEW-008 の競合度,NEW-008,更新（競合度）
+2026-12-29,⑦新サイト,（検索1回：通信講座 給付金 入金 教材発送）,NEW-007 の競合度,NEW-007,更新（競合度）
+2026-12-29,⑦新サイト,（検索1回：親の固定電話 名義変更 相続）,NEW-006 の競合度,NEW-006,更新（競合度）
