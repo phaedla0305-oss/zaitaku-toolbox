@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -93,6 +94,7 @@ _AD_VIEW_JS = ("<script>(function(){if(!('IntersectionObserver' in window))retur
                "if(document.hidden){tick();back=Infinity;clearTimeout(tm)}else{read(o.takeRecords());back=performance.now();tick()}});"
                "mk();if(hd&&window.ResizeObserver)new ResizeObserver(mk).observe(hd)})();</script>")
 
+_CSS_VER = ""  # style.css の版（?v=内容のハッシュ）。run で決める
 _SKIN = _ART = None  # サイトの見た目と挿絵（run で config の site.design.skin から読む）
 
 
@@ -114,7 +116,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
         *([f'<meta property="og:image" content="{og_image}">', '<meta property="og:image:width" content="1200">',
            '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
           if og_image else ['<meta name="twitter:card" content="summary">']),
-        f'<link rel="stylesheet" href="{prefix}style.css">',
+        f'<link rel="stylesheet" href="{prefix}style.css{_CSS_VER}">',
         f'<link rel="icon" type="image/png" sizes="32x32" href="{prefix}images/icon-32.png">',
         f'<link rel="apple-touch-icon" href="{prefix}images/icon-180.png">',
         f'<link rel="alternate" type="application/atom+xml" title="{html.escape(s["name"])}" href="{base}/feed.xml">',
@@ -494,6 +496,10 @@ def _context(cfg: dict, articles: list[dict]) -> dict:
             "short": (s.get("home") or {}).get("short") or {}, "badges": lambda a: _badges(a, s, False)}
 
 
+def _css_hash(css: str) -> str:
+    return hashlib.sha256(css.encode("utf-8")).hexdigest()[:10]
+
+
 def run() -> int:
     cfg = load_config()
     s = cfg["site"]
@@ -503,7 +509,11 @@ def run() -> int:
     _SKIN, _ART = skins.load((s.get("design") or {}).get("skin", ""))
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
-    write_text(SITE_DIR / "style.css", textzoom.rem(core.CSS + visual.CSS + tools.CSS + textzoom.CSS + _SKIN.CSS))
+    css = textzoom.rem(core.CSS + visual.CSS + tools.CSS + textzoom.CSS + _SKIN.CSS)
+    write_text(SITE_DIR / "style.css", css)
+    # ブラウザに残った古いCSSで新しいHTMLが崩れないよう、内容が変わるとURLも変わるようにする（実家サイトはCSSが4時間保存される。2026-12-28）
+    global _CSS_VER
+    _CSS_VER = f"?v={_css_hash(css)}"
     write_text(SITE_DIR / ".nojekyll", "")
     # チーム稼働の観察画面（段階3）。検索除外・サイトからリンクしない・アクセス解析なし・サイトマップに入れない
     team_tpl = ROOT / "affteam" / "templates" / "team.html"
