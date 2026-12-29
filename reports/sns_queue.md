@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## kisei-telework-ip-seigen-checklist（案 v5）
-
-```
-【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v5
-```
-
 ## year-end-overseas-remote-work-checklist（案 v6）
 
 ```
