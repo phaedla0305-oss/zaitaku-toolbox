@@ -47,9 +47,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .tz .stack tbody td::before{display:block}
 .tz .stack tbody td.st-s::before{display:inline}
 .tz .stack tbody td.cmp-col::before{content:none}
-.tz .vi-card{flex-direction:column;align-items:stretch}
-.tz .vi-card-ic{flex-basis:auto}
-.tz .vi-card li{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;border-radius:20px}
 .tz .cta-box{padding-top:10px}
 .tz .cta-pr{position:static;display:table;margin:0 0 8px auto}
 .tz .topics{grid-template-columns:1fr}

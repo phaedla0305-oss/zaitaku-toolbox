@@ -1,7 +1,7 @@
 """働きながら取る資格と給付金：学習手帳。左に罫線の紙と見出し札、右に真上から見た机。受講までの順番は、面談が要る人・要らない人で道を分ける。"""
 from __future__ import annotations
 
-from .core import esc, title_parts, ttl
+from .core import esc, stamp, title_parts, ttl
 
 NAV = [("講座を探す", "articles/kyufukin-taishou-kouza-sagashikata.html"), ("受講前の手続き", "#junban"), ("資格から選ぶ", "#shikaku"), ("ノートの索引", "#index")]
 
@@ -57,7 +57,7 @@ a.st:hover b{text-decoration:underline;text-decoration-thickness:2px}
 .certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--navy)}
 .certs>li{padding:24px 0 26px;border-bottom:1px solid var(--line)}
 .certs h3{margin:0 0 4px;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.5}
-.certs .bdgs{margin:0 0 10px}.certs a{display:block;padding:6px 0;line-height:1.65}
+.certs .cb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 10px;font-size:13px;color:var(--muted)}.certs .bdgs{margin:0}.certs a{display:block;padding:6px 0;line-height:1.65}
 .bdg{border-radius:4px}
 @media (max-width:760px){.certs{grid-template-columns:minmax(0,1fr)}}
 /* 索引 */
@@ -83,7 +83,6 @@ a.st:hover b{text-decoration:underline;text-decoration-thickness:2px}
 .box-summary>h2{margin:0 0 .5em}
 details.toc{background:var(--stripe);border-radius:14px;padding:8px 20px 12px}
 .vi-flow{padding:0}.vi-flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.art .vi-flow li{margin:0}.vi-flow a{display:flex;gap:8px;align-items:center;padding:7px 14px 7px 8px;border-radius:999px;background:var(--th-bg);color:var(--fg);font-size:14px;line-height:1.5;text-decoration:none}.vi-flow .vi-ic{display:none}.vi-n{width:1.75em;height:1.75em;line-height:1.75em;border-radius:50%;text-align:center;background:var(--navy);color:var(--on-navy);font-weight:700;flex:0 0 auto}
-.vi-card{border-radius:3px;background:#FFF08A;color:#24224F;padding:14px 18px;box-shadow:5px 6px 0 var(--shade)}.vi-card-ic{display:none}.vi-card figcaption{font-family:var(--note);font-weight:700;font-size:14px}.art .vi-card ul{list-style:none;margin:2px 0 0;padding:0}.art .vi-card li{margin:0;padding-left:1.2em;text-indent:-1.2em;font-weight:700;line-height:1.75}.vi-card li::before{content:"・";display:inline-block;width:1.2em;text-indent:0}
 ul.checklist>li::before{border-radius:4px}ol.steps>li::before{font-family:var(--note)}.faq h3.faq-q::before{border-radius:6px}
 .table-wrap,.cta-box,.quick-jump,pre{border-radius:10px}.cta{border-radius:10px}
 .related{margin:44px 0 0;background:var(--th-bg);border-radius:14px;padding:22px 26px 12px}.related p{font-family:var(--note);font-size:1.15rem;margin:0 0 4px!important}.related li:not(:last-child){border-bottom:1px solid var(--line)}
@@ -106,7 +105,7 @@ def footer(name: str, prefix: str, disc: str) -> str:
 
 
 def rows(arts: list, pre: str, badges) -> str:
-    return '<ul class="rows">' + "".join(f'<li><a href="{pre}articles/{a["slug"]}.html"><span>{ttl(a["title"])}</span><span class="meta">{a["updated"] or a["date"]} 更新</span></a></li>' for a in arts) + "</ul>"
+    return '<ul class="rows">' + "".join(f'<li><a href="{pre}articles/{a["slug"]}.html"><span>{ttl(a["title"])}</span><span class="meta">{stamp(a)}</span></a></li>' for a in arts) + "</ul>"
 
 
 def _step(s: dict, by: dict) -> str:
@@ -114,20 +113,26 @@ def _step(s: dict, by: dict) -> str:
     return f'<li><a class="st" href="articles/{s["slug"]}.html">{inner}</a></li>' if s.get("slug") in by else f'<li><span class="st">{inner}</span></li>'
 
 
+def _course_badges(c: dict, a: dict) -> str:
+    """給付金の区分は講座ごとの指定なので、資格そのものの区分に見えないよう「調べた講座」と添える（2026-12-30）"""
+    b = c["badges"](a)
+    return f'<div class="cb"><span>調べた講座の区分</span>{b}</div>' if b else ""
+
+
 def home(c: dict) -> str:
     by, h = c["by_slug"], c["s"]["home"]
     tabs = "".join(f'<li><a class="tab" href="articles/{t["slug"]}.html">{esc(t["title"])}<small>{esc(t["note"])}</small></a></li>' for t in h["tabs"] if t["slug"] in by)
-    o = ('<section class="spread"><div class="wrap"><div class="page"><h1><span>働きながら資格を取る。</span><span class="hl">受講前に給付金の条件を確認。</span></h1>'
-         f'<p>教育訓練給付金の対象になる講座の探し方から、受講前の手続き、試験の日程まで。厚生労働省や試験の実施団体の情報で確かめています。</p><ul class="tabs">{tabs}</ul></div>'
+    o = ('<section class="spread"><div class="wrap"><div class="page"><h1><span>働きながら資格を取る。</span><span class="hl">給付金は受講前に確かめよう！</span></h1>'
+         f'<p>教育訓練給付金には、受講が始まる前に済ませる手続きがある種類もあります。対象講座の探し方から申請、試験の日程まで、厚生労働省や試験の実施団体の情報で確かめて載せています。</p><ul class="tabs">{tabs}</ul></div>'
          '<img class="art-pic" src="images/scene.svg" alt="" width="1000" height="900" fetchpriority="high"></div></section>')
     r = h["route"]
     o += (f'<section class="sec wrap" id="junban"><h2>{esc(r["title"])}</h2><p class="lead">{esc(r["note"])}</p><div class="lanes"><ol class="trunk">{"".join(_step(x, by) for x in r["common"])}</ol><div class="fork">'
           + "".join(f'<div class="lane {k}"><h3>{esc(l["title"])}</h3><p>{esc(l["note"])}</p><ol>{"".join(_step(x, by) for x in l["steps"])}</ol></div>' for k, l in zip("ab", r["lanes"])) + "</div></div></section>")
-    o += f'<section class="sec wrap" id="shikaku"><h2>資格から選ぶ</h2><p class="lead">札は、その資格の講座で確かめた給付金の種類です。講座ごとに違うため、申し込む前に指定を確かめてください。</p><ul class="certs">'
+    o += f'<section class="sec wrap" id="shikaku"><h2>資格から選ぶ</h2><p class="lead">給付金の種類は、資格ではなく講座ごとに決まります。札は記事で調べた講座の種類なので、同じ資格の別の講座には当てはまらないことがあります。申し込む前に<a href="https://www.kyufu.mhlw.go.jp/kensaku/" rel="noopener">厚生労働省の検索システム</a>で、受けたい講座の指定を確かめてください。</p><ul class="certs">'
     for q in h["certs"]:
         arts = [by[x] for x in q["slugs"] if x in by]
         if arts:
-            o += f'<li><h3>{esc(q["title"])}</h3>{c["badges"](arts[0])}' + "".join(f'<a href="articles/{a["slug"]}.html">{esc(a["title"])}</a>' for a in arts) + "</li>"
+            o += f'<li><h3>{esc(q["title"])}</h3>{_course_badges(c, arts[0])}' + "".join(f'<a href="articles/{a["slug"]}.html">{esc(a["title"])}</a>' for a in arts) + "</li>"
     tl = "".join(f'<a href="topics/{k}.html">{esc(lb)}</a>' for k, lb, n_ in c["topics"])
     return o + f'</ul></section><section class="sec idx wrap" id="index"><h2>ノートの索引</h2><nav class="sibs" aria-label="分類">{tl}</nav>{rows(c["recent"], "", c["badges"])}</section>'
 

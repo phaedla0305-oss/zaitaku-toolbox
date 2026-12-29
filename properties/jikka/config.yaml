@@ -33,10 +33,10 @@ site:
     souzoku-touki-shorui-nai: ["souzoku-touki-deadline-2027", "souzoku-akiya-uru-nokosu", "oya-genki-uchi-jikka-kanri"]
   home:   # トップの中身（affteam/skins/jikka.py）。記事は slug で指定し、文言は読者の言葉で短く
     stages:   # 時点の順。pic は挿絵の場面（affteam/skins/art_jikka.py の STAGES）
-    - {id: ima, pic: stage-ima, title: 離れて暮らす今, note: 親の様子、入院したときの保証人、家を誰が管理するか。, slugs: [oya-mimamori-hikaku, oya-nyuin-mimoto-hoshounin-enpou, oya-genki-uchi-jikka-kanri]}
-    - {id: kaeru, pic: stage-kaeru, title: 実家に帰ったとき, note: 数日のうちに見ておく場所と、片付けの順番。, slugs: [kisei-jikka-tenken, kisei-jikka-katazuke-junban, jikka-amamori-enpou]}
-    - {id: akiya, pic: stage-akiya, title: 空き家になったら, note: 最初の1か月の手配と、遠くから頼む家の手入れ。, slugs: [jikka-akiya-saisho-1kagetsu, akiya-shiroari-tachiai-nashi, akiya-gaijuu-enpou]}
-    - {id: souzoku, pic: stage-souzoku, title: 相続したら, note: 名義の期限、書類の取り直し、売るか残すか。, slugs: [souzoku-touki-deadline-2027, souzoku-touki-shorui-nai, souzoku-akiya-uru-nokosu]}
+    - {id: ima, pic: stage-ima, title: 離れて暮らす今, note: 親の見守りと入院時の保証人、家の管理を誰がするか。, slugs: [oya-mimamori-hikaku, oya-nyuin-mimoto-hoshounin-enpou, oya-genki-uchi-jikka-kanri]}
+    - {id: kaeru, pic: stage-kaeru, title: 実家に帰ったとき, note: 数日の帰省で見ておく場所と片付けの順番。, slugs: [kisei-jikka-tenken, kisei-jikka-katazuke-junban, jikka-amamori-enpou]}
+    - {id: akiya, pic: stage-akiya, title: 空き家になったら, note: 最初の1か月にする手配と、遠くから頼む家の手入れ。, slugs: [jikka-akiya-saisho-1kagetsu, akiya-shiroari-tachiai-nashi, akiya-gaijuu-enpou]}
+    - {id: souzoku, pic: stage-souzoku, title: 相続したら, note: 名義変更の期限と必要な書類、売るか残すかの決め方。, slugs: [souzoku-touki-deadline-2027, souzoku-touki-shorui-nai, souzoku-akiya-uru-nokosu]}
     words:
     - {text: 雨漏りの連絡が来た, slug: jikka-amamori-enpou}
     - {text: シロアリが心配, slug: akiya-shiroari-tachiai-nashi}

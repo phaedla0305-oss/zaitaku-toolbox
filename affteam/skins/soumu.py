@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .core import esc, title_parts, ttl
+from .core import esc, stamp, title_parts, ttl
 
 NAV = [("用件を検索", "#search"), ("会社のIT地図", "#map"), ("用件の索引", "#index")]
 SPOTS = [(16.6, 7, "ドメイン", "kaisha-domain-kigen-meigi"), (85.7, 5.4, "ホームページ", "hp-server-iten-junban"), (28.5, 24, "アカウント", "taishokusha-mail-account"), (66.6, 17.4, "ルーター", "kaisha-router-koushin"),
@@ -41,7 +41,7 @@ body{line-height:1.8}
 .sbox:focus-within{box-shadow:0 0 0 4px var(--marker)}
 .sbox svg{flex:0 0 22px;margin-left:16px;color:var(--navy)}
 .sbox input{flex:1;min-width:0;border:0;background:none;color:var(--fg);font:inherit;font-size:1.06rem;padding:15px 14px}.sbox input:focus{outline:0}.sbox input::-webkit-search-cancel-button{display:none}
-.sbox button,.none button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border:0;background:none;color:var(--accent);cursor:pointer}
+.sbox button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border:0;background:none;color:var(--accent);cursor:pointer}
 .eg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:14px 0 0;font-size:14px;color:var(--muted)}
 .eg button{font:inherit;color:var(--accent);background:var(--stripe);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer}.eg button:hover{border-color:var(--accent)}
 .stat{margin:18px 0 0;font-size:14px;font-weight:700;min-height:1.6em}
@@ -50,7 +50,7 @@ body{line-height:1.8}
 .hits ul{list-style:none;margin:5px 0 0;padding:0}.hits ul a{display:inline-block;padding:4px 0;font-size:14px;line-height:1.6}.hits ul a::before{content:"";display:inline-block;width:12px;height:7px;margin:0 8px 4px 2px;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
 .hits mark{background:var(--marker);color:inherit}
 .none{max-width:720px;background:var(--stripe);border-radius:6px;padding:16px 18px;margin:10px 0 0}.none p{margin:0 0 6px;font-size:15px}
-.none button{padding:0;text-decoration:underline}
+.none .none-go{display:flex;flex-wrap:wrap;gap:0 24px;margin:0}.none-go a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .searching :is(#map,#tasks,#index){display:none}.searching .find{min-height:60vh}
 /* 地図 */
 .map{position:relative;background:var(--stripe);border-radius:8px;padding:26px 0 14px}
@@ -68,8 +68,9 @@ body{line-height:1.8}
 .tasks b{font-size:1.06rem;line-height:1.55;color:var(--navy)}.tasks a:hover{background:var(--stripe)}.tasks span{font-size:15px;line-height:1.65;color:var(--muted)}
 @media (max-width:640px){.tasks a{grid-template-columns:minmax(0,1fr)}}
 .idx{padding-bottom:88px}.idx h3{margin:26px 0 4px;font-size:1.06rem}.idx h3 a{color:var(--navy)}
-table.list{font-size:15px}table.list :is(td,th){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}table.list th{font-size:13px;color:var(--muted);font-weight:600}
-table.list td:last-child,table.list th:last-child{width:8em;color:var(--muted);font-size:14px;white-space:nowrap}
+table.list{font-size:15px}table.list :is(td,th){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}table.list th{padding:0}[id]:focus:not(:focus-visible){outline:0}
+table.list td:last-child,table.list th:last-child{width:12.5em;color:var(--muted);font-size:14px;white-space:nowrap}
+@media (max-width:640px){table.list,table.list tbody{display:block}table.list thead{display:none}table.list tbody tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.list td,table.list td:last-child{display:block;width:auto;padding:2px 0;border:0;font-size:inherit}table.list td:last-child{font-size:13px}}
 .tp{padding-top:22px;padding-bottom:88px}.tp h1{font-size:1.8rem;margin:.6em 0 .1em}
 /* 記事：左に索引、右に章 */
 .art{padding-top:20px;padding-bottom:88px;max-width:800px;min-width:0}
@@ -82,7 +83,6 @@ table.list td:last-child,table.list th:last-child{width:8em;color:var(--muted);f
 .box-conclusion{background:var(--th-bg);border-color:transparent;--tick:var(--orange)}.box-warn{border-color:var(--fill-red)}.box-warn .box-label{color:var(--fill-red)}.box-summary{background:var(--stripe)}.box-summary>h2{border:0;padding:0;margin:0 0 .4em}
 details.toc{border:1px solid var(--line);border-radius:6px;padding:4px 16px 8px}details.toc li a{padding:6px 0;font-size:14px}
 .vi-flow{border:1px solid var(--line);border-radius:6px;padding:14px 16px}.vi-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px}.art .vi-flow li{margin:0}.vi-flow a{display:flex;gap:10px;align-items:baseline;padding:6px 0;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.5}.vi-flow .vi-ic{display:none}.vi-n{font-weight:700;color:var(--accent);min-width:1.2em}
-.vi-card{border-radius:6px;background:var(--stripe);padding:12px 16px;display:flex;gap:14px}.vi-card-ic{flex:0 0 28px;color:var(--orange)}.vi-card-ic span{display:none}.vi-ic-lg{width:28px;height:28px}.vi-card figcaption{font-size:13px;font-weight:700;color:var(--muted)}.art .vi-card ul{margin:2px 0 0;padding-left:1.2em}.art .vi-card li{margin:0;font-weight:600;line-height:1.7;font-size:15px}
 ol.steps>li::before{border-radius:4px;background:var(--orange);color:#fff}@media (prefers-color-scheme:dark){ol.steps>li::before{color:#0C1523}}@media (prefers-color-scheme:light){ol.steps>li::before{background:#0A6C68}}
 .faq h3.faq-q::before{border-radius:4px}.table-wrap,.cta-box,.quick-jump,pre{border-radius:6px}.cta{border-radius:5px}
 .related{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;padding:16px 20px 8px}.related p{margin:0 0 2px!important}.related li:not(:last-child){border-bottom:1px solid var(--line)}
@@ -105,7 +105,9 @@ SEARCH_JS = ("<script>(function(){var D=JSON.parse(document.getElementById('sdat
              "r.sort(function(x,y){return y[0]-x[0]});st.textContent=r.length?'「'+v+'」の手順：'+r.length+'件':'「'+v+'」に合う手順は見つかりませんでした';nn.hidden=r.length>0;"
              "r.forEach(function(x){var d=x[1],li=el('li'),a=el('a',d.t,'t');a.href=d.u;li.appendChild(a);li.appendChild(el('p',d.d));var ul=el('ul'),n=0;d.h.forEach(function(y,k){if(n<3&&w.some(function(z){return d.c[k].indexOf(z)>=0})){n++;var l=el('li'),e=el('a',y[1]);e.href=d.u+'#'+encodeURIComponent(y[0]);l.appendChild(e);ul.appendChild(l)}});if(n)li.appendChild(ul);h.appendChild(li)})}"
              "function clr(){i.value='';run();i.focus()}i.addEventListener('input',function(e){clearTimeout(tm);if(!e.isComposing)tm=setTimeout(run,160)});i.addEventListener('compositionend',run);"
-             "i.addEventListener('keydown',function(e){if(e.key==='Escape'&&i.value){e.preventDefault();clr()}});b.onclick=clr;document.getElementById('sback').onclick=clr;"
+             "i.addEventListener('keydown',function(e){if(e.key==='Escape'&&i.value){e.preventDefault();clr()}});b.onclick=clr;"
+             # 検索中は地図・用件・索引を隠している。そこへ行くリンク（ヘッダー、0件の案内など）を押したら、検索をやめてから移動する（2026-12-30）
+             "document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(!l||e.ctrlKey||e.metaKey||e.shiftKey||l.pathname!==location.pathname||l.search!==location.search)return;var g=l.hash&&document.getElementById(decodeURIComponent(l.hash.slice(1)));if(!g||!R.classList.contains('searching')||!g.closest('#map,#tasks,#index'))return;clearTimeout(tm);i.value='';run();g.setAttribute('tabindex','-1');setTimeout(function(){g.focus({preventScroll:true})},0)},true);"
              "document.getElementById('sform').addEventListener('submit',function(e){e.preventDefault();clearTimeout(tm);run()});"
              "document.querySelectorAll('.eg button').forEach(function(x){x.onclick=function(){i.value=x.textContent;run();i.focus()}});document.getElementById('finder').hidden=false})();</script>")
 
@@ -130,19 +132,19 @@ def side(c: dict, pre: str, now: str = "") -> str:
 
 
 def table(arts: list, pre: str) -> str:
-    return ('<table class="list"><thead><tr><th scope="col">手順</th><th scope="col">更新日</th></tr></thead><tbody>'
-            + "".join(f'<tr><td><a href="{pre}articles/{a["slug"]}.html">{esc(a["title"])}</a></td><td>{a["updated"] or a["date"]}</td></tr>' for a in arts) + "</tbody></table>")
+    return ('<table class="list"><thead><tr><th scope="col"><span class="vh">手順</span></th><th scope="col"><span class="vh">公開日・更新日</span></th></tr></thead><tbody>'
+            + "".join(f'<tr><td><a href="{pre}articles/{a["slug"]}.html">{esc(a["title"])}</a></td><td>{stamp(a)}</td></tr>' for a in arts) + "</tbody></table>")
 
 
 def home(c: dict) -> str:
     by, h = c["by_slug"], c["s"]["home"]
     data = json.dumps([{"t": a["title"], "d": a["desc"], "k": " ".join([a["keyword"], c["short"].get(a["slug"], ""), *h.get("words", {}).get(a["slug"], [])]), "u": f'articles/{a["slug"]}.html', "h": a["heads"]} for a in c["recent"]], ensure_ascii=False).replace("</", "<\\/")
     eg = "".join(f'<button type="button">{esc(x)}</button>' for x in h["examples"])
-    o = ('<section class="find" id="search"><h1>会社のITでお困りのことは？</h1><p>メール・アカウント・ドメイン・パソコンの手順を、公式マニュアルで確かめて並べています。専任の担当がいない会社向けです。</p>'
+    o = ('<section class="find" id="search"><h1>会社のITでお困りのことは？</h1><p>専任のIT担当がいない会社向けに、メールやアカウント、ドメイン、パソコンの作業を順番で説明します。手順は各サービスの公式マニュアルで確かめています。</p>'
          '<div id="finder" hidden><form class="sbox" id="sform" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg>'
          '<input id="q" type="search" aria-label="用件を検索" aria-describedby="sstat" placeholder="用件や製品名を入れる" autocomplete="off" enterkeyhint="search"><button type="button" id="sclear" hidden>入力を消す</button></form>'
          f'<div class="eg"><span>検索の例</span>{eg}</div><p class="stat" id="sstat" role="status"></p><ul class="hits" id="hits"></ul>'
-         '<div class="none" id="snone" hidden><p>言葉を短くするか、製品名だけで探してみてください（例：「メール」「ドメイン」）。</p><p><button type="button" id="sback">検索をやめて、全部の索引に戻る</button></p></div></div>'
+         '<div class="none" id="snone" hidden><p>「メール」「ドメイン」のような短い言葉か、製品名だけにすると見つかりやすくなります。</p><p class="none-go"><a href="#index">用件の索引から探す</a><a href="#map">会社のIT地図から探す</a></p></div></div>'
          f'<script type="application/json" id="sdata">{data}</script></section>')
     nodes = "".join(f'<a class="node" style="left:{x}%;top:{y}%" href="articles/{sl}.html">{t}</a>' for x, y, t, sl in SPOTS if sl in by)
     o += (f'<section class="map" id="map"><h2>会社のIT地図</h2><p>気になる場所を選ぶと、その手順を開きます。</p><div class="map-in"><img src="images/scene.svg" alt="" width="1200" height="660"><div class="nodes">{nodes}</div></div></section>')

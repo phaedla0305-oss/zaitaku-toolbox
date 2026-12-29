@@ -35,21 +35,21 @@ site:
     - {title: 平日に休めない, note: 電子申請・郵送・代理, slug: kyufukin-heijitsu-yasumenai}
     route:
       title: 受講が始まるまでの順番
-      note: 面談が要るのは、専門実践と特定一般の給付金を使う人だけです。講座の種類を先に確かめると、自分の道が決まります。
+      note: 受講前の面談が要るのは、専門実践と特定一般の講座だけです。まず受けたい講座の区分を調べましょう。
       common:
-      - {title: 受けたい講座が対象か調べる, note: 検索システムで、指定番号と指定期間を見ます, slug: kyufukin-taishou-kouza-sagashikata}
-      - {title: 給付金の種類を確かめる, note: 専門実践・特定一般・一般の3つがあります, slug: kyouiku-kunren-before-start}
+      - {title: 受けたい講座が対象か調べる, note: 検索システムで指定番号と指定期間を見ます, slug: kyufukin-taishou-kouza-sagashikata}
+      - {title: その講座の区分を確かめる, note: 講座ごとに専門実践・特定一般・一般のどれかに決まっています, slug: kyouiku-kunren-before-start}
       lanes:
       - title: 専門実践・特定一般なら
-        note: 受講の前に、面談と受給資格の確認が要ります。
+        note: 受講前に面談と受給資格の確認が要ります。
         steps:
         - {title: 訓練前キャリアコンサルティング, note: 予約制の面談。ジョブ・カードを用意します, slug: kunren-mae-career-consulting}
         - {title: ハローワークで受給資格の確認, note: 受講開始日の原則2週間前まで, slug: kyouiku-kunren-before-start}
-        - {title: 受講を始める, note: 支給の申請は、種類ごとの時期に行います}
+        - {title: 受講を始める, note: 支給を申請する時期は区分で違います}
       - title: 一般なら
-        note: 面談も、受講前の受給資格の確認もありません。
+        note: 面談と受講前の受給資格の確認はありません。
         steps:
-        - {title: 受講を始める, note: 開講日か、教材が発送された日が開始日の原則です}
+        - {title: 受講を始める, note: 開始日は原則、開講日か教材の発送日です}
         - {title: 修了してから申請する, note: 修了日の翌日から1か月以内, slug: kyufukin-heijitsu-yasumenai}
     certs:
     - {title: キャリアコンサルタント, slugs: [career-consultant-hataraki-nagara, career-consultant-yousei-koushu-hikaku]}
@@ -57,7 +57,7 @@ site:
     - {title: 日商簿記, slugs: [boki-2027-kaitei-hataraki-nagara]}
     - {title: 社会保険労務士, slugs: [sharoushi-hataraki-nagara]}
   design:
-    badges: {field: benefit, label: '扱う給付金の種類', note: '対象の講座と指定の期間は講座ごとに決まっています。申し込む前に', note_url: 'https://www.kyufu.mhlw.go.jp/kensaku/', note_link: '厚生労働省の教育訓練講座検索システムで確かめてください'}  # 記事の札（2026-12-13）
+    badges: {field: benefit, label: '扱う給付金の種類', label_course: '調べた講座の区分', no_note: [教育訓練休暇給付金], note: '給付金の区分は資格ではなく講座ごとに決まり、指定の期間もあります。申し込む前に', note_url: 'https://www.kyufu.mhlw.go.jp/kensaku/', note_link: '厚生労働省の教育訓練講座検索システムで確かめてください'}  # 記事の札（2026-12-13）
     topics: {title: 知りたいことから探す, note: 給付金の手続き・試験・講座選びのうち、知りたいものから選べます。}  # トップの分類別の入口（2026-12-13）
     author_note: 教育訓練給付金と資格の手続きを、厚生労働省・試験の実施団体などの公式情報をもとに確かめて整理しています。
     skin: shikaku   # 骨格・色・書体・挿絵は affteam/skins/shikaku.py（2026-12-28 の全面刷新）
