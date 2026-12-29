@@ -423,3 +423,21 @@ date,field,url,topic,knowledge_id,status
 2026-12-29,⑦新サイト,（検索1回：法人 携帯 SIM 契約 担当者 権限確認）,NEW-008 の競合度,NEW-008,更新（競合度）
 2026-12-29,⑦新サイト,（検索1回：通信講座 給付金 入金 教材発送）,NEW-007 の競合度,NEW-007,更新（競合度）
 2026-12-29,⑦新サイト,（検索1回：親の固定電話 名義変更 相続）,NEW-006 の競合度,NEW-006,更新（競合度）
+2026-12-30,⑧AIビジネス,https://www.cyberagent.co.jp/news/detail/id=34063,検索・比較で生成AIを最初に使う割合（2026年11月期・9277人）,AIB-025,新規
+2026-12-30,⑧AIビジネス,https://www.cyberagent.co.jp/news/detail/id=33787,同じ調査の8月期（9278人）,AIB-025,新規（補強）
+2026-12-30,⑧AIビジネス,https://arxiv.org/html/2509.08514v1,AIの提案を人が点検する無作為化実験（2784人・査読前）,AIB-026,新規
+2026-12-30,⑧AIビジネス,（自サイト：機械の点検に誤りを入れた文12種類）,点検が見つける誤りと見つけない誤り,AIB-027,新規（Q-100 の一部）
+2026-12-30,⑧AIビジネス,https://datasociety.net/wp-content/uploads/2026/07/the-oversight-fallacy-layout-final.pdf,AIエージェントの監督：人を最後に置くだけでは足りない（報告書）,AIB-028,新規
+2026-12-30,③UI,https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1636910/full,広告の表示に気づいた後の視線の実験（152人）,UI-020,新規
+2026-12-30,③UI,https://research.adobe.com/publication/web-table-formatting-affects-readability-on-mobile-devices,スマホの表の書式の実験（590人）,UI-021,新規
+2026-12-30,③UI,https://www.gov.uk/guidance/content-design/tables,GOV.UK 表の大きさと見出しの手引き,UI-021,新規（補強）
+2026-12-30,③UI,（自サイトの実測：4サイト71記事の表308個・390px）,スマホ幅の表のはみ出しと長さ,UI-022,新規
+2026-12-30,③UI,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,WCAG 1.4.10 表の例外とセルの折り返し,UI-022,新規（補強）
+2026-12-30,⑤トレンド,https://www.softbank.jp/internet/info/important/20261221-01/,SoftBank Air のルーターが再起動を繰り返す障害（12/21）,TRD-039,新規
+2026-12-30,⑤トレンド,https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2,Windows 11 の12月の更新の失敗 0x800f081f,TRD-040,新規
+2026-12-30,⑤トレンド,https://support.microsoft.com/help/5143899,KB5143899 で直った Bluetooth の通話の不具合,TRD-040,新規（補強）
+2026-12-30,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/30 朝）,TRD-025,更新
+2026-12-30,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/30、件数に数えない）,TRD-017,変化なし
+2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_70323.html,専門実践の4月1日付けの指定講座の公表日（2026-02-13）,NEW-007,更新（Q-075 の一部）
+2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_50917.html,専門実践の4月1日付けの指定講座の公表日（2025-02-10）,NEW-007,更新（Q-075 の一部）
+2026-12-30,⑧AIビジネス,https://aclanthology.org/2020.acl-main.442/,文を少し変えて判定を試す方法（ACL 2020、ChatGPT案を確認）,AIB-027,新規（補強）
