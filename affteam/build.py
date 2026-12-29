@@ -521,7 +521,7 @@ def _context(cfg: dict, articles: list[dict]) -> dict:
     has_topics = bool((s.get("design") or {}).get("topics"))
     for a in articles:  # 用件の検索に使う章の見出し（出典・よくある質問などの共通の章は除く）
         body = re.sub(r"<!--.*?-->|```.*?```", "", a["body"], flags=re.S)
-        md = markdown.Markdown(extensions=["toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
+        md = markdown.Markdown(extensions=["attr_list", "toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
         md.convert(re.sub(r"\[\[aff:[^\]]+\]\]", "", _split_sources(body)[0]))
         a["heads"] = [[t["id"], html.unescape(t["name"])] for t in md.toc_tokens if not re.search(r"よくある質問|まとめ|チェックリスト", t["name"])]
     return {"cfg": cfg, "s": s, "by_slug": {a["slug"]: a for a in articles}, "recent": recent, "today": _today_jst(),
@@ -584,7 +584,7 @@ def run() -> int:
 
     ctx = _context(cfg, articles)
     for a in articles:
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "attr_list", "toc"], extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
         # 記事内の HTML コメント（<!-- 要確認: ... --> などの編集メモ）は公開HTMLに出さない。原稿（.md）には残す
         body = re.sub(r"<!--.*?-->", "", a["body"], flags=re.S)
         body = design.fix_lists(body)

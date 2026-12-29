@@ -131,7 +131,7 @@ IPAの「自己宣言の申込方法」に沿って並べます（[IPA：自己�
 
 出典：[IPA：「一つ星」を宣言する](https://www.ipa.go.jp/security/security-action/onestar/)、2026年12月13日確認。各条の具体的な対策例は、同ページからダウンロードできる資料（[情報セキュリティ6か条](https://www.ipa.go.jp/security/security-action/download/infosec6to-dos.pdf)、PDF・2ページ）の2ページ目にあります。右の列は、自社診断の設問をもとに当サイトで書いた例です。
 
-1番目の「最新の状態」は、Windows 10のPCが残っている会社では特に関係します。サポートが終わったOSには、セキュリティ更新が届きません。順番は[Windows 10サポート終了後、会社に残るPCの対応順](/articles/windows10-nokori-pc-taiou.html)にまとめています。
+1番目の「最新の状態」は、Windows 10のPCが残っている会社では特に関係します。サポートが終わったOSには、セキュリティ更新が届きません。順番は[Windows 10のサポート終了後に会社に残るPCはどうする？](/articles/windows10-nokori-pc-taiou.html)にまとめています。
 
 4番目の「共有設定」は、退職した人のアカウントや共有が残っていないかも含めて見直します。[退職者のメールアカウント、消す前にやる順番](/articles/taishokusha-mail-account.html)もあわせて確かめてください。
 

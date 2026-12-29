@@ -138,7 +138,7 @@ def home(c: dict) -> str:
     by, h = c["by_slug"], c["s"]["home"]
     data = json.dumps([{"t": a["title"], "d": a["desc"], "k": " ".join([a["keyword"], c["short"].get(a["slug"], ""), *h.get("words", {}).get(a["slug"], [])]), "u": f'articles/{a["slug"]}.html', "h": a["heads"]} for a in c["recent"]], ensure_ascii=False).replace("</", "<\\/")
     eg = "".join(f'<button type="button">{esc(x)}</button>' for x in h["examples"])
-    o = ('<section class="find" id="search"><h1>会社のIT、今日の用件は？</h1><p>メール・アカウント・ドメイン・パソコンの手順を、公式マニュアルで確かめて並べています。専任の担当がいない会社向けです。</p>'
+    o = ('<section class="find" id="search"><h1>会社のITでお困りのことは？</h1><p>メール・アカウント・ドメイン・パソコンの手順を、公式マニュアルで確かめて並べています。専任の担当がいない会社向けです。</p>'
          '<div id="finder" hidden><form class="sbox" id="sform" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg>'
          '<input id="q" type="search" aria-label="用件を検索" aria-describedby="sstat" placeholder="用件や製品名を入れる" autocomplete="off" enterkeyhint="search"><button type="button" id="sclear" hidden>入力を消す</button></form>'
          f'<div class="eg"><span>検索の例</span>{eg}</div><p class="stat" id="sstat" role="status"></p><ul class="hits" id="hits"></ul>'

@@ -169,7 +169,7 @@ def home(c: dict) -> str:
     for e in pinned:
         li = "".join(f'<li><a class="lk" href="articles/{a["slug"]}.html">{esc(title_parts(a["title"])[0])}</a></li>' for a in e["arts"])
         o += f'<section class="season"><div class="wrap"><h2>{esc(e["title"])}</h2><ul>{li}</ul></div></section>'
-    o += '<section class="sec wrap" id="symptoms"><h2 class="sec-h">いま、困っていることは？</h2>'
+    o += '<section class="sec wrap" id="symptoms"><h2 class="sec-h">いま困っていることは？</h2>'
     for n, e in enumerate(rest):
         li = "".join(f'<li><a href="articles/{a["slug"]}.html">{ttl(a["title"])}</a></li>' for a in e["arts"])
         o += f'<div class="sy" id="sy-{n}"><div><h3 class="sy-q">{esc(e["title"])}</h3><p>{esc(e.get("note", ""))}</p></div><ul>{li}</ul></div>'
@@ -181,7 +181,7 @@ def home(c: dict) -> str:
               f'<div><h3>{esc(e.get("list_title", "記事で確かめる"))}</h3><ul>{li}</ul></div></div></section>')
     f = c["recent"][:5]
     pic = lambda a: f'<img src="images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
-    o += ('<section class="sec wrap"><h2 class="sec-h">最近、確かめ直した記事</h2><div class="fresh">'
+    o += ('<section class="sec wrap"><h2 class="sec-h">最近内容を見直した記事</h2><div class="fresh">'
           f'<a class="big" href="articles/{f[0]["slug"]}.html">{pic(f[0])}{ttl(f[0]["title"])}<div class="meta">{f[0]["updated"] or f[0]["date"]} 更新</div></a><ul>'
           + "".join(f'<li><a href="articles/{a["slug"]}.html">{pic(a)}<span>{ttl(a["title"])}<span class="meta">{a["updated"] or a["date"]} 更新</span></span></a></li>' for a in f[1:]) + "</ul></div></section>")
     o += '<section class="sec wrap" id="index"><h2 class="sec-h">記事の索引</h2><div class="idx">'

@@ -109,10 +109,10 @@ def rows(arts: list, pre: str) -> str:
 def home(c: dict) -> str:
     by, h = c["by_slug"], c["s"]["home"]
     when = "".join(f'<li><a href="#{x["id"]}">{esc(x["title"])}</a></li>' for x in h["stages"])
-    o = ('<section class="view"><h1><span>離れた実家の、</span><span>これからを順番に。</span></h1><img src="images/scene.svg" alt="" width="1600" height="920" fetchpriority="high"></section>'
+    o = ('<section class="view"><h1><span>離れた実家の</span><span>これからを順番に。</span></h1><img src="images/scene.svg" alt="" width="1600" height="920" fetchpriority="high"></section>'
          f'<ul class="when">{when}</ul>'
          '<div class="wrap greet"><p>離れて暮らす親の家のこと。空き家になった実家のこと。名義や税金の手続きのこと。法務局や国税庁、自治体などの公式情報で確かめて、やることを順番に並べました。</p></div>'
-         '<section class="ask wrap"><h2>今、実家のことで気になることは？</h2><ol class="road">')
+         '<section class="ask wrap"><h2>実家のことで今いちばん気になるのは？</h2><ol class="road">')
     for st in h["stages"]:
         li = "".join(f'<li><a href="articles/{x}.html"><span class="ttl">{esc(title_parts(by[x]["title"])[0])}</span></a></li>' for x in st["slugs"] if x in by)
         o += (f'<li id="{st["id"]}"><div class="rp"><img src="images/{st["pic"]}.svg" alt="" width="800" height="600" loading="lazy"></div>'
