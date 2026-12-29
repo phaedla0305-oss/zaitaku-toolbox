@@ -34,9 +34,11 @@ body{font-feature-settings:"palt" 0}
 /* 文字は絵の左の壁（絵の幅の36%まで）に収める。絵は1720pxまで広がるので、位置も幅も絵を基準にする */
 .cover-t{position:absolute;z-index:2;left:max(16px,calc(50% - min(50vw,860px) + min(6vw,100px)));top:clamp(26px,3.6vw,58px);width:min(31vw,540px)}
 .cover h1{margin:0 0 .55em;font-size:clamp(1.8rem,2.6vw,2.8rem);line-height:1.32;letter-spacing:-.01em}
-.cover h1 span{display:block}
+.cover h1 span{display:block}.cover h1 b{display:inline-block;font-weight:inherit}
 .cover p{margin:0;font-size:1rem;line-height:1.85;color:#E4EAF5}
 .cover p span{display:inline-block}
+/* 広い画面では見出しも説明も2行に収め、下のルーターの絵に重ねない */
+@media (min-width:1080px){.cover h1{font-size:clamp(1.55rem,2.3vw,2.5rem)}.cover p span{display:block}}
 .cover-art{position:relative;max-width:1720px;margin:0 auto}
 /* 1720pxより広い画面では、机と床の色を左右へ続ける */
 .cover-art::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(#17305A 0% 77.78%,#FFC98A 77.78% 78.29%,#F3AD66 78.29% 78.42%,#EDA056 78.42% 79.07%,#E8994F 79.07% 79.84%,#E39148 79.84% 80.62%,#DE8A41 80.62% 80.75%,#C07031 80.75% 80.88%,#8C4517 80.88% 81.65%,#102548 81.65% 100.0%)}
@@ -160,8 +162,8 @@ def home(c: dict) -> str:
     spots = "".join(f'<a class="spot{" up" if y > 80 else ""}" style="left:{x}%;top:{y}%" href="articles/{sl}.html">{t}</a>' for x, y, t, sl in SPOTS if sl in by)
     # 絵の札が出ない狭い画面で、最初の画面から困りごとへ行ける入口
     quick = "".join(f'<li><a href="#{u}">{esc(e["title"])}</a></li>' for u, e in [(f"sy-{n}", e) for n, e in enumerate(rest[:2])] + [("compare", e) for e in compare])
-    o = ('<section class="cover"><div class="cover-t"><h1><span>会社のVPNに入れない。</span><span>会議が途切れる。</span></h1>'
-         '<p><span>どこで止まっているのかを</span><span>順番に確かめられます。</span><span>会社に聞く前の切り分けから</span><span>回線の比べ方まで。</span></p>'
+    o = ('<section class="cover"><div class="cover-t"><h1><span><b>会社のVPNに</b><b>つながらない。</b></span><span>会議が途切れる。</span></h1>'
+         '<p><span>会社に聞く前に試せることと</span><span>回線の選び方を紹介します。</span></p>'
          f'<ul class="quick">{quick}</ul></div>'
          f'<div class="cover-art"><img src="images/scene.svg" alt="" width="1600" height="720" fetchpriority="high">{spots}</div></section>')
     for e in pinned:

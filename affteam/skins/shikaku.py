@@ -128,7 +128,7 @@ def home(c: dict) -> str:
     r = h["route"]
     o += (f'<section class="sec wrap" id="junban"><h2>{esc(r["title"])}</h2><p class="lead">{esc(r["note"])}</p><div class="lanes"><ol class="trunk">{"".join(_step(x, by) for x in r["common"])}</ol><div class="fork">'
           + "".join(f'<div class="lane {k}"><h3>{esc(l["title"])}</h3><p>{esc(l["note"])}</p><ol>{"".join(_step(x, by) for x in l["steps"])}</ol></div>' for k, l in zip("ab", r["lanes"])) + "</div></div></section>")
-    o += f'<section class="sec wrap" id="shikaku"><h2>資格から選ぶ</h2><p class="lead">給付金の種類は、資格ではなく講座ごとに決まります。札は記事で調べた講座の種類なので、同じ資格の別の講座には当てはまらないことがあります。申し込む前に<a href="https://www.kyufu.mhlw.go.jp/kensaku/" rel="noopener">厚生労働省の検索システム</a>で、受けたい講座の指定を確かめてください。</p><ul class="certs">'
+    o += f'<section class="sec wrap" id="shikaku"><h2>資格から選ぶ</h2><p class="lead">給付金の種類は、資格ではなく講座ごとに決まります。表示した区分は記事で取り上げた講座のものです。同じ資格の別の講座には当てはまらないことがあります。申し込む前に<a href="https://www.kyufu.mhlw.go.jp/kensaku/" rel="noopener">厚生労働省の検索システム</a>で、受けたい講座の指定を確かめてください。</p><ul class="certs">'
     for q in h["certs"]:
         arts = [by[x] for x in q["slugs"] if x in by]
         if arts:
