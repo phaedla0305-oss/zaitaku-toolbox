@@ -23,9 +23,7 @@ from . import design, skins, textzoom, tools, visual
 from .skins import core
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
 
-# 運営者の情報（4サイト共通）。2026-12-13 運営者決定：名前は出さない。資格は2級FP技能士。窓口はGoogleフォーム。
-OPERATOR_CREDENTIAL = "2級ファイナンシャル・プランニング技能士"
-OPERATOR_CAREER = "広告と金融（保険）の業界で、営業や家計・保険の見直しの相談に携わってきました。社内の業務改善やIT化、人事制度づくりの実務にも関わっています。"
+# 運営者の情報（4サイト共通）。名前・資格・経歴・勤務状況は公開しない。窓口はGoogleフォーム。
 OPERATOR_CONTACT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe3Rni1_s3UWC-DYCczswmDwV4M7IfDGqT0L5YeYCpmMbaR5w/viewform"
 def _ga(ga4_id: str, site_url: str = "") -> str:
     if not ga4_id:
@@ -649,7 +647,7 @@ def run() -> int:
             "meta": f"<p class=\"meta\"><span>公開 {core.ja_date(a['date'])}</span>{updated}<span> ／ {html.escape(s.get('author', ''))}</span></p>",
             "pic": f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">",
             "toc": f'<div class="toc-rail">{toc}</div>' if toc else "",
-            "author": design.author_card(s["name"], s.get("author", ""), credential=OPERATOR_CREDENTIAL, icon=_SKIN.LOGO),
+            "author": design.author_card(s["name"], s.get("author", ""), icon=_SKIN.LOGO),
             "related": _related(a, articles, curated=s.get("related"))})
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
@@ -670,7 +668,7 @@ def run() -> int:
                 f"setTimeout(go,1200);</script>")
         write_text(SITE_DIR / "go" / f"{p['id']}.html", _page(cfg, p["name"], "", body, "../", path=f"go/{p['id']}.html", noindex=True))
 
-    # 運営者の情報（4サイト共通、2026-12-13 運営者決定：名前は出さない・FP2級・窓口はGoogleフォーム。経歴は運営者が文面を確認）
+    # 運営者の情報（4サイト共通）：検証方法・編集方針・連絡窓口だけを載せる
     form_url = s.get("contact_form") or OPERATOR_CONTACT_FORM
     if _has_ads(cfg):
         _asp = "・".join(_asp_names(cfg))
@@ -706,10 +704,6 @@ def run() -> int:
 <h2>このサイトについて</h2>
 <p>{name}は、{html.escape(cfg['niche'])}を解説するサイトです。内容は、公的機関やサービス提供会社の公式情報で確かめています。</p>
 <h2>運営者</h2>
-<ul>
-<li>資格：{html.escape(OPERATOR_CREDENTIAL)}</li>
-<li>経歴：{html.escape(OPERATOR_CAREER)}</li>
-</ul>
 <p>運営者の名前は公開していません。記事は運営者が編集し、次の編集方針に沿って確かめてから公開しています。</p>
 <h2>編集方針</h2>
 <ul>

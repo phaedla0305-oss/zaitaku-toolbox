@@ -35,7 +35,7 @@ site:
     - {title: 平日に休めない, note: 電子申請・郵送・代理, slug: kyufukin-heijitsu-yasumenai}
     route:
       title: 受講が始まるまでの順番
-      note: 受講前の面談が要るのは、専門実践と特定一般の講座だけです。まず受けたい講座の区分を調べましょう。
+      note: 教育訓練給付金を受ける場合、受講前の面談が必要なのは専門実践と特定一般の講座です。まず受けたい講座の区分を調べましょう。
       common:
       - {title: 受けたい講座が対象か調べる, note: 検索システムで指定番号と指定期間を見ます, slug: kyufukin-taishou-kouza-sagashikata}
       - {title: その講座の区分を確かめる, note: 講座ごとに専門実践・特定一般・一般のどれかに決まっています, slug: kyouiku-kunren-before-start}
