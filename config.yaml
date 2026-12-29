@@ -27,13 +27,13 @@ site:
     - title: "会議が途切れる・夜だけ遅い"
       note: "回線か、家の中か、マンションの設備かを切り分ける"
       slugs: ["couple-telework-meeting-drops-wired-test", "home-router-yoru-osoi-telework", "vdsl-telework-muri-mansion", "wimax-l14-telework-wifi7-company-pc"]
-    - title: "ホームルーターにしたら、社内ツールに入れない"
+    - title: "ホームルーターに替えてから社内ツールに入れない"
       note: "VPNが切れる、社内システムのIP制限で止まる"
       slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied"]
     - title: "有線LANが挿せない・切れる"
       note: "会社PCにLAN端子がない、スリープ後に切れる、別の部屋まで延ばしたい"
       slugs: ["company-laptop-no-lan-port-usb-adapter", "usbc-charging-wired-lan-company-pc", "dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku", "lan-cable-door-gap-chintai"]
-    - title: "賃貸で、光回線の工事ができるか"
+    - title: "賃貸で光回線の工事はできる？"
       note: "管理会社への聞き方と、断られたときの順番"
       slugs: ["rental-fiber-landlord-check", "rental-hikari-kyoka-sarenai-telework"]
     - title: "カフェやホテルで仕事をしたい"
@@ -47,12 +47,12 @@ site:
         - {label: "ホームルーターの実質月額を比べる", note: "端末代を含めた負担で並べ替え", slug: zaitaku-home-router-erabikata, tool: router}
       list_title: "値上げや開通待ちで迷ったら"
       slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost", "auhikari-price-up-telework-switch", "flets-hikari-koujihi-neage-moushikomi", "hikari-norikae-router-tsukaeru"]
-    - title: "年末年始と、住まいが変わる前に"
+    - title: "年末年始や引っ越し前の準備"
       note: "帰省、引っ越し、単身赴任の前に確かめること"
       pin_until: "2027-01-04"  # この日まではトップの表紙のすぐ下に出す。過ぎると「困っていること」の最後に並ぶ
       slugs: ["nenmatsu-nenshi-telework-junbi-matome", "yasumiake-kaisha-vpn-tsunagaranai", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
       after_pin:  # pin_until を過ぎたら、題・説明・記事をこちらに替える（2026-12-29。1月に年末年始の題を残さない）
-        title: "引っ越しや単身赴任で、住まいが変わる前に"
+        title: "引っ越しや単身赴任の前に"
         note: "開通待ち、会社への届け出、工事費の改定、回線のない実家での仕事"
         slugs: ["moving-fiber-waiting-telework-internet", "tanshin-funin-telework-kaisen-shinsei", "flets-hikari-koujihi-neage-moushikomi", "jikka-no-internet-telework-tethering"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は build が同じ分類で被リンクの少ない記事を選ぶ）

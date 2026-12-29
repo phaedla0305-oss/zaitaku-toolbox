@@ -61,6 +61,20 @@ def site_issues(cfg: dict) -> list[dict]:
     return []
 
 
+def heading_notes(title: str, body: str) -> list[str]:
+    """見出しの読点は人が要否を判断する。本文・コード例・リンク先・旧IDは対象外。"""
+    import html
+
+    import markdown
+
+    rendered = markdown.markdown(body, extensions=["tables", "fenced_code", "attr_list"])
+    labels = [title]
+    for m in re.finditer(r"<h([1-6])\b[^>]*>(.*?)</h\1>", rendered, re.I | re.S):
+        labels.append(html.unescape(re.sub(r"<[^>]*>", "", m.group(2))).strip())
+    return [f"見出し「{label}」の読点は必要？ 助詞や語順で直せるか検討。正式名や引用は維持し「！」は適宜可。"
+            for label in labels if "、" in label]
+
+
 def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     md = (ARTICLES_DIR / f"{slug}.md").read_text(encoding="utf-8")
     meta, body = parse_front_matter(md)
@@ -168,7 +182,7 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     return issues
 
 
-def _summary(slug: str, issues: list[dict]) -> None:
+def _summary(slug: str, issues: list[dict], notes: list[str]) -> None:
     """GitHub Actions の実行結果ページ（Summary）に、未投稿X文面の照合結果を書く。
 
     CHANGED_SLUGS（PRで変わった記事）は、指摘がなくても未投稿の文面を一覧にする。
@@ -178,10 +192,11 @@ def _summary(slug: str, issues: list[dict]) -> None:
         return
     changed = set(os.environ.get("CHANGED_SLUGS", "").split())
     sns = [i for i in issues if str(i.get("where", "")).startswith("X文面")]
-    if slug not in changed and not sns:
+    if slug not in changed and not sns and not notes:
         return
     lines = [f"### {slug}" + ("（このPRで変更）" if slug in changed else ""), ""]
     lines += [f"- ⚠ {i['where']}「{i['quote']}」: {i['reason']}" for i in sns] or ["- X文面の指摘なし"]
+    lines += [f"- 編集メモ　{note}" for note in notes]
     if slug in changed:
         lines += ["", "未投稿の文面（記事の項目数・仕様・用語と合っているか確認）:", ""] + sns_sync.listing(slug)
     with open(out, "a", encoding="utf-8") as f:
@@ -193,14 +208,20 @@ def run(slugs: list[str] | None = None, use_ai: bool = True) -> int:
     slugs = slugs or [p.stem for p in sorted(ARTICLES_DIR.glob("*.md"))]
     worst = 0
     for slug in slugs:
+        # 編集メモは人が見る報告だけに出す。公開判定と自動修正用の JSON には混ぜない。
+        meta, body = parse_front_matter((ARTICLES_DIR / f"{slug}.md").read_text(encoding="utf-8"))
+        notes = heading_notes(str(meta.get("title", "")), body)
         issues = check_article(slug, cfg, use_ai)
         crit = [i for i in issues if i.get("severity") == "critical"]
         lines = [f"# 法令・規約チェック: {slug}", "", f"判定: **{'NG（要修正）' if crit else 'OK'}**", ""]
         lines += [f"- [{i['severity']}] {i['where']}「{i.get('quote', '')}」: {i['reason']}"
                   + (f" → {i['suggestion']}" if i.get("suggestion") else "") for i in issues] or ["- 指摘なし"]
+        for note in notes:
+            print(f"[編集メモ] {slug} {note}")
+            lines.append(f"- 編集メモ　{note}")
         lines += ["", "## 未投稿のX文面（記事の項目数・仕様・用語と照合する）", ""] + sns_sync.listing(slug)
         write_text(REPORTS_DIR / "compliance" / f"{slug}.md", "\n".join(lines) + "\n")
-        _summary(slug, issues)
+        _summary(slug, issues, notes)
         write_text(REPORTS_DIR / "compliance" / f"{slug}.json", json.dumps(issues, ensure_ascii=False, indent=2))
         print(f"[チェック] {slug}: critical {len(crit)} / 全 {len(issues)} 件")
         if crit:

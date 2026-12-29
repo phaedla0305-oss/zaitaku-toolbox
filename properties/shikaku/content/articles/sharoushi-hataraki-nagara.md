@@ -138,7 +138,7 @@ keyword: "社労士 働きながら 受験資格 試験日 2027 費用 給付金
 給付率は、この記事を書く時点の厚生労働省の制度です（[厚生労働省 教育訓練給付制度](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html)）。給付金を受けるには、雇用保険に入っていた期間などの条件もあります。
 
 - 対象の講座が見つからないとき、指定の期間の見方は「[教育訓練給付金の対象講座が見つからない時の探し方](/articles/kyufukin-taishou-kouza-sagashikata.html)」
-- 特定一般の講座を選ぶときの手続きの順番は「[教育訓練給付金、受講前の手続きは2週間前まで。働きながらの順番](/articles/kyouiku-kunren-before-start.html)」
+- 特定一般の講座を選ぶときの手続きの順番は「[教育訓練給付金の受講前手続きはいつまで？講座別の期限と進め方](/articles/kyouiku-kunren-before-start.html)」
 
 にまとめています。
 

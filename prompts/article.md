@@ -1,5 +1,7 @@
 次の企画書をもとに、アフィリエイト記事を Markdown で書いてください。
 
+{{reader_guidance}}
+
 # 企画書
 {{plan}}
 
