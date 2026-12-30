@@ -441,3 +441,17 @@ date,field,url,topic,knowledge_id,status
 2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_70323.html,専門実践の4月1日付けの指定講座の公表日（2026-02-13）,NEW-007,更新（Q-075 の一部）
 2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_50917.html,専門実践の4月1日付けの指定講座の公表日（2025-02-10）,NEW-007,更新（Q-075 の一部）
 2026-12-30,⑧AIビジネス,https://aclanthology.org/2020.acl-main.442/,文を少し変えて判定を試す方法（ACL 2020、ChatGPT案を確認）,AIB-027,新規（補強）
+2026-12-31,①SEO,https://seranking.com/blog/domain-age-ranking-factor/,ドメインの古さと10位以内の割合（検索結果10万件）,SEO-031,新規
+2026-12-31,①SEO,https://developers.google.com/search/docs/appearance/preferred-sources,Google のお気に入り（favorites）の公式の案内,SEO-032,新規
+2026-12-31,①SEO,https://sitebulb.com/resources/guides/seo-testing-with-low-traffic-how-to-make-smart-calls-on-small-sites/,流入の少ないサイトでのSEOの試し方,SEO-033,新規
+2026-12-31,①SEO,（自サイトの点検：4サイト71記事とX文面の季節の語）,年明けに合わなくなる題名・リンクの文字・本文,SEO-034,新規
+2026-12-31,⑥商品,https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-default-routing-for-your-organization?hl=ja,Workspace 停止中のユーザーあてのメールの振り分け,PRD-028,新規
+2026-12-31,⑥商品,https://www.sagawa-exp.co.jp/assets/pdf/stipulation/stipulation_nomal.pdf,佐川急便の約款：不在・受け取れない荷物の扱い,PRD-025,更新（Q-115 の答え）
+2026-12-31,⑤トレンド,https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7455.htm,法定調書の電子提出の義務が30枚以上に（2027-01-01〜）,TRD-041,新規
+2026-12-31,⑤トレンド,https://www.nta.go.jp/users/gensen/hotei/index/minashi.htm,給与の源泉徴収票の税務署への提出が不要に,TRD-041,新規（補強）
+2026-12-31,⑤トレンド,https://www.nenkin.go.jp/tokusetsu/ryouyoukaitei.html,介護・育児・療養で給与が減った人の標準報酬月額の特例,TRD-042,新規
+2026-12-31,⑤トレンド,https://www.mhlw.go.jp/content/001784412.pdf,標準報酬月額の特例のQ&A第2版（2026-12-22）,TRD-042,新規（補強）
+2026-12-31,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/31 朝）,TRD-025,更新
+2026-12-31,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/31、件数に数えない）,TRD-017,変化なし
+2026-12-31,⑦新サイト,（検索2回：介護×時短×社会保険料×2027年1月の特例）,離れた親の介護で働き方を変える会社員向けの記事候補の競合度,NEW-006,更新
+2026-12-31,⑥商品,https://knowledge.workspace.google.com/admin/support/troubleshooting/find-messages-with-email-log-search,Workspace のメールログ検索（ChatGPT案を検索結果の抜粋で確認）,PRD-028,新規（補強）
