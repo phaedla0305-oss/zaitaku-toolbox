@@ -181,6 +181,19 @@ https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?
 https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
+## rental-hikari-kyoka-sarenai-telework（案 v2）
+
+```
+【PR】工事のいらない回線を仕事に使う前の確認メモです。
+□ 会社の決まり
+□ 会社のVPN
+□ IP制限
+□ 通信量と速度制限
+□ 解約時の費用
+回線ごとに見るところを記事の表にまとめました。提携先の回線も紹介しています。
+https://zaitaku-toolbox.com/articles/rental-hikari-kyoka-sarenai-telework.html?utm_source=x&utm_medium=social&utm_campaign=rental-hikari-kyoka-sarenai-telework&utm_content=v2
+```
+
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
