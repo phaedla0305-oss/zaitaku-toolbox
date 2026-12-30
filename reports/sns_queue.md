@@ -16,6 +16,13 @@ https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.htm
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v6
 ```
 
+## kisei-telework-ip-seigen-checklist（案 v6）
+
+```
+【PR】リモート帰省中、スマホのテザリングで会社の管理画面に入れるかどうか、分かりますか？会社のVPNとツールのIP制限の設定しだいで変わります。自宅にいるうちに試す手順を記事にしました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v6
+```
+
 ## rental-hikari-kyoka-sarenai-telework（案 v1）
 
 ```
