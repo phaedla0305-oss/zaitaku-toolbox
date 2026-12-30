@@ -208,15 +208,18 @@ def _summary(slug: str, issues: list[dict], notes: list[str]) -> None:
 
 
 def run(slugs: list[str] | None = None, use_ai: bool = True) -> int:
-    cfg = load_config()
     slugs = slugs or [p.stem for p in sorted(ARTICLES_DIR.glob("*.md"))]
+    # 前回の結果は、設定や記事を読む前に全部消す。読み込みや YAML の解析で落ちても、
+    # gate が前回の結果で自動公開を判定しないようにするため（結果が無い記事は人の確認待ちになる）
+    for slug in slugs:
+        for ext in ("json", "md"):
+            (REPORTS_DIR / "compliance" / f"{slug}.{ext}").unlink(missing_ok=True)
+    cfg = load_config()
     worst = 0
     for slug in slugs:
         # 編集メモは人が見る報告だけに出す。公開判定と自動修正用の JSON には混ぜない。
         meta, body = parse_front_matter((ARTICLES_DIR / f"{slug}.md").read_text(encoding="utf-8"))
         notes = heading_notes(str(meta.get("title", "")), body)
-        # 点検が途中で落ちたとき、gate が前回の結果で自動公開を判定しないよう、先に消す
-        (REPORTS_DIR / "compliance" / f"{slug}.json").unlink(missing_ok=True)
         issues = check_article(slug, cfg, use_ai)
         crit = [i for i in issues if i.get("severity") == "critical"]
         lines = [f"# 法令・規約チェック: {slug}", "", f"判定: **{'NG（要修正）' if crit else 'OK'}**", ""]
