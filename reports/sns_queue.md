@@ -2,13 +2,6 @@
 
 手動投稿する場合はコピーして使ってください。
 
-## rental-hikari-kyoka-sarenai-telework（案 v1）
-
-```
-【PR】賃貸で光回線の工事を断られ、テザリングで在宅勤務を続けるのは不安ですね。今すぐ契約しない選択肢も含め、回線を決める順番を記事にまとめました。提携先のホームルーターも紹介しています。
-https://zaitaku-toolbox.com/articles/rental-hikari-kyoka-sarenai-telework.html?utm_source=x&utm_medium=social&utm_campaign=rental-hikari-kyoka-sarenai-telework&utm_content=v1
-```
-
 ## tethering-company-pc-data-usage（案 v1）
 
 ```
