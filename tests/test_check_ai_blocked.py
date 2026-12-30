@@ -59,3 +59,24 @@ def test_crash_does_not_leave_previous_result(site, monkeypatch):
         compliance.run(["a-crash"])
     assert not path.exists()
     assert not compliance.gate("a-crash")
+
+
+@pytest.mark.parametrize("broken", ["YAML", "記事なし", "設定"])
+def test_failure_before_review_does_not_leave_previous_result(site, monkeypatch, broken):
+    """記事や設定を読む段階で落ちても、前回の「指摘なし」で公開判定を通さない。"""
+    path = site("a-broken")
+    art = compliance.ARTICLES_DIR / "a-broken.md"
+    if broken == "YAML":
+        art.write_text("---\ntitle: [閉じていない\n---\n\n本文\n", encoding="utf-8")
+    elif broken == "記事なし":
+        art.unlink()
+    good = compliance.load_config
+    if broken == "設定":
+        def bad():
+            raise ValueError("設定を読めない")
+        monkeypatch.setattr(compliance, "load_config", bad)
+    with pytest.raises(Exception):
+        compliance.run(["a-broken"], use_ai=False)
+    monkeypatch.setattr(compliance, "load_config", good)
+    assert not path.exists()
+    assert not compliance.gate("a-broken")
