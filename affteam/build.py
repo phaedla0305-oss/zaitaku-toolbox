@@ -23,9 +23,7 @@ from . import design, skins, textzoom, tools, visual
 from .skins import core
 from .config import ARTICLES_DIR, ROOT, SITE_DIR, load_config, parse_front_matter, today, write_text
 
-# 運営者の情報（4サイト共通）。2026-12-13 運営者決定：名前は出さない。資格は2級FP技能士。窓口はGoogleフォーム。
-OPERATOR_CREDENTIAL = "2級ファイナンシャル・プランニング技能士"
-OPERATOR_CAREER = "広告と金融（保険）の業界で、営業や家計・保険の見直しの相談に携わってきました。社内の業務改善やIT化、人事制度づくりの実務にも関わっています。"
+# 運営者の情報（4サイト共通）。名前・資格・経歴・勤務状況は公開しない。窓口はGoogleフォーム。
 OPERATOR_CONTACT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe3Rni1_s3UWC-DYCczswmDwV4M7IfDGqT0L5YeYCpmMbaR5w/viewform"
 def _ga(ga4_id: str, site_url: str = "") -> str:
     if not ga4_id:
@@ -358,11 +356,13 @@ def _badges(a: dict, s: dict, full: bool = True) -> str:
     chips = "".join(f'<span class="bdg">{html.escape(n)}</span>' for n in names)
     if not full:
         return f'<span class="bdgs">{chips}</span>'
+    label = b.get("label_course", "") if a["slug"] in {x for q in (s.get("home") or {}).get("certs") or [] for x in q["slugs"]} else ""
+    label = label or b.get("label", "")
     note = ""
-    if b.get("note"):
+    if b.get("note") and not set(names) & set(b.get("no_note") or []):
         link = f'<a href="{html.escape(b["note_url"])}" rel="noopener">{html.escape(b.get("note_link", "公式の検索"))}</a>' if b.get("note_url") else ""
         note = f'<span class="bdg-note">{html.escape(b["note"])}{link}</span>'
-    return f'<p class="bdgs"><span class="bdg-label">{html.escape(b.get("label", ""))}</span>{chips}{note}</p>'
+    return f'<p class="bdgs"><span class="bdg-label">{html.escape(label)}</span>{chips}{note}</p>'
 
 
 def _related(me: dict, all_articles: list[dict], n: int = 3, curated: dict | None = None) -> str:
@@ -647,17 +647,17 @@ def run() -> int:
                 {"@type": "ListItem", "position": i + 1, "name": nm, "item": it} for i, (nm, it) in enumerate(
                     [(s["name"], f"{base}/")] + ([(cat[1], f"{base}/topics/{cat[0]}.html")] if has_topics else []) + [(a["title"], url)])]},
         ]
-        updated = f" ／ 更新 {a['updated']}" if a["updated"] != a["date"] else ""
+        updated = f"<span> ／ 更新 {core.ja_date(a['updated'])}</span>" if a["updated"] > a["date"] else ""
         # 冒頭の要点（結論・この記事でわかること）を見出し画像と目次より前に出す（2026-12-17）。
         # スマホでは画像と9項目の目次で最初の画面が埋まり、X広告から来た人が答えを見る前に離れていた
         cut = [i for i in (body_html.find('<figure class="vi-flow"'), body_html.find("<h2")) if i > 0]
         lead, body_html = (body_html[:min(cut)], body_html[min(cut):]) if cut else ("", body_html)
         page = _SKIN.article(ctx, a, {
             "crumbs": crumbs, "chip": cat_chip, "badges": _badges(a, s), "lead": lead, "body": body_html,
-            "meta": f"<p class=\"meta\">公開 {a['date']}{updated} ／ {html.escape(s.get('author', ''))}</p>",
+            "meta": f"<p class=\"meta\"><span>公開 {core.ja_date(a['date'])}</span>{updated}<span> ／ {html.escape(s.get('author', ''))}</span></p>",
             "pic": f"<img class=\"eyecatch\" src=\"../images/eyecatch/{a['slug']}.svg\" alt=\"\" width=\"1200\" height=\"630\">",
             "toc": f'<div class="toc-rail">{toc}</div>' if toc else "",
-            "author": design.author_card(s["name"], s.get("author", ""), credential=OPERATOR_CREDENTIAL, icon=_SKIN.LOGO),
+            "author": design.author_card(s["name"], s.get("author", ""), icon=_SKIN.LOGO),
             "related": _related(a, articles, curated=s.get("related"))})
         write_text(SITE_DIR / "articles" / f"{a['slug']}.html",
                    _page(cfg, f"{a['title']}｜{s['name']}", a["desc"], page, "../",
@@ -678,7 +678,7 @@ def run() -> int:
                 f"setTimeout(go,1200);</script>")
         write_text(SITE_DIR / "go" / f"{p['id']}.html", _page(cfg, p["name"], "", body, "../", path=f"go/{p['id']}.html", noindex=True))
 
-    # 運営者の情報（4サイト共通、2026-12-13 運営者決定：名前は出さない・FP2級・窓口はGoogleフォーム。経歴は運営者が文面を確認）
+    # 運営者の情報（4サイト共通）：検証方法・編集方針・連絡窓口だけを載せる
     form_url = s.get("contact_form") or OPERATOR_CONTACT_FORM
     if _has_ads(cfg):
         _asp = "・".join(_asp_names(cfg))
@@ -712,18 +712,14 @@ def run() -> int:
     ai_img = f"<li>{html.escape(AI_IMAGE_NOTE)}</li>" if _uses_ai_images else ""
     about = f"""<h1>運営者情報・編集方針</h1>
 <h2>このサイトについて</h2>
-<p>{name}は、{html.escape(cfg['niche'])}を、公的機関やサービス提供会社の公式情報をもとに整理して解説するサイトです。{html.escape(design.AUTHOR_NOTE)}</p>
+<p>{name}は、{html.escape(cfg['niche'])}を解説するサイトです。内容は、公的機関やサービス提供会社の公式情報で確かめています。</p>
 <h2>運営者</h2>
-<ul>
-<li>資格：{html.escape(OPERATOR_CREDENTIAL)}</li>
-<li>経歴：{html.escape(OPERATOR_CAREER)}</li>
-</ul>
-<p>運営者の名前は公開していません。記事は運営者が編集し、上の編集方針に沿って確かめてから公開しています。</p>
+<p>運営者の名前は公開していません。記事は運営者が編集し、次の編集方針に沿って確かめてから公開しています。</p>
 <h2>編集方針</h2>
 <ul>
 <li>料金・制度・手続き・仕様は、公的機関（省庁・自治体・試験の実施団体など）やサービス提供会社の公式ページ・資料（一次情報）で確かめてから書きます。</li>
-<li>記事には、情報を確かめた日（確認日）を書きます。確認日より後に変わることがあるため、申し込みや手続きの前に公式の最新情報をご確認ください。</li>
-<li>体験談や口コミは載せません。使った感想を作って書くことはしません。</li>
+<li>記事には、情報を確かめた日（確認日）を書きます。内容はその後に変わることがあります。申し込みや手続きの前に、公式サイトで最新の情報をご確認ください。</li>
+<li>体験談や口コミは載せません。使っていないものの感想を作ることもしません。</li>
 <li>公式の情報で確かめられない点は書きません。</li>
 <li>誤りが分かったときは記事を直し、更新日を改めます。</li>
 </ul>

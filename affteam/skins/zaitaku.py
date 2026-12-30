@@ -1,7 +1,7 @@
 """在宅ワーク道具箱：編集誌。紺の表紙いっぱいに夜の机を置き、道具から記事へ行ける。症状は大きな字の目次、回線の比較は橙の見開き。"""
 from __future__ import annotations
 
-from .core import esc, title_parts, ttl
+from .core import esc, stamp, title_parts, ttl
 
 NAV = [("症状から探す", "#symptoms"), ("回線を比べる", "#compare"), ("記事の索引", "#index"), ("運営者情報", "about.html")]
 # 表紙の絵の道具 → 記事（横%, 縦%, 札, slug）。広い画面だけに出す。狭い画面では下の「症状から探す」が同じ役目をする
@@ -34,9 +34,11 @@ body{font-feature-settings:"palt" 0}
 /* 文字は絵の左の壁（絵の幅の36%まで）に収める。絵は1720pxまで広がるので、位置も幅も絵を基準にする */
 .cover-t{position:absolute;z-index:2;left:max(16px,calc(50% - min(50vw,860px) + min(6vw,100px)));top:clamp(26px,3.6vw,58px);width:min(31vw,540px)}
 .cover h1{margin:0 0 .55em;font-size:clamp(1.8rem,2.6vw,2.8rem);line-height:1.32;letter-spacing:-.01em}
-.cover h1 span{display:block}
+.cover h1 span{display:block}.cover h1 b{display:inline-block;font-weight:inherit}
 .cover p{margin:0;font-size:1rem;line-height:1.85;color:#E4EAF5}
 .cover p span{display:inline-block}
+/* 広い画面では見出しも説明も2行に収め、下のルーターの絵に重ねない */
+@media (min-width:1080px){.cover h1{font-size:clamp(1.55rem,2.3vw,2.5rem)}.cover p span{display:block}}
 .cover-art{position:relative;max-width:1720px;margin:0 auto}
 /* 1720pxより広い画面では、机と床の色を左右へ続ける */
 .cover-art::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(#17305A 0% 77.78%,#FFC98A 77.78% 78.29%,#F3AD66 78.29% 78.42%,#EDA056 78.42% 79.07%,#E8994F 79.07% 79.84%,#E39148 79.84% 80.62%,#DE8A41 80.62% 80.75%,#C07031 80.75% 80.88%,#8C4517 80.88% 81.65%,#102548 81.65% 100.0%)}
@@ -120,8 +122,6 @@ body{font-feature-settings:"palt" 0}
 .art .vi-flow li{margin:0;border-bottom:1px solid var(--line)}.vi-flow a{display:flex;flex-direction:column;gap:4px;padding:12px 12px 14px 0;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.5}
 .vi-n{font-weight:800;color:#9A3D06}.vi-flow .vi-ic{display:none}
 @media (prefers-color-scheme:dark){.vi-n{color:#FFB277}}
-.vi-card{border-left:0;background:none;padding:0}.vi-card-ic{display:none}.vi-card figcaption{font-size:14px;font-weight:700;color:var(--muted)}
-.art .vi-card ul{list-style:none;padding:0;margin:4px 0 0}.art .vi-card li{margin:0;padding:5px 0 5px 1.3em;position:relative;font-weight:700}.vi-card li::before{content:"";position:absolute;left:0;top:1em;width:.7em;height:3px;background:var(--orange)}.vi-card li.pink::before{background:var(--fill-red)}
 ol.steps>li::before{border-radius:0}
 .table-wrap{border-width:2px 0 1px;border-color:var(--navy)}.table-wrap th{border-bottom-width:1px}
 .related{margin:40px 0;border-top:4px solid var(--navy)}.related p{font-size:1.2rem;font-weight:800;margin:14px 0 4px!important}.related li{border-bottom:1px solid var(--line)}.related li a{color:var(--fg);font-weight:700;text-decoration:none}.related li a:hover{text-decoration:underline}
@@ -162,8 +162,8 @@ def home(c: dict) -> str:
     spots = "".join(f'<a class="spot{" up" if y > 80 else ""}" style="left:{x}%;top:{y}%" href="articles/{sl}.html">{t}</a>' for x, y, t, sl in SPOTS if sl in by)
     # 絵の札が出ない狭い画面で、最初の画面から困りごとへ行ける入口
     quick = "".join(f'<li><a href="#{u}">{esc(e["title"])}</a></li>' for u, e in [(f"sy-{n}", e) for n, e in enumerate(rest[:2])] + [("compare", e) for e in compare])
-    o = ('<section class="cover"><div class="cover-t"><h1><span>会社のVPNに入れない。</span><span>会議が途切れる。</span></h1>'
-         '<p><span>どこで止まっているのかを、</span><span>順番に確かめます。</span><span>在宅ワークの回線・VPN・IP制限の</span><span>道具箱です。</span></p>'
+    o = ('<section class="cover"><div class="cover-t"><h1><span><b>会社のVPNに</b><b>つながらない。</b></span><span>会議が途切れる。</span></h1>'
+         '<p><span>会社に聞く前に試せることと</span><span>回線の選び方を紹介します。</span></p>'
          f'<ul class="quick">{quick}</ul></div>'
          f'<div class="cover-art"><img src="images/scene.svg" alt="" width="1600" height="720" fetchpriority="high">{spots}</div></section>')
     for e in pinned:
@@ -178,12 +178,12 @@ def home(c: dict) -> str:
         li = "".join(f'<li><a href="articles/{a["slug"]}.html">{ttl(a["title"])}</a></li>' for a in e["arts"])
         tools = "".join(f'<a href="articles/{t["slug"]}.html#tool-{t["tool"]}">{esc(t["label"])}<small>{esc(t["note"])}</small></a>' for t in e.get("tools", []) if t["slug"] in by)
         o += (f'<section class="cmp" id="compare"><div class="wrap"><div><h2>{esc(e["title"])}</h2><p>{esc(e.get("note", ""))}</p><div class="cmp-b">{tools}</div></div>'
-              f'<div><h3>{esc(e.get("list_title", "記事で確かめる"))}</h3><ul>{li}</ul></div></div></section>')
+              f'<div><h3>{esc(e.get("list_title", "回線の選び方を読む"))}</h3><ul>{li}</ul></div></div></section>')
     f = c["recent"][:5]
     pic = lambda a: f'<img src="images/eyecatch/{a["slug"]}.svg" alt="" width="1200" height="630" loading="lazy">'
-    o += ('<section class="sec wrap"><h2 class="sec-h">最近内容を見直した記事</h2><div class="fresh">'
-          f'<a class="big" href="articles/{f[0]["slug"]}.html">{pic(f[0])}{ttl(f[0]["title"])}<div class="meta">{f[0]["updated"] or f[0]["date"]} 更新</div></a><ul>'
-          + "".join(f'<li><a href="articles/{a["slug"]}.html">{pic(a)}<span>{ttl(a["title"])}<span class="meta">{a["updated"] or a["date"]} 更新</span></span></a></li>' for a in f[1:]) + "</ul></div></section>")
+    o += ('<section class="sec wrap"><h2 class="sec-h">新しく公開・更新した記事</h2><div class="fresh">'
+          f'<a class="big" href="articles/{f[0]["slug"]}.html">{pic(f[0])}{ttl(f[0]["title"])}<div class="meta">{stamp(f[0])}</div></a><ul>'
+          + "".join(f'<li><a href="articles/{a["slug"]}.html">{pic(a)}<span>{ttl(a["title"])}<span class="meta">{stamp(a)}</span></span></a></li>' for a in f[1:]) + "</ul></div></section>")
     o += '<section class="sec wrap" id="index"><h2 class="sec-h">記事の索引</h2><div class="idx">'
     for label, arts in c["groups"]:
         o += f'<section><h3>{esc(label)}</h3><ul>' + "".join(f'<li><a href="articles/{a["slug"]}.html">{esc(a["title"])}</a></li>' for a in arts) + "</ul></section>"

@@ -16,6 +16,8 @@ from pathlib import Path
 
 import yaml
 
+from .skins.core import ja_date
+
 ROOT = Path(__file__).resolve().parent.parent
 PREFS = ("北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 "
          "岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 "
@@ -26,10 +28,10 @@ RULES = {"hikari": r"光回線|ひかり|光の値上げ|開通待ち|単身赴�
 
 
 HINT_AREA = "一部の地域だけのサービスも含みます。地域を選ぶと、提供地域が合うものに絞れます"
-UNEVEN = "「計算の条件に一部未確認あり」の行は、公式の説明だけでは決めきれない点が残っていて、実際の負担がこの額と違うことがあります（内容は「?」に表示）。順番は目安として見て、申し込む前に公式サイトで確かめてください"
-HINT_ONLY = "選んだものが、今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
-HINT_NONE_ROUTER = "この表に、条件に合うものはありません。回線を「すべて」に戻してください"
-HINT_NONE = "この表に、条件に合うものはありません。速度や回線を「すべて」に戻すか、地域を変えてください"
+UNEVEN = "「計算の条件に一部未確認あり」の行は、公式の説明だけでは分からない点があり、実際の負担額と違うことがあります。分からない点は「?」を押すと読めます。順番は目安と考え、申し込む前に公式サイトで確かめてください"
+HINT_ONLY = "選んだサービスは今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
+HINT_NONE_ROUTER = "条件に合うサービスはこの表にありません。回線を「すべて」に戻してください"
+HINT_NONE = "条件に合うサービスはこの表にありません。速度や回線を「すべて」に戻すか、地域を変えてください"
 UNSURE = '<small class="tool-un">計算の条件に一部未確認あり</small>'
 COMPARE_WORDS = r"比べ|比較|乗り換え|選び|つなぎ|値上げ|判断|単身赴任|4択|どっち|総額"
 
@@ -127,13 +129,13 @@ def render(kind: str, slug: str, aff_link) -> str:
         f'<label><input type="radio" name="m" value="{y * 12}"{" checked" if y == 2 else ""}>{y}年</label>' for y in range(1, 6)) + "</div>")
     f_html.append('<div class="tool-f"><span>並べ方</span><label><input type="radio" name="o" value="eff" checked>実質月額が安い順</label>'
                   '<label><input type="radio" name="o" value="mon">月額が安い順</label></div>')
-    calc = d.get("calc_note", "")
+    calc_li = "".join(f"<li>{html.escape(x.strip())}</li>" for x in d.get("calc_note", "").splitlines() if x.strip())
     # 計算の条件がそろわない行が1つでもあれば「最安」と言えないので、札を出さず、表の前で断る（2026-12-26、UI-019）
     uneven = any(r.get("unsure") for r in rows)
     # 地域を選ぶ前は、一部の府県だけのサービスも並ぶ。申し込めない人にも「最安」と見えないよう、札は地域を選んでから付ける（2026-12-26、UI-018）
     hint = HINT_AREA if kind == "hikari" else ""
     return (f'<section class="tool" id="tool-{kind}" data-tool="{kind}"{" data-uneven" if uneven else ""} aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
-            f'<p class="tool-upd">料金の確認日：{html.escape(str(d.get("checked", "")))}（各社の公式サイト）</p></div>'
+            f'<p class="tool-upd">料金の確認日：{ja_date(str(d.get("checked", "")))}（各社の公式サイト）</p></div>'
             f'<p class="tool-lead">条件を選ぶと、使う期間の<strong>実質月額</strong>（かかるお金の合計÷月数）が安い順に並びます。気になるものにチェックを入れると、それだけを並べて比べられます。</p>'
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><p class="tool-msg" role="status"><span class="tool-count">{len(rows)}件</span> <span class="tool-hint">{hint}</span></p><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'
@@ -141,7 +143,7 @@ def render(kind: str, slug: str, aff_link) -> str:
             f'<div class="table-wrap tool-wrap stack"><table><thead><tr><th scope="col" class="cmp-col">比較</th><th scope="col">サービス</th><th scope="col">月額</th><th scope="col">初期費用</th>'
             f'<th scope="col" class="tool-eff-h">実質月額<br><small>（<span class="tool-y">2</span>年）</small></th><th scope="col">申し込み・確認</th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>'
-            f'<p class="tool-calc">{html.escape(calc)}</p>'
+            f'<div class="tool-calc"><p>計算の条件</p><ul>{calc_li}</ul></div>'
             f'<details class="tool-src"><summary>出典（各社の公式ページ）</summary><ul>'
             + "".join(f'<li>{row_name(r)}：' + "、".join(f'<a href="{html.escape(u)}" target="_blank" rel="nofollow noopener" aria-label="{row_name(r)}の公式ページ{n}">公式</a>' for n, u in enumerate(r.get("sources", []), 1)) + "</li>" for r in rows)
             + "</ul></details></section>")
@@ -202,7 +204,7 @@ CSS = """
 .tool-go{min-width:11em;text-align:center}
 .tool-go .cta{display:block;padding:9px 10px;border-radius:999px;background:var(--cta);color:#fff;font-size:13.5px;text-decoration:none;box-shadow:0 2px 2px rgba(0,0,0,.1),0 6px 12px -4px rgba(0,0,0,.28)}
 .tool-off{display:block;padding:8px 10px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none}
-.tool-calc{margin:10px 16px 4px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.tool-calc{margin:10px 16px 4px;font-size:12.5px;color:var(--muted);line-height:1.7}.tool-calc p{margin:0;font-weight:700}.tool-calc ul{margin:2px 0 0;padding-left:1.3em}.tool-calc li{margin:0 0 2px;font-size:inherit}
 .tool-src{margin:0 16px 12px;font-size:12.5px}.tool-src summary{cursor:pointer;padding:5px 0;color:var(--muted)}
 @media (max-width:640px){
 .tool-wrap table{min-width:0}

@@ -35,11 +35,11 @@ site:
   home:   # トップの中身（affteam/skins/soumu.py）。検索の例は、実際に記事が見つかる言葉だけにする（tests/test_skins.py で確かめる）
     examples: [退職者のメール, ドメインの期限, ルーター, Windows 10, SPF]
     tasks:
-    - {title: 退職した人のメールを止める, note: 削除の前に、サインインを止めて引き継ぐ, slug: taishokusha-mail-account}
-    - {title: 会社のメールアドレスを作る, note: 独自ドメインを取り、メールの置き場所を決めるまで, slug: dokuji-domain-mail-tsukurikata}
-    - {title: ドメインの期限と名義を確かめる, note: 更新のお知らせが誰に届くかまで, slug: kaisha-domain-kigen-meigi}
-    - {title: サポートが終わったパソコンを見直す, note: 会社に残るWindows 10の数え方と対応の順番, slug: windows10-nokori-pc-taiou}
-    - {title: ホームページを別のサーバーへ移す, note: 表示を止めずに切り替える順番, slug: hp-server-iten-junban}
+    - {title: 退職した人のメールを止める, note: 削除する前にサインインを止めて引き継ぐ, slug: taishokusha-mail-account}
+    - {title: 会社のメールアドレスを作る, note: 独自ドメインの取得からメールの置き場所選びまで, slug: dokuji-domain-mail-tsukurikata}
+    - {title: ドメインの期限と名義を確かめる, note: 更新のお知らせが届く相手も調べる, slug: kaisha-domain-kigen-meigi}
+    - {title: サポートが終わったパソコンを見直す, note: 会社に残るWindows 10の台数を調べて対応を決める, slug: windows10-nokori-pc-taiou}
+    - {title: ホームページを別のサーバーへ移す, note: 表示を止めずに切り替える, slug: hp-server-iten-junban}
     words:   # 検索の言い換え。題や見出しにない言い方で探されたときに、本命の記事を先頭に出す
       kaisha-domain-kigen-meigi: [ドメインの更新, ドメイン更新, ドメインの期限, ドメイン期限切れ]
       taishokusha-mail-account: [退職者のメール, 退職者メール, 退職した人のメール]
@@ -144,7 +144,7 @@ programs:
         - "設定おまかせサポート（https://business.xserver.ne.jp/functions/detail_daiko.php）: メールアドレス作成（100アカウントまで）・独自ドメイン設定（10ドメインまで）などを代行、所要2営業日。料金ページでは共有サーバーで無料"
         - "サーバー移転代行: 料金ページで共有サーバーは無料と表示"
         - "サーバー移転代行の詳細（https://business.xserver.ne.jp/functions/detail_server_daiko.php、2026-12-14確認）: Webサイトのファイル、WordPressはデータベースも移し、移転元でSSL利用なら無料SSLも設定。サーバーアカウントにつき10件まで無料、11件目から1件16,500円（税込）、5営業日程度。DNSの変更と動作確認は対象外"
-        - "料金（共有サーバー スタンダード、税込月額）: 3か月5,016円／6か月4,598円／12か月4,180円／24か月3,971円／36か月3,762円（契約期間分を前払い）"
+        - "料金（共有サーバー スタンダード、税込月額）: 3か月5,016円／6か月4,598円／12か月4,180円／24か月3,971円／36か月3,762円（契約期間分を前払い）。初期費用16,500円（税込、2026-12-30確認）"
         - "無料お試し中の制限（https://support.xserver.ne.jp/manual/man_order_free_trial.php）: メールアカウント作成・プログラムからのメール送信・サブFTP追加・代行サービスの申請・サイトセキュリティは使えない。支払い情報の入力は不要"
         - "独自ドメイン永久無料特典の注意（2026-12-14確認）: サーバー解約で特典の利用権も終了（2026-03-30施行、https://business.xserver.ne.jp/news/detail.php?view_id=17937）、他社へ移すときは特典の解除手数料として1年分の更新料金（https://support.xserver.ne.jp/manual/man_order_present_domain.php）、契約期間中は更新費用を運営側が負担。2つ目は .blog/.site/.online から。.co.jp など属性JPは個人・個人事業主は取得不可"
         - "無料SSL: Let's Encrypt。ドメイン設定の追加と同時に無料独自SSLも追加（https://support.xserver.ne.jp/manual/man_domain_setting.php）"

@@ -109,9 +109,9 @@ details.toc ul{list-style:none;margin:0;padding:0}
 details.toc li{margin:0}details.toc li a{display:block;padding:8px 0;line-height:1.55;font-size:15px;text-decoration:none;color:var(--fg)}
 details.toc li a:hover{text-decoration:underline}
 details.toc a.now{font-weight:700;color:var(--navy)}
-/* 章の図解 */
+/* 記事の流れの図 */
 .vi-flow{margin:0 0 30px}.vi-flow figcaption{font-weight:700;margin:0 0 10px}
-.vi-card{margin:0 0 1.5em}.vi-ic{width:28px;height:28px;flex:0 0 28px}.vi-card-b{flex:1;min-width:0}.vi-t{line-height:1.5}
+.meta>span{white-space:nowrap}.vi-ic{width:28px;height:28px;flex:0 0 28px}.vi-t{line-height:1.5}
 /* 記事の終わり */
 .related p{font-weight:700}.related ul{list-style:none;padding:0;margin:0}.related li a{display:block;padding:12px 0}
 .author{display:flex;gap:16px;align-items:flex-start;margin:48px 0 32px;padding:20px 0}
@@ -139,6 +139,18 @@ def title_parts(title: str) -> tuple[str, str]:
 def ttl(title: str, tag: str = "span") -> str:
     a, b = title_parts(title)
     return f'<{tag} class="ttl">{esc(a)}</{tag}>' + (f'<span class="sub">{esc(b)}</span>' if b else "")
+
+
+def stamp(a: dict) -> str:
+    """一覧に出す日付。公開したままの記事は「公開」、直した記事だけ「更新」と書く（2026-12-30。以前は初回公開も「更新」と出していた）"""
+    new = not a["updated"] or a["updated"] <= a["date"]
+    d = a["date"] if new else a["updated"]
+    return f'<time datetime="{esc(d)}">{ja_date(d)}</time> {"公開" if new else "更新"}'
+
+
+def ja_date(d: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", d or "")
+    return f"{m[1]}年{int(m[2])}月{int(m[3])}日" if m else esc(d or "")
 
 
 def nav(items: list, prefix: str) -> str:

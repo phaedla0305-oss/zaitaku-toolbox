@@ -1,7 +1,7 @@
 """離れた実家の手引き：便り。緑陰の一軒家を全面に見せ、縦書きの明朝で迎える。時点ごとの場面を道でつなぎ、悩みは言葉のまま並べる。"""
 from __future__ import annotations
 
-from .core import esc, title_parts, ttl
+from .core import esc, stamp, title_parts, ttl
 
 NAV = [("離れた今", "#ima"), ("帰ったとき", "#kaeru"), ("空き家になったら", "#akiya"), ("相続したら", "#souzoku"), ("手引きの一覧", "#all")]
 
@@ -81,8 +81,6 @@ details.toc li a{padding:7px 0}
 .vi-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.vi-flow figcaption{font-family:var(--min);font-size:1.1rem}
 .vi-flow a{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--fg);text-decoration:none;font-size:15px;line-height:1.6;border-bottom:1px dotted var(--muted)}.vi-flow li{margin:0!important}
 .vi-flow .vi-n{display:none}.vi-flow .vi-ic{width:26px;height:26px;flex:0 0 26px;color:var(--orange)}
-.vi-card{display:flex;gap:16px;align-items:flex-start}.vi-card-ic{flex:0 0 40px;color:var(--orange);padding-top:4px}.vi-card-ic span{display:none}.vi-ic-lg{width:40px;height:40px}
-.vi-card figcaption{font-size:14px;color:var(--muted)}.art .vi-card ul{list-style:none;margin:0;padding:0}.art .vi-card li{margin:0;font-weight:700;line-height:1.75}
 ol.steps>li::before{background:none;color:var(--navy);border:2px solid var(--navy);line-height:calc(1.9em - 4px);font-family:var(--min)}
 .table-wrap{border-radius:4px}
 .cta-box{border-radius:4px}.cta{border-radius:4px}
@@ -103,7 +101,7 @@ def footer(name: str, prefix: str, disc: str) -> str:
 
 
 def rows(arts: list, pre: str) -> str:
-    return '<ul class="rows">' + "".join(f'<li><a href="{pre}articles/{a["slug"]}.html"><span>{ttl(a["title"])}</span><span class="meta">{a["updated"] or a["date"]} 更新</span></a></li>' for a in arts) + "</ul>"
+    return '<ul class="rows">' + "".join(f'<li><a href="{pre}articles/{a["slug"]}.html"><span>{ttl(a["title"])}</span><span class="meta">{stamp(a)}</span></a></li>' for a in arts) + "</ul>"
 
 
 def home(c: dict) -> str:
@@ -111,7 +109,7 @@ def home(c: dict) -> str:
     when = "".join(f'<li><a href="#{x["id"]}">{esc(x["title"])}</a></li>' for x in h["stages"])
     o = ('<section class="view"><h1><span>離れた実家の</span><span>これからを順番に。</span></h1><img src="images/scene.svg" alt="" width="1600" height="920" fetchpriority="high"></section>'
          f'<ul class="when">{when}</ul>'
-         '<div class="wrap greet"><p>離れて暮らす親の家のこと。空き家になった実家のこと。名義や税金の手続きのこと。法務局や国税庁、自治体などの公式情報で確かめて、やることを順番に並べました。</p></div>'
+         '<div class="wrap greet"><p>親の見守りや実家の片付け、空き家の手入れ、相続の名義変更まで。いまの状況を選ぶと、次にやることが順番に分かります。内容は法務局や国税庁、自治体などの公式情報で確かめています。</p></div>'
          '<section class="ask wrap"><h2>実家のことで今いちばん気になるのは？</h2><ol class="road">')
     for st in h["stages"]:
         li = "".join(f'<li><a href="articles/{x}.html"><span class="ttl">{esc(title_parts(by[x]["title"])[0])}</span></a></li>' for x in st["slugs"] if x in by)

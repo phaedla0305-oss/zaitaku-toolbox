@@ -1,7 +1,7 @@
 """記事を読みやすくする図解・強調・比較の部品（2026-12-14、運営者が挙げたお手本の型に倣う。見た目・文言・データは自前）
 
 - 冒頭の図解：記事の章（H2）を、絵の付いた番号つきの流れ図にする
-- 章ごとの要約図：各H2の直後に、その章の太字（要点）を絵の付いた札にまとめる
+- 章ごとの要約図は2026-12-30に廃止（太字を抜き出すだけで、すぐ下の本文と同じ文が2回並んでいた）
 - 蛍光線：太字は黄色、注意・できないこと・費用がかかることはピンク
 - 比較表：選択肢の表にチェック欄と並べ替えを付け、「チェックしたものだけ比べる」ができる（COMPARE_JS）
 すべて build 時に HTML から作る。原稿（.md）は変えない。
@@ -74,7 +74,7 @@ def markers(body: str) -> str:
     return re.sub(r"<strong>(.*?)</strong>", f, body, flags=re.S)
 
 
-# --- 冒頭の図解（この記事の流れ）と、章ごとの要約図 ---------------------------------------
+# --- 冒頭の図解（この記事の流れ） ---------------------------------------
 def _sections(body: str):
     """(h2の開始位置, h2の終了位置, 見出しHTML, id, 次のh2までの本文) を返す"""
     hs = list(re.finditer(r'<h2 id="([^"]*)">(.*?)</h2>', body, flags=re.S))
@@ -99,39 +99,9 @@ def flow_figure(body: str) -> str:
             f'<ol>{"".join(items)}</ol></figure>')
 
 
-def chapter_cards(body: str) -> str:
-    secs = _sections(body)
-    if not secs:
-        return body
-    out, pos, n = [], 0, 0
-    for start, hend, h, _, sec in secs:
-        out.append(body[pos:hend])
-        pos = hend
-        if _SKIP_H2.search(_plain(h)):
-            continue
-        n += 1
-        # 章の中の太字を要点として拾う（表・囲みの中も含む。重複・長すぎるものは除く）
-        pts, seen = [], set()
-        for m in re.finditer(r'<strong(?: class="([^"]*)")?>(.*?)</strong>', sec, flags=re.S):
-            t = _plain(m.group(2)).rstrip("。、：:")
-            if 4 <= len(t) <= 34 and t not in seen and not re.match(r"^(Q|A)[\.．]", t):
-                seen.add(t)
-                pts.append((t, "pink" if (m.group(1) or "") == "mk-pink" else ""))
-            if len(pts) == 3:
-                break
-        if len(pts) < 2:
-            continue
-        lis = "".join(f'<li class="{c}">{html.escape(t)}</li>' if c else f"<li>{html.escape(t)}</li>" for t, c in pts)
-        out.append(f'<figure class="vi-card" aria-label="この章の要点"><div class="vi-card-ic">{icon_svg(icon_for(_plain(h) + " " + pts[0][0]), "vi-ic-lg")}'
-                   f'<span>{n}章</span></div><div class="vi-card-b"><figcaption>この章の要点</figcaption><ul>{lis}</ul></div></figure>')
-    out.append(body[pos:])
-    return "".join(out)
-
-
 def apply(body: str) -> str:
     body = markers(body)
     fig = flow_figure(body)
-    body = chapter_cards(body)
     if fig:  # 結論の囲みの直後（なければ最初のH2の前）に置く
         m = re.search(r'</section>', body) if body.lstrip().startswith('<section class="box box-conclusion"') else None
         if m:

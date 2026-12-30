@@ -22,38 +22,38 @@ site:
   # トップの「いま、困っていることは？」（読者の言葉ごとに入口を分ける。記事は slug で指定）。kind: compare は橙の比較の段に出す
   entry_points:
     - title: "会社のVPNにつながらない"
-      note: "休み明け、方式の変更後、帰省先や海外から。固定IPが要るかの判断も"
+      note: "休み明けや方式の変更後、帰省先や海外で止まったとき"
       slugs: ["yasumiake-kaisha-vpn-tsunagaranai", "company-vpn-changed-home-not-connecting", "kisei-telework-ip-seigen-checklist", "year-end-overseas-remote-work-checklist", "freelance-kotei-ip-hitsuyou-mail-template", "freelance-fixed-ip-vpn-keihi", "sekai-vpn-myip-difference"]
     - title: "会議が途切れる・夜だけ遅い"
-      note: "回線か、家の中か、マンションの設備かを切り分ける"
+      note: "原因が回線・家の中・建物の設備のどこにあるかを調べる"
       slugs: ["couple-telework-meeting-drops-wired-test", "home-router-yoru-osoi-telework", "vdsl-telework-muri-mansion", "wimax-l14-telework-wifi7-company-pc"]
     - title: "ホームルーターに替えてから社内ツールに入れない"
-      note: "VPNが切れる、社内システムのIP制限で止まる"
+      note: "VPNが切れるときと、社内システムのIP制限で止まるとき"
       slugs: ["home-router-company-vpn-troubleshooting", "home-router-ip-restriction-access-denied"]
     - title: "有線LANが挿せない・切れる"
-      note: "会社PCにLAN端子がない、スリープ後に切れる、別の部屋まで延ばしたい"
+      note: "LAN端子がない会社PCや、別の部屋への配線にも"
       slugs: ["company-laptop-no-lan-port-usb-adapter", "usbc-charging-wired-lan-company-pc", "dock-yusen-lan-sleep-fukki-tsunagaranai", "betsushitsu-lan-cable-chintai-zaitaku", "lan-cable-door-gap-chintai"]
     - title: "賃貸で光回線の工事はできる？"
-      note: "管理会社への聞き方と、断られたときの順番"
+      note: "管理会社への聞き方と断られたときの進め方"
       slugs: ["rental-fiber-landlord-check", "rental-hikari-kyoka-sarenai-telework"]
     - title: "カフェやホテルで仕事をしたい"
-      note: "無料Wi-Fi、のぞき見、テザリングの通信量、海外の電源"
+      note: "無料Wi-Fiの安全や、テザリングの通信量が気になるとき"
       slugs: ["cafe-free-wifi-safety-vpn", "cafe-telework-vpn-screen-peeping", "hotel-wifi-company-vpn-shucchou", "mansion-free-wifi-company-vpn", "tethering-company-pc-data-usage", "kaigai-shucchou-kaisha-pc-plug-hencatsuki"]
     - title: "回線を比べたい"
       kind: compare
-      note: "使う年数や建物の種類を選ぶと、工事費や端末代まで入れた実質月額で並びます。"
+      note: "使う年数や建物の種類を選ぶと、工事費や端末代も入れた実質月額で比べられます。"
       tools:
         - {label: "光回線の実質月額を比べる", note: "建物・速度・地域・スマホで絞り込み", slug: zaitaku-home-router-erabikata, tool: hikari}
         - {label: "ホームルーターの実質月額を比べる", note: "端末代を含めた負担で並べ替え", slug: zaitaku-home-router-erabikata, tool: router}
       list_title: "値上げや開通待ちで迷ったら"
       slugs: ["zaitaku-home-router-erabikata", "moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch", "softbank-air-price-up-switch-total-cost", "auhikari-price-up-telework-switch", "flets-hikari-koujihi-neage-moushikomi", "hikari-norikae-router-tsukaeru"]
     - title: "年末年始や引っ越し前の準備"
-      note: "帰省、引っ越し、単身赴任の前に確かめること"
+      note: "帰省や引っ越し、単身赴任の前に"
       pin_until: "2027-01-04"  # この日まではトップの表紙のすぐ下に出す。過ぎると「困っていること」の最後に並ぶ
       slugs: ["nenmatsu-nenshi-telework-junbi-matome", "yasumiake-kaisha-vpn-tsunagaranai", "jikka-no-internet-telework-tethering", "tanshin-funin-telework-kaisen-shinsei", "moving-fiber-waiting-telework-internet"]
       after_pin:  # pin_until を過ぎたら、題・説明・記事をこちらに替える（2026-12-29。1月に年末年始の題を残さない）
         title: "引っ越しや単身赴任の前に"
-        note: "開通待ち、会社への届け出、工事費の改定、回線のない実家での仕事"
+        note: "開通を待つ間の回線や会社への届け出など"
         slugs: ["moving-fiber-waiting-telework-internet", "tanshin-funin-telework-kaisen-shinsei", "flets-hikari-koujihi-neage-moushikomi", "jikka-no-internet-telework-tethering"]
   # 記事末の「次に読むなら」（読者の次の疑問に合う記事だけを手で選ぶ。指定がない記事は build が同じ分類で被リンクの少ない記事を選ぶ）
   related:
@@ -94,7 +94,7 @@ research:
 # 何のジャンルで、誰に向けて書くか（企画AIの前提になる）
 niche: "テレワークの回線・VPN・IP制限の確かめ方と選び方"   # 2026-12-13 実際の記事（回線・VPN・IP制限・値上げ・帰省先の通信）に合わせた。トップの title にも使う
 # トップの meta description（未設定なら「{niche}を、公式情報と仕様をもとに解説するサイトです。」）
-top_description: "テレワークで会社のVPNにつながらない、IP制限で社内システムに入れない、回線の値上げで乗り換えたい、帰省先・出張先・新居でネットを用意したい。そんなときの確かめ方と選び方を、公式情報と仕様をもとに解説します。"
+top_description: "テレワークで会社のVPNにつながらない、IP制限で社内システムに入れない、回線の値上げで乗り換えたい、帰省先・出張先・新居でネットを用意したい。そんなときに確かめる順番と回線の選び方を、公式情報をもとに解説します。"
 target: "在宅勤務が週3日以上ある25〜45歳の会社員・フリーランス"
 
 plan:
@@ -346,6 +346,7 @@ programs:
         - "月額料金（税込）：1ギガ ファミリー5,390円／1ギガ マンション4,290円／10ギガ ファミリー・マンション5,940円。別途事務手数料3,300円（税込）。開通月は日割り"
         - "契約期間の縛りなし、解約違約金0円と記載"
         - "基本工事費：派遣工事ありは36回分割（戸建て26,400円＝初回990円・以降726円、集合住宅25,300円＝初回1,045円・以降693円）。契約中は分割相当分を月額から値引きし、36か月で実質0円と説明。分割の途中の解約で残りを一括請求と書かれているのは、派遣工事が発生した人。派遣工事なしは、回数も途中解約時の残額も書かず『申込み時に確認』と書く（公式の表は35回・初回220円・以降88円で、合計が3,300円に合わず、総論の36回とも食い違うため）。土日祝の追加工事費などは実質無料の対象外（2026-12-25、https://gmobb.jp/lp/gmohikari/ と https://gmobb.jp/financie/cnh/ ）"
+        - "他社の光コラボからの事業者変更：回線をそのまま使うため新たな回線工事は不要で、立ち会いなしの無派遣工事（NTT局舎での切り替え）で移行。ただし設備状況により工事が必要となる場合あり。『工事が要らない』と断定せず、申込み前に工事の要否を聞くよう書く（2026-12-30、https://help.gmobb.jp/faq/faq_detail.html?id=1021000 ）"
         - "v6プラスをオプション料0円で標準提供"
         - "1ギガプランはWi-Fiルーターを0円でレンタル（3年以上利用でそのまま進呈）。10ギガ対応ルーターは月390円でレンタル"
         - "2026-12-24 再確認（公式の料金ページ・限定の申込みページ・サポートFAQ 1021137 と 1020806・返却方法のページ）：通常の料金ページの月額は上の額と同じ。限定の申込みページ（https://gmobb.jp/lp/gmohikari/ ＝広告リンクの飛び先）は1ギガの月額の表示が通常ページと違う（記事の比較表は通常の料金を使い、違いがあることと申込み画面で確かめることを書く）"
