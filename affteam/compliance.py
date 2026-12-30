@@ -10,7 +10,7 @@ import re
 
 from . import sns_sync
 from .config import ARTICLES_DIR, REPORTS_DIR, SNS_DIR, load_config, parse_front_matter, program_by_id, render, write_text
-from .llm import claude, extract_json
+from .llm import SensitiveDataError, claude, extract_json
 
 
 def _programs(cfg: dict, meta: dict, md: str):
@@ -169,13 +169,17 @@ def check_article(slug: str, cfg: dict, use_ai: bool = True) -> list[dict]:
     issues += sns_sync.review(slug)
 
     if use_ai:
-        review = extract_json(claude(
-            render("system_claude"),
-            render("review", article=md, program=_programs(cfg, meta, md),
-                   pr_label=cfg["compliance"]["pr_label"]),
-            effort="high",
-            stub=STUB_REVIEW,
-        ))
+        try:
+            review = extract_json(claude(
+                render("system_claude"),
+                render("review", article=md, program=_programs(cfg, meta, md),
+                       pr_label=cfg["compliance"]["pr_label"]),
+                effort="high",
+                stub=STUB_REVIEW,
+            ))
+        except SensitiveDataError as e:
+            # 送信を止めた記事は「AIレビュー未実施」を指摘に残す（gate が自動公開にしない）。残りの記事の点検は続ける
+            review = {"issues": [{"severity": "warn", "quote": "", "where": "AIレビュー未実施", "reason": str(e)}]}
         for it in review.get("issues", []):
             it.setdefault("where", "記事（AIレビュー）")
             issues.append(it)
@@ -204,8 +208,13 @@ def _summary(slug: str, issues: list[dict], notes: list[str]) -> None:
 
 
 def run(slugs: list[str] | None = None, use_ai: bool = True) -> int:
-    cfg = load_config()
     slugs = slugs or [p.stem for p in sorted(ARTICLES_DIR.glob("*.md"))]
+    # 前回の結果は、設定や記事を読む前に全部消す。読み込みや YAML の解析で落ちても、
+    # gate が前回の結果で自動公開を判定しないようにするため（結果が無い記事は人の確認待ちになる）
+    for slug in slugs:
+        for ext in ("json", "md"):
+            (REPORTS_DIR / "compliance" / f"{slug}.{ext}").unlink(missing_ok=True)
+    cfg = load_config()
     worst = 0
     for slug in slugs:
         # 編集メモは人が見る報告だけに出す。公開判定と自動修正用の JSON には混ぜない。
@@ -242,12 +251,16 @@ def fix(slug: str) -> bool:
     art = ARTICLES_DIR / f"{slug}.md"
     md = art.read_text(encoding="utf-8")
     meta, _ = parse_front_matter(md)
-    fixed = claude(
-        render("system_claude"),
-        render("fix", article=md, issues=issues, program=_programs(cfg, meta, md)),
-        effort="medium",
-        stub=md,
-    ).strip()
+    try:
+        fixed = claude(
+            render("system_claude"),
+            render("fix", article=md, issues=issues, program=_programs(cfg, meta, md)),
+            effort="medium",
+            stub=md,
+        ).strip()
+    except SensitiveDataError as e:
+        print(f"[自動修正] {slug}: {e}")
+        return False
     if fixed.startswith("```"):
         fixed = fixed.strip("`").split("\n", 1)[1]
     if not fixed.startswith("---"):
