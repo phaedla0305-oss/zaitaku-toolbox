@@ -494,9 +494,19 @@ def _roadmap() -> dict:
     return plan
 
 
+_UNTIL = re.compile(r"<!--\s*until (\d{4}-\d{2}-\d{2})\s*-->")
+
+
 def _today_jst() -> str:
     """今日の日付（日本時間、YYYY-MM-DD）。Actions は UTC で動くため、日本時間で数える。"""
     return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
+
+
+def _drop_expired(body: str, day: str) -> str:
+    """期限つきの行を外す。行末に <!-- until YYYY-MM-DD --> と書いた行は、その日（日本時間）の生成から出さない。
+
+    表の行・箇条書き・段落（1段落1行）に使う。原稿（.md）には残るので、記事を直すときに消す。"""
+    return "\n".join(l for l in body.split("\n") if not ((m := _UNTIL.search(l)) and day >= m.group(1)))
 
 
 def _split_sources(body: str) -> tuple[str, str]:
@@ -568,7 +578,7 @@ def run() -> int:
         articles.append({"slug": str(meta.get("slug") or path.stem), "title": meta.get("title", path.stem),
                          "desc": meta.get("description", ""), "date": str(meta.get("date", "")),
                          "updated": str(meta.get("updated", meta.get("date", ""))),
-                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "benefit": meta.get("benefit", ""), "body": body})
+                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "benefit": meta.get("benefit", ""), "body": _drop_expired(body, _today_jst())})
     # 未来の日付は今日（日本時間）に抑える。表示・構造化データ・sitemap の lastmod・フィードすべてに効く（2026-12-13）。
     # 原稿の未来日付は check が warn で知らせる（compliance.py）
     for a in articles:
