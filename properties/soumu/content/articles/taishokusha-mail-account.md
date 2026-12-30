@@ -3,7 +3,7 @@ title: "退職者のメールアカウント削除前にやる順番（M365・Go
 description: "退職者のメールアカウントは、すぐに削除せず、サインインを止めてメールやファイルを引き継いでから削除します。削除後に戻せるのはMicrosoft 365で30日、Google Workspaceで20日です。IT担当のいない会社向けに公式の手順を順番に整理しました。"
 slug: taishokusha-mail-account
 date: 2026-12-13
-updated: 2026-12-30
+updated: 2026-12-31
 review_by: 2027-06-30   # 仕様：各社のヘルプは更新が多い。半年ごとに公式ページと照合
 program_id: xserver-business
 keyword: "退職者 メールアカウント 削除 手順 Microsoft 365 Google Workspace"
@@ -87,7 +87,13 @@ Googleの管理者ヘルプ「組織からユーザーを削除する」をも�
 | 決めること | 使う方法 | 注意 |
 |---|---|---|
 | 過去のメールを残す | アカウントを残す、アーカイブする、別のアカウントへ移す | **アーカイブだけでは、新しいメールを受け取れない** |
-| これから届くメールを受ける | 別のユーザーへリダイレクトする、元のアドレスを後任に付け替える | 停止中・アーカイブ中もリダイレクトが効くかは、公式ヘルプに記載が見つからない。設定した後に確かめる |
+| これから届くメールを受ける | 別のユーザーへリダイレクトする、元のアドレスを後任に付け替える | 停止中のアドレスは「デフォルトのルーティング」で別の人に回せる（下の説明）。アーカイブ中も効くかは、同じページに記載がない |
+
+停止中のユーザーのアドレスは、公式ヘルプでは「認識されていないアドレス」に含まれます。管理コンソールの［アプリ］→［Google Workspace］→［Gmail］→［デフォルトのルーティング］で、このアドレスあてのメールの宛先を後任に置き換えるルールを作れます（[Google：デフォルトのルーティング](https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-default-routing-for-your-organization?hl=ja)、2026年12月31日確認）。
+
+- 対象の受信者は、退職者のアドレスだけに絞ります。受信者を絞らずに「認識されていないアドレス」を対象にすると、ほかの停止中の人や書き間違いのアドレスあてのメールまで後任に回ることがあります
+- ほかのGmailのルーティング設定と重なると、そちらが優先されます。反映には最長で24時間ほどかかることがあります
+- 設定できることと、後任に届くことは別です。設定した後に、会社が許可した範囲で社外からテストのメールを送り、後任に届くかを確かめます
 
 元のアドレスは、アカウントを削除しなくても後任に付け替えられます。
 
@@ -208,7 +214,7 @@ Googleの管理者ヘルプ「組織からユーザーを削除する」をも�
 A. 削除すると、Microsoft 365は30日、Google Workspaceは20日を過ぎるとアカウントを復元できなくなります（Microsoft 365のOneDriveは既定30日の保持期間で動き、管理者の設定や保持ポリシーで変わります）。取引先からのメールも受けられなくなります。先にサインインを止め、引き継ぎを済ませてから削除するのが公式の順番です。
 
 **Q. 退職者のアドレスに届くメールを、後任者が受け取るには？**
-A. Microsoft 365では、転送の設定か、共有メールボックスへの変換を使います。Google Workspaceでは、別のアドレスへリダイレクトするか、元のアドレスを後任の予備のメールアドレスに付け替えます。付け替えは、退職者のアカウントの名前を変え、残った元のアドレスを外せば、削除しなくてもできます。アーカイブだけでは新しいメールを受け取れません。
+A. Microsoft 365では、転送の設定か、共有メールボックスへの変換を使います。Google Workspaceでは、別のアドレスへリダイレクトするか、元のアドレスを後任の予備のメールアドレスに付け替えます。アカウントを停止した後も、「デフォルトのルーティング」で後任に回す設定ができます。付け替えは、退職者のアカウントの名前を変え、残った元のアドレスを外せば、削除しなくてもできます。アーカイブだけでは新しいメールを受け取れません。
 
 **Q. 共有メールボックスにすればライセンス代はかかりませんか？**
 A. 50GBまでなら、原則ライセンスなしで使えます。50GBを超える場合はライセンスが必要です。訴訟ホールドやインプレースアーカイブを使う場合は、50GB未満でも必要です。元のユーザーの割り当ては自動では外れないので、変換した後に外し、契約しているライセンスの数も確かめます。
@@ -230,6 +236,7 @@ A. 割り当てを外しただけでは、購入したライセンスの数は�
 - Google「[アーカイブ ユーザー ライセンスを追加する](https://knowledge.workspace.google.com/admin/billing/add-archived-user-licenses?hl=ja)」（2026年12月20日確認）
 - Google「[ユーザーのメールアドレス変更による Google アプリへの影響](https://knowledge.workspace.google.com/admin/users/impact-on-google-apps-when-changing-a-users-email-address?hl=ja)」（2026年12月28日確認）
 - Google「[予備のメールアドレス（メール エイリアス）を追加または削除する](https://knowledge.workspace.google.com/admin/users/add-or-delete-an-alternate-email-address-email-alias?hl=ja)」（2026年12月28日確認）
+- Google「[組織のデフォルトのルーティングを設定する](https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-default-routing-for-your-organization?hl=ja)」（2026年12月31日確認）
 - Google「[元従業員のアカウントをアーカイブする](https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts?hl=ja)」（2026年12月20日確認）
 - Microsoft「[ユーザー メールボックスを共有メールボックスに変換する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox)」（2026年12月20日確認）
 - Microsoft「[共有メールボックスについて](https://learn.microsoft.com/ja-jp/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide)」（2026年12月27日確認）
