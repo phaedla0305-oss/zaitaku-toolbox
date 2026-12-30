@@ -32,19 +32,38 @@ site:
     taishokusha-mail-account: ["kaisha-mail-dokode-hikaku", "dokuji-domain-mail-ikou", "security-action-sengen"]
     windows10-nokori-pc-taiou: ["kaisha-router-koushin", "security-action-sengen", "taishokusha-mail-account"]
     gyoumu-soft-shiryou-seikyu-mae: ["security-action-sengen", "taishokusha-mail-account", "kaisha-mail-dokode-hikaku"]
+  home:   # トップの中身（affteam/skins/soumu.py）。検索の例は、実際に記事が見つかる言葉だけにする（tests/test_skins.py で確かめる）
+    examples: [退職者のメール, ドメインの期限, ルーター, Windows 10, SPF]
+    tasks:
+    - {title: 退職した人のメールを止める, note: 削除する前にサインインを止めて引き継ぐ, slug: taishokusha-mail-account}
+    - {title: 会社のメールアドレスを作る, note: 独自ドメインの取得からメールの置き場所選びまで, slug: dokuji-domain-mail-tsukurikata}
+    - {title: ドメインの期限と名義を確かめる, note: 更新のお知らせが届く相手も調べる, slug: kaisha-domain-kigen-meigi}
+    - {title: サポートが終わったパソコンを見直す, note: 会社に残るWindows 10の台数を調べて対応を決める, slug: windows10-nokori-pc-taiou}
+    - {title: ホームページを別のサーバーへ移す, note: 表示を止めずに切り替える, slug: hp-server-iten-junban}
+    words:   # 検索の言い換え。題や見出しにない言い方で探されたときに、本命の記事を先頭に出す
+      kaisha-domain-kigen-meigi: [ドメインの更新, ドメイン更新, ドメインの期限, ドメイン期限切れ]
+      taishokusha-mail-account: [退職者のメール, 退職者メール, 退職した人のメール]
+      kaisha-router-koushin: [ルーターの更新, ルーターの交換]
+      windows10-nokori-pc-taiou: [Windows10, ウィンドウズ10, 古いパソコン, ノートパソコン]
+      dokuji-domain-mail-ikou: [SPFの設定, DKIMの設定]
+    short:   # 左の索引に出す短い名前
+      dokuji-domain-mail-ikou: メールの移行とSPF・DKIM
+      dokuji-domain-mail-muryou: 無料で始めるときの落とし穴
+      dokuji-domain-mail-tsukurikata: メールアドレスの作り方
+      gmail-sashidashinin-2027: Gmailの差出人と受信の変更
+      gyoumu-soft-shiryou-seikyu-mae: 業務ソフトの資料請求の前に
+      hp-server-iten-junban: ホームページの移転
+      kaisha-domain-kigen-meigi: ドメインの期限と名義
+      kaisha-mail-dokode-hikaku: 会社メールの比較
+      kaisha-router-koushin: ルーターの入れ替え
+      security-action-sengen: SECURITY ACTIONの宣言
+      ssl-shoumeisho-kigen-tanshuku: SSL証明書の期間短縮
+      taishokusha-mail-account: 退職者のアカウント
+      windows10-nokori-pc-taiou: Windows 10の残りPC
   design:
     topics: {title: 作業から探す, note: やりたい作業を選ぶと、その手順の記事をまとめて見られます。}  # トップの分類別の入口（2026-12-13）
-    tagline:
-    - 小さな会社の
-    - ITを手順で
     author_note: 小さな会社のIT（メール・アカウント・回線・サーバー）の手順を、各サービスの公式マニュアルと仕様をもとに確かめて整理しています。
-    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
-      style: soumu
-      motif: console
-      accent: '#0E9F6E'
-      pattern: grid
-      vars: {bg: '#F6F7F9', fg: '#1F2328', muted: '#59636E', accent: '#0A5BC4', navy: '#0A5BC4', orange: '#0E9F6E', pr: '#EEF2F7', line: '#D8DEE4', box: '#FFFFFF', glass: 'rgba(255,255,255,.85)', grid: 'rgba(10,91,196,.07)', dot1: 'rgba(10,91,196,.2)', dot2: 'rgba(14,159,110,.2)', fill-orange: '#0A5BC4', fill-orange-dark: '#073F8A', stripe: '#F6F8FA', cta-bg: '#F1F6FD'}
-      dark: {bg: '#0F1217', fg: '#E6EDF3', muted: '#9AA4AF', accent: '#6CB0FF', navy: '#6CB0FF', orange: '#3FB68B', pr: '#1c2533', line: '#2A313A', box: '#161B22', glass: 'rgba(15,18,23,.85)', grid: 'rgba(108,176,255,.08)', fill-orange: '#6CB0FF', stripe: '#161B22', cta-bg: '#132033'}
+    skin: soumu   # 骨格・色・書体・挿絵は affteam/skins/soumu.py（2026-12-28 の全面刷新）
     categories:
     - key: account
       label: アカウント管理
@@ -55,7 +74,6 @@ site:
       - パスワード
       bg: '#E5F4EE'
       ink: '#1D6B4F'
-      icon: user
     - key: mail
       label: メール・ドメイン
       words:
@@ -64,7 +82,6 @@ site:
       - DNS
       bg: '#E6F0FC'
       ink: '#0A4FA8'
-      icon: mail
     - key: net
       label: 回線・Wi-Fi
       words:
@@ -74,7 +91,6 @@ site:
       - ルーター
       bg: '#EEF0F3'
       ink: '#3D4652'
-      icon: wifi
     - key: server
       label: サーバー
       words:
@@ -82,13 +98,11 @@ site:
       - バックアップ
       bg: '#ECE9F7'
       ink: '#4B3B8F'
-      icon: server
     default:
       key: it
       label: 小さな会社のIT
       bg: '#EEF1F5'
       ink: '#2F3A47'
-      icon: key
 goal:
   monthly_revenue: 50000
 research:
@@ -130,7 +144,7 @@ programs:
         - "設定おまかせサポート（https://business.xserver.ne.jp/functions/detail_daiko.php）: メールアドレス作成（100アカウントまで）・独自ドメイン設定（10ドメインまで）などを代行、所要2営業日。料金ページでは共有サーバーで無料"
         - "サーバー移転代行: 料金ページで共有サーバーは無料と表示"
         - "サーバー移転代行の詳細（https://business.xserver.ne.jp/functions/detail_server_daiko.php、2026-12-14確認）: Webサイトのファイル、WordPressはデータベースも移し、移転元でSSL利用なら無料SSLも設定。サーバーアカウントにつき10件まで無料、11件目から1件16,500円（税込）、5営業日程度。DNSの変更と動作確認は対象外"
-        - "料金（共有サーバー スタンダード、税込月額）: 3か月5,016円／6か月4,598円／12か月4,180円／24か月3,971円／36か月3,762円（契約期間分を前払い）"
+        - "料金（共有サーバー スタンダード、税込月額）: 3か月5,016円／6か月4,598円／12か月4,180円／24か月3,971円／36か月3,762円（契約期間分を前払い）。初期費用16,500円（税込、2026-12-30確認）"
         - "無料お試し中の制限（https://support.xserver.ne.jp/manual/man_order_free_trial.php）: メールアカウント作成・プログラムからのメール送信・サブFTP追加・代行サービスの申請・サイトセキュリティは使えない。支払い情報の入力は不要"
         - "独自ドメイン永久無料特典の注意（2026-12-14確認）: サーバー解約で特典の利用権も終了（2026-03-30施行、https://business.xserver.ne.jp/news/detail.php?view_id=17937）、他社へ移すときは特典の解除手数料として1年分の更新料金（https://support.xserver.ne.jp/manual/man_order_present_domain.php）、契約期間中は更新費用を運営側が負担。2つ目は .blog/.site/.online から。.co.jp など属性JPは個人・個人事業主は取得不可"
         - "無料SSL: Let's Encrypt。ドメイン設定の追加と同時に無料独自SSLも追加（https://support.xserver.ne.jp/manual/man_domain_setting.php）"

@@ -1,7 +1,7 @@
 """記事を読みやすくする図解・強調・比較の部品（2026-12-14、運営者が挙げたお手本の型に倣う。見た目・文言・データは自前）
 
 - 冒頭の図解：記事の章（H2）を、絵の付いた番号つきの流れ図にする
-- 章ごとの要約図：各H2の直後に、その章の太字（要点）を絵の付いた札にまとめる
+- 章ごとの要約図は2026-12-30に廃止（太字を抜き出すだけで、すぐ下の本文と同じ文が2回並んでいた）
 - 蛍光線：太字は黄色、注意・できないこと・費用がかかることはピンク
 - 比較表：選択肢の表にチェック欄と並べ替えを付け、「チェックしたものだけ比べる」ができる（COMPARE_JS）
 すべて build 時に HTML から作る。原稿（.md）は変えない。
@@ -74,7 +74,7 @@ def markers(body: str) -> str:
     return re.sub(r"<strong>(.*?)</strong>", f, body, flags=re.S)
 
 
-# --- 冒頭の図解（この記事の流れ）と、章ごとの要約図 ---------------------------------------
+# --- 冒頭の図解（この記事の流れ） ---------------------------------------
 def _sections(body: str):
     """(h2の開始位置, h2の終了位置, 見出しHTML, id, 次のh2までの本文) を返す"""
     hs = list(re.finditer(r'<h2 id="([^"]*)">(.*?)</h2>', body, flags=re.S))
@@ -99,39 +99,9 @@ def flow_figure(body: str) -> str:
             f'<ol>{"".join(items)}</ol></figure>')
 
 
-def chapter_cards(body: str) -> str:
-    secs = _sections(body)
-    if not secs:
-        return body
-    out, pos, n = [], 0, 0
-    for start, hend, h, _, sec in secs:
-        out.append(body[pos:hend])
-        pos = hend
-        if _SKIP_H2.search(_plain(h)):
-            continue
-        n += 1
-        # 章の中の太字を要点として拾う（表・囲みの中も含む。重複・長すぎるものは除く）
-        pts, seen = [], set()
-        for m in re.finditer(r'<strong(?: class="([^"]*)")?>(.*?)</strong>', sec, flags=re.S):
-            t = _plain(m.group(2)).rstrip("。、：:")
-            if 4 <= len(t) <= 34 and t not in seen and not re.match(r"^(Q|A)[\.．]", t):
-                seen.add(t)
-                pts.append((t, "pink" if (m.group(1) or "") == "mk-pink" else ""))
-            if len(pts) == 3:
-                break
-        if len(pts) < 2:
-            continue
-        lis = "".join(f'<li class="{c}">{html.escape(t)}</li>' if c else f"<li>{html.escape(t)}</li>" for t, c in pts)
-        out.append(f'<figure class="vi-card" aria-label="この章の要点"><div class="vi-card-ic">{icon_svg(icon_for(_plain(h) + " " + pts[0][0]), "vi-ic-lg")}'
-                   f'<span>{n}章</span></div><div class="vi-card-b"><figcaption>この章の要点</figcaption><ul>{lis}</ul></div></figure>')
-    out.append(body[pos:])
-    return "".join(out)
-
-
 def apply(body: str) -> str:
     body = markers(body)
     fig = flow_figure(body)
-    body = chapter_cards(body)
     if fig:  # 結論の囲みの直後（なければ最初のH2の前）に置く
         m = re.search(r'</section>', body) if body.lstrip().startswith('<section class="box box-conclusion"') else None
         if m:
@@ -229,37 +199,11 @@ COMPARE_JS = ("<script>(function(){document.querySelectorAll('.cmp-ui').forEach(
 
 
 CSS = """
-.lead-h{font-weight:800;margin:1.4em 0 .5em;padding-left:.6em;border-left:4px solid var(--navy);line-height:1.5}
 mark,strong.mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
 main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(--marker-pink) 62%)}
-:root{--marker-pink:#FFD3E2}
-@media (prefers-color-scheme:dark){:root{--marker-pink:rgba(255,120,170,.3)}}
-.vi-ic{width:28px;height:28px;flex:0 0 28px;color:var(--navy)}
-.vi-flow{margin:28px 0;padding:16px 16px 12px;border:1.5px solid var(--line);background:var(--box)}
-.vi-flow figcaption{font-weight:700;font-size:15px;margin:0 0 10px;color:var(--fg)}
-.vi-flow figcaption::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;background:var(--navy);vertical-align:.05em}
-.vi-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;counter-reset:none}
-.vi-flow li{position:relative;margin:0}
-.vi-flow li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:10px;height:10px;border-top:3px solid var(--line);border-right:3px solid var(--line);transform:translateY(-50%) rotate(45deg)}
-.vi-flow a{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:12px 8px 10px;border-radius:10px;background:var(--stripe);color:var(--fg);text-decoration:none;text-align:center;border:1px solid var(--line)}
-.vi-flow a:hover{border-color:var(--navy)}
-.vi-flow .vi-n{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px}
-.vi-flow .vi-ic{width:34px;height:34px;flex-basis:34px}
-.vi-flow .vi-t{font-size:13.5px;font-weight:700;line-height:1.5}
-@media (max-width:560px){.vi-flow ol{grid-template-columns:1fr 1fr;gap:10px 14px}.vi-flow li:not(:last-child)::after{right:-11px;width:7px;height:7px}}
-.vi-card{display:flex;gap:16px;align-items:center;margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--stripe);border:1px solid var(--line)}
-.vi-card-ic{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--navy)}
-.vi-card-ic .vi-ic-lg{width:52px;height:52px;padding:10px;border-radius:50%;background:var(--box);border:2px solid var(--navy)}
-.vi-card-ic span{font-size:12px;font-weight:800;color:var(--muted)}
-.vi-card-b{flex:1;min-width:0}
-.vi-card figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
-.vi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
-.vi-card li{margin:0;padding:3px 10px;border-radius:999px;background:var(--box);border:1.5px solid var(--navy);font-size:14px;font-weight:700;line-height:1.5}
-.vi-card li.pink{border-color:#D6336C}
 /* スマホでは「この記事の流れ」を出さない：目次と同じ章名が2回並び、本文が遠くなるため（2026-12-19） */
 @media (max-width:640px){.vi-flow{display:none}}
-@media (prefers-color-scheme:dark){.vi-card li.pink{border-color:#ff7aa8}.vi-flow .vi-n{color:#121417}}
-.cmp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 -8px;font-size:13px}
+.cmp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px;font-size:13px}
 .cmp-hint{color:var(--muted)}
 .cmp-bar button{font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;border:1.5px solid var(--navy);background:var(--box);color:var(--navy);cursor:pointer}
 .cmp-bar .cmp-go:not(:disabled){background:var(--navy);color:#fff}
@@ -268,7 +212,7 @@ main :is(p,li,td)>strong.mk-pink{background:linear-gradient(transparent 62%,var(
 .cmp-ui[data-cmp=rows] tbody td:nth-child(2){min-width:6.5em;font-weight:700}
 .cmp-l{display:inline-flex;align-items:center;margin-right:6px;vertical-align:-3px}
 .cmp-ck{width:20px;height:20px;accent-color:var(--navy);cursor:pointer}
-.cmp-sort{font:inherit;font-weight:700;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline dotted}
+.cmp-sort{font:inherit;font-weight:700;min-height:28px;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline dotted}
 .cmp-sort::after{content:" \\2195";font-size:.9em;color:var(--muted)}
 .cmp-sort[data-dir=asc]::after{content:" \\25B2"}.cmp-sort[data-dir=desc]::after{content:" \\25BC"}
 @media (prefers-color-scheme:dark){.cmp-bar .cmp-go:not(:disabled){color:#121417}}

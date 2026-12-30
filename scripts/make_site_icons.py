@@ -4,10 +4,10 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-SITES = {  # id: (文字, 背景色)  背景は config.yaml の design の accent（濃い方）
-    "jikka": ("実", "#2F5D50"),
-    "soumu": ("総", "#0A5BC4"),
-    "shikaku": ("資", "#0B6E5F"),
+SITES = {  # id: (文字, 背景色)  背景は affteam/skins/<id>.py の --navy
+    "jikka": ("実", "#23483A"),
+    "soumu": ("総", "#12305A"),
+    "shikaku": ("資", "#4A46B5"),
 }
 FONTS = ["C:/Windows/Fonts/YuGothB.ttc", "C:/Windows/Fonts/meiryob.ttc",
          "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]

@@ -50,6 +50,13 @@ def render(name: str, **values) -> str:
     """prompts/<name>.md を読み、{{key}} を値で置き換える。"""
     own = SITE_ROOT / "prompts" / f"{name}.md"  # サイト専用のプロンプトがあれば優先する
     text = (own if own.exists() else PROMPTS / f"{name}.md").read_text(encoding="utf-8")
+    # サイト固有の企画・執筆用テンプレートでも同じ編集基準を使う。
+    if name in {"brainstorm", "plan", "article", "rewrite", "review", "fix"}:
+        guide = (PROMPTS / "reader_guidance.md").read_text(encoding="utf-8").strip()
+        if "{{reader_guidance}}" in text:
+            text = text.replace("{{reader_guidance}}", guide)
+        else:
+            text = guide + "\n\n" + text
     for key, val in values.items():
         if not isinstance(val, str):
             val = json.dumps(val, ensure_ascii=False, indent=2)

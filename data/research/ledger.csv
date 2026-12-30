@@ -406,3 +406,52 @@ date,field,url,topic,knowledge_id,status
 2026-12-28,⑦新サイト,（検索1回：退職者 Workspace アーカイブ 取引先のメール）,NEW-008 の競合度,NEW-008,更新（競合度）
 2026-12-28,①SEO,https://developers.google.com/search/docs/appearance/publication-dates,見える日付と構造化データの日付を一致させる（ChatGPT案を確認）,SEO-029,新規（補強）
 2026-12-28,⑥商品,https://knowledge.workspace.google.com/admin/users/impact-on-google-apps-when-changing-a-users-email-address?hl=ja,名前を変えると元のアドレスがエイリアスで残り、外せば再利用できる,PRD-027,更新（訂正）
+2026-12-29,④AIらしさ,https://gamebiz.jp/news/431288,"AI生成と分かったときの行動の調査（レイクルー、1,360人）",WRT-025,新規
+2026-12-29,④AIらしさ,https://arxiv.org/html/2605.19936v1,AIで直した論文の文と原文の読み比べ（20人、信頼は有意差なし）,WRT-026,新規（Q-076 の周辺）
+2026-12-29,④AIらしさ,（自サイトの点検：切り分けの表がある8記事）,行き先が決まらない人がいる記事は2本,WRT-027,新規（Q-107）
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/main_content/001107816.pdf,データ通信SIMの本人確認の省令案の概要,TRD-037,新規
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/tokushusagi/id-check/,総務省の一般向け案内：2027年4月からの本人確認・法人の担当者の権限の確認,TRD-037,新規（NEW-008 でも参照）
+2026-12-29,⑤トレンド,https://www.itmedia.co.jp/mobile/articles/2612/23/news080.html,データSIMの本人確認の省令案（報道）,TRD-037,新規（補強）
+2026-12-29,⑤トレンド,https://www.soumu.go.jp/main_content/001101700.pdf,乗り換え特典の分割の改正案（審議会資料）,TRD-038,新規
+2026-12-29,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/29 朝）,TRD-025,更新
+2026-12-29,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/29、件数に数えない）,TRD-017,変化なし
+2026-12-29,⑦新サイト,https://www.mhlw.go.jp/content/001310623.pdf,専門実践の学校向け手引き：通信制は申込み・入金の確認しだい教材を発送し受講開始日に,NEW-007,更新（Q-119）
+2026-12-29,⑦新サイト,https://www.mhlw.go.jp/content/001684259.pdf,業務取扱要領：受給資格の確認は14日前まで・対象の費用,NEW-007,更新（Q-119）
+2026-12-29,⑦新サイト,https://jsite.mhlw.go.jp/tokyo-hellowork/content/contents/002306786.pdf,特定一般の受給資格の確認も2週間前まで,NEW-007,更新（補強）
+2026-12-29,⑦新サイト,https://flets.com/meigi/,NTT東日本の固定電話の名義変更・承継は無料,NEW-006,更新（Q-113 の一部）
+2026-12-29,⑦新サイト,https://flets.com/meigi/confirmation.html,承継の必要書類・未払いも引き継ぐ,NEW-006,更新（Q-113 の一部）
+2026-12-29,⑦新サイト,（検索1回：法人 携帯 SIM 契約 担当者 権限確認）,NEW-008 の競合度,NEW-008,更新（競合度）
+2026-12-29,⑦新サイト,（検索1回：通信講座 給付金 入金 教材発送）,NEW-007 の競合度,NEW-007,更新（競合度）
+2026-12-29,⑦新サイト,（検索1回：親の固定電話 名義変更 相続）,NEW-006 の競合度,NEW-006,更新（競合度）
+2026-12-30,⑧AIビジネス,https://www.cyberagent.co.jp/news/detail/id=34063,検索・比較で生成AIを最初に使う割合（2026年11月期・9277人）,AIB-025,新規
+2026-12-30,⑧AIビジネス,https://www.cyberagent.co.jp/news/detail/id=33787,同じ調査の8月期（9278人）,AIB-025,新規（補強）
+2026-12-30,⑧AIビジネス,https://arxiv.org/html/2509.08514v1,AIの提案を人が点検する無作為化実験（2784人・査読前）,AIB-026,新規
+2026-12-30,⑧AIビジネス,（自サイト：機械の点検に誤りを入れた文12種類）,点検が見つける誤りと見つけない誤り,AIB-027,新規（Q-100 の一部）
+2026-12-30,⑧AIビジネス,https://datasociety.net/wp-content/uploads/2026/07/the-oversight-fallacy-layout-final.pdf,AIエージェントの監督：人を最後に置くだけでは足りない（報告書）,AIB-028,新規
+2026-12-30,③UI,https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1636910/full,広告の表示に気づいた後の視線の実験（152人）,UI-020,新規
+2026-12-30,③UI,https://research.adobe.com/publication/web-table-formatting-affects-readability-on-mobile-devices,スマホの表の書式の実験（590人）,UI-021,新規
+2026-12-30,③UI,https://www.gov.uk/guidance/content-design/tables,GOV.UK 表の大きさと見出しの手引き,UI-021,新規（補強）
+2026-12-30,③UI,（自サイトの実測：4サイト71記事の表308個・390px）,スマホ幅の表のはみ出しと長さ,UI-022,新規
+2026-12-30,③UI,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,WCAG 1.4.10 表の例外とセルの折り返し,UI-022,新規（補強）
+2026-12-30,⑤トレンド,https://www.softbank.jp/internet/info/important/20261221-01/,SoftBank Air のルーターが再起動を繰り返す障害（12/21）,TRD-039,新規
+2026-12-30,⑤トレンド,https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2,Windows 11 の12月の更新の失敗 0x800f081f,TRD-040,新規
+2026-12-30,⑤トレンド,https://support.microsoft.com/help/5143899,KB5143899 で直った Bluetooth の通話の不具合,TRD-040,新規（補強）
+2026-12-30,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/30 朝）,TRD-025,更新
+2026-12-30,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/30、件数に数えない）,TRD-017,変化なし
+2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_70323.html,専門実践の4月1日付けの指定講座の公表日（2026-02-13）,NEW-007,更新（Q-075 の一部）
+2026-12-30,⑦新サイト,https://www.mhlw.go.jp/stf/newpage_50917.html,専門実践の4月1日付けの指定講座の公表日（2025-02-10）,NEW-007,更新（Q-075 の一部）
+2026-12-30,⑧AIビジネス,https://aclanthology.org/2020.acl-main.442/,文を少し変えて判定を試す方法（ACL 2020、ChatGPT案を確認）,AIB-027,新規（補強）
+2026-12-31,①SEO,https://seranking.com/blog/domain-age-ranking-factor/,ドメインの古さと10位以内の割合（検索結果10万件）,SEO-031,新規
+2026-12-31,①SEO,https://developers.google.com/search/docs/appearance/preferred-sources,Google のお気に入り（favorites）の公式の案内,SEO-032,新規
+2026-12-31,①SEO,https://sitebulb.com/resources/guides/seo-testing-with-low-traffic-how-to-make-smart-calls-on-small-sites/,流入の少ないサイトでのSEOの試し方,SEO-033,新規
+2026-12-31,①SEO,（自サイトの点検：4サイト71記事とX文面の季節の語）,年明けに合わなくなる題名・リンクの文字・本文,SEO-034,新規
+2026-12-31,⑥商品,https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-default-routing-for-your-organization?hl=ja,Workspace 停止中のユーザーあてのメールの振り分け,PRD-028,新規
+2026-12-31,⑥商品,https://www.sagawa-exp.co.jp/assets/pdf/stipulation/stipulation_nomal.pdf,佐川急便の約款：不在・受け取れない荷物の扱い,PRD-025,更新（Q-115 の答え）
+2026-12-31,⑤トレンド,https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7455.htm,法定調書の電子提出の義務が30枚以上に（2027-01-01〜）,TRD-041,新規
+2026-12-31,⑤トレンド,https://www.nta.go.jp/users/gensen/hotei/index/minashi.htm,給与の源泉徴収票の税務署への提出が不要に,TRD-041,新規（補強）
+2026-12-31,⑤トレンド,https://www.nenkin.go.jp/tokusetsu/ryouyoukaitei.html,介護・育児・療養で給与が減った人の標準報酬月額の特例,TRD-042,新規
+2026-12-31,⑤トレンド,https://www.mhlw.go.jp/content/001784412.pdf,標準報酬月額の特例のQ&A第2版（2026-12-22）,TRD-042,新規（補強）
+2026-12-31,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（12/31 朝）,TRD-025,更新
+2026-12-31,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（12/31、件数に数えない）,TRD-017,変化なし
+2026-12-31,⑦新サイト,（検索2回：介護×時短×社会保険料×2027年1月の特例）,離れた親の介護で働き方を変える会社員向けの記事候補の競合度,NEW-006,更新
+2026-12-31,⑥商品,https://knowledge.workspace.google.com/admin/support/troubleshooting/find-messages-with-email-log-search,Workspace のメールログ検索（ChatGPT案を検索結果の抜粋で確認）,PRD-028,新規（補強）

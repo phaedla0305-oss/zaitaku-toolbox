@@ -39,9 +39,13 @@ def test_build_uses_japan_time_for_campaign():
 
 
 def test_pin_until_boundary():
-    """季節の入口は pin_until の日まで先頭、翌日から戻る（build.run と同じ比較の向き）。"""
-    src = pathlib.Path(build.__file__).read_text(encoding="utf-8")
-    assert 'str(e.get("pin_until", "")) >= today_jst]' in src
+    """季節の入口は pin_until の日まで表紙のすぐ下、翌日からは「困っていること」の並びに戻る。"""
+    from affteam.skins import zaitaku
+    a = {"slug": "x", "title": "題", "updated": "2026-12-01", "date": "2026-12-01"}
+    s = {"entry_points": [{"title": "季節", "slugs": ["x"], "pin_until": "2027-01-04"}]}
+    c = lambda day: zaitaku.home({"by_slug": {"x": a}, "s": s, "today": day, "recent": [a], "groups": []})
+    assert '<section class="season">' in c("2027-01-04") and '<h3 class="sy-q">季節' not in c("2027-01-04")
+    assert '<section class="season">' not in c("2027-01-05") and '<h3 class="sy-q">季節' in c("2027-01-05")
 
 
 HARNESS = """

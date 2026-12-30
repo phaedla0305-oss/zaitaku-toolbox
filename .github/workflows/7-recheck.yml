@@ -50,10 +50,13 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - name: 最新の main（プログラム・案件の確認済み事実）を取り込む
+        id: main
         run: |
           git config user.name "affiliate-team-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git merge --no-edit origin/main || { git merge --abort || true; echo "main の取り込みで競合（そのまま続行）"; }
+          # 取り込めなくてもチェックは続け、結果を PR に残す。ただし公開はしない（「結果を反映」で止める）
+          if git merge --no-edit origin/main; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else git merge --abort || true; echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::warning::main を取り込めないため、自動公開しません"; fi
       - name: 法令・規約チェック（機械 + Claude）と公開判定
         id: gate
         continue-on-error: true
@@ -62,12 +65,13 @@ jobs:
           AUTOFIX: ${{ github.event.inputs.autofix || 'true' }}
         run: |
           rc=0
+          [ -n "${SLUGS// /}" ] || { echo "対象の記事がありません"; exit 1; }
           for s in $SLUGS; do
             if [ "$AUTOFIX" = "true" ]; then
               python -m affteam review --slug "$s" || rc=1
             else
-              python -m affteam check --slug "$s" || true
-              python -m affteam gate --slug "$s" || rc=1
+              # チェックが失敗したら（途中で落ちた場合も）、公開判定へ進まない
+              { python -m affteam check --slug "$s" && python -m affteam gate --slug "$s"; } || rc=1
             fi
           done
           exit $rc
@@ -75,14 +79,23 @@ jobs:
         env:
           SLUGS: ${{ steps.pr.outputs.slugs }}
           GATE: ${{ steps.gate.outcome }}
+          MAIN_OK: ${{ steps.main.outputs.ok }}
         run: |
-          git add content/articles reports/compliance && git commit -m "再チェック: $SLUGS" || true
-          git push || true
+          STOP=""
+          [ "$MAIN_OK" = "true" ] || STOP="最新の main を取り込めませんでした（競合など）。"
+          git add content/articles reports/compliance
+          git diff --cached --quiet || git commit -m "再チェック: $SLUGS" || STOP="$STOP 結果をコミットできませんでした。"
+          git push || STOP="$STOP 結果を push できませんでした。"
           BODY="## 再チェック結果"
-          for s in $SLUGS; do BODY="$BODY"$'\n\n'"$(cat reports/compliance/$s.md)"; done
+          for s in $SLUGS; do BODY="$BODY"$'\n\n'"$(cat "reports/compliance/$s.md" 2>/dev/null || echo "⚠️ $s: チェックが途中で止まり、結果がありません。")"; done
+          [ -z "$STOP" ] || BODY="$BODY"$'\n\n'"⚠️ 自動公開を止めました。$STOP"
           gh pr comment "$PR" --body "$BODY"
+          [ -z "$STOP" ] || { echo "::error::$STOP"; exit 1; }
           if [ "$GATE" = "success" ]; then
+            # チェックした版だけをマージする。PR の先頭が違うコミットなら、gh が失敗して止まる
+            HEAD_SHA=$(git rev-parse HEAD)
+            for i in 1 2 3 4 5; do [ "$(gh pr view "$PR" --json headRefOid --jq .headRefOid)" = "$HEAD_SHA" ] && break; sleep 3; done
+            gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
             gh pr edit "$PR" --remove-label needs-review || true
-            gh pr merge "$PR" --squash --delete-branch
             for s in $SLUGS; do python -m affteam a8-notice --slug "$s" || true; done
           fi

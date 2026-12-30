@@ -31,20 +31,26 @@ site:
     souzoku-akiya-uru-nokosu: ["souzoku-touki-deadline-2027", "souzoku-touki-shorui-nai", "jikka-akiya-saisho-1kagetsu"]
     souzoku-touki-deadline-2027: ["souzoku-touki-shorui-nai", "souzoku-akiya-uru-nokosu", "jikka-akiya-saisho-1kagetsu"]
     souzoku-touki-shorui-nai: ["souzoku-touki-deadline-2027", "souzoku-akiya-uru-nokosu", "oya-genki-uchi-jikka-kanri"]
+  home:   # トップの中身（affteam/skins/jikka.py）。記事は slug で指定し、文言は読者の言葉で短く
+    stages:   # 時点の順。pic は挿絵の場面（affteam/skins/art_jikka.py の STAGES）
+    - {id: ima, pic: stage-ima, title: 離れて暮らす今, note: 親の見守りと入院時の保証人、家の管理を誰がするか。, slugs: [oya-mimamori-hikaku, oya-nyuin-mimoto-hoshounin-enpou, oya-genki-uchi-jikka-kanri]}
+    - {id: kaeru, pic: stage-kaeru, title: 実家に帰ったとき, note: 数日の帰省で見ておく場所と片付けの順番。, slugs: [kisei-jikka-tenken, kisei-jikka-katazuke-junban, jikka-amamori-enpou]}
+    - {id: akiya, pic: stage-akiya, title: 空き家になったら, note: 最初の1か月にする手配と、遠くから頼む家の手入れ。, slugs: [jikka-akiya-saisho-1kagetsu, akiya-shiroari-tachiai-nashi, akiya-gaijuu-enpou]}
+    - {id: souzoku, pic: stage-souzoku, title: 相続したら, note: 名義変更の期限と必要な書類、売るか残すかの決め方。, slugs: [souzoku-touki-deadline-2027, souzoku-touki-shorui-nai, souzoku-akiya-uru-nokosu]}
+    words:
+    - {text: 雨漏りの連絡が来た, slug: jikka-amamori-enpou}
+    - {text: シロアリが心配, slug: akiya-shiroari-tachiai-nashi}
+    - {text: 屋根裏に動物がいる, slug: akiya-gaijuu-enpou}
+    - {text: 親をそっと見守りたい, slug: oya-mimamori-hikaku}
+    - {text: 身元引受人を頼まれた, slug: oya-nyuin-mimoto-hoshounin-enpou}
+    - {text: 権利証が見つからない, slug: souzoku-touki-shorui-nai}
+    - {text: 登記の期限が気になる, slug: souzoku-touki-deadline-2027}
+    - {text: 売るか残すか決められない, slug: souzoku-akiya-uru-nokosu}
+    - {text: 荷物が多くて進まない, slug: kisei-jikka-katazuke-junban}
   design:
     topics: {title: やることから探す, note: 手続き・税金・管理・売却のうち、いま必要なものから選べます。}  # トップの分類別の入口（2026-12-13）
-    tagline:
-    - 離れた実家の
-    - やることを整理
     author_note: 離れた実家の相続・管理・売却の手続きを、法務局・国税庁・自治体などの公式情報をもとに確かめて整理しています。
-    theme:  # 2026-12-13 道具箱と見分けられるよう、サイトごとの色・見出し・絵に（affteam/design.py の STYLE_CSS）
-      style: jikka
-      motif: house
-      accent: '#B5562B'
-      pattern: none
-      svg_font: "'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"
-      vars: {bg: '#F6F3EE', fg: '#2A2622', muted: '#6B645C', accent: '#2F5D50', navy: '#2F5D50', orange: '#B5562B', pr: '#F3E6DA', line: '#E2DBD0', box: '#FFFFFF', glass: 'rgba(246,243,238,.82)', dot1: 'rgba(47,93,80,.22)', dot2: 'rgba(181,86,43,.2)', fill-orange: '#A0471F', fill-orange-dark: '#6E2F14', stripe: '#F8F5F0', cta-bg: '#FBF4EC'}
-      dark: {bg: '#161714', fg: '#EEEAE3', muted: '#A8A39A', accent: '#9CC7B6', navy: '#9CC7B6', orange: '#E08A5F', pr: '#3a2a1e', line: '#2E2F2A', box: '#1E1F1B', glass: 'rgba(22,23,20,.82)', fill-orange: '#E08A5F', stripe: '#1B1C19', cta-bg: '#241d16'}
+    skin: jikka   # 骨格・色・書体・挿絵は affteam/skins/jikka.py（2026-12-28 の全面刷新）
     categories:
     - key: touki
       label: 相続登記・名義
@@ -54,7 +60,6 @@ site:
       - 相続人申告
       bg: '#E7EFEA'
       ink: '#2F5D50'
-      icon: doc
     - key: zei
       label: 税金・特例
       words:
@@ -64,7 +69,6 @@ site:
       - 固定資産税
       bg: '#F5EBDD'
       ink: '#7A4A12'
-      icon: yen
     - key: kanri
       label: 空き家の管理
       words:
@@ -76,7 +80,6 @@ site:
       - 帰省
       bg: '#ECEFE3'
       ink: '#4A5A23'
-      icon: key
     - key: baikyaku
       label: 売却・買取
       words:
@@ -86,13 +89,11 @@ site:
       - 解体
       bg: '#F6E6DF'
       ink: '#8A3B1C'
-      icon: tag
     default:
       key: jikka
       label: 離れた実家
       bg: '#EFEAE2'
       ink: '#5C4A36'
-      icon: doc
 goal:
   monthly_revenue: 50000
 research:

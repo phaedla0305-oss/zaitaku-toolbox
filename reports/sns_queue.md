@@ -1,27 +1,6 @@
-# SNS 投稿キュー（2026-12-28）
+# SNS 投稿キュー（2026-12-31）
 
 手動投稿する場合はコピーして使ってください。
-
-## nenmatsu-nenshi-telework-junbi-matome（案 v5）
-
-```
-【PR】年末年始、会社のVPNにつながらないときはどこまで試せる？ 自分で進められることと、IT担当に相談することを表で分けました。固定IPが必要な方向けの提携先案内も掲載。
-https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v5
-```
-
-## kisei-telework-ip-seigen-checklist（案 v5）
-
-```
-【PR】実家に帰って仕事を始めたら、自宅では入れる社内ツールに入れないことがあります。実家のWi-Fiやテザリングでは、ツールから見えるIPアドレスが変わるためです。その理由と、出発前の確かめ方をまとめました。
-https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v5
-```
-
-## rental-hikari-kyoka-sarenai-telework（案 v1）
-
-```
-【PR】賃貸で光回線の工事を断られ、テザリングで在宅勤務を続けるのは不安ですね。今すぐ契約しない選択肢も含め、回線を決める順番を記事にまとめました。提携先のホームルーターも紹介しています。
-https://zaitaku-toolbox.com/articles/rental-hikari-kyoka-sarenai-telework.html?utm_source=x&utm_medium=social&utm_campaign=rental-hikari-kyoka-sarenai-telework&utm_content=v1
-```
 
 ## tethering-company-pc-data-usage（案 v1）
 
@@ -202,6 +181,19 @@ https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?
 https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
+## rental-hikari-kyoka-sarenai-telework（案 v2）
+
+```
+【PR】工事のいらない回線を仕事に使う前の確認メモです。
+□ 会社の決まり
+□ 会社のVPN
+□ IP制限
+□ 通信量と速度制限
+□ 解約時の費用
+回線ごとに見るところを記事の表にまとめました。提携先の回線も紹介しています。
+https://zaitaku-toolbox.com/articles/rental-hikari-kyoka-sarenai-telework.html?utm_source=x&utm_medium=social&utm_campaign=rental-hikari-kyoka-sarenai-telework&utm_content=v2
+```
+
 ## home-router-ip-restriction-access-denied（案 v2）
 
 ```
@@ -257,4 +249,25 @@ https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x
 ```
 【PR】取引先の管理画面に接続元IPの制限があると、コワーキングからでは社内ツールに入れないことがあります。固定IP型VPNが候補になる条件と、契約前に取引先へ確かめたいことをまとめました。
 https://zaitaku-toolbox.com/articles/cafe-free-wifi-safety-vpn.html?utm_source=x&utm_medium=social&utm_campaign=cafe-free-wifi-safety-vpn&utm_content=v5
+```
+
+## year-end-overseas-remote-work-checklist（案 v6）
+
+```
+【PR】海外から帰ったら、仕事始めの前日までに設定を戻しておきます。スマホは日本の回線に、端末の時刻は自動設定に、会社PCはふだんの接続方法に。戻す順番を記事にまとめました。個人向け固定IPの案内（広告）を含みます。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v6
+```
+
+## nenmatsu-nenshi-telework-junbi-matome（案 v6）
+
+```
+【PR】休み明けの朝、社内ツールに入れないときは「家の回線 → 会社のVPN → 社内ツール」の順に見ると、どこで止まっているかを絞りやすくなります。仕事始めの朝に在宅で確かめることを記事にまとめました。固定IPが必要な方向けの提携先案内も掲載。
+https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v6
+```
+
+## kisei-telework-ip-seigen-checklist（案 v6）
+
+```
+【PR】リモート帰省中、スマホのテザリングで会社の管理画面に入れるかどうか、分かりますか？会社のVPNとツールのIP制限の設定しだいで変わります。自宅にいるうちに試す手順を記事にしました。
+https://zaitaku-toolbox.com/articles/kisei-telework-ip-seigen-checklist.html?utm_source=x&utm_medium=social&utm_campaign=kisei-telework-ip-seigen-checklist&utm_content=v6
 ```
