@@ -132,7 +132,8 @@
     {
       "text": "カフェでは、通信より画面ののぞき見や、席を離れたすきに端末を触られるリスクのほうが身近かもしれません。席を立つときは画面をロック。Windowsなら「Windowsキー＋L」ですぐにロックできます。",
       "source": "Claude 2026-12-07 / cafe-free-wifi-safety-vpn",
-      "slug": "cafe-free-wifi-safety-vpn"
+      "slug": "cafe-free-wifi-safety-vpn",
+      "posted": "2026-12-31"
     },
     {
       "text": "VPNが守るのは、端末とVPNサーバーの間の通信です。偽サイトへの入力、不審な添付ファイルによる感染、画面ののぞき見、パスワードの使い回しによる不正ログインは防げません。基本対策と組み合わせて考えます。",
