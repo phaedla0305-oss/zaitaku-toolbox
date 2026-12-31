@@ -483,3 +483,22 @@ date,field,url,topic,knowledge_id,status
 2026-12-31,②成功事例,https://www.digitalmarketer.com/blog/twitter-advertising-roi-social-media/,X連携：X広告→ブログ記事3本→自社講座の販売,CASE-068,記録済み（PR #67 の持ち越し）
 2026-12-31,②成功事例,https://dxmagazine.jp/news/in2553in16/,X連携：少額のX広告（認知目的）,CASE-069,記録済み（PR #67 の持ち越し）
 2026-12-31,②成功事例,https://coconala.com/blogs/1154101/135842,X連携：自動投稿でブログ記事をXへ流す（ブログを受け皿にする）,,保留（PR #67 の持ち越し、数字は不採用）
+2027-01-01,④AIらしさ,https://doi.org/10.1177/001872089403600309,注意を手順の中に具体的に入れると読む人・守る人が増えた実験（80人、抄録）,WRT-029,新規
+2027-01-01,④AIらしさ,https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/,英国政府の手引き：法律の義務 must・手続き need・任意 can の書き分け,WRT-030,新規
+2027-01-01,④AIらしさ,https://arxiv.org/abs/2502.11614,人とAIの文の見分けと好み（9言語・16データ、第3版 2026-04-29）,WRT-031,新規
+2027-01-01,④AIらしさ,https://doi.org/10.1515/ip-2025-2002,NHKのニュース420本の書き直しを編集者とGPT-4で比較（読みやすさの計算式）,WRT-032,新規
+2027-01-01,④AIらしさ,content/articles・properties/*/content/articles（自サイトの検証）,条件が3つ以上並ぶ段落と「必要です」の点検（71記事）,WRT-024・030,更新（検証・Q-105）
+2027-01-01,⑦新サイト,https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html,介護休業給付Q&A：働いた日10日以下・賃金80%未満（Q7・8）,NEW-006,更新（Q-128。URLは既出、Q7・8は初めて）
+2027-01-01,⑦新サイト,https://www.mhlw.go.jp/content/11909000/001578392.pdf,休業中の経済的支援のリーフレット（介護休業給付・住民税）,NEW-006,更新（Q-128）
+2027-01-01,⑦新サイト,https://jsite.mhlw.go.jp/fukui-roudoukyoku/var/rev0/0112/5135/201712515713.pdf,介護休業中も社会保険料は払う・短時間勤務等の措置,NEW-006,更新（Q-128、古い版）
+2027-01-01,⑦新サイト,https://jsite.mhlw.go.jp/hyogo-roudoukyoku/content/contents/002665199.pdf,社内様式：介護休業は社会保険料の免除対象外,NEW-006,更新（Q-128）
+2027-01-01,⑦新サイト,https://www.nipponmanpower.co.jp/cc/training_course/schedule/,養成講座の2027年2月・3月開講の申込み締切と受講開始日,NEW-007,更新（Q-091 の一部）
+2027-01-01,⑦新サイト,https://www.mhlw.go.jp/content/001529622.pdf,専門実践の受給資格の確認は受講開始日の2週間前まで（郵送は消印有効）,NEW-007,更新（補強）
+2027-01-01,⑦新サイト,（検索1回：賃貸×在宅勤務×会議の声×隣）,上位の顔ぶれは変わらず中〜高,NEW-002,変化なし
+2027-01-01,⑤トレンド,https://denkigas-gekihenkanwa.go.jp/,国の電気・ガス料金の支援（2027年1・2月使用分の単価）,TRD-043,新規
+2027-01-01,⑤トレンド,https://mc.merill.net/message/MC1465764,ブラウザ版Teamsのアドレスの移行（管理者の停止は2026-12-31で終わり）,TRD-044,新規
+2027-01-01,⑤トレンド,https://learn.microsoft.com/en-us/microsoft-365/enterprise/cloud-microsoft-domain,cloud.microsoft への接続を止めない（Microsoft Learn）,TRD-044,新規（補強）
+2027-01-01,⑤トレンド,https://mc.merill.net/message/MC1556088,iOS 17・iPadOS 17 の Teams のサポート終了,TRD-044,新規（補強）
+2027-01-01,⑤トレンド,https://learn.microsoft.com/en-us/microsoftteams/hardware-requirements-for-the-teams-app,Teams の対応OSは直近2つのメジャー版,TRD-044,新規（補強）
+2027-01-01,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（1/1 朝）,TRD-025,更新
+2027-01-01,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（1/1、件数に数えない）,TRD-017,変化なし
