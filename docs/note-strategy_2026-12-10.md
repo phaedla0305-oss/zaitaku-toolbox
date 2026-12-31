@@ -34,7 +34,7 @@ ChatGPTの回答：`reports/chatgpt/chatgpt-briefing-2026-12-10-note.md`。以�
 | 12/10〜12/16 | 下書き1本「帰省中だけ働くとき、通信契約を増やす前に見ること」 | 置かない |
 | 12/17〜12/23 | 上の記事を公開 | 置かない |
 | 12/24〜12/30 | 「帰省先で有線につなぐ前に、PCと手元の道具を確認する」 | 手元にない人向けに置けるか検討（PR表記つき） |
-| 12/31〜1/6 | 「帰省で増えた通信費はいつの請求に載る？明細の見方と会社への精算」（2026-12-28 下書きを用意、12-31 に題名を変更：`docs/note/drafts/nenmatsu-tsushinhi-seikyuu_draft.md`。未公開） | 置かない |
+| 12/31〜1/6 | 「帰省で増えた通信費はいつの請求に載る？明細の見方と会社への精算」（2026-12-31 公開 https://note.com/ripe_serval3577/n/nd119fe57e61d 。原稿 `docs/note/drafts/nenmatsu-tsushinhi-seikyuu_draft.md`） | 置かない |
 測る数字：記事ごとの7日間のビュー・スキ、フォロワーの増減、noteからサイトへの流入（utm）、Amazonのクリック・販売（noteのトラッキングIDを分ければ別に見られる）
 
 ## 6. Amazonのトラッキングを媒体ごとに分ける（提案）
@@ -60,6 +60,7 @@ noteの記事は、次の流れを Claude Code が運営者の確認なしで最
 - 1本目：2026-12-10 公開 https://note.com/ripe_serval3577/n/n9d95f18380a8
 - サイトへのリンク：2026-12-14 運営者「URLを載せてよい」。記事末尾にサイト記事のURL（utm_source=note&utm_medium=social&utm_campaign=note_<記事>）を置き、「リンク先のサイトには広告を含みます」と添える。公開済み4本に追加済み（auひかりの1本は12/13から掲載）
 - 5本目：2026-12-14 公開 https://note.com/ripe_serval3577/n/n94c37eca22a9 （帰省前の接続テスト。流入増の施策、ChatGPT案の目標：2週間でnote 100ビュー・サイト流入10）
+- 6本目：2026-12-31 公開 https://note.com/ripe_serval3577/n/nd119fe57e61d （帰省で増えた通信費の請求の見方と会社への精算。商品リンクなし、末尾にサイト記事へのリンク1つ）
 
 ## 10. 知見をnoteにも使う（2026-12-10 運営者指示「今までとこれからの習得ノウハウはnoteにも適用」）
 - 毎日の調査で蓄積する知見（`docs/knowhow-digest.md` と `docs/knowhow-*.md`）は、サイトの記事・X だけでなく note の記事・見出し画像・プロフィールにも使う。note の下書きを書く前に digest を読む
