@@ -181,6 +181,13 @@ https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_sour
 https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
 ```
 
+## note-nenmatsu-tsushinhi-seikyuu（案 v2）
+
+```
+【PR】帰省で増えた通信費は「1回だけ」と「来月も続くもの」に分けて見ます。先に確かめたいのは、上げたままの料金プランや付けたオプションです。見る順番をnoteに書きました。リンク先のサイトに広告を含みます。
+https://note.com/ripe_serval3577/n/nd119fe57e61d?utm_source=x&utm_medium=social&utm_campaign=note_nenmatsu_tsushinhi
+```
+
 ## rental-hikari-kyoka-sarenai-telework（案 v2）
 
 ```
