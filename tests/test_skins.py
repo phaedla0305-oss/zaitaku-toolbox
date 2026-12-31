@@ -70,3 +70,23 @@ def test_css_url_has_version(prefix, monkeypatch):
     monkeypatch.setattr(build, "_CSS_VER", "?v=" + build._css_hash("a"))
     assert f'<link rel="stylesheet" href="{prefix}style.css?v={build._css_hash("a")}">' in build._page(cfg, "t", "d", "x", prefix)
     assert build._css_hash("a") == build._css_hash("a") != build._css_hash("b")
+
+
+def test_kept_heading_id():
+    """見出しを直して {#旧ID} を付けたとき、総務の検索の見出しに記法が出ず、旧IDへ飛べる"""
+    import markdown
+    from affteam.build import slugify_unicode
+    for ext in (["attr_list", "toc"], ["tables", "fenced_code", "attr_list", "toc"]):
+        md = markdown.Markdown(extensions=ext, extension_configs={"toc": {"toc_depth": "2", "slugify": slugify_unicode}})
+        html_ = md.convert("## 新しい見出し {#旧い見出し}\n\n本文")
+        assert '<h2 id="旧い見出し">新しい見出し</h2>' in html_
+        assert [(t["id"], t["name"]) for t in md.toc_tokens] == [("旧い見出し", "新しい見出し")]
+
+
+def test_article_headings_have_no_marker_in_context(monkeypatch):
+    """記事の全見出しについて、検索用の見出しに {# が残らない"""
+    cfg = _cfg("soumu")
+    arts = [{"slug": "a", "title": "題", "desc": "", "keyword": "", "date": "2026-12-01", "updated": "", "body": "## 新 {#旧}\n\n本文"}]
+    monkeypatch.setattr(build, "_SKIN", skins.load("soumu")[0])
+    build._context(cfg, arts)
+    assert arts[0]["heads"] == [["旧", "新"]]
