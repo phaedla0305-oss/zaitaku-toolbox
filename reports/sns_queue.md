@@ -2,6 +2,13 @@
 
 手動投稿する場合はコピーして使ってください。
 
+## note-nenmatsu-tsushinhi-seikyuu（案 v1）
+
+```
+【PR】帰省先で仕事をするために、データ容量を足したりポケットWi-Fiを借りたりした人へ。月をまたいで使うと、請求が2回に分かれることがあります。明細の「利用期間」の見方をnoteにまとめました。リンク先のサイトに広告を含みます。
+https://note.com/ripe_serval3577/n/nd119fe57e61d?utm_source=x&utm_medium=social&utm_campaign=note_nenmatsu_tsushinhi
+```
+
 ## tethering-company-pc-data-usage（案 v1）
 
 ```
