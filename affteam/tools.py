@@ -31,7 +31,7 @@ HINT_AREA = "一部の地域だけのサービスも含みます。地域を選�
 UNEVEN = "「計算の条件に一部未確認あり」の行は、公式の説明だけでは分からない点があり、実際の負担額と違うことがあります。分からない点は「?」を押すと読めます。順番は目安と考え、申し込む前に公式サイトで確かめてください"
 HINT_ONLY = "選んだサービスは今の条件に合いません。「すべて表示」を押すと一覧に戻ります"
 HINT_NONE_ROUTER = "条件に合うサービスはこの表にありません。回線を「すべて」に戻してください"
-HINT_NONE = "条件に合うサービスはこの表にありません。速度や回線を「すべて」に戻すか、地域を変えてください"
+HINT_NONE = "選んだ条件の料金は、この表に載せていません。契約できる回線がないという意味ではありません。"  # 続けて、件数が実際に増える戻し方だけを出す（2027-01-02、UI-024）
 UNSURE = '<small class="tool-un">計算の条件に一部未確認あり</small>'
 COMPARE_WORDS = r"比べ|比較|乗り換え|選び|つなぎ|値上げ|判断|単身赴任|4択|どっち|総額"
 
@@ -134,8 +134,10 @@ def render(kind: str, slug: str, aff_link) -> str:
     uneven = any(r.get("unsure") for r in rows)
     # 地域を選ぶ前は、一部の府県だけのサービスも並ぶ。申し込めない人にも「最安」と見えないよう、札は地域を選んでから付ける（2026-12-26、UI-018）
     hint = HINT_AREA if kind == "hikari" else ""
+    rc = d.get("rechecked") or {}
+    re_note = f'。{html.escape(rc["what"])}は{ja_date(str(rc["date"]))}に再確認' if rc else ""
     return (f'<section class="tool" id="tool-{kind}" data-tool="{kind}"{" data-uneven" if uneven else ""} aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
-            f'<p class="tool-upd">料金の確認日：{ja_date(str(d.get("checked", "")))}（各社の公式サイト）</p></div>'
+            f'<p class="tool-upd">料金の確認日：{ja_date(str(d.get("checked", "")))}（各社の公式サイト{re_note}）</p></div>'
             f'<p class="tool-lead">条件を選ぶと、使う期間の<strong>実質月額</strong>（かかるお金の合計÷月数）が安い順に並びます。気になるものにチェックを入れると、それだけを並べて比べられます。</p>'
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><p class="tool-msg" role="status"><span class="tool-count">{len(rows)}件</span> <span class="tool-hint">{hint}</span></p><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'
@@ -152,18 +154,20 @@ def render(kind: str, slug: str, aff_link) -> str:
 JS = ("<script>(function(){function tot(r,m,ph){var t=r.monthly*m+(r.admin_fee||0)+(r.construction_fee||0)+(r.device_price||0);"
       "(r.discounts||[]).forEach(function(d){t-=(d.once||0)+(d.monthly||0)*Math.min(Math.max(m-(d.from||1)+1,0),d.months||m)});var cy=r.contract_years||0;if(r.end_fee)t+=r.end_fee[m];else if(cy&&m%(12*cy))t+=r.penalty||0;"
       "if(ph&&r.smartphone_set&&r.smartphone_set[ph])t-=r.smartphone_set[ph]*m;return t}"
+      "function hit(r,b,sp,l,pf){return !(b&&r.building&&r.building!==b||sp===1&&r.speed>2.5||sp===10&&r.speed<5||l&&r.line!==l||pf&&r.area.indexOf('全国')<0&&r.area.indexOf(pf)<0)}"
       "function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}"
       "document.querySelectorAll('section.tool').forEach(function(s){var f=s.querySelector('form'),tb=s.querySelector('tbody'),rows=Array.prototype.slice.call(tb.rows),only=false;"
       "var go=s.querySelector('.cmp-go'),rs=s.querySelector('.cmp-reset'),cnt=s.querySelector('.tool-count'),hint=s.querySelector('.tool-hint'),area=!!f.querySelector('select[name=pref]');"
       "function v(n){var e=f.querySelector('[name='+n+']:checked')||f.querySelector('select[name='+n+']');return e?e.value:''}"
       "function run(){var m=+v('m')||24,ph=v('phone'),b=v('b'),sp=+v('s'),l=v('l'),pf=v('pref'),c=v('c'),o=v('o'),shown=[];"
       "s.querySelector('.tool-y').textContent=m/12;rows.forEach(function(tr){var r=JSON.parse(tr.getAttribute('data-row'));var ok=true;"
-      "if(b&&r.building&&r.building!==b)ok=false;if(sp===1&&r.speed>2.5)ok=false;if(sp===10&&r.speed<5)ok=false;if(l&&r.line!==l)ok=false;"
-      "if(pf&&r.area.indexOf('全国')<0&&r.area.indexOf(pf)<0)ok=false;if(c&&r.carrier!==c)ok=false;if(only&&!tr.querySelector('.cmp-ck').checked)ok=false;"
+      "ok=hit(r,b,sp,l,pf);if(c&&r.carrier!==c)ok=false;if(only&&!tr.querySelector('.cmp-ck').checked)ok=false;"
       "var e=tot(r,m,ph)/m;tr._e=e;tr._m=r.monthly;tr.querySelector('.tool-eff strong').textContent=yen(e);tr.hidden=!ok;tr.querySelector('.tool-best').hidden=true;if(ok)shown.push(tr)});"
       "shown.sort(function(a,b){return o==='mon'?a._m-b._m:a._e-b._e});shown.forEach(function(tr){tb.appendChild(tr)});rows.forEach(function(tr){if(tr.hidden)tb.appendChild(tr)});"
       "if(!s.hasAttribute('data-uneven')&&(pf||!area)){var es=shown.map(function(tr){return Math.round(tr._e)}),lo=Math.min.apply(null,es);if(Math.max.apply(null,es)>lo)shown.forEach(function(tr){tr.querySelector('.tool-best').hidden=Math.round(tr._e)!==lo})}"
-      "function put(e,x){if(e.textContent!==x)e.textContent=x}put(cnt,shown.length+'件');put(hint,!shown.length?(only?'" + HINT_ONLY + "':area?'" + HINT_NONE + "':'" + HINT_NONE_ROUTER + "'):(area&&!pf?'" + HINT_AREA + "':''))}"
+      "function back(){var w=[];function n(s2,l2){return rows.filter(function(tr){return hit(JSON.parse(tr.getAttribute('data-row')),b,s2,l2,pf)}).length}"
+      "[[sp,'速度',n(0,l)],[l,'回線',n(sp,'')],[sp&&l,'速度と回線',n(0,'')]].forEach(function(x){if(x[0]&&x[2]&&!(x[1]==='速度と回線'&&w.length))w.push('「'+x[1]+'」を「すべて」に戻すと'+x[2]+'件')});return w.length?w.join('、')+'を表示できます':'条件を変えて確かめてください'}"
+      "function put(e,x){if(e.textContent!==x)e.textContent=x}put(cnt,shown.length+'件');put(hint,!shown.length?(only?'" + HINT_ONLY + "':area?'" + HINT_NONE + "'+back():'" + HINT_NONE_ROUTER + "'):(area&&!pf?'" + HINT_AREA + "':''))}"
       "f.addEventListener('change',run);tb.addEventListener('change',function(){var n=s.querySelectorAll('.cmp-ck:checked').length;go.disabled=!n;go.textContent=n?('選んだ'+n+'件だけ比べる'):'選んだものだけ比べる'});"
       "go.onclick=function(){only=true;rs.hidden=false;run()};rs.onclick=function(){only=false;rs.hidden=true;run()};"
       "s.addEventListener('click',function(e){var q=e.target.closest('.tool-q');if(!q)return;var t=q.nextElementSibling;if(t&&t.classList.contains('tool-tip')){t.remove();return}"

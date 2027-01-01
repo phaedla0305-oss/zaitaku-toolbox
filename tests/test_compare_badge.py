@@ -44,12 +44,15 @@ const sec={hasAttribute:n=>html.includes(' '+n+' '),querySelector:q=>parts[q],qu
 global.document={querySelectorAll:()=>[sec]};eval(js);
 const snap=()=>({n:rows.filter(r=>!r.hidden).length,count:parts['.tool-count'].textContent,hint:parts['.tool-hint'].textContent,best:rows.filter(r=>!r.hidden&&!r.p['.tool-best'].hidden).length,stray:rows.filter(r=>r.hidden&&!r.p['.tool-best'].hidden).length});
 const out={init:snap(),grid:[]};
-for(const b of ['戸建て','マンション'])for(const s of ['0','1','10'])for(const l of ['','コラボ光','独自回線'])for(const pref of ['','東京都','京都府']){Object.assign(st,{b,s,l,pref});ch();out.grid.push({b,s,l,pref,...snap()})}
+for(const b of ['戸建て','マンション'])for(const s of ['0','1','10'])for(const l of ['','コラボ光','独自回線'])for(const pref of ['',...PREFS]){Object.assign(st,{b,s,l,pref});ch();out.grid.push({b,s,l,pref,...snap()})}
 Object.assign(st,{b:'戸建て',s:'0',l:'',pref:'東京都'});ch();rows.find(r=>!r.hidden).p['.cmp-ck'].checked=true;parts['.cmp-go'].onclick();out.one=snap();
 rows.forEach(r=>r.p['.cmp-ck'].checked=false);ch();out.none=snap();parts['.cmp-reset'].onclick();out.back=snap();
 Object.assign(st,{c:'存在しない回線',b:'',s:'99',l:'存在しない回線'});ch();out.empty=snap();
 console.log(JSON.stringify(out));
 """
+
+
+SIM = SIM.replace("...PREFS", json.dumps(tools.PREFS, ensure_ascii=False)[1:-1])
 
 
 def _sim(kind):
@@ -62,16 +65,29 @@ def _sim(kind):
 def test_behaviour_hikari():
     o = _sim("hikari")
     assert o["init"]["best"] == 0 and o["init"]["hint"] == tools.HINT_AREA
+    plans = tools.load("hikari")["plans"]
+
+    def n(g, **kw):  # 画面の絞り込みとは別に、データから数え直す
+        g = {**g, **kw}
+        ok = {"0": lambda v: True, "1": lambda v: v <= 2.5, "10": lambda v: v >= 5}[g["s"]]
+        return sum(p["building"] == g["b"] and ok(p["speed_gbps"]) and g["l"] in ("", p["line"])
+                   and (not g["pref"] or "全国" in p["area"] or g["pref"] in p["area"]) for p in plans)
+
+    assert len(o["grid"]) == 2 * 3 * 3 * 48 == 864
     for g in o["grid"]:
-        assert g["count"] == f'{g["n"]}件' and g["stray"] == 0
-        if not g["n"]:
-            assert g["hint"] == tools.HINT_NONE
+        assert g["count"] == f'{g["n"]}件' and g["stray"] == 0 and g["n"] == n(g), g
+        if not g["n"]:  # 戻し方は、本当に件数が増えるものだけを、正しい件数で案内する（2027-01-02、UI-024）
+            assert g["hint"].startswith(tools.HINT_NONE) and "契約できる回線がないという意味ではありません" in g["hint"]
+            shown = dict(re.findall(r"「(速度|回線)」を「すべて」に戻すと(\d+)件", g["hint"]))
+            want = {k: str(v) for k, v in {"速度": n(g, s="0") if g["s"] != "0" else 0, "回線": n(g, l="") if g["l"] else 0}.items() if v}
+            assert shown == want and want, g
         elif not g["pref"]:
             assert g["best"] == 0 and g["hint"] == tools.HINT_AREA
         else:
             assert g["hint"] == ""
         assert g["best"] == 0  # 計算の条件がそろうまで、光回線には「最安」を出さない
     assert any(not g["n"] for g in o["grid"])
+    assert all(g["n"] >= 4 for g in o["grid"] if g["b"] == "マンション" and g["s"] == "10" and g["l"] != "独自回線")
     assert (o["one"]["n"], o["one"]["best"]) == (1, 0)
     assert o["none"]["n"] == 0 and o["none"]["hint"] == tools.HINT_ONLY
     assert o["back"]["n"] > 1 and o["back"]["best"] == 0
@@ -173,3 +189,23 @@ def test_js_total_and_rounding_match_python(kind):
                          capture_output=True, text=True, encoding="utf-8")
     assert got.returncode == 0, got.stderr
     assert json.loads(got.stdout) == [[[tools._yen(tools.total(r, m, p) / m) for p in phones] for m in TERMS] for r in rows]
+
+
+def test_mansion_10g_uses_own_conditions():
+    """戸建ての写しにしない：工事費・解約金・提供の条件は集合住宅のもの（2027-01-02、各社の公式）"""
+    m = {p["service"]: p for p in tools.load("hikari")["plans"] if p["building"] == "マンション" and p["speed_gbps"] >= 5}
+    assert set(m) == {"ドコモ光 10ギガ", "SoftBank 光＋ 10ギガ", "ビッグローブ光 10ギガ", "GMOとくとくBB光 10ギガ", "NURO 光 10ギガ（M）"}
+    g = m["GMOとくとくBB光 10ギガ"]
+    assert tools.total(g, 24) == 6330 * 24 + 3300 + 8316 and tools.total(g, 36) == 6330 * 36 + 3300
+    b = m["ビッグローブ光 10ギガ"]
+    assert tools.total(b, 24) == 6270 * 24 + 1100
+    assert tools.total(m["ドコモ光 10ギガ"], 24) == 6380 * 24 - 3410 * 12 + 4950 + 28600
+    assert tools.total(m["SoftBank 光＋ 10ギガ"], 24) == 6930 * 24 + 4950 and "（S）は選べない" in m["SoftBank 光＋ 10ギガ"]["note"]
+    u = m["NURO 光 10ギガ（M）"]  # 24か月目の残り＝55,000−1,555−1,527×23
+    assert tools.total(u, 24) == (5720 - 2740) * 24 + 6050 + 18324 + 4193 and "40戸以上" in u["note"]
+    for s in ("NURO 光（M）", "NURO 光 10ギガ（M）"):  # 棟設備利用手数料は同額の割引と相殺。初期費用にも総額にも足さない
+        p = next(x for x in tools.load("hikari")["plans"] if x["service"] == s)
+        assert "棟設備利用手数料11,000円" in p["note"] and p["admin_fee"] + p["construction_fee"] == 61050
+    h = _html("hikari")
+    assert "2026年12月13日（各社の公式サイト。NURO 光とマンションの10ギガは2027年1月2日に再確認）" in h and "再確認" not in _html("router").split("tool-lead")[0]
+    assert all(p["admin_fee"] == 6050 for p in tools.load("hikari")["plans"] if p["service"].startswith("NURO"))
