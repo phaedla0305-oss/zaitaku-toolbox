@@ -176,19 +176,42 @@ def test_half_yen_rounds_up_like_js():
 
 
 @pytest.mark.skipif(not NODE, reason="node がない")
-@pytest.mark.parametrize("kind", ["hikari", "router"])
-def test_js_total_and_rounding_match_python(kind):
+@pytest.mark.parametrize("kind,terms", [("hikari", TERMS), ("router", TERMS), ("hikari", (6, 7, 30))])
+def test_js_total_and_rounding_match_python(kind, terms):
     """ブラウザの計算と、最初に出す計算が、期間・スマホの全部の組で同じ円になる"""
-    rows = tools.load(kind)["plans"]
+    # 6・7・30か月は、途中で始まる割引の確認用。解約時の費用を5つの期間で決めている行は除く
+    rows = [r for r in tools.load(kind)["plans"] if terms is TERMS or not r.get("end_fee")]
     phones = [""] + sorted({k for r in rows for k in (r.get("smartphone_set") or {})})
     body = tools.JS.replace("<script>(function(){", "", 1)
     src = body[:body.index("document.querySelectorAll")] + (
         "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));"
         "console.log(JSON.stringify(d.rows.map(r=>d.terms.map(m=>d.phones.map(p=>yen(tot(r,m,p)/m))))))")
-    got = subprocess.run([NODE, "-e", src], input=json.dumps({"rows": rows, "terms": TERMS, "phones": phones}, ensure_ascii=False),
+    got = subprocess.run([NODE, "-e", src], input=json.dumps({"rows": rows, "terms": terms, "phones": phones}, ensure_ascii=False),
                          capture_output=True, text=True, encoding="utf-8")
     assert got.returncode == 0, got.stderr
-    assert json.loads(got.stdout) == [[[tools._yen(tools.total(r, m, p) / m) for p in phones] for m in TERMS] for r in rows]
+    assert json.loads(got.stdout) == [[[tools._yen(tools.total(r, m, p) / m) for p in phones] for m in terms] for r in rows]
+
+
+@pytest.mark.parametrize("months,times", [(6, 0), (7, 1), (24, 18), (30, 24), (36, 24)])
+def test_softbank_discount_starts_in_month_7(months, times):
+    """工事費の割引は課金開始月から7か月目に始まる（2027-01-02、公式 STEP04）。4行とも同じ"""
+    rows = [p for p in tools.load("hikari")["plans"] if p["service"].startswith("SoftBank 光＋")]
+    assert len(rows) == 4
+    for p in rows:
+        pen = 0 if months % 24 == 0 else p["penalty"]
+        assert tools.total(p, months) == p["monthly"] * months + 4950 + 47520 - 1980 * times + pen
+        assert all(x in p["note"] for x in ("7か月目に始まる", "同時に申し込み", "180日以内", "他社の回線を使っている場合だけ"))
+        assert ("なしは5,280円" in p["note"]) == (p["speed_gbps"] == 1 and p["building"] == "マンション")
+
+
+def test_router_and_month_notes():
+    d = tools.load("hikari")
+    for p in d["plans"]:
+        if p["service"].startswith("ビッグローブ光") or p["service"] == "ドコモ光 10ギガ":
+            assert "ルーターは別途必要で、この試算に含めていない" in p["note"], p["service"]
+        if p["service"] == "GMOとくとくBB光 10ギガ":
+            assert "使う月数の全部に入れている" in p["note"] and p["monthly"] == 5940 + 390
+    assert "どの月も1か月分の料金で数えた概算" in d["calc_note"]
 
 
 def test_mansion_10g_uses_own_conditions():
@@ -200,12 +223,12 @@ def test_mansion_10g_uses_own_conditions():
     b = m["ビッグローブ光 10ギガ"]
     assert tools.total(b, 24) == 6270 * 24 + 1100
     assert tools.total(m["ドコモ光 10ギガ"], 24) == 6380 * 24 - 3410 * 12 + 4950 + 28600
-    assert tools.total(m["SoftBank 光＋ 10ギガ"], 24) == 6930 * 24 + 4950 and "（S）は選べない" in m["SoftBank 光＋ 10ギガ"]["note"]
+    assert tools.total(m["SoftBank 光＋ 10ギガ"], 24) == 183150 and "（S）は選べない" in m["SoftBank 光＋ 10ギガ"]["note"]
     u = m["NURO 光 10ギガ（M）"]  # 24か月目の残り＝55,000−1,555−1,527×23
     assert tools.total(u, 24) == (5720 - 2740) * 24 + 6050 + 18324 + 4193 and "40戸以上" in u["note"]
     for s in ("NURO 光（M）", "NURO 光 10ギガ（M）"):  # 棟設備利用手数料は同額の割引と相殺。初期費用にも総額にも足さない
         p = next(x for x in tools.load("hikari")["plans"] if x["service"] == s)
         assert "棟設備利用手数料11,000円" in p["note"] and p["admin_fee"] + p["construction_fee"] == 61050
     h = _html("hikari")
-    assert "2026年12月13日（各社の公式サイト。NURO 光とマンションの10ギガは2027年1月2日に再確認）" in h and "再確認" not in _html("router").split("tool-lead")[0]
+    assert "2026年12月13日（各社の公式サイト。SoftBank 光＋とNURO 光、マンションの10ギガは2027年1月2日に再確認）" in h and "再確認" not in _html("router").split("tool-lead")[0]
     assert all(p["admin_fee"] == 6050 for p in tools.load("hikari")["plans"] if p["service"].startswith("NURO"))
