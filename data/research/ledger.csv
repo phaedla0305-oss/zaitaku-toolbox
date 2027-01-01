@@ -502,3 +502,18 @@ date,field,url,topic,knowledge_id,status
 2027-01-01,⑤トレンド,https://learn.microsoft.com/en-us/microsoftteams/hardware-requirements-for-the-teams-app,Teams の対応OSは直近2つのメジャー版,TRD-044,新規（補強）
 2027-01-01,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（1/1 朝）,TRD-025,更新
 2027-01-01,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（1/1、件数に数えない）,TRD-017,変化なし
+2027-01-02,⑧AIビジネス,https://link.springer.com/article/10.1186/s41235-023-00529-3,AIの判定を見る前に自分で判断する実験（150人・260人）,AIB-029,新規
+2027-01-02,⑧AIビジネス,https://arxiv.org/abs/2611.08231,HaluCheck：14モデルの誤りの検出と場所の特定（査読前）,AIB-030,新規
+2027-01-02,⑧AIビジネス,（自サイト：4サイト71記事と公式の値の表6事項）,値の表との機械照合で拾える誤りと拾えない誤り,AIB-031,新規（Q-123）
+2027-01-02,③UI,https://baymard.com/research-articles/number-of-items-loaded-by-default,商品一覧を最初に何件出すか（スマホ15〜30件）,UI-023,新規（Q-124）
+2027-01-02,③UI,https://www.nngroup.com/articles/alternatives-pagination-listing-pages/,もっと見る：全体・表示済み・残りの件数を示す,UI-023,新規（補強）
+2027-01-02,③UI,https://becoming-a-teacher.design-history.education.gov.uk/find-teacher-training/researching-filters-across-government/,英国政府の絞り込みの見せ方の比較,UI-023,新規（補強）
+2027-01-02,③UI,（自サイト：光回線の比較ツールの全864通り・390px）,0件になる条件と案内の食い違い・結果までの距離,UI-024,新規（Q-125 の前半）
+2027-01-02,⑤トレンド,https://www.docomo.ne.jp/internet/hikari/provider_list/docomo_net/,ドコモnetのOCNへの統合（3/31で認証ID終了・移転の取り消し）,TRD-045,新規
+2027-01-02,⑤トレンド,https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop,Teams がブラウザで開かないときの許可するサイト,TRD-044,更新（Q-131）
+2027-01-02,⑤トレンド,https://myna.go.jp/html/info/index.html,マイナポータルの停止とメンテナンス（1/2 朝）,TRD-025,更新
+2027-01-02,⑤トレンド,https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history,1月コアアップデートは予告のまま（1/2、件数に数えない）,TRD-017,変化なし
+2027-01-02,⑦新サイト,https://www.mhlw.go.jp/content/001684259.pdf,専門実践：14日前の期限と、過ぎた人の救済の記載の有無,NEW-007,更新（Q-134 の一部。URLは既出）
+2027-01-02,⑦新サイト,https://jsite.mhlw.go.jp/saga-roudoukyoku/content/contents/002932186.pdf,教育訓練支援給付金の期限の例外（期限後に離職した人は1か月）,NEW-007,更新（補強）
+2027-01-02,⑦新サイト,（検索1回：遠距離介護×仕事×両立×在宅勤務）,上位の顔ぶれは変わらず中,NEW-001,変化なし
+2027-01-02,③UI,（自サイト：data/compare/hikari.yaml とドコモ公式の料金表）,マンションの5〜10ギガの行がない・ドコモ光10ギガは戸建とマンション共通,UI-024,新規（ChatGPT の指摘を確認）
