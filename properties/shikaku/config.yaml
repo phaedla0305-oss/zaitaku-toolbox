@@ -31,7 +31,7 @@ site:
   home:   # トップの中身（affteam/skins/shikaku.py）。手続きの内容は kyouiku-kunren-before-start などの記事で公式に確かめた範囲だけを書く
     tabs:
     - {title: 講座を探す, note: 給付金の対象か, slug: kyufukin-taishou-kouza-sagashikata}
-    - {title: 受講前の手続きを知る, note: 原則2週間前まで, slug: kyouiku-kunren-before-start}
+    - {title: 受講前の手続きを知る, note: 専門実践・特定一般は受講開始日の原則2週間前まで, slug: kyouiku-kunren-before-start}
     - {title: 平日に休めない, note: 電子申請・郵送・代理, slug: kyufukin-heijitsu-yasumenai}
     route:
       title: 受講が始まるまでの順番
@@ -76,6 +76,7 @@ site:
       - 試験
       - 受験
       - 合格
+      - 出題区分
       bg: '#FFF2C7'
       ink: '#7A5300'
     - key: koza
