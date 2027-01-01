@@ -134,8 +134,10 @@ def render(kind: str, slug: str, aff_link) -> str:
     uneven = any(r.get("unsure") for r in rows)
     # 地域を選ぶ前は、一部の府県だけのサービスも並ぶ。申し込めない人にも「最安」と見えないよう、札は地域を選んでから付ける（2026-12-26、UI-018）
     hint = HINT_AREA if kind == "hikari" else ""
+    rc = d.get("rechecked") or {}
+    re_note = f'。{html.escape(rc["what"])}は{ja_date(str(rc["date"]))}に再確認' if rc else ""
     return (f'<section class="tool" id="tool-{kind}" data-tool="{kind}"{" data-uneven" if uneven else ""} aria-label="{TITLES[kind]}"><div class="tool-h"><p class="tool-title">{TITLES[kind]}</p>'
-            f'<p class="tool-upd">料金の確認日：{ja_date(str(d.get("checked", "")))}（各社の公式サイト）</p></div>'
+            f'<p class="tool-upd">料金の確認日：{ja_date(str(d.get("checked", "")))}（各社の公式サイト{re_note}）</p></div>'
             f'<p class="tool-lead">条件を選ぶと、使う期間の<strong>実質月額</strong>（かかるお金の合計÷月数）が安い順に並びます。気になるものにチェックを入れると、それだけを並べて比べられます。</p>'
             f'<form class="tool-fs" onsubmit="return false">{"".join(f_html)}</form>'
             f'<div class="tool-bar"><p class="tool-msg" role="status"><span class="tool-count">{len(rows)}件</span> <span class="tool-hint">{hint}</span></p><button type="button" class="cmp-go" disabled>選んだものだけ比べる</button><button type="button" class="cmp-reset" hidden>すべて表示</button></div>'

@@ -203,4 +203,9 @@ def test_mansion_10g_uses_own_conditions():
     assert tools.total(m["SoftBank 光＋ 10ギガ"], 24) == 6930 * 24 + 4950 and "（S）は選べない" in m["SoftBank 光＋ 10ギガ"]["note"]
     u = m["NURO 光 10ギガ（M）"]  # 24か月目の残り＝55,000−1,555−1,527×23
     assert tools.total(u, 24) == (5720 - 2740) * 24 + 6050 + 18324 + 4193 and "40戸以上" in u["note"]
+    for s in ("NURO 光（M）", "NURO 光 10ギガ（M）"):  # 棟設備利用手数料は同額の割引と相殺。初期費用にも総額にも足さない
+        p = next(x for x in tools.load("hikari")["plans"] if x["service"] == s)
+        assert "棟設備利用手数料11,000円" in p["note"] and p["admin_fee"] + p["construction_fee"] == 61050
+    h = _html("hikari")
+    assert "2026年12月13日（各社の公式サイト。NURO 光とマンションの10ギガは2027年1月2日に再確認）" in h and "再確認" not in _html("router").split("tool-lead")[0]
     assert all(p["admin_fee"] == 6050 for p in tools.load("hikari")["plans"] if p["service"].startswith("NURO"))
