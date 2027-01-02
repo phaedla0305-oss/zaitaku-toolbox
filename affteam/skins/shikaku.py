@@ -34,7 +34,9 @@ CSS = """
 .tabs li:nth-child(1) .tab{background:#FFE24A}.tabs li:nth-child(2) .tab{background:#C9C7F7}.tabs li:nth-child(3) .tab{background:#A9DCCD}
 .tab:hover{text-decoration:underline;text-decoration-thickness:2px}
 .spread .art-pic{display:block;width:calc(100% + 70px);max-width:none;margin:-30px -70px -40px 0}
-@media (max-width:900px){.spread .wrap{grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:0;gap:0}.page{padding:30px 20px 28px 54px}.page::before{left:2px}.tabs{margin-right:-30px}.spread .art-pic{width:calc(100% + 32px);margin:4px -16px 0;height:78vw;object-fit:cover;object-position:50% 42%}}
+@media (max-width:900px){.spread .wrap{grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:0;gap:0}.page{padding:30px 20px 28px 54px}.page::before{left:2px}.tabs{margin-right:-30px}.spread .art-pic{width:calc(100% + 32px);margin:4px -16px 0;height:78vw;object-fit:cover;object-position:50% 42%}
+/* 文字を大きくしたとき：飾りのリングの分も使い、見出しが語の途中で折れない幅を取る */
+.tz .page{padding:26px 8px 28px}.tz .page::before{content:none}.tz .tabs{margin-right:-18px}}
 /* 受講までの順番：2本の道 */
 .sec{padding-top:clamp(56px,7vw,100px)}
 .sec>h2{margin:0 0 .4em;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.55}
@@ -122,7 +124,7 @@ def _course_badges(c: dict, a: dict) -> str:
 def home(c: dict) -> str:
     by, h = c["by_slug"], c["s"]["home"]
     tabs = "".join(f'<li><a class="tab" href="articles/{t["slug"]}.html">{esc(t["title"])}<small>{esc(t["note"])}</small></a></li>' for t in h["tabs"] if t["slug"] in by)
-    o = ('<section class="spread"><div class="wrap"><div class="page"><h1><span>働きながら資格を取る。</span><span class="hl">給付金は受講前に確かめよう！</span></h1>'
+    o = ('<section class="spread"><div class="wrap"><div class="page"><h1><span>働きながら資格を取る。</span><span class="hl">給付金は受講前に確認。</span></h1>'
          f'<p>教育訓練給付金は、種類によって受講前の手続きが必要です。対象講座の探し方から申請、試験の日程まで、厚生労働省や試験の実施団体の情報で確かめて載せています。</p><ul class="tabs">{tabs}</ul></div>'
          '<img class="art-pic" src="images/scene.svg" alt="" width="1000" height="900" fetchpriority="high"></div></section>')
     r = h["route"]
