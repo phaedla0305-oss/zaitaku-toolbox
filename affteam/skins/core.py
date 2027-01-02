@@ -17,6 +17,11 @@ html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 var(--sans);line-break:strict;overflow-wrap:break-word}
+/* 一覧・案内の短い文は文節で折り返し、最後の行に1〜2文字だけ残さない。記事の段落と箇条書きは従来の折り返しにする。
+   PC幅の表に使うと枠からはみ出し、列の細い表に使うと縦に長くなるので、表は1件ずつのカードにした形（.stack）だけにする */
+main{text-wrap:pretty;word-break:auto-phrase}
+.art :is(p,li,td){word-break:normal}
+@media (max-width:640px){.art .stack td{word-break:auto-phrase}}
 :is(h1,h2,h3,.ttl){text-wrap:balance;word-break:auto-phrase}
 img,svg{max-width:100%}img{height:auto}
 a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
@@ -28,7 +33,7 @@ main{display:block}
 .site-header{position:sticky;top:0;z-index:20}
 .site-header .wrap{display:flex;align-items:center;gap:8px 28px;min-height:60px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;line-height:1.3}
-.logo svg{flex:0 0 auto}.logo span span{display:inline-block}
+.logo svg{flex:0 0 auto}.logo span span{display:inline-block}.nb{white-space:nowrap}
 .gnav{margin-left:auto}.gnav ul{display:flex;gap:4px 22px;list-style:none;margin:0;padding:0}
 .gnav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .gmenu{display:none;margin-left:auto}
@@ -38,7 +43,7 @@ main{display:block}
 .gmenu ul{position:absolute;right:max(8px,calc(50% - var(--wide,1160px)/2));top:100%;width:min(86vw,340px);margin:0;padding:8px 0;list-style:none;background:var(--box);color:var(--fg);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.18);max-height:60vh;overflow:auto}
 .gmenu li a{display:block;padding:11px 18px;color:var(--fg);text-decoration:none}.gmenu li a:hover{background:var(--stripe)}
 @media (max-width:860px){.gnav{display:none}.gmenu{display:block}}
-.pr{margin:0;font-size:14px;line-height:1.6;font-weight:700}
+.pr{margin:0;font-size:14px;line-height:1.6;font-weight:700;text-wrap:balance;word-break:keep-all}
 .meta{color:var(--muted);font-size:14px}
 nav.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:0 .5em;padding:0;margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
 .crumbs li:not(:last-child)::after{content:"/";margin-left:.5em}.crumbs a{color:inherit}
@@ -78,7 +83,7 @@ table{border-collapse:collapse;width:100%}
 .table-wrap{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);background:var(--box)}
 .table-wrap table{min-width:520px}
 .table-wrap :is(th,td){padding:11px 13px;text-align:left;vertical-align:top;font-size:15px;line-height:1.7;border-bottom:1px solid var(--line)}
-.table-wrap th{background:var(--th-bg);color:var(--fg);font-size:14px;word-break:auto-phrase;border-bottom:2px solid var(--navy)}
+.table-wrap th{background:var(--th-bg);color:var(--fg);font-size:14px;text-wrap:wrap;word-break:auto-phrase;border-bottom:2px solid var(--navy)}
 .table-wrap tr:last-child td{border-bottom:0}
 .compare :is(th,td):first-child{width:8em;font-weight:700}
 .compare td:first-child{background:var(--th-bg)}
