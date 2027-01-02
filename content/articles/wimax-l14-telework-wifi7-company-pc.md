@@ -6,6 +6,7 @@ date: 2026-12-15
 updated: 2026-12-28
 program_id: gmo-homewifi
 keyword: "WiMAX L14 テレワーク Wi-Fi7 意味ある"
+category: router
 ---
 
 L14のWi-Fi 7が在宅勤務で意味を持つのは、会社PCがWi-Fi 7に対応していて、会議が途切れる原因が室内の無線にある場合です。原因がWiMAX回線や会社のVPNにあれば、L14に替えても変わらない可能性があります。

@@ -596,7 +596,7 @@ def run() -> int:
         articles.append({"slug": str(meta.get("slug") or path.stem), "title": meta.get("title", path.stem),
                          "desc": meta.get("description", ""), "date": str(meta.get("date", "")),
                          "updated": str(meta.get("updated", meta.get("date", ""))),
-                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "benefit": meta.get("benefit", ""), "body": _drop_expired(body, _today_jst())})
+                         "program_id": meta.get("program_id", ""), "keyword": meta.get("keyword", ""), "category": meta.get("category", ""), "benefit": meta.get("benefit", ""), "body": _drop_expired(body, _today_jst())})
     # 未来の日付は今日（日本時間）に抑える。表示・構造化データ・sitemap の lastmod・フィードすべてに効く（2026-12-13）。
     # 原稿の未来日付は check が warn で知らせる（compliance.py）
     for a in articles:
