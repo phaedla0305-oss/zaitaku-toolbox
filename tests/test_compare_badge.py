@@ -210,7 +210,7 @@ def test_router_and_month_notes():
         if p["service"].startswith("ビッグローブ光") or p["service"] == "ドコモ光 10ギガ":
             assert "ルーターは別途必要で、この試算に含めていない" in p["note"], p["service"]
         if p["service"] == "GMOとくとくBB光 10ギガ":
-            assert "使う月数の全部に入れている" in p["note"] and p["monthly"] == 5940 + 390
+            assert "発送月は無料。試算では無料の月を引かず、使う月数の全部に入れている" in p["note"] and p["monthly"] == 5940 + 390
     assert "どの月も1か月分の料金で数えた概算" in d["calc_note"]
 
 
