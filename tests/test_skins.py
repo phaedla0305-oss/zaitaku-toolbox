@@ -90,3 +90,12 @@ def test_article_headings_have_no_marker_in_context(monkeypatch):
     monkeypatch.setattr(build, "_SKIN", skins.load("soumu")[0])
     build._context(cfg, arts)
     assert arts[0]["heads"] == [["旧", "新"]]
+
+
+def test_soumu_logo_breaks_between_words_without_changing_the_name():
+    """文字を大きくしたときは「ひとり｜総務のIT」で折る。読み上げる名前は変えない（2027-01-02）"""
+    from affteam.skins import soumu
+    for name in ("ひとり総務のIT", "総務メモ"):
+        h = soumu.logo(name)
+        assert re.sub(r"<[^>]+>", "", h) == name
+    assert "<span>ひとり</span><span>総務のIT</span>" in soumu.logo("ひとり総務のIT")

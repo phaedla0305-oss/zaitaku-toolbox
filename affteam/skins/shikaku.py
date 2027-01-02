@@ -17,6 +17,8 @@ CSS = """
 :is(h1,h2,h3,.ttl,.logo,.tab,.box-label,summary){font-family:var(--note);font-weight:700}
 .site-header{background:var(--bg);border-bottom:2px solid var(--navy)}
 .logo{color:var(--fg);font-size:1.08rem}
+/* 文字を大きくしたとき：サイト名が語の途中で何行にも折れて画面をふさがないよう、横に収まらなければメニューを下の段へ送る */
+@media (max-width:640px){.tz .site-header .wrap{flex-wrap:wrap;gap:0 10px}.tz .logo{flex:1 1 0;max-width:100%}.tz .logo>span{min-width:0}.tz .logo span span{word-break:keep-all;overflow-wrap:break-word;max-width:100%}.tz .gmenu summary{line-height:1.3}}
 .gnav a{color:var(--fg);font-size:15px;font-weight:700}.gnav a:hover{background:linear-gradient(transparent 60%,var(--marker) 60%)}
 .prbar{background:var(--desk)}.prbar .pr{padding:8px 0;color:var(--muted)}
 /* 見開き */

@@ -23,6 +23,8 @@ body{line-height:1.8}
 .site-header .wrap{min-height:56px}
 .logo{color:#fff;font-weight:700;font-size:1.06rem}.gnav a{color:#fff;font-size:14px;padding:0 4px}.gnav a:hover{text-decoration:underline}
 .site-header :focus-visible{outline-color:#7FE0D8}
+/* 文字を大きくしたとき：サイト名が語の途中で何行にも折れて画面をふさがないよう、横に収まらなければメニューを下の段へ送る */
+@media (max-width:640px){.tz .site-header .wrap{flex-wrap:wrap;gap:0 10px}.tz .logo{flex:1 1 0;max-width:100%}.tz .logo>span{min-width:0}.tz .logo span span{word-break:keep-all;overflow-wrap:break-word;max-width:100%}.tz .gmenu summary{line-height:1.3}}
 .prbar{border-bottom:1px solid var(--line)}.prbar .pr{padding:6px 0;font-size:14px;font-weight:600;color:var(--muted)}
 /* 骨格：左に索引 */
 .shell{display:grid;grid-template-columns:268px minmax(0,1fr);gap:0 44px}
@@ -115,7 +117,9 @@ SEARCH_JS = ("<script>(function(){var D=JSON.parse(document.getElementById('sdat
 
 
 def logo(name: str) -> str:
-    return f"{LOGO}<span>{esc(name)}</span>"
+    """折れるなら「ひとり｜総務のIT」で折る（shikaku と同じ形。文字は変えない）"""
+    a, cut, b = name.partition("ひとり")
+    return f"{LOGO}<span><span>{esc(a + cut)}</span><span>{esc(b)}</span></span>" if cut and b else f"{LOGO}<span>{esc(name)}</span>"
 
 
 def footer(name: str, prefix: str, disc: str) -> str:
