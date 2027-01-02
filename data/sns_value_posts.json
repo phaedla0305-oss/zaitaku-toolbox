@@ -144,7 +144,8 @@
     {
       "text": "取引先から接続元IPの登録を頼まれたら、固定IPを契約する前に接続方法を相談。取引先のVPNアカウントや踏み台サーバー、今のIPを登録して変わるたびに連絡する方法などを認めてもらえる場合があります。",
       "source": "Claude 2026-12-07 / freelance-kotei-ip-hitsuyou-mail-template",
-      "slug": "freelance-kotei-ip-hitsuyou-mail-template"
+      "slug": "freelance-kotei-ip-hitsuyou-mail-template",
+      "posted": "2027-01-02"
     },
     {
       "text": "取引先に接続方法を相談するメールは、選択肢に番号を付けて並べると、相手は番号で返事をするだけで済みます。どれにするかは取引先に任せる書き方にしておくと、先方のセキュリティ方針にも合わせやすくなります。",
