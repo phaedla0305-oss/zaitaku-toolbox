@@ -130,6 +130,24 @@ def _topic_desc(site_name: str, label: str, titles: list[str]) -> str:
     return head + "".join(picked) + tail if picked else head
 
 
+# 見出しの折り返し。1行に収まらない長い語は、区切れる場所がないと「〜とは」の「は」だけが次の行に落ちるので、意味の切れ目を入れる。
+# 逆に、ブラウザが途中で切って読み違えやすい語（「買い／替える」「ネットが／ない帰省」）は1つにまとめる
+_LONG_WORDS = (("訓練前キャリア", "コンサルティング"), ("キャリアコンサルタント", "養成講習"))
+_KEEP_WORDS = ("買い替え", "ネットがない")
+
+
+def _heading_breaks(body: str) -> str:
+    """見出し（h1〜h3）の長い語に <wbr>、切りたくない語に span を入れる。文字・ID・リンク先は変えない"""
+    def put(m: re.Match) -> str:
+        inner = m.group(2)
+        for a, b in _LONG_WORDS:
+            inner = inner.replace(a + b, f"{a}<wbr>{b}")
+        for w in _KEEP_WORDS:
+            inner = inner.replace(w, f'<span class="nb">{w}</span>')
+        return m.group(1) + inner + m.group(3)
+    return re.sub(r"(<h[1-3]\b[^>]*>)(.*?)(</h[1-3]>)", put, body, flags=re.S)
+
+
 def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str = "",
           og_type: str = "website", jsonld: list | None = None, noindex: bool = False,
           og_image: str = "", framed: bool = False) -> str:
@@ -169,7 +187,7 @@ def _page(cfg: dict, title: str, desc: str, body: str, prefix: str, *, path: str
     menu = core.nav([(t, u if u[0] != "#" or (framed and not prefix) else f"{'' if prefix else './'}{u}") for t, u in _SKIN.NAV], prefix)
     return f"""<!doctype html><html lang="ja"><head>{''.join(head)}</head><body>
 <a class="skip" href="#main">本文へ移動</a><header class="site-header"><div class="wrap"><a class="logo" href="{prefix or './'}">{_SKIN.logo(s['name'])}</a>{menu}</div></header>
-<main id="main">{_pr_label(cfg)}{body}</main>
+<main id="main">{_pr_label(cfg)}{_heading_breaks(body)}</main>
 {_SKIN.footer(s['name'], prefix, _footer_disclosure(cfg))}{textzoom.JS}{core.JS}{_COPY_JS}{_AD_VIEW_JS if "data-aff=" in body else ""}</body></html>"""
 
 
