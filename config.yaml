@@ -68,7 +68,7 @@ site:
     softbank-hikari-price-up-telework-switch: ["softbank-air-price-up-switch-total-cost", "zaitaku-home-router-erabikata", "auhikari-price-up-telework-switch"]
     softbank-air-price-up-switch-total-cost: ["softbank-hikari-price-up-telework-switch", "zaitaku-home-router-erabikata"]
     auhikari-price-up-telework-switch: ["moving-fiber-waiting-telework-internet", "softbank-hikari-price-up-telework-switch"]
-    jikka-no-internet-telework-tethering: ["kisei-telework-ip-seigen-checklist", "nenmatsu-nenshi-telework-junbi-matome"]
+    jikka-no-internet-telework-tethering: ["kisei-telework-ip-seigen-checklist", "nenmatsu-nenshi-telework-junbi-matome", "yasumiake-kaisha-vpn-tsunagaranai"]
     nenmatsu-nenshi-telework-junbi-matome: ["jikka-no-internet-telework-tethering", "year-end-overseas-remote-work-checklist"]
     home-router-company-vpn-troubleshooting: ["home-router-ip-restriction-access-denied", "zaitaku-home-router-erabikata"]
     home-router-ip-restriction-access-denied: ["home-router-company-vpn-troubleshooting", "freelance-kotei-ip-hitsuyou-mail-template"]

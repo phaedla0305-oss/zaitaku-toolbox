@@ -40,6 +40,10 @@ def configure(site: dict) -> None:
 
 
 def category(a: dict) -> tuple:
+    # 原稿に category（分類のキー）があればそれを使う。語だけでは違う棚に入る記事のため（例：WiMAXの「Wi-Fi 7」が「フリーWi-Fi」に入る）
+    for c in CATEGORIES:
+        if c[0] == a.get("category"):
+            return c
     # 狙う検索語（keyword）を先に見て、無ければタイトルで判定する
     for text in (str(a.get("keyword", "")), str(a.get("title", ""))):
         for c in CATEGORIES:
