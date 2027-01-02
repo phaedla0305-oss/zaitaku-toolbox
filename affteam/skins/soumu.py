@@ -60,7 +60,9 @@ body{line-height:1.8}
 .node:hover{background:#0A6C68;color:#fff}
 @media (prefers-color-scheme:dark){.map-in{background:#EAF1F7;border-radius:6px}}
 .big .nodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 0}.big .node{position:static;transform:none;white-space:normal;min-height:44px;display:flex;align-items:center}.big .map-in{background:none}
-@media (max-width:760px){.map{padding:20px 0 16px;margin:0 -16px;border-radius:0}.map h2,.map>p{margin-left:16px;margin-right:16px}.nodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 0}.node{position:static;transform:none;white-space:normal;min-height:44px;display:flex;align-items:center}.map-in{background:none}}
+@media (max-width:760px){.map{padding:20px 0 16px;margin:0 -16px;border-radius:0}.map h2,.map>p{margin-left:16px;margin-right:16px}.nodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 0}.node{position:static;transform:none;white-space:normal;min-height:44px;display:flex;align-items:center}.map-in{background:none}
+/* 文字を大きくしたとき：入力例が欠けず、地図の項目が画面からはみ出さない並べ方にする */
+.big .nodes{grid-template-columns:minmax(0,1fr)}.big .sbox svg{display:none}.big .sbox input{padding:15px 10px}}
 /* 代表の用件と索引 */
 .sec{padding-top:56px}.sec h2{margin:0 0 14px;font-size:1.45rem;line-height:1.5}
 .tasks{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
@@ -142,7 +144,7 @@ def home(c: dict) -> str:
     eg = "".join(f'<button type="button">{esc(x)}</button>' for x in h["examples"])
     o = ('<section class="find" id="search"><h1>会社のITでお困りのことは？</h1><p>専任のIT担当がいない会社向けに、メールやアカウント、ドメイン、パソコンの作業を順番で説明します。手順は各サービスの公式マニュアルで確かめています。</p>'
          '<div id="finder" hidden><form class="sbox" id="sform" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg>'
-         '<input id="q" type="search" aria-label="用件を検索" aria-describedby="sstat" placeholder="用件や製品名を入れる" autocomplete="off" enterkeyhint="search"><button type="button" id="sclear" hidden>入力を消す</button></form>'
+         '<input id="q" type="search" aria-label="用件を検索" aria-describedby="sstat" placeholder="用件や製品名" autocomplete="off" enterkeyhint="search"><button type="button" id="sclear" hidden>入力を消す</button></form>'
          f'<div class="eg"><span>検索の例</span>{eg}</div><p class="stat" id="sstat" role="status"></p><ul class="hits" id="hits"></ul>'
          '<div class="none" id="snone" hidden><p>「メール」「ドメイン」のような短い言葉か、製品名だけにすると見つかりやすくなります。</p><p class="none-go"><a href="#index">用件の索引から探す</a><a href="#map">会社のIT地図から探す</a></p></div></div>'
          f'<script type="application/json" id="sdata">{data}</script></section>')
