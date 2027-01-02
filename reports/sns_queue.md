@@ -35,19 +35,19 @@ https://zaitaku-toolbox.com/articles/hikari-norikae-router-tsukaeru.html?utm_sou
 https://zaitaku-toolbox.com/articles/kaigai-shucchou-kaisha-pc-plug-hencatsuki.html?utm_source=x&utm_medium=social&utm_campaign=kaigai-shucchou-kaisha-pc-plug-hencatsuki&utm_content=v1
 ```
 
+## usbc-charging-wired-lan-company-pc（案 v1）
+
+```
+【PR】会社PCのUSB-Cが充電とモニターでいっぱい。有線LANを足す前に、USB-Aの空き、会社の貸し出し、モニターのLAN端子を見ると、買わずに済むことがあります。買う場合の条件とAmazonでの探し方も記事にまとめました。
+https://zaitaku-toolbox.com/articles/usbc-charging-wired-lan-company-pc.html?utm_source=x&utm_medium=social&utm_campaign=usbc-charging-wired-lan-company-pc&utm_content=v1
+```
+
 ## rental-fiber-landlord-check（案 v1）
 
 ```
 【PR】引っ越し先で光回線の工事が間に合わないとき、在宅勤務はどうする？
 管理会社への問い合わせ例文と、開通を待つ間の選択肢をまとめました。記事では提携先の光回線も紹介しています。
 https://zaitaku-toolbox.com/articles/rental-fiber-landlord-check.html?utm_source=x&utm_medium=social&utm_campaign=rental-fiber-landlord-check&utm_content=v1
-```
-
-## usbc-charging-wired-lan-company-pc（案 v1）
-
-```
-【PR】会社PCのUSB-Cが充電とモニターでいっぱい。有線LANを足す前に、USB-Aの空き、会社の貸し出し、モニターのLAN端子を見ると、買わずに済むことがあります。買う場合の条件とAmazonでの探し方も記事にまとめました。
-https://zaitaku-toolbox.com/articles/usbc-charging-wired-lan-company-pc.html?utm_source=x&utm_medium=social&utm_campaign=usbc-charging-wired-lan-company-pc&utm_content=v1
 ```
 
 ## couple-telework-meeting-drops-wired-test（案 v1）
@@ -73,11 +73,11 @@ https://zaitaku-toolbox.com/articles/freelance-fixed-ip-vpn-keihi.html?utm_sourc
 https://zaitaku-toolbox.com/articles/lan-cable-door-gap-chintai.html?utm_source=x&utm_medium=social&utm_campaign=lan-cable-door-gap-chintai&utm_content=v1
 ```
 
-## vdsl-telework-muri-mansion（案 v1）
+## home-router-yoru-osoi-telework（案 v1）
 
 ```
-【PR】マンションの回線がVDSL方式でも、テレワークが無理とは限りません。仕事をする時間帯に上り（送信）の速度を測り、Web会議の推奨帯域を満たしていればそのまま使えることも。確かめる順番を記事にまとめました。
-https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=x&utm_medium=social&utm_campaign=vdsl-telework-muri-mansion&utm_content=v1
+【PR】ホームルーターが夜だけ遅い時、買い替える前に「昼と夜」「ルーターの近くと仕事の机」で同じように測って比べると、回線の混雑か家の中のWi-Fiかを切り分けやすくなります。測る順番を記事にまとめました。
+https://zaitaku-toolbox.com/articles/home-router-yoru-osoi-telework.html?utm_source=x&utm_medium=social&utm_campaign=home-router-yoru-osoi-telework&utm_content=v1
 ```
 
 ## cafe-telework-vpn-screen-peeping（案 v1）
@@ -87,11 +87,11 @@ https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=
 https://zaitaku-toolbox.com/articles/cafe-telework-vpn-screen-peeping.html?utm_source=x&utm_medium=social&utm_campaign=cafe-telework-vpn-screen-peeping&utm_content=v1
 ```
 
-## home-router-yoru-osoi-telework（案 v1）
+## vdsl-telework-muri-mansion（案 v1）
 
 ```
-【PR】ホームルーターが夜だけ遅い時、買い替える前に「昼と夜」「ルーターの近くと仕事の机」で同じように測って比べると、回線の混雑か家の中のWi-Fiかを切り分けやすくなります。測る順番を記事にまとめました。
-https://zaitaku-toolbox.com/articles/home-router-yoru-osoi-telework.html?utm_source=x&utm_medium=social&utm_campaign=home-router-yoru-osoi-telework&utm_content=v1
+【PR】マンションの回線がVDSL方式でも、テレワークが無理とは限りません。仕事をする時間帯に上り（送信）の速度を測り、Web会議の推奨帯域を満たしていればそのまま使えることも。確かめる順番を記事にまとめました。
+https://zaitaku-toolbox.com/articles/vdsl-telework-muri-mansion.html?utm_source=x&utm_medium=social&utm_campaign=vdsl-telework-muri-mansion&utm_content=v1
 ```
 
 ## company-laptop-no-lan-port-usb-adapter（案 v1）
@@ -143,6 +143,14 @@ https://note.com/ripe_serval3577/n/n4ea2ddddaec5?utm_source=x&utm_medium=social
 https://note.com/ripe_serval3577/n/n590740e465f4?utm_source=x&utm_medium=social
 ```
 
+## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
+
+```
+【PR】ルーターのない部屋で在宅勤務をしていて、Wi-Fiだと会議が途切れることはありませんか。
+別の部屋までLANケーブルを延ばす前に、ルーターの近くで有線にして試す方法をまとめました。
+https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
+```
+
 ## softbank-air-price-up-switch-total-cost（案 v1）
 
 ```
@@ -150,12 +158,18 @@ https://note.com/ripe_serval3577/n/n590740e465f4?utm_source=x&utm_medium=social
 https://zaitaku-toolbox.com/articles/softbank-air-price-up-switch-total-cost.html?utm_source=x&utm_medium=social&utm_campaign=softbank-air-price-up-switch-total-cost&utm_content=v1
 ```
 
-## betsushitsu-lan-cable-chintai-zaitaku（案 v1）
+## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
 
 ```
-【PR】ルーターのない部屋で在宅勤務をしていて、Wi-Fiだと会議が途切れることはありませんか。
-別の部屋までLANケーブルを延ばす前に、ルーターの近くで有線にして試す方法をまとめました。
-https://zaitaku-toolbox.com/articles/betsushitsu-lan-cable-chintai-zaitaku.html?utm_source=x&utm_medium=social&utm_campaign=betsushitsu-lan-cable-chintai-zaitaku&utm_content=v1
+【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
+https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
+```
+
+## hotel-wifi-company-vpn-shucchou（案 v1）
+
+```
+【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
+https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
 ```
 
 ## mansion-free-wifi-company-vpn（案 v1）
@@ -170,20 +184,6 @@ https://zaitaku-toolbox.com/articles/mansion-free-wifi-company-vpn.html?utm_sour
 ```
 【PR】4月から単身赴任で、赴任先でも在宅勤務をする予定の方へ。回線を申し込む前に、在宅勤務の場所・使ってよい回線・IP登録の3つを会社に確かめておくと、着任後に慌てずに済みます。IT担当への問い合わせ例文も載せました。
 https://zaitaku-toolbox.com/articles/tanshin-funin-telework-kaisen-shinsei.html?utm_source=x&utm_medium=social&utm_campaign=tanshin-funin-telework-kaisen-shinsei&utm_content=v1
-```
-
-## hotel-wifi-company-vpn-shucchou（案 v1）
-
-```
-【PR】出張先のホテルで会社のVPNにつながらないと、翌朝の会議が気になりますね。今夜確かめられることと、IT担当への連絡例を記事にまとめました。提携サービスの案内も含みます。
-https://zaitaku-toolbox.com/articles/hotel-wifi-company-vpn-shucchou.html?utm_source=x&utm_medium=social&utm_campaign=hotel-wifi-company-vpn-shucchou&utm_content=v1
-```
-
-## dock-yusen-lan-sleep-fukki-tsunagaranai（案 v1）
-
-```
-【PR】会議の直前、スリープから戻るとドック経由の有線LANだけつながらないと焦りますね。つなぎ直す順番と、会社のルール内でWi-Fiに切り替える手順を記事で紹介します。提携先の案内を含みます。
-https://zaitaku-toolbox.com/articles/dock-yusen-lan-sleep-fukki-tsunagaranai.html?utm_source=x&utm_medium=social&utm_campaign=dock-yusen-lan-sleep-fukki-tsunagaranai&utm_content=v1
 ```
 
 ## note-nenmatsu-tsushinhi-seikyuu（案 v2）
@@ -242,18 +242,18 @@ https://zaitaku-toolbox.com/articles/zaitaku-home-router-erabikata.html?utm_sour
 https://zaitaku-toolbox.com/articles/freelance-kotei-ip-hitsuyou-mail-template.html?utm_source=x&utm_medium=social&utm_campaign=freelance-kotei-ip-hitsuyou-mail-template&utm_content=v4
 ```
 
-## moving-fiber-waiting-telework-internet（案 v5）
-
-```
-【PR】新居にマンションの無料Wi-Fiが付いているなら、つなぎ回線を契約する前に、会社のVPNが使えるか試してみませんか。開通待ちの在宅勤務をどうしのぐか、4つの方法の選び方をまとめました
-https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
-```
-
 ## sekai-vpn-myip-difference（案 v5）
 
 ```
 【PR】出張先や帰省先からも、いつもと同じIPで取引先の管理画面に入りたい。そんなときの候補はどちらか。取引先に登録してもらえるかを先に確かめる理由も、セカイVPNとの違いと合わせて整理しました
 https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x&utm_medium=social&utm_campaign=sekai-vpn-myip-difference&utm_content=v5
+```
+
+## moving-fiber-waiting-telework-internet（案 v5）
+
+```
+【PR】新居にマンションの無料Wi-Fiが付いているなら、つなぎ回線を契約する前に、会社のVPNが使えるか試してみませんか。開通待ちの在宅勤務をどうしのぐか、4つの方法の選び方をまとめました
+https://zaitaku-toolbox.com/articles/moving-fiber-waiting-telework-internet.html?utm_source=x&utm_medium=social&utm_campaign=moving-fiber-waiting-telework-internet&utm_content=v5
 ```
 
 ## cafe-free-wifi-safety-vpn（案 v5）
@@ -263,18 +263,18 @@ https://zaitaku-toolbox.com/articles/sekai-vpn-myip-difference.html?utm_source=x
 https://zaitaku-toolbox.com/articles/cafe-free-wifi-safety-vpn.html?utm_source=x&utm_medium=social&utm_campaign=cafe-free-wifi-safety-vpn&utm_content=v5
 ```
 
-## year-end-overseas-remote-work-checklist（案 v6）
-
-```
-【PR】海外から帰ったら、仕事始めの前日までに設定を戻しておきます。スマホは日本の回線に、端末の時刻は自動設定に、会社PCはふだんの接続方法に。戻す順番を記事にまとめました。個人向け固定IPの案内（広告）を含みます。
-https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v6
-```
-
 ## nenmatsu-nenshi-telework-junbi-matome（案 v6）
 
 ```
 【PR】休み明けの朝、社内ツールに入れないときは「家の回線 → 会社のVPN → 社内ツール」の順に見ると、どこで止まっているかを絞りやすくなります。仕事始めの朝に在宅で確かめることを記事にまとめました。固定IPが必要な方向けの提携先案内も掲載。
 https://zaitaku-toolbox.com/articles/nenmatsu-nenshi-telework-junbi-matome.html?utm_source=x&utm_medium=social&utm_campaign=nenmatsu-nenshi-telework-junbi-matome&utm_content=v6
+```
+
+## year-end-overseas-remote-work-checklist（案 v6）
+
+```
+【PR】海外から帰ったら、仕事始めの前日までに設定を戻しておきます。スマホは日本の回線に、端末の時刻は自動設定に、会社PCはふだんの接続方法に。戻す順番を記事にまとめました。個人向け固定IPの案内（広告）を含みます。
+https://zaitaku-toolbox.com/articles/year-end-overseas-remote-work-checklist.html?utm_source=x&utm_medium=social&utm_campaign=year-end-overseas-remote-work-checklist&utm_content=v6
 ```
 
 ## kisei-telework-ip-seigen-checklist（案 v6）
